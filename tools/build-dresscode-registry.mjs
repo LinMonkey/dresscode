@@ -629,6 +629,76 @@ const ECOMMERCE_PAGES = [
   },
 ]
 
+// The Restaurant & Cafe site: its pages at /restaurant, /restaurant/menu, /restaurant/reserve, /restaurant/order and so on.
+const RESTAURANT_PAGES = [
+  { name: "layout.tsx", target: "app/restaurant/layout.tsx", content: PORTFOLIO_LAYOUT.replace("The Portfolio site", "The Restaurant site").replace("PortfolioLayout", "RestaurantLayout") },
+  {
+    name: "page.tsx",
+    target: "app/restaurant/page.tsx",
+    content: [
+      "// The Restaurant site's home page: Halden or Morrow Bakehouse, whichever HOME in components/restaurant/data.ts says.",
+      'import type { Metadata } from "next"',
+      "",
+      'import { RestaurantSite, restaurantMetadata } from "@/components/restaurant/restaurant"',
+      'import { dresscode } from "@/lib/dresscode-theme"',
+      "",
+      "export const metadata: Metadata = restaurantMetadata([])",
+      "",
+      "export default function RestaurantHome() {",
+      '  return <RestaurantSite path={[]} base="/restaurant" theme={dresscode.theme} brutal={dresscode.layout.brutal} />',
+      "}",
+      "",
+    ].join("\n"),
+  },
+  {
+    name: "path-page.tsx",
+    target: "app/restaurant/[...path]/page.tsx",
+    content: [
+      "// Every other page: /restaurant/menu, /restaurant/reserve, /restaurant/order, /restaurant/journal/<slug> and so on,",
+      "// built at build time; anything else is the site's own 404 (not-found.tsx).",
+      'import type { Metadata } from "next"',
+      'import { notFound } from "next/navigation"',
+      "",
+      'import { allPaths, RestaurantSite, restaurantMetadata, resolve } from "@/components/restaurant/restaurant"',
+      'import { dresscode } from "@/lib/dresscode-theme"',
+      "",
+      "export function generateStaticParams() {",
+      "  return allPaths()",
+      "    .filter((path) => path.length)",
+      "    .map((path) => ({ path }))",
+      "}",
+      "",
+      "type Params = { params: Promise<{ path: string[] }> }",
+      "",
+      "export async function generateMetadata({ params }: Params): Promise<Metadata> {",
+      "  const { path } = await params",
+      "  return restaurantMetadata(path)",
+      "}",
+      "",
+      "export default async function RestaurantPage({ params }: Params) {",
+      "  const { path } = await params",
+      "  if (!resolve(path)) notFound()",
+      '  return <RestaurantSite path={path} base="/restaurant" theme={dresscode.theme} brutal={dresscode.layout.brutal} />',
+      "}",
+      "",
+    ].join("\n"),
+  },
+  {
+    name: "not-found.tsx",
+    target: "app/restaurant/not-found.tsx",
+    content: [
+      "// A missing page under /restaurant, in the site's own frame.",
+      'import { RestaurantSite } from "@/components/restaurant/restaurant"',
+      'import { dresscode } from "@/lib/dresscode-theme"',
+      "",
+      "export default function RestaurantNotFound() {",
+      '  return <RestaurantSite path={["not-found"]} base="/restaurant" theme={dresscode.theme} brutal={dresscode.layout.brutal} />',
+      "}",
+      "",
+    ].join("\n"),
+  },
+]
+
 const BLOCKS = [
   {
     name: "orbit-landing",
@@ -735,6 +805,23 @@ const BLOCKS = [
       "The sample photographs load from dresscodeui.com; point the keys in components/ecommerce/assets.ts at your own photos.",
     ],
   },
+  {
+    name: "restaurant",
+    title: "Restaurant & cafe site",
+    description:
+      "A restaurant, bakery and cafe site with two home pages (Halden, reservation-first with split-flap times and cursor-hover menu; Morrow Bakehouse, bake-schedule hero, sticky horizontal bread shelf and expandable storefronts), filterable menu with allergens and printable A4/Letter view, table reservations with calendar and .ics download, online ordering with cart drawer and status tracker, private dining, drinks, locations, events, gallery lightbox, journal, team, gift cards, press, FAQ and careers. Wears the installed DressCode theme in light and dark.",
+    dir: "registry/dresscode/blocks/restaurant",
+    target: "components/restaurant",
+    exts: [".tsx", ".ts"],
+    exclude: [],
+    pages: RESTAURANT_PAGES,
+    docs: [
+      "Restaurant & cafe site: the pages are in components/restaurant/ and the routes are /restaurant, /restaurant/menu, /restaurant/reserve, /restaurant/order and so on.",
+      'Make it yours in components/restaurant/data.ts: the brands, menu items, dietary tags, hours, locations, team, events and journal, and HOME ("restaurant" or "cafe").',
+      "Reservations and ordering run locally with documented hooks (onReserve in reserve.tsx and submitOrder in order.tsx) for your booking or POS provider.",
+      "The sample photographs load from dresscodeui.com; point the keys in components/restaurant/assets.ts at your own photos.",
+    ],
+  },
   portfolioStyle("sidebar", "Sidebar portfolio", "A personal site laid out like a résumé you can scroll: name, sections and contact stay on the left while experience, projects and writing scroll on the right, with the section you are reading lit up. Every page of the Portfolio template, in the same frame. Wears the installed DressCode theme in light and dark."),
   portfolioStyle("poster", "Poster portfolio", "A personal site in very big type: the name runs across the home page, the work is a list of huge titles with the cover following the cursor, one colored band and a giant \"Let's talk\". Project pages open with the title at poster size. Every page of the Portfolio template, in the same frame."),
   portfolioStyle("bento", "Bento portfolio", "A personal site whose home page is one screen of tiles: you and your photo, a drawn map with your local time, a big number, the latest project, writing, now and a newsletter, then a wall of covers with a filter. Every page of the Portfolio template, in the same frame."),
@@ -801,8 +888,11 @@ function blockItem(b) {
     // The real estate photos are too many to pack: the installed site loads the samples from the site.
     if (path === "registry/dresscode/blocks/realestate/assets.ts") src = src.replaceAll('"/realestate/', `"${BASE}/realestate/`)
     if (path === "registry/dresscode/blocks/ecommerce/assets.ts") src = src.replaceAll("`/ecommerce/", `\`${BASE}/ecommerce/`)
+    if (path === "registry/dresscode/blocks/restaurant/assets.ts") src = src.replaceAll('"/restaurant/', `"${BASE}/restaurant/`)
     // A portfolio style's large sample photographs (public/portfolio/<set>/) load from the site too.
     if (/^registry\/dresscode\/blocks\/portfolio-[\w-]+\/assets\.ts$/.test(path)) src = src.replace(/"\/portfolio\/(?!styles\/)([\w-]+)\//g, `"${BASE}/portfolio/$1/`)
+    // So do a SaaS style's (public/saas/<style>/), named in template strings.
+    if (/^registry\/dresscode\/blocks\/saas-[\w-]+\/assets\.ts$/.test(path)) src = src.replaceAll("`/saas/", `\`${BASE}/saas/`)
     for (const [from, to] of b.rewrite ?? []) if (src.includes(from)) src = src.replace(from, to)
     const deps = importsOf(src)
     deps.npm.forEach((x) => npm.add(x))

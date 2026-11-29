@@ -1,0 +1,255 @@
+"use client"
+
+// Shared client primitives for the Restaurant & Cafe template: light/dark switch, reduced-motion
+// query, IntersectionObserver visibility hook (so offscreen animations pause), hydration-safe live
+// open/closed indicator, quantity stepper, and photograph wrapper.
+import { Minus, Moon, Plus, ShoppingBag, Sun } from "lucide-react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+
+import { cn } from "@/lib/utils"
+
+import { photo } from "./assets"
+import type { DaySchedule } from "./data"
+import { computeOpenState, itemCountLabel, staticHoursSummary, type OpenState } from "./site"
+import { cartDrawer, cartTotals, useCart } from "./store"
+
+/* Light / Dark mode ----------------------------------------------------------------------------- */
+
+const subscribeTheme = (on: () => void) => {
+  const o = new MutationObserver(on)
+  o.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+  return () => o.disconnect()
+}
+
+export function useDarkMode() {
+  return useSyncExternalStore(
+    subscribeTheme,
+    () => document.documentElement.classList.contains("dark"),
+    () => false,
+  )
+}
+
+export function setDarkMode(dark: boolean) {
+  const h = document.documentElement
+  h.classList.toggle("dark", dark)
+  h.style.colorScheme = dark ? "dark" : "light"
+  try {
+    localStorage.setItem("theme", dark ? "dark" : "light")
+  } catch {}
+}
+
+export function ModeToggle({ className }: { className?: string }) {
+  const dark = useDarkMode()
+  return (
+    <button
+      type="button"
+      onClick={() => setDarkMode(!dark)}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={dark}
+      className={cn(
+        "grid size-9 shrink-0 cursor-pointer place-items-center rounded-[var(--radius)] text-current transition-colors hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)]",
+        className,
+      )}
+    >
+      <Moon className="size-[17px] dark:hidden" aria-hidden="true" />
+      <Sun className="hidden size-[17px] dark:block" aria-hidden="true" />
+    </button>
+  )
+}
+
+/* Reduced motion & offscreen pause -------------------------------------------------------------- */
+
+const MOTION_QUERY = "(prefers-reduced-motion: reduce)"
+
+export function useReducedMotion() {
+  return useSyncExternalStore(
+    (on) => {
+      const m = window.matchMedia(MOTION_QUERY)
+      m.addEventListener("change", on)
+      return () => m.removeEventListener("change", on)
+    },
+    () => window.matchMedia(MOTION_QUERY).matches,
+    () => true,
+  )
+}
+
+/** Pause animations when an element is scrolled out of view. */
+export function useInView<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+  const [visible, setVisible] = useState(true)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver(
+      (entries) => {
+        setVisible(entries[0]?.isIntersecting ?? false)
+      },
+      { threshold: 0.05 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return { ref, visible }
+}
+
+/* Hydration-safe live Open / Closed status ------------------------------------------------------ */
+
+const clockListeners = new Set<() => void>()
+let clockNow = 0
+let clockTimer: ReturnType<typeof setInterval> | null = null
+
+function subscribeClock(on: () => void) {
+  if (!clockNow) clockNow = Date.now()
+  clockListeners.add(on)
+  if (!clockTimer) {
+    clockTimer = setInterval(() => {
+      clockNow = Date.now()
+      clockListeners.forEach((fn) => fn())
+    }, 60_000)
+  }
+  return () => {
+    clockListeners.delete(on)
+    if (!clockListeners.size && clockTimer) {
+      clearInterval(clockTimer)
+      clockTimer = null
+    }
+  }
+}
+
+function getClientClockNow() {
+  if (!clockNow) clockNow = Date.now()
+  return clockNow
+}
+
+export function useOpenState(hours: DaySchedule[], timezone: string): OpenState {
+  const stamp = useSyncExternalStore(subscribeClock, getClientClockNow, () => 0)
+  if (stamp === 0) return staticHoursSummary(hours)
+  return computeOpenState(hours, timezone, new Date(stamp))
+}
+
+/**
+ * Returns today's YYYY-MM-DD in `timezone` on the client, and `null` on the server / initial hydration,
+ * so static builds never bake a build-time date and React never logs a hydration mismatch.
+ */
+export function useTodayIso(timezone: string): string | null {
+  const stamp = useSyncExternalStore(subscribeClock, getClientClockNow, () => 0)
+  if (stamp === 0) return null
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(stamp))
+}
+
+export function OpenStatusInline({
+  hours,
+  timezone,
+  name,
+  className,
+  showLabel = false,
+}: {
+  hours: DaySchedule[]
+  timezone: string
+  name?: string
+  className?: string
+  showLabel?: boolean
+}) {
+  const state = useOpenState(hours, timezone)
+  return (
+    <span className={cn("inline-flex items-center gap-2 text-[13px]", className)}>
+      <span
+        className={cn(
+          "inline-block size-2 shrink-0 rounded-full",
+          state.isOpen ? "bg-[color:var(--dc-accent)]" : "bg-muted-foreground/45",
+        )}
+        aria-hidden="true"
+      />
+      <span>
+        {name ? <strong className="font-medium text-foreground">{name}</strong> : null}
+        {name ? " · " : null}
+        {showLabel && !state.detail.toLowerCase().startsWith(state.label.toLowerCase())
+          ? `${state.label} · ${state.detail}`
+          : state.detail}
+      </span>
+    </span>
+  )
+}
+
+/* Shared Photo, Cart trigger, Stepper ----------------------------------------------------------- */
+
+export function Photo({
+  src,
+  alt,
+  className,
+  priority = false,
+}: {
+  src: string
+  alt: string
+  className?: string
+  priority?: boolean
+}) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={photo(src)}
+      alt={alt}
+      loading={priority ? "eager" : "lazy"}
+      decoding={priority ? "sync" : "async"}
+      className={cn("size-full object-cover", className)}
+    />
+  )
+}
+
+export function CartTrigger({ className }: { className?: string }) {
+  const state = useCart()
+  const { count } = cartTotals(state)
+  return (
+    <button
+      type="button"
+      onClick={() => cartDrawer.open()}
+      aria-label={count ? `Open order bag, ${itemCountLabel(count)}` : "Open order bag"}
+      className={cn(
+        "relative inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] px-2.5 text-[13px] text-current transition-colors hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)]",
+        className,
+      )}
+    >
+      <ShoppingBag className="size-4" aria-hidden="true" />
+      <span className="dc-num font-medium">{count}</span>
+    </button>
+  )
+}
+
+export function Stepper({
+  value,
+  onChange,
+  label,
+}: {
+  value: number
+  onChange: (next: number) => void
+  label: string
+}) {
+  return (
+    <div className="inline-flex h-8 items-center border border-border rounded-[var(--radius)]">
+      <button
+        type="button"
+        onClick={() => onChange(value - 1)}
+        aria-label={`Decrease quantity of ${label}`}
+        className="grid size-8 cursor-pointer place-items-center text-foreground/80 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--ring)]"
+      >
+        <Minus className="size-3.5" aria-hidden="true" />
+      </button>
+      <span className="dc-num min-w-7 text-center text-[13px] font-medium" aria-live="polite">
+        {value}
+      </span>
+      <button
+        type="button"
+        onClick={() => onChange(value + 1)}
+        aria-label={`Increase quantity of ${label}`}
+        className="grid size-8 cursor-pointer place-items-center text-foreground/80 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--ring)]"
+      >
+        <Plus className="size-3.5" aria-hidden="true" />
+      </button>
+    </div>
+  )
+}

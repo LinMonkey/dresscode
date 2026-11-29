@@ -33,6 +33,7 @@ npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-app.json       #
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/portfolio.json       # personal site, two homes, at /portfolio
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/realestate.json      # real estate site, two homes, at /realestate
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/ecommerce.json       # online store, two homes, at /store
+npx shadcn@latest add https://dresscodeui.com/r/dresscode/restaurant.json      # restaurant and cafe, two homes, at /restaurant
 ```
 
 The portfolio also comes in five more styles, each its own home page and frame around the same pages and the same
@@ -47,14 +48,18 @@ npx shadcn@latest add https://dresscodeui.com/r/dresscode/portfolio-garden.json 
 ```
 
 Orbit is a made-up invoicing product; the portfolio belongs to a made-up designer, the real estate site to a
-made-up brokerage and the store to a made-up home goods brand. All five are built from shadcn/ui components and
+made-up brokerage, the store to a made-up home goods brand and the restaurant site to a made-up dining room and
+bakery. All six are built from shadcn/ui components and
 nothing else, so they wear whichever theme is installed. The portfolio has two home pages (a text-first index or a
 grid of covers) and every page a personal site needs: work, case studies and galleries, about, a resume that prints
 to one A4 page, services with prices, writing, contact, uses and now. The real estate site has a platform home and a
 boutique one, search with a drawn map (no map service or key), listing pages with tour booking and a payment
 calculator, agents, neighborhoods, a valuation, compare and saved homes. The store has a department-store home and a
 brand one, shop pages with filters, product pages with colors and sizes, a cart drawer, one-page checkout (payment is
-one function for your provider), an account with orders, gift cards and a journal. Their sample photographs load
+one function for your provider), an account with orders, gift cards and a journal. The restaurant site has a dinner
+room home (Halden, reservations first) and a bakery and cafe one (Morrow Bakehouse, ordering first), a menu with
+dietary filters and a printable sheet, reservations with an .ics download, ordering with checkout and order status,
+locations with live open hours, private dining, events and a journal. Their sample photographs load
 from dresscodeui.com until you point them at yours. Live demos in every theme:
 [dresscodeui.com/templates](https://dresscodeui.com/templates). Docs: [dresscodeui.com/docs](https://dresscodeui.com/docs).
 
@@ -93,8 +98,8 @@ npx shadcn@latest add @dresscode/sorbet @dresscode/orbit-landing
 - `registry/dresscode/themes.ts`: the 9 themes (every color role in both modes, fonts, corners) and how they map
   onto shadcn's variables; `dresscode.css` holds the few classes the templates and blocks use; `fonts.ts` loads the families.
 - `registry/dresscode/blocks/orbit` and `blocks/orbit-app`: the Orbit landing page and dashboard;
-  `blocks/portfolio`, `blocks/realestate` and `blocks/ecommerce`: the Portfolio site, the Real estate site and
-  the E-commerce store (each one's content is all in its `data.ts`); `blocks/portfolio-<style>`: the free
+  `blocks/portfolio`, `blocks/realestate`, `blocks/ecommerce` and `blocks/restaurant`: the Portfolio site, the
+  Real estate site, the E-commerce store and the Restaurant site (each one's content is all in its `data.ts`); `blocks/portfolio-<style>`: the free
   portfolio styles (sidebar, poster, bento, desktop, garden).
 - `registry/dresscode/components/<name>`: each component (`ui/`, installs to `components/ui`) and its examples
   (`examples/`, install to `components/dresscode/<name>-<example>.tsx`).
@@ -103,7 +108,8 @@ npx shadcn@latest add @dresscode/sorbet @dresscode/orbit-landing
 - `tools/build-dresscode-registry.mjs`: builds `public/r/dresscode` from those sources and refuses a theme that fails
   `tools/dresscode-contrast.mjs`.
 - `registry.json` and `public/r/dresscode`: the shadcn registry, exactly what https://dresscodeui.com/r/dresscode serves.
-- `examples/orbit`, `examples/orbit-app`, `examples/portfolio`, `examples/realestate` and `examples/store`: the
+- `examples/orbit`, `examples/orbit-app`, `examples/portfolio`, `examples/realestate`, `examples/store` and
+  `examples/restaurant`: the
   pages the templates install into `app/`; `examples/portfolio-<style>`: the pages each portfolio style installs
   into `app/portfolio`.
 
