@@ -71,11 +71,11 @@ export function Pricing() {
             const price = yearly ? p.yearly : p.monthly
             return (
               <div key={p.name} className={cn("dc-card relative flex flex-col p-7", p.featured && "ring-2 ring-[color:var(--dc-accent)]")}>
-                {p.featured ? <span className="dc-pill dc-pill-hl absolute top-6 right-6">Most popular</span> : null}
+                {p.featured ? <span className="dc-pill dc-pill-hl absolute top-6 right-6">Recommended</span> : null}
                 <h3 className="dc-h text-[22px]">{p.name}</h3>
                 <p className="mt-1 text-muted-foreground">{p.body}</p>
                 <p className="mt-6 flex items-baseline gap-1.5">
-                  <span className="dc-h dc-num text-[48px] leading-none">${price}</span>
+                  <span className="dc-h text-[48px] leading-none tabular-nums">${price}</span>
                   <span className="text-muted-foreground">{price ? (yearly ? "/ month, billed yearly" : "/ month") : "forever"}</span>
                 </p>
                 <Button size="lg" variant={p.featured ? "default" : "outline"} className="mt-6 h-11 w-full text-[15px] font-semibold">

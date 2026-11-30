@@ -1,27 +1,30 @@
-// Proof: the studios that use Orbit, results in numbers, and what customers say.
-// The names, numbers and quotes are sample content for the template; replace them with your own.
-import { Quote, Star } from "lucide-react"
+// Proof without made-up proof: who Orbit is for, the product's terms in four numbers, and what
+// customers say. No logo wall, no results nobody measured, no star ratings. The quotes are sample
+// content for the template; replace them with real ones from your customers, or leave the section out.
+import { Quote } from "lucide-react"
 
 import { Avatar, Container, Section, SectionHeading } from "./shared"
 
-const LOGOS = [
-  { name: "Fernwood", style: "font-serif italic" },
-  { name: "NORTHLIGHT", style: "tracking-[0.18em] text-[15px] font-semibold" },
-  { name: "kato&lee", style: "font-bold lowercase" },
-  { name: "Juniper Labs", style: "font-semibold" },
-  { name: "Halcyon", style: "font-serif" },
-  { name: "Brightedge", style: "font-extrabold tracking-tight" },
-]
+const MADE_FOR = ["Photographers", "Translators", "Architects", "Illustrators", "Developers", "Copywriters", "Consultants"]
 
-export function LogoCloud() {
+/** Who it is for: the trades that bill for their time, in place of a wall of customer logos. */
+export function MadeFor() {
   return (
-    <section aria-label="Studios that use Orbit" className="py-12">
+    <section aria-labelledby="madefor-title" className="py-12">
       <Container>
-        <p className="text-center text-[15px] text-muted-foreground">Studios and freelancers who get paid with Orbit</p>
-        <ul className="mt-8 grid grid-cols-2 items-center gap-x-8 gap-y-6 text-center text-[20px] text-muted-foreground sm:grid-cols-3 lg:grid-cols-6">
-          {LOGOS.map((l) => (
-            <li key={l.name} className={l.style}>
-              {l.name}
+        <h2 id="madefor-title" className="text-center text-[15px] text-balance text-muted-foreground">
+          For anyone who sends an invoice when the job is done
+        </h2>
+        {/* Dots only where the line fits on one row (xl); where it wraps, a dot would end a line. */}
+        <ul className="dc-h mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[19px] text-foreground/80 sm:text-[22px] xl:gap-x-3">
+          {MADE_FOR.map((m, i) => (
+            <li key={m} className="inline-flex items-center gap-3">
+              {m}
+              {i < MADE_FOR.length - 1 ? (
+                <span aria-hidden="true" className="hidden text-muted-foreground xl:inline">
+                  ·
+                </span>
+              ) : null}
             </li>
           ))}
         </ul>
@@ -30,28 +33,27 @@ export function LogoCloud() {
   )
 }
 
-const STATS = [
-  { value: "11 days", label: "average time to get paid, down from 26" },
-  { value: "3×", label: "fewer invoices paid late after the first month" },
-  { value: "2 hours", label: "saved every week on chasing and bookkeeping" },
-  { value: "30", label: "currencies, with payouts in your own" },
+// Facts about the product itself (its plans, fees and payouts), so nothing here claims a result.
+const FACTS = [
+  { value: "$0", label: "for your first three clients, with no time limit" },
+  { value: "2.9% + 30¢", label: "per card payment; bank transfers 0.8%, capped at $5" },
+  { value: "2 days", label: "for a payment to reach your bank, on working days" },
+  { value: "30", label: "currencies to bill in, paid out in yours" },
 ]
 
-export function Stats() {
+/** The product's terms in four numbers. */
+export function Facts() {
   return (
-    <section aria-labelledby="stats-title" className="py-16 sm:py-20">
+    <section aria-labelledby="facts-title" className="py-16 sm:py-20">
       <Container>
-        <h2 id="stats-title" className="sr-only">
-          Orbit in numbers
+        <h2 id="facts-title" className="sr-only">
+          Orbit in four numbers
         </h2>
         <dl className="grid gap-px overflow-hidden rounded-[var(--dc-radius-card)] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {STATS.map((s) => (
-            <div key={s.value} className="bg-background p-7">
-              <dt className="sr-only">{s.label}</dt>
-              <dd>
-                <span className="dc-h dc-num block text-[44px] leading-none text-[color:var(--dc-accent)]">{s.value}</span>
-                <span className="mt-3 block text-[15px] leading-snug text-muted-foreground">{s.label}</span>
-              </dd>
+          {FACTS.map((f) => (
+            <div key={f.value} className="flex flex-col-reverse justify-end bg-background p-7">
+              <dt className="mt-3 text-[15px] leading-snug text-muted-foreground">{f.label}</dt>
+              <dd className="dc-h text-[40px] leading-none text-[color:var(--dc-accent)] tabular-nums sm:text-[44px]">{f.value}</dd>
             </div>
           ))}
         </dl>
@@ -104,12 +106,7 @@ export function Testimonials() {
           <div className="grid gap-4">
             {rest.map((q) => (
               <figure key={q.name} className="dc-card p-6">
-                <div className="flex gap-0.5 text-[color:var(--dc-accent)]" aria-label="5 out of 5">
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Star key={i} className="size-4 fill-current" aria-hidden="true" />
-                  ))}
-                </div>
-                <blockquote className="mt-3 text-[16px] leading-relaxed">“{q.quote}”</blockquote>
+                <blockquote className="text-[16px] leading-relaxed">“{q.quote}”</blockquote>
                 <figcaption className="mt-5 flex items-center gap-3">
                   <Avatar initials={q.initials} />
                   <span>

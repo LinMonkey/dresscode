@@ -47,9 +47,7 @@ export function FeatureGrid() {
         <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {GRID.map(({ icon: Icon, title, body }) => (
             <li key={title}>
-              <span className="dc-icon">
-                <Icon className="size-[18px]" aria-hidden="true" />
-              </span>
+              <Icon className="size-6 text-[color:var(--dc-accent)]" strokeWidth={1.5} aria-hidden="true" />
               <h3 className="dc-h mt-4 text-[20px] leading-snug">{title}</h3>
               <p className="mt-2 leading-relaxed text-muted-foreground">{body}</p>
             </li>
@@ -92,7 +90,7 @@ function InvoiceBuilder() {
       </ul>
       <div className="mt-3 flex items-center justify-between">
         <span className="text-muted-foreground">Total</span>
-        <span className="dc-num text-[22px] font-semibold">$4,200.00</span>
+        <span className="text-[22px] font-semibold tabular-nums">$4,200.00</span>
       </div>
       <div className="mt-4 flex justify-end gap-2">
         <span className="inline-flex h-9 items-center rounded-[var(--radius)] border border-input px-3 font-medium">Preview</span>
@@ -152,7 +150,7 @@ function ForecastCard() {
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <p className="text-muted-foreground">Expected in December</p>
-          <p className="dc-num text-[30px] font-semibold tracking-tight">$18,450</p>
+          <p className="text-[30px] font-semibold tracking-tight tabular-nums">$18,450</p>
         </div>
         <span className="dc-pill dc-pill-hl">+$2,300 vs November</span>
       </div>
@@ -257,7 +255,7 @@ export function Bento() {
         <SectionHeading id="bento-title" kicker="And the rest" title="Small things that save whole afternoons" />
         <div className="mt-14 grid gap-4 md:grid-cols-3">
           <div className="dc-card p-6 md:col-span-2">
-            <UserRoundCheck className="size-5 text-[color:var(--dc-accent)]" aria-hidden="true" />
+            <UserRoundCheck className="size-6 text-[color:var(--dc-accent)]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="dc-h mt-4 text-[22px]">A portal for every client</h3>
             <p className="mt-2 max-w-[440px] text-muted-foreground">Clients see every invoice you sent them, download receipts and pay, without an account.</p>
             <ul aria-hidden="true" className="mt-6 divide-y divide-border rounded-[var(--radius)] border border-border text-[14px]">
@@ -274,12 +272,12 @@ export function Bento() {
             </ul>
           </div>
           <div className="dc-card p-6">
-            <Landmark className="size-5 text-[color:var(--dc-accent)]" aria-hidden="true" />
+            <Landmark className="size-6 text-[color:var(--dc-accent)]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="dc-h mt-4 text-[22px]">Cards and bank transfer</h3>
             <p className="mt-2 text-muted-foreground">Money lands in your account in two working days. Fees are shown before you send.</p>
           </div>
           <div className="dc-card p-6">
-            <Globe className="size-5 text-[color:var(--dc-accent)]" aria-hidden="true" />
+            <Globe className="size-6 text-[color:var(--dc-accent)]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="dc-h mt-4 text-[22px]">30 currencies</h3>
             <p className="mt-2 text-muted-foreground">Bill in your client&apos;s currency and get paid in yours.</p>
             <div aria-hidden="true" className="mt-5 flex flex-wrap gap-2">
@@ -291,7 +289,7 @@ export function Bento() {
             </div>
           </div>
           <div className="dc-card p-6">
-            <Lock className="size-5 text-[color:var(--dc-accent)]" aria-hidden="true" />
+            <Lock className="size-6 text-[color:var(--dc-accent)]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="dc-h mt-4 text-[22px]">Locked down</h3>
             <p className="mt-2 text-muted-foreground">Two-step sign-in, roles for your team and a log of every change.</p>
             <p aria-hidden="true" className="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold">
@@ -299,7 +297,7 @@ export function Bento() {
             </p>
           </div>
           <div className="dc-card p-6">
-            <Smartphone className="size-5 text-[color:var(--dc-accent)]" aria-hidden="true" />
+            <Smartphone className="size-6 text-[color:var(--dc-accent)]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="dc-h mt-4 text-[22px]">Send from your phone</h3>
             <p className="mt-2 text-muted-foreground">Finish the job on site and send the invoice before you leave.</p>
           </div>

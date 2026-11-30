@@ -44,9 +44,7 @@ export function Integrations() {
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {INTEGRATIONS.map(({ icon: Icon, name, body }) => (
             <li key={name} className="dc-card p-4">
-              <span className="dc-icon size-9">
-                <Icon className="size-[18px]" aria-hidden="true" />
-              </span>
+              <Icon className="size-6 text-[color:var(--dc-accent)]" strokeWidth={1.5} aria-hidden="true" />
               <p className="mt-3 text-[15px] font-semibold">{name}</p>
               <p className="mt-0.5 text-[13px] leading-snug text-muted-foreground">{body}</p>
             </li>
@@ -97,7 +95,7 @@ export function FAQ() {
 const POSTS = [
   { tag: "Guide", title: "How to write a reminder that gets paid, not ignored", date: "Nov 18, 2026", time: "6 min read" },
   { tag: "Template", title: "A freelance invoice template your accountant will like", date: "Nov 6, 2026", time: "4 min read" },
-  { tag: "Story", title: "How Fernwood Studio cut late payments in half", date: "Oct 28, 2026", time: "5 min read" },
+  { tag: "Story", title: "How a two-person studio wrote its reminder plan", date: "Oct 28, 2026", time: "5 min read" },
 ]
 
 export function Resources() {
@@ -204,7 +202,7 @@ export function Footer() {
             ))}
           </nav>
         </div>
-        <div className="mt-14 flex flex-col justify-between gap-3 border-t border-border pt-6 text-[13px] text-muted-foreground sm:flex-row">
+        <div className="mt-14 flex flex-col items-center gap-3 border-t border-border pt-6 text-center text-[13px] text-muted-foreground sm:flex-row sm:justify-center sm:gap-8">
           <p>© 2026 Orbit Labs. All rights reserved.</p>
           <p className="flex gap-5">
             <a href="#top" className="hover:text-foreground">X</a>

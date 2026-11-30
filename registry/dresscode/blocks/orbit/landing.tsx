@@ -7,7 +7,7 @@ import { ClosingCTA, FAQ, Footer, Integrations, Resources } from "./more"
 import { AnnouncementBar, Navbar } from "./navbar"
 import { ComparePlans, Pricing } from "./pricing"
 import { type Mark } from "./shared"
-import { LogoCloud, Stats, Testimonials } from "./social-proof"
+import { Facts, MadeFor, Testimonials } from "./social-proof"
 import { UseCases } from "./use-cases"
 
 export type OrbitLayout = {
@@ -29,13 +29,13 @@ export function OrbitLanding({ bandAt = "cta", mark = "none", glow = false, brut
       <Navbar onBand={bandHero} />
       <main>
         <Hero mark={mark} band={bandHero} glow={glow} />
-        <LogoCloud />
+        <MadeFor />
         <FeatureGrid />
         <UseCases />
         <FeatureRows band={bandAt === "feature"} />
         <Bento />
         <HowItWorks />
-        <Stats />
+        <Facts />
         <Testimonials />
         <Integrations />
         <Pricing />

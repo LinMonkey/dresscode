@@ -52,9 +52,7 @@ function ProductMenu() {
             {PRODUCT.map(({ icon: Icon, title, body }) => (
               <li key={title}>
                 <a href="#features" className="flex gap-3 rounded-[var(--radius)] p-2.5 transition-colors hover:bg-muted">
-                  <span className="dc-icon size-8 shrink-0">
-                    <Icon className="size-4" aria-hidden="true" />
-                  </span>
+                  <Icon className="mt-0.5 size-5 shrink-0 text-[color:var(--dc-accent)]" strokeWidth={1.5} aria-hidden="true" />
                   <span>
                     <span className="block text-sm font-semibold">{title}</span>
                     <span className="block text-[13px] leading-snug text-muted-foreground">{body}</span>

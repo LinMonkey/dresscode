@@ -14,7 +14,7 @@ const CASES = [
     title: "Stop being your own accounts department",
     body: "Send the invoice from your phone when the job is done, and let Orbit do the chasing while you start the next one.",
     points: ["Invoices in a minute, even on your phone", "Reminders that keep the client relationship warm", "A tax-ready export every quarter"],
-    stat: { value: "9 days", label: "average time to get paid for freelancers on Orbit" },
+    stat: { value: "3 reminders", label: "before, on and after the due date, in your words" },
   },
   {
     id: "studios",
@@ -63,7 +63,7 @@ export function UseCases() {
                   </ul>
                 </div>
                 <div className="rounded-[var(--dc-radius-card)] bg-[color:var(--dc-highlight)] p-8 text-[color:var(--dc-highlight-fg)]">
-                  <p className="dc-h dc-num text-[48px] leading-none">{c.stat.value}</p>
+                  <p className="dc-h text-[48px] leading-none tabular-nums">{c.stat.value}</p>
                   <p className="mt-3 text-[16px] opacity-85">{c.stat.label}</p>
                 </div>
               </div>

@@ -106,7 +106,7 @@ export function ProductPreview({ className }: { className?: string }) {
                 )}
               >
                 <p className={cn("text-xs", i === 0 ? "opacity-80" : "text-muted-foreground")}>{s.label}</p>
-                <p className="dc-num mt-1 text-[20px] font-semibold tracking-tight">{s.value}</p>
+                <p className="mt-1 text-[20px] font-semibold tracking-tight tabular-nums">{s.value}</p>
                 <p className={cn("mt-0.5 text-[11px]", i === 0 ? "opacity-80" : "text-muted-foreground")}>{s.note}</p>
               </div>
             ))}

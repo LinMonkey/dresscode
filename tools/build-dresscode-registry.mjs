@@ -703,7 +703,7 @@ const BLOCKS = [
   {
     name: "orbit-landing",
     title: "Orbit landing page",
-    description: "A SaaS landing page in 18 modules (navbar, hero with product shot, logos, features, use cases, bento, steps, stats, testimonials, integrations, pricing, plan comparison, FAQ, blog, closing call, footer) for a made-up invoicing product. Wears whichever DressCode theme is installed.",
+    description: "A SaaS landing page in 18 modules (navbar, hero with product shot, who it is for, features, use cases, bento, steps, product facts, testimonials, integrations, pricing, plan comparison, FAQ, blog, closing call, footer) for a made-up invoicing product. Wears whichever DressCode theme is installed.",
     dir: "registry/dresscode/blocks/orbit",
     target: "components/orbit",
     exclude: ["theme-switcher.tsx"], // the demo's floating picker, not part of the template

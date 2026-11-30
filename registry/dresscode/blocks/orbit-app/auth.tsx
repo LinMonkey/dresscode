@@ -160,7 +160,7 @@ function SignInSide() {
   return (
     <>
       <figure className="max-w-[460px]">
-        <blockquote className="dc-h text-[26px] leading-snug xl:text-[30px]">“Orbit sends the reminders I used to put off. Clients pay in 11 days now, not 30.”</blockquote>
+        <blockquote className="dc-h text-[26px] leading-snug xl:text-[30px]">“Orbit sends the reminders I used to put off, in words I would actually use.”</blockquote>
         <figcaption className="mt-5 text-[14px] text-[color:var(--dc-band-muted)]">Ada Ruiz, founder of Ruiz Studio</figcaption>
       </figure>
       <div className="relative my-10 grid w-full max-w-[420px] gap-3 self-center">
