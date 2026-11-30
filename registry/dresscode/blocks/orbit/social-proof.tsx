@@ -2,34 +2,37 @@
 // customers say. No logo wall, no results nobody measured, no star ratings. The quotes are sample
 // content for the template; replace them with real ones from your customers, or leave the section out.
 import { Quote } from "lucide-react"
+import type { CSSProperties } from "react"
 
-import { Avatar, Container, Section, SectionHeading } from "./shared"
+import { Avatar, Container, Kicker, Section, SectionHeading } from "./shared"
 
-const MADE_FOR = ["Photographers", "Translators", "Architects", "Illustrators", "Developers", "Copywriters", "Consultants"]
+// Who it is for, said in one sentence instead of a wall of customer logos. Its first half names the
+// trades, its second half (muted) says what they share. As it scrolls through the screen it lights up
+// line by line (motion.tsx); with reduced motion it simply sits there in two tones.
+const FOR_TRADES = "Orbit is for photographers, translators, architects, illustrators, developers and copywriters:"
+const FOR_REST = "anyone who sends an invoice when the job is done, and would rather not write the reminder."
 
-/** Who it is for: the trades that bill for their time, in place of a wall of customer logos. */
+const words = (text: string, muted = false) =>
+  text.split(" ").map((w, i) => (
+    <span key={i} className={muted ? "text-muted-foreground" : undefined}>
+      {w}{" "}
+    </span>
+  ))
+
+/** The statement under the hero: who Orbit is for. */
 export function MadeFor() {
   return (
-    <section aria-labelledby="madefor-title" className="py-12">
+    <Section labelledBy="madefor-title" space="airy">
       <Container>
-        <h2 id="madefor-title" className="text-center text-[15px] text-balance text-muted-foreground">
-          For anyone who sends an invoice when the job is done
-        </h2>
-        {/* Dots only where the line fits on one row (xl); where it wraps, a dot would end a line. */}
-        <ul className="dc-h mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[19px] text-foreground/80 sm:text-[22px] xl:gap-x-3">
-          {MADE_FOR.map((m, i) => (
-            <li key={m} className="inline-flex items-center gap-3">
-              {m}
-              {i < MADE_FOR.length - 1 ? (
-                <span aria-hidden="true" className="hidden text-muted-foreground xl:inline">
-                  ·
-                </span>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+        <Kicker as="h2" id="madefor-title">
+          Who it is for
+        </Kicker>
+        <p className="orbit-words dc-h mt-6 max-w-[1060px] text-[28px] leading-[1.16] font-medium sm:text-[38px] lg:text-[44px]">
+          {words(FOR_TRADES)}
+          {words(FOR_REST, true)}
+        </p>
       </Container>
-    </section>
+    </Section>
   )
 }
 
@@ -44,14 +47,14 @@ const FACTS = [
 /** The product's terms in four numbers. */
 export function Facts() {
   return (
-    <section aria-labelledby="facts-title" className="py-16 sm:py-20">
+    <section aria-labelledby="facts-title" className="py-12 sm:py-16">
       <Container>
         <h2 id="facts-title" className="sr-only">
           Orbit in four numbers
         </h2>
         <dl className="grid gap-px overflow-hidden rounded-[var(--dc-radius-card)] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {FACTS.map((f) => (
-            <div key={f.value} className="flex flex-col-reverse justify-end bg-background p-7">
+          {FACTS.map((f, i) => (
+            <div key={f.value} data-reveal="" style={{ "--d": `${i * 90}ms` } as CSSProperties} className="flex flex-col-reverse justify-end bg-background p-7">
               <dt className="mt-3 text-[15px] leading-snug text-muted-foreground">{f.label}</dt>
               <dd className="dc-h text-[40px] leading-none text-[color:var(--dc-accent)] tabular-nums sm:text-[44px]">{f.value}</dd>
             </div>

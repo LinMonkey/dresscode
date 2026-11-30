@@ -14,26 +14,55 @@ export function Container({ className, children }: { className?: string; childre
   return <div className={cn("mx-auto w-full max-w-[1200px] px-5 sm:px-8", className)}>{children}</div>
 }
 
+/** How much air a section gets: tight for strips of facts, airy for the statement and the closing call. */
+const SPACE = {
+  tight: "py-12 sm:py-16",
+  normal: "py-16 sm:py-24",
+  airy: "py-24 sm:py-36 lg:py-44",
+} as const
+
 /** A landing section with the template's vertical rhythm. */
-export function Section({ id, className, children, labelledBy }: { id?: string; className?: string; children: ReactNode; labelledBy?: string }) {
+export function Section({
+  id,
+  className,
+  children,
+  labelledBy,
+  space = "normal",
+}: {
+  id?: string
+  className?: string
+  children: ReactNode
+  labelledBy?: string
+  space?: keyof typeof SPACE
+}) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cn("py-14 sm:py-20", className)}>
+    <section id={id} aria-labelledby={labelledBy} className={cn(SPACE[space], className)}>
       {children}
     </section>
   )
 }
 
-/** A short label above a section title, in sentence case (no tracked capitals). */
-export function Kicker({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("text-sm font-semibold text-[color:var(--dc-accent)]", className)}>{children}</p>
+/** A small label above a section title: a dot in the accent and a word, in sentence case. */
+export function Kicker({ children, className, as: Tag = "p", id }: { children: ReactNode; className?: string; as?: "p" | "h2"; id?: string }) {
+  return (
+    <Tag id={id} className={cn("inline-flex items-center gap-2 text-[13px] font-medium text-muted-foreground", className)}>
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-[color:var(--dc-accent)] in-[.dc-band]:bg-current" />
+      {children}
+    </Tag>
+  )
 }
 
+/**
+ * A section title on the page's left line. With `split`, the sentence under it moves to the right
+ * column on wide screens and sits on the title's last line; `align="center"` is for the closing call.
+ */
 export function SectionHeading({
   id,
   kicker,
   title,
   body,
-  align = "center",
+  align = "left",
+  split = false,
   className,
 }: {
   id: string
@@ -41,15 +70,32 @@ export function SectionHeading({
   title: ReactNode
   body?: ReactNode
   align?: "center" | "left"
+  split?: boolean
   className?: string
 }) {
+  const heading = (
+    <h2 id={id} className={cn("dc-h text-[34px] leading-[1.02] sm:text-[46px] lg:text-[54px]", kicker && "mt-4")}>
+      {title}
+    </h2>
+  )
+  if (align === "center") {
+    return (
+      <div className={cn("mx-auto max-w-[680px] text-center", className)}>
+        {kicker ? <Kicker>{kicker}</Kicker> : null}
+        {heading}
+        {body ? <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">{body}</p> : null}
+      </div>
+    )
+  }
   return (
-    <div className={cn(align === "center" ? "mx-auto max-w-[640px] text-center" : "max-w-[560px]", className)}>
-      {kicker ? <Kicker>{kicker}</Kicker> : null}
-      <h2 id={id} className={cn("dc-h text-[32px] leading-[1.1] sm:text-[42px]", kicker && "mt-3")}>
-        {title}
-      </h2>
-      {body ? <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">{body}</p> : null}
+    <div className={cn("grid gap-x-16 gap-y-5", split && body && "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end", className)}>
+      <div className="max-w-[680px]">
+        {kicker ? <Kicker>{kicker}</Kicker> : null}
+        {heading}
+      </div>
+      {body ? (
+        <p className={cn("max-w-[480px] text-[17px] leading-relaxed text-muted-foreground", split && "lg:justify-self-end lg:pb-1")}>{body}</p>
+      ) : null}
     </div>
   )
 }

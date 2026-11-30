@@ -1,65 +1,72 @@
-// Hero: one promise, two actions, three reassurances, then the product itself.
-// On a band theme (Sorbet, Hi-Vis) the copy sits on the band and the product shot overlaps its edge.
-import { ArrowRight, Check } from "lucide-react"
+// Hero: one giant promise on the page's left line, the sentence and the one action beside its last
+// line, then the product itself. When the page opens, the two lines of the headline rise into place,
+// the sentence fades in and the product slides up after them (CSS in landing.tsx, so it plays before
+// the page is interactive); visitors who ask for less motion get the finished page.
+// On a band theme (Sorbet, Hi-Vis) the copy sits on the band, and the photo starts where it ends.
+import { ArrowRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
+import { Photo } from "./photos"
 import { ProductPreview } from "./product-preview"
-import { Container, Marked, onBandOutline, type Mark } from "./shared"
+import { Container, Marked, type Mark } from "./shared"
 
-export function Hero({ mark = "none", band = false, glow = false }: { mark?: Mark; band?: boolean; glow?: boolean }) {
+export function Hero({ mark = "none", band = false }: { mark?: Mark; band?: boolean }) {
   const copy = (
-    <Container className="relative z-10 flex flex-col items-center pt-16 text-center sm:pt-24">
-      <a
-        href="#reminders"
-        className="inline-flex items-center gap-2 rounded-full border border-border bg-[color:color-mix(in_oklab,var(--foreground)_6%,transparent)] py-1 pr-3 pl-1 text-[13px] font-medium"
-      >
-        <span className="rounded-full bg-primary px-2 py-0.5 text-[12px] font-semibold text-primary-foreground">New</span>
-        Reminders in your own words
-        <ArrowRight className="size-3.5" aria-hidden="true" />
-      </a>
-      <h1 id="top" className="dc-h mt-6 max-w-[900px] text-[42px] leading-[1.04] sm:text-[64px] lg:text-[76px]">
-        Get paid <Marked mark={mark}>on time</Marked>, without the awkward emails.
+    <Container className="relative z-10 grid gap-x-12 gap-y-8 pt-12 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:pt-24">
+      <h1 id="top" className="dc-h text-[clamp(56px,12vw,150px)] leading-[0.92]">
+        <span className="orbit-line">
+          <span>Get paid</span>
+        </span>
+        <span className="orbit-line">
+          <span>
+            <Marked mark={mark}>on time</Marked>.
+          </span>
+        </span>
       </h1>
-      <p className="mt-6 max-w-[600px] text-[17px] leading-relaxed text-muted-foreground sm:text-[19px]">
-        Orbit sends the invoice, nudges the late ones and tells you what is left for the month.
-      </p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Button size="lg" className="h-12 px-6 text-[16px] font-semibold">
-          Start free <ArrowRight className="size-4" aria-hidden="true" />
-        </Button>
-        <Button size="lg" variant="outline" className={`h-12 px-6 text-[16px] font-semibold ${onBandOutline}`}>
-          Book a demo
-        </Button>
+      <div className="orbit-fade lg:pb-3">
+        <p className="text-[17px] leading-relaxed text-muted-foreground sm:text-[19px]">
+          Orbit sends the invoice, nudges the late ones in your own words and tells you what is left for the month.
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Button size="lg" className="h-12 px-6 text-[16px] font-semibold">
+            Start free <ArrowRight className="size-4" aria-hidden="true" />
+          </Button>
+          <a href="#faq" className="group inline-flex items-center gap-1.5 text-[15px] font-semibold underline-offset-4 hover:underline">
+            Book a demo
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
+        </div>
+        <p className="mt-5 text-[13px] text-muted-foreground">Free for your first three clients. No card needed.</p>
       </div>
-      <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] text-muted-foreground">
-        {["Free for your first three clients", "No card needed", "Cancel any time"].map((t) => (
-          <li key={t} className="inline-flex items-center gap-1.5">
-            <Check className="size-4 text-[color:var(--dc-accent)] in-[.dc-band]:text-current" aria-hidden="true" />
-            {t}
-          </li>
-        ))}
-      </ul>
     </Container>
   )
 
+  // The product sits on the photograph (a photographer packing up on a rooftop at dusk): on wide
+  // screens it floats on the right and leaves the photographer in view; on phones and tablets it
+  // overlaps the photo's lower edge. On wide screens the screen is drawn at desktop size and zoomed down.
   const shot = (
-    <Container className={cn("relative", band ? "-mt-40 sm:-mt-56" : "mt-14 sm:mt-20")}>
-      {glow ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-[10%] -top-16 h-[70%] rounded-full opacity-60 blur-3xl"
-          style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--dc-primary) 70%, transparent), transparent)" }}
+    <div className={cn("orbit-shot relative", !band && "mt-12 sm:mt-16 lg:mt-20")}>
+      {/* On wide screens the photo is drawn a little wider than the window and moved left, so the
+          photographer clears the product. */}
+      <div className="relative aspect-[4/5] overflow-hidden md:aspect-[16/9] lg:aspect-auto lg:h-[min(800px,56vw)]">
+        <Photo
+          name="rooftop"
+          narrow="rooftop-tall"
+          priority
+          className="object-[50%_100%] md:object-[30%_60%] lg:w-[115%] lg:max-w-none lg:-translate-x-[12%]"
         />
-      ) : null}
-      <ProductPreview className="relative" />
-    </Container>
+      </div>
+      <Container className="relative -mt-[10%] md:-mt-[20%] lg:absolute lg:inset-x-0 lg:top-0 lg:mt-0 lg:flex lg:h-full lg:items-center lg:justify-end">
+        <ProductPreview className="relative shadow-[0_24px_64px_-24px_rgba(0,0,0,0.5)] lg:-mr-8 lg:w-[1100px] lg:[zoom:0.6] xl:-mr-16 xl:[zoom:0.74]" />
+      </Container>
+    </div>
   )
 
   return (
-    <section aria-labelledby="top" className="pb-20 sm:pb-28">
-      {band ? <div className="dc-band pb-52 sm:pb-72">{copy}</div> : copy}
+    <section aria-labelledby="top">
+      {band ? <div className="dc-band pb-14 sm:pb-20">{copy}</div> : copy}
       {shot}
     </section>
   )

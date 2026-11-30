@@ -6,29 +6,60 @@ import { Hero } from "./hero"
 import { ClosingCTA, FAQ, Footer, Integrations, Resources } from "./more"
 import { AnnouncementBar, Navbar } from "./navbar"
 import { ComparePlans, Pricing } from "./pricing"
+import { OrbitMotion } from "./motion"
 import { type Mark } from "./shared"
 import { Facts, MadeFor, Testimonials } from "./social-proof"
 import { UseCases } from "./use-cases"
+
+const EASE = "cubic-bezier(0.2, 0.7, 0.1, 1)"
+
+/** The opening, the statement and the reveals (see motion.tsx); all of it only without reduced motion. */
+const ORBIT_MOTION_CSS = `
+.orbit-line { display: block }
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-line { overflow: hidden; padding-block: 0.16em; margin-block: -0.16em }
+  .orbit-line > span { display: block; animation: orbit-line 0.95s ${EASE} both }
+  .orbit-line + .orbit-line > span { animation-delay: 0.12s }
+  .orbit-fade { animation: orbit-fade 0.8s ease-out 0.5s both }
+  .orbit-shot { animation: orbit-shot 1.1s ${EASE} 0.6s both }
+
+  @supports (animation-timeline: view()) {
+    .orbit-words > span { animation: orbit-word linear both; animation-timeline: view(); animation-range: cover 12% cover 42% }
+  }
+
+  [data-orbit-motion] [data-reveal] { transition: opacity 0.8s ${EASE}, transform 0.8s ${EASE}; transition-delay: var(--d, 0ms) }
+  [data-orbit-motion] [data-reveal="hidden"] { opacity: 0; transform: translateY(32px) }
+}
+@keyframes orbit-line { from { transform: translateY(125%) } to { transform: none } }
+@keyframes orbit-fade { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+@keyframes orbit-shot { from { opacity: 0; transform: translateY(64px) } to { opacity: 1; transform: none } }
+@keyframes orbit-word { from { opacity: 0.16 } to { opacity: 1 } }
+`
 
 export type OrbitLayout = {
   /** Where the theme's one colored band goes. */
   bandAt?: "hero" | "feature" | "cta"
   /** How the hero headline marks its key words. */
   mark?: Mark
-  /** A faint accent glow behind the hero product shot. */
+  /** Was a faint accent glow behind the hero product shot; the hero photo stands there now. Kept so
+   *  existing theme files still type-check. */
   glow?: boolean
   /** Ink outlines and hard shadows on buttons and icons. */
   brutal?: boolean
 }
 
-export function OrbitLanding({ bandAt = "cta", mark = "none", glow = false, brutal = false }: OrbitLayout) {
+export function OrbitLanding({ bandAt = "cta", mark = "none", brutal = false }: OrbitLayout) {
   const bandHero = bandAt === "hero"
   return (
     <div className={brutal ? "dc-theme dc-brutal" : "dc-theme"}>
+      <style href="dc-orbit-motion" precedence="default">
+        {ORBIT_MOTION_CSS}
+      </style>
+      <OrbitMotion />
       <AnnouncementBar onBand={bandHero} />
       <Navbar onBand={bandHero} />
       <main>
-        <Hero mark={mark} band={bandHero} glow={glow} />
+        <Hero mark={mark} band={bandHero} />
         <MadeFor />
         <FeatureGrid />
         <UseCases />

@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 
-import { Container, Logo, onBandOutline, Section, SectionHeading } from "./shared"
+import { Container, Logo, Section, SectionHeading } from "./shared"
 
 const INTEGRATIONS = [
   { icon: CreditCard, name: "Card payments", body: "Visa, Mastercard, Amex and wallets" },
@@ -111,7 +111,7 @@ export function Resources() {
         <ul className="mt-10 grid gap-4 md:grid-cols-3">
           {POSTS.map((p, i) => (
             <li key={p.title}>
-              <a href="#blog" className="dc-card group flex h-full flex-col overflow-hidden">
+              <a href="#blog" className="dc-card group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
                 <div
                   aria-hidden="true"
                   className={cn(
@@ -149,9 +149,10 @@ export function ClosingCTA({ band = false }: { band?: boolean }) {
           <Button size="lg" className="h-12 px-6 text-[16px] font-semibold">
             Start free <ArrowRight className="size-4" aria-hidden="true" />
           </Button>
-          <Button size="lg" variant="outline" className={`h-12 px-6 text-[16px] font-semibold ${onBandOutline}`}>
+          <a href="#faq" className="group inline-flex h-12 items-center gap-1.5 px-2 text-[16px] font-semibold underline-offset-4 hover:underline">
             Book a demo
-          </Button>
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
         </div>
       </Container>
     </section>
@@ -167,7 +168,7 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border pt-16 pb-10">
+    <footer className="overflow-hidden border-t border-border pt-16">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
@@ -211,6 +212,14 @@ export function Footer() {
             <a href="#top" className="hover:text-foreground">Status</a>
           </p>
         </div>
+        {/* The footer's one memorable thing: the name, huge and faint, cut off by the page's bottom edge. */}
+        <p
+          aria-hidden="true"
+          data-reveal=""
+          className="dc-h pointer-events-none mt-8 -mb-[0.2em] text-center text-[clamp(104px,26vw,380px)] leading-[0.8] tracking-[-0.05em] text-[color:color-mix(in_oklab,var(--foreground)_7%,transparent)] select-none"
+        >
+          Orbit
+        </p>
       </Container>
     </footer>
   )

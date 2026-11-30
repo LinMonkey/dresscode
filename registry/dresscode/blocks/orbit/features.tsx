@@ -22,6 +22,7 @@ import type { ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
+import { Photo, type PhotoName } from "./photos"
 import { BarChart } from "./product-preview"
 import { Container, Kicker, Section, SectionHeading, StatusPill } from "./shared"
 
@@ -40,6 +41,7 @@ export function FeatureGrid() {
       <Container>
         <SectionHeading
           id="features-title"
+          split
           kicker="Features"
           title="Everything between the job and the payment"
           body="Orbit covers the boring middle: the invoice, the chasing and the bookkeeping that follows."
@@ -174,6 +176,8 @@ function Row({
   body,
   points,
   visual,
+  photo,
+  photoClass,
   flip = false,
   band = false,
 }: {
@@ -183,18 +187,22 @@ function Row({
   body: string
   points: string[]
   visual: ReactNode
+  /** The photograph the product card sits on; on wide screens it runs to the window's edge. */
+  photo: PhotoName
+  /** Where the photo is cropped (an object-position class). */
+  photoClass?: string
   flip?: boolean
   band?: boolean
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn(band ? "dc-band py-20 sm:py-28" : "py-14 sm:py-20")}>
-      <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <section id={id} aria-labelledby={`${id}-title`} className={cn("overflow-x-clip", band ? "dc-band py-20 sm:py-28" : "py-14 sm:py-20")}>
+      <Container className={cn("grid items-center gap-10 lg:gap-16", flip ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]")}>
         <div className={cn(flip && "lg:order-2")}>
           <Kicker className="in-[.dc-band]:text-current">{kicker}</Kicker>
-          <h2 id={`${id}-title`} className="dc-h mt-3 text-[30px] leading-[1.1] sm:text-[40px]">
+          <h2 id={`${id}-title`} className="dc-h mt-4 text-[30px] leading-[1.06] sm:text-[42px]">
             {title}
           </h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">{body}</p>
+          <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">{body}</p>
           <ul className="mt-6 space-y-3">
             {points.map((p) => (
               <li key={p} className="flex gap-3">
@@ -203,11 +211,26 @@ function Row({
               </li>
             ))}
           </ul>
-          <Button variant="link" className="dc-flat mt-5 h-auto px-0 text-[15px] font-semibold text-foreground">
-            Learn more <ArrowRight className="size-4" aria-hidden="true" />
+          <Button variant="link" className="group dc-flat mt-5 h-auto px-0 text-[15px] font-semibold text-foreground">
+            Learn more <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Button>
         </div>
-        <div className={cn(flip && "lg:order-1")}>{visual}</div>
+        <div
+          data-reveal=""
+          className={cn(
+            "relative flex min-h-[420px] items-center overflow-hidden rounded-[var(--dc-radius-card)] p-4 sm:p-10 lg:min-h-[600px] lg:rounded-none",
+            // On wide screens the photo reaches past the content edge, max(2rem, (100vw - 1200px) / 2 + 2rem),
+            // to the window's edge; the card keeps to the column.
+            flip
+              ? "lg:order-1 lg:-ml-[max(2rem,(100vw_-_1200px)/2_+_2rem)] lg:justify-end lg:pr-12 lg:pl-[calc(max(2rem,(100vw_-_1200px)/2_+_2rem)_+_3rem)]"
+              : "lg:-mr-[max(2rem,(100vw_-_1200px)/2_+_2rem)] lg:justify-start lg:pr-[calc(max(2rem,(100vw_-_1200px)/2_+_2rem)_+_3rem)] lg:pl-12",
+          )}
+        >
+          <div className="absolute inset-0">
+            <Photo name={photo} sizes="(min-width: 1024px) 60vw, 100vw" className={photoClass} />
+          </div>
+          <div className="relative w-full max-w-[500px] shadow-[0_24px_64px_-24px_rgba(0,0,0,0.5)]">{visual}</div>
+        </div>
       </Container>
     </section>
   )
@@ -223,6 +246,8 @@ export function FeatureRows({ band = false }: { band?: boolean }) {
         body="Your logo, terms, tax and payment details are already there. Add the lines, check the total, send."
         points={["Saved clients and line items", "Tax and discounts worked out for you", "A payment link on every invoice"]}
         visual={<InvoiceBuilder />}
+        photo="cafe"
+        photoClass="object-[70%_60%]"
       />
       <Row
         id="reminders"
@@ -231,6 +256,8 @@ export function FeatureRows({ band = false }: { band?: boolean }) {
         body="Orbit follows up on unpaid invoices on a plan you set, in your tone, so you never have to write the awkward email."
         points={["Before, on and after the due date", "Stops the moment the client pays", "Optional late fees, applied politely"]}
         visual={<ReminderPreview />}
+        photo="train"
+        photoClass="object-[30%_50%]"
         flip
         band={band}
       />
@@ -241,6 +268,8 @@ export function FeatureRows({ band = false }: { band?: boolean }) {
         body="Every invoice has a due date, so Orbit knows what should land and when. Plan the month on real numbers."
         points={["Expected, received and at risk", "Compare with the same month last year", "A weekly summary in your inbox"]}
         visual={<ForecastCard />}
+        photo="desk"
+        photoClass="object-[60%_50%]"
       />
     </div>
   )

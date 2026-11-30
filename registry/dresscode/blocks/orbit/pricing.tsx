@@ -42,8 +42,8 @@ export function Pricing() {
   return (
     <Section id="pricing" labelledBy="pricing-title">
       <Container>
-        <SectionHeading id="pricing-title" kicker="Pricing" title="Simple pricing that grows with you" body="Start free. Upgrade when Orbit is saving you more than it costs." />
-        <div className="mt-10 flex justify-center">
+        <SectionHeading id="pricing-title" split kicker="Pricing" title="Simple pricing that grows with you" body="Start free. Upgrade when Orbit is saving you more than it costs." />
+        <div className="mt-10 flex">
           <div role="radiogroup" aria-label="Billing period" className="inline-flex rounded-full border border-border bg-muted p-1 text-[14px]">
             {[
               [false, "Monthly"],
@@ -146,7 +146,7 @@ export function ComparePlans() {
   return (
     <Section labelledBy="compare-title" className="pt-0 sm:pt-0">
       <Container>
-        <h2 id="compare-title" className="dc-h text-center text-[28px] sm:text-[32px]">
+        <h2 id="compare-title" className="dc-h text-[28px] sm:text-[32px]">
           Compare plans
         </h2>
         <div className="dc-card mt-8 overflow-x-auto p-0">

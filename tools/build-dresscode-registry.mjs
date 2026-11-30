@@ -703,7 +703,7 @@ const BLOCKS = [
   {
     name: "orbit-landing",
     title: "Orbit landing page",
-    description: "A SaaS landing page in 18 modules (navbar, hero with product shot, who it is for, features, use cases, bento, steps, product facts, testimonials, integrations, pricing, plan comparison, FAQ, blog, closing call, footer) for a made-up invoicing product. Wears whichever DressCode theme is installed.",
+    description: "A SaaS landing page in 18 modules (navbar, hero with product shot, who it is for, features, use cases, bento, steps, product facts, testimonials, integrations, pricing, plan comparison, FAQ, blog, closing call, footer) for a made-up invoicing product, with sample photographs (loaded from dresscodeui.com until you use your own) and a few scroll motions. Wears whichever DressCode theme is installed.",
     dir: "registry/dresscode/blocks/orbit",
     target: "components/orbit",
     exclude: ["theme-switcher.tsx"], // the demo's floating picker, not part of the template
@@ -889,6 +889,7 @@ function blockItem(b) {
     if (path === "registry/dresscode/blocks/realestate/assets.ts") src = src.replaceAll('"/realestate/', `"${BASE}/realestate/`)
     if (path === "registry/dresscode/blocks/ecommerce/assets.ts") src = src.replaceAll("`/ecommerce/", `\`${BASE}/ecommerce/`)
     if (path === "registry/dresscode/blocks/restaurant/assets.ts") src = src.replaceAll('"/restaurant/', `"${BASE}/restaurant/`)
+    if (path === "registry/dresscode/blocks/orbit/photos.tsx") src = src.replaceAll('"/orbit/', `"${BASE}/orbit/`)
     // A portfolio style's large sample photographs (public/portfolio/<set>/) load from the site too.
     if (/^registry\/dresscode\/blocks\/portfolio-[\w-]+\/assets\.ts$/.test(path)) src = src.replace(/"\/portfolio\/(?!styles\/)([\w-]+)\//g, `"${BASE}/portfolio/$1/`)
     // So do a SaaS style's (public/saas/<style>/), named in template strings.
