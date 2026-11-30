@@ -894,6 +894,8 @@ function blockItem(b) {
     if (/^registry\/dresscode\/blocks\/portfolio-[\w-]+\/assets\.ts$/.test(path)) src = src.replace(/"\/portfolio\/(?!styles\/)([\w-]+)\//g, `"${BASE}/portfolio/$1/`)
     // So do a SaaS style's (public/saas/<style>/), named in template strings.
     if (/^registry\/dresscode\/blocks\/saas-[\w-]+\/assets\.ts$/.test(path)) src = src.replaceAll("`/saas/", `\`${BASE}/saas/`)
+    // And an event template's (public/event/<style>/).
+    if (/^registry\/dresscode\/blocks\/event-[\w-]+\/assets\.ts$/.test(path)) src = src.replaceAll("`/event/", `\`${BASE}/event/`)
     for (const [from, to] of b.rewrite ?? []) if (src.includes(from)) src = src.replace(from, to)
     const deps = importsOf(src)
     deps.npm.forEach((x) => npm.add(x))
