@@ -9,17 +9,27 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react"
 
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Slider } from "@/components/ui/slider"
+import { Switch } from "@/components/ui/switch"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
 import { Photo, ProductCard } from "./cards"
 import { CATEGORIES, FAMILIES, MATERIALS, PRODUCTS, type CategoryId, type Material, type Product, type Variant } from "./data"
 import { bestSelling, categoryOf, familyOf, inCollection, inStock, productOf, shopPath, to, type ShopId } from "./site"
 import { useRecent } from "./store"
-import { OUTLINE } from "./styles"
+import { BARE, CHOICE_LABEL, OUTLINE, TOGGLE } from "./styles"
 
 const SORTS = { best: "Best selling", new: "Newest", "price-asc": "Price, low to high", "price-desc": "Price, high to low" } as const
 type Sort = keyof typeof SORTS
+const SORT_ITEMS = (Object.keys(SORTS) as Sort[]).map((value) => ({ value, label: SORTS[value] }))
 const PAGE = 12
 const PRICE_MAX = Math.ceil(Math.max(...PRODUCTS.map((p) => p.price)) / 50) * 50
 
@@ -81,56 +91,63 @@ const noop = () => () => {}
 
 function Group({ title, children, defaultOpen = true }: { title: string; children: ReactNode; defaultOpen?: boolean }) {
   return (
-    <details open={defaultOpen} className="group border-b border-border py-5 first:pt-0">
-      <summary className="flex cursor-pointer list-none items-center justify-between text-[17px] font-semibold [&::-webkit-details-marker]:hidden">
+    <Collapsible defaultOpen={defaultOpen} className="group border-b border-border py-5 first:pt-0">
+      <CollapsibleTrigger className="flex w-full cursor-pointer items-center justify-between text-left text-[17px] font-semibold">
         {title}
-        <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
-      </summary>
-      <div className="mt-4">{children}</div>
-    </details>
+        <ChevronDown className="size-4 transition-transform group-data-open:rotate-180" aria-hidden="true" />
+      </CollapsibleTrigger>
+      <CollapsibleContent hiddenUntilFound>
+        <div className="mt-4">{children}</div>
+      </CollapsibleContent>
+    </Collapsible>
   )
 }
 
 function Check({ checked, onChange, children }: { checked: boolean; onChange: (on: boolean) => void; children: ReactNode }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 py-1 text-[15px]">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="size-[18px] shrink-0 cursor-pointer rounded accent-[color:var(--dc-primary)]" />
+    <Label className={cn(CHOICE_LABEL, "py-1")}>
+      <Checkbox checked={checked} onCheckedChange={(on) => onChange(on)} className="size-[18px] cursor-pointer rounded-[4px] [&_[data-slot=checkbox-indicator]>svg]:size-3.5" />
       {children}
-    </label>
+    </Label>
   )
 }
 
-function Switch({ checked, onChange, label }: { checked: boolean; onChange: (on: boolean) => void; label: string }) {
+// The shadcn Switch at the size of the store's: a 44 × 24 track, a white 20 px thumb with a shadow.
+const SWITCH =
+  "h-6 w-11 cursor-pointer border-0 p-0.5 transition-colors data-[size=default]:h-6 data-[size=default]:w-11 dark:data-unchecked:bg-input [&_span[data-slot=switch-thumb]]:size-5 [&_span[data-slot=switch-thumb]]:bg-white [&_span[data-slot=switch-thumb]]:shadow [&_span[data-slot=switch-thumb][data-checked]]:translate-x-5"
+
+function SwitchRow({ checked, onChange, label }: { checked: boolean; onChange: (on: boolean) => void; label: string }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between py-1.5 text-[15px]">
+    <Label className={cn(CHOICE_LABEL, "justify-between gap-0 py-1.5")}>
       {label}
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        onClick={() => onChange(!checked)}
-        className="relative h-6 w-11 shrink-0 cursor-pointer rounded-full bg-[color:var(--input)] transition-colors aria-checked:bg-primary"
-      >
-        <span className={cn("absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform", checked && "translate-x-5")} />
-      </button>
-    </label>
+      <Switch checked={checked} onCheckedChange={(on) => onChange(on)} aria-label={label} className={SWITCH} />
+    </Label>
   )
 }
+
+// The shadcn Slider with two thumbs, the thumbs' centres reaching the ends of the track: 20 px
+// thumbs ringed in the primary colour, as the store's own range had.
+const PRICE_SLIDER =
+  "mx-2.5 flex h-5 w-auto items-center data-horizontal:w-auto [&_[data-slot=slider-thumb]]:size-5 [&_[data-slot=slider-thumb]]:cursor-pointer [&_[data-slot=slider-thumb]]:border-2 [&_[data-slot=slider-thumb]]:border-[color:var(--dc-primary)] [&_[data-slot=slider-thumb]]:bg-card [&_[data-slot=slider-thumb]]:transition-none [&_[data-slot=slider-thumb]]:hover:ring-0 [&_[data-slot=slider-thumb]]:active:ring-0"
 
 function PriceRange({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void }) {
   const max = f.max || PRICE_MAX
-  const pct = (n: number) => (n / PRICE_MAX) * 100
-  const thumb =
-    "pointer-events-none absolute inset-x-0 top-1/2 h-0 w-full -translate-y-1/2 appearance-none bg-transparent [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[color:var(--dc-primary)] [&::-moz-range-thumb]:bg-card [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[color:var(--dc-primary)] [&::-webkit-slider-thumb]:bg-card"
   return (
     <div>
-      <div className="relative mx-2.5 h-5">
-        <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-muted" />
-        <div className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-primary" style={{ left: `${pct(f.min)}%`, right: `${100 - pct(max)}%` }} />
-        <input type="range" min={0} max={PRICE_MAX} step={5} value={f.min} onChange={(e) => set({ min: Math.min(Number(e.target.value), max - 5) })} aria-label="Lowest price" className={cn(thumb, "-mx-2.5 w-[calc(100%+1.25rem)]")} />
-        <input type="range" min={0} max={PRICE_MAX} step={5} value={max} onChange={(e) => set({ max: Math.max(Number(e.target.value), f.min + 5) >= PRICE_MAX ? 0 : Math.max(Number(e.target.value), f.min + 5) })} aria-label="Highest price" className={cn(thumb, "-mx-2.5 w-[calc(100%+1.25rem)]")} />
-      </div>
+      <Slider
+        min={0}
+        max={PRICE_MAX}
+        step={5}
+        minStepsBetweenValues={1}
+        thumbAlignment="center"
+        value={[f.min, max]}
+        onValueChange={(v) => {
+          const [lo, hi] = v as number[]
+          set({ min: Math.min(lo, hi - 5), max: hi >= PRICE_MAX ? 0 : Math.max(hi, lo + 5) })
+        }}
+        aria-label="Price"
+        className={PRICE_SLIDER}
+      />
       <div className="mt-4 flex items-center gap-3">
         {(
           [
@@ -140,9 +157,9 @@ function PriceRange({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void
         ).map(([k, v, label], i) => (
           <span key={k} className="contents">
             {i ? <span className="text-muted-foreground">–</span> : null}
-            <label className="flex h-10 min-w-0 flex-1 items-center gap-1 rounded-[var(--radius)] border border-[color:var(--input)] bg-card px-3 text-[15px]">
+            <Label className="flex h-10 min-w-0 flex-1 items-center gap-1 rounded-[var(--radius)] border border-[color:var(--input)] bg-card px-3 text-[15px] leading-[inherit] font-normal select-auto">
               <span className="text-muted-foreground">$</span>
-              <input
+              <Input
                 type="number"
                 inputMode="numeric"
                 min={0}
@@ -153,9 +170,9 @@ function PriceRange({ f, set }: { f: Filters; set: (p: Partial<Filters>) => void
                   const n = Math.max(0, Math.min(PRICE_MAX, Number(e.target.value) || 0))
                   set(k === "min" ? { min: n } : { max: n >= PRICE_MAX ? 0 : n })
                 }}
-                className="dc-num w-full min-w-0 bg-transparent outline-none"
+                className="dc-num h-auto w-full min-w-0 rounded-none border-0 bg-transparent p-0 text-[1em] transition-none outline-none placeholder:text-current/50 focus-visible:ring-0 md:text-[1em] dark:bg-transparent"
               />
-            </label>
+            </Label>
           </span>
         ))}
       </div>
@@ -183,19 +200,19 @@ function FilterPanel({ f, set, base, showCats, counts }: { f: Filters; set: (p: 
       </Group>
       {families.length ? (
         <Group title="Color">
-          <div className="grid grid-cols-5 gap-x-1 gap-y-3">
+          <ToggleGroup multiple value={f.colors} onValueChange={(colors) => set({ colors: colors as string[] })} aria-label="Color" className="grid w-auto grid-cols-5 items-stretch gap-x-1 gap-y-3 rounded-none">
             {families.map((fam) => {
               const on = f.colors.includes(fam.name)
               return (
-                <button key={fam.name} type="button" aria-pressed={on} onClick={() => set({ colors: toggle(f.colors, fam.name) })} className="group flex cursor-pointer flex-col items-center gap-1 text-[12px]">
+                <ToggleGroupItem key={fam.name} value={fam.name} className={cn(TOGGLE, "group flex flex-col items-center gap-1 text-[12px]")}>
                   <span className={cn("grid size-9 place-items-center rounded-full transition-shadow", on ? "shadow-[0_0_0_2px_var(--background),0_0_0_4px_var(--dc-primary)]" : "group-hover:shadow-[0_0_0_2px_var(--background),0_0_0_3px_var(--border)]")}>
                     <span className="size-8 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.14)]" style={{ background: fam.hex }} />
                   </span>
                   <span className={cn("text-muted-foreground", on && "font-semibold text-foreground")}>{fam.name}</span>
-                </button>
+                </ToggleGroupItem>
               )
             })}
-          </div>
+          </ToggleGroup>
         </Group>
       ) : null}
       {materials.length > 1 ? (
@@ -206,20 +223,22 @@ function FilterPanel({ f, set, base, showCats, counts }: { f: Filters; set: (p: 
             </Check>
           ))}
           {materials.length > 7 ? (
-            <details className="group/more">
-              <summary className="mt-1 cursor-pointer list-none text-[14px] font-medium text-[color:var(--dc-accent)] underline-offset-4 hover:underline group-open/more:hidden [&::-webkit-details-marker]:hidden">+ {materials.length - 7} more</summary>
+            <Collapsible className="group/more">
+              <CollapsibleTrigger className="mt-1 block w-full cursor-pointer text-left text-[14px] font-medium text-[color:var(--dc-accent)] underline-offset-4 hover:underline group-data-open/more:hidden">+ {materials.length - 7} more</CollapsibleTrigger>
+              <CollapsibleContent hiddenUntilFound>
               {materials.slice(7).map((m) => (
                 <Check key={m} checked={f.materials.includes(m)} onChange={() => set({ materials: toggle(f.materials, m) })}>
                   {m}
                 </Check>
               ))}
-            </details>
+              </CollapsibleContent>
+            </Collapsible>
           ) : null}
         </Group>
       ) : null}
       <Group title="Availability">
-        <Switch label="In stock only" checked={f.stock} onChange={(stock) => set({ stock })} />
-        <Switch label="On sale" checked={f.sale} onChange={(sale) => set({ sale })} />
+        <SwitchRow label="In stock only" checked={f.stock} onChange={(stock) => set({ stock })} />
+        <SwitchRow label="On sale" checked={f.sale} onChange={(sale) => set({ sale })} />
       </Group>
     </div>
   )
@@ -309,9 +328,9 @@ export function ShopView({ base, id, look, title, lead }: { base: string; id: Sh
       </ul>
 
       <div className="mt-5 flex flex-wrap items-center gap-2 border-y border-border py-3">
-        <button type="button" onClick={() => setHidden(!hidden)} className="hidden h-9 cursor-pointer items-center gap-2 rounded-[var(--radius)] px-2 text-[15px] font-medium hover:bg-muted lg:inline-flex" aria-expanded={!hidden} aria-controls="ec-filters">
+        <Button type="button" variant="link" onClick={() => setHidden(!hidden)} className={cn(BARE, "hidden h-9 cursor-pointer items-center gap-2 rounded-[var(--radius)] px-2 text-[15px] font-medium hover:bg-muted lg:inline-flex")} aria-expanded={!hidden} aria-controls="ec-filters">
           <SlidersHorizontal className="size-4" aria-hidden="true" /> {hidden ? "Show filters" : "Hide filters"}
-        </button>
+        </Button>
         <Sheet>
           <SheetTrigger className={cn(OUTLINE, "h-9 px-3 text-[14px] lg:hidden")}>
             <SlidersHorizontal className="size-4" aria-hidden="true" /> Filters{active.length ? ` (${active.length})` : ""}
@@ -325,40 +344,55 @@ export function ShopView({ base, id, look, title, lead }: { base: string; id: Sh
         <ul className="flex flex-wrap items-center gap-2" aria-label="Active filters">
           {active.map((a) => (
             <li key={a.label}>
-              <button type="button" onClick={() => set(a.clear)} className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] bg-muted pr-2 pl-3 text-[14px] hover:bg-foreground/10" aria-label={`Remove filter ${a.label}`}>
+              <Button type="button" variant="link" onClick={() => set(a.clear)} className={cn(BARE, "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] bg-muted pr-2 pl-3 text-[14px] hover:bg-foreground/10")} aria-label={`Remove filter ${a.label}`}>
                 {a.label} <X className="size-3.5" aria-hidden="true" />
-              </button>
+              </Button>
             </li>
           ))}
           {active.length ? (
             <li>
-              <button type="button" onClick={clearAll} className="cursor-pointer px-1 text-[14px] font-medium text-[color:var(--dc-accent)] underline underline-offset-4 hover:no-underline">
+              <Button type="button" variant="link" onClick={clearAll} className={cn(BARE, "cursor-pointer px-1 text-[14px] font-medium text-[color:var(--dc-accent)] underline underline-offset-4 hover:no-underline")}>
                 Clear all
-              </button>
+              </Button>
             </li>
           ) : null}
         </ul>
         <div className="ml-auto flex items-center gap-3">
-          <label className="flex items-center gap-1.5 text-[14px]">
-            <span className="text-muted-foreground max-sm:sr-only">Sort by:</span>
-            <span className="relative">
-              <select value={f.sort} onChange={(e) => set({ sort: e.target.value as Sort })} className="h-9 cursor-pointer appearance-none rounded-[var(--radius)] bg-transparent pr-7 pl-1 font-semibold text-[color:var(--dc-accent)] hover:bg-muted">
-                {(Object.keys(SORTS) as Sort[]).map((s) => (
-                  <option key={s} value={s}>
-                    {SORTS[s]}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute top-1/2 right-1.5 size-4 -translate-y-1/2 text-[color:var(--dc-accent)]" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 text-[14px]">
+            <span id="ec-sort-label" className="text-muted-foreground max-sm:sr-only">
+              Sort by:
             </span>
-          </label>
-          <div className="hidden gap-1 lg:flex" role="group" aria-label="Columns">
-            {([3, 4] as const).map((n) => (
-              <button key={n} type="button" aria-pressed={f.cols === n} aria-label={`${n} columns`} onClick={() => set({ cols: n })} className="grid size-9 cursor-pointer place-items-center rounded-[var(--radius)] text-muted-foreground hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground">
-                {n === 3 ? <LayoutGrid className="size-[18px]" aria-hidden="true" /> : <Grid3x3 className="size-[18px]" aria-hidden="true" />}
-              </button>
-            ))}
+            <Select value={f.sort} onValueChange={(sort) => set({ sort: sort as Sort })} items={SORT_ITEMS}>
+              {/* As wide as the longest choice, like the select it replaced, so the bar doesn't move. */}
+              <SelectTrigger
+                aria-labelledby="ec-sort-label"
+                className="h-9 w-auto cursor-pointer gap-1.5 rounded-[var(--radius)] border-0 bg-transparent py-0 pr-1.5 pl-1 text-[14px] font-semibold text-[color:var(--dc-accent)] transition-none hover:bg-muted data-[size=default]:h-9 dark:bg-transparent dark:hover:bg-muted [&>svg]:text-[color:var(--dc-accent)]"
+              >
+                <span className="grid">
+                  <SelectValue className="col-start-1 row-start-1" />
+                  {SORT_ITEMS.map((s) => (
+                    <span key={s.value} aria-hidden="true" className="invisible col-start-1 row-start-1 whitespace-nowrap">
+                      {s.label}
+                    </span>
+                  ))}
+                </span>
+              </SelectTrigger>
+              <SelectContent>
+                {SORT_ITEMS.map((s) => (
+                  <SelectItem key={s.value} value={s.value}>
+                    {s.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
+          <ToggleGroup value={[String(f.cols)]} onValueChange={(v) => v[0] && set({ cols: v[0] === "4" ? 4 : 3 })} aria-label="Columns" className="hidden w-auto gap-1 rounded-none lg:flex">
+            {([3, 4] as const).map((n) => (
+              <ToggleGroupItem key={n} value={String(n)} aria-label={`${n} columns`} className={cn(TOGGLE, "grid size-9 place-items-center rounded-[var(--radius)] text-muted-foreground hover:bg-muted hover:text-muted-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground")}>
+                {n === 3 ? <LayoutGrid className="size-[18px]" aria-hidden="true" /> : <Grid3x3 className="size-[18px]" aria-hidden="true" />}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
         </div>
       </div>
 
@@ -381,9 +415,9 @@ export function ShopView({ base, id, look, title, lead }: { base: string; id: Sh
             <div className="rounded-[var(--dc-radius-card)] border border-dashed border-border px-6 py-16 text-center">
               <p className="dc-h text-[22px]">Nothing matches all of that</p>
               <p className="mt-2 text-[15px] text-muted-foreground">Try fewer filters, or a wider price range.</p>
-              <button type="button" onClick={clearAll} className={cn(OUTLINE, "mt-5 h-10 px-4 text-[14px]")}>
+              <Button type="button" variant="outline" onClick={clearAll} className={cn(OUTLINE, "mt-5 h-10 px-4 text-[14px]")}>
                 Clear all filters
-              </button>
+              </Button>
             </div>
           )}
           {list.length ? (
@@ -395,9 +429,9 @@ export function ShopView({ base, id, look, title, lead }: { base: string; id: Sh
                 <div className="h-full rounded-full bg-primary" style={{ width: `${(visible.length / list.length) * 100}%` }} />
               </div>
               {visible.length < list.length ? (
-                <button type="button" onClick={() => setShown(shown + PAGE)} className={cn(OUTLINE, "mt-4 h-10 min-w-[160px] border-[color:var(--dc-accent)] px-5 text-[15px] text-[color:var(--dc-accent)]")}>
+                <Button type="button" variant="outline" onClick={() => setShown(shown + PAGE)} className={cn(OUTLINE, "mt-4 h-10 min-w-[160px] border-[color:var(--dc-accent)] px-5 text-[15px] text-[color:var(--dc-accent)] hover:text-[color:var(--dc-accent)] dark:border-[color:var(--dc-accent)]")}>
                   Load more
-                </button>
+                </Button>
               ) : null}
             </div>
           ) : null}

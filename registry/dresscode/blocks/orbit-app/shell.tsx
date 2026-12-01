@@ -84,7 +84,7 @@ import { CLIENTS, ME, NOTIFICATIONS, STATUS_COUNTS, WORKSPACES, clientById, type
 import { SharedDialogs } from "./dialogs"
 import { setMode, useMode, type Mode } from "./mode"
 import type { Screen } from "./screens"
-import { Kbd, LogoMark, flat } from "./ui"
+import { Kbd, LogoMark, bare, flat } from "./ui"
 
 type NavItem = { screen: Screen; label: string; icon: typeof FileText; count?: number; also?: Screen[] }
 const NAV: { label: string; items: NavItem[] }[] = [
@@ -285,10 +285,14 @@ function TopBar() {
         <CrumbsWithParams />
       </Suspense>
       <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-        <button
+        <Button
           type="button"
+          variant="link"
           onClick={openPalette}
-          className="hidden h-8 w-60 items-center gap-2 rounded-[var(--radius)] border border-input bg-[color:var(--card)] pr-1.5 pl-2.5 text-[13px] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40 md:flex"
+          className={cn(
+            bare,
+            "hidden h-8 w-60 items-center gap-2 rounded-[var(--radius)] border border-input bg-[color:var(--card)] pr-1.5 pl-2.5 text-[13px] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40 md:flex",
+          )}
         >
           <Search className="size-3.5" aria-hidden="true" />
           Search or jump to…
@@ -296,7 +300,7 @@ function TopBar() {
             <Kbd>{isMac ? "⌘" : "Ctrl"}</Kbd>
             <Kbd>K</Kbd>
           </span>
-        </button>
+        </Button>
         <Button variant="ghost" size="icon" className={cn(flat, "text-muted-foreground md:hidden")} onClick={openPalette} aria-label="Search">
           <Search />
         </Button>
@@ -404,14 +408,15 @@ function Notifications() {
             const Icon = NOTICE_ICON[n.kind]
             return (
               <li key={n.id}>
-                <button
+                <Button
                   type="button"
+                  variant="link"
                   onClick={() => {
                     setItems((all) => all.map((x) => (x.id === n.id ? { ...x, unread: false } : x)))
                     const inv = /INV-\d+/.exec(n.text + n.detail)?.[0]
                     router.push(inv ? href("invoice", { id: inv }) : href("payments"))
                   }}
-                  className="flex w-full gap-3 px-4 py-2.5 text-left transition-colors hover:bg-muted"
+                  className={cn(bare, "flex w-full items-stretch gap-3 px-4 py-2.5 text-left transition-colors hover:bg-muted")}
                 >
                   <span className={cn("dc-icon size-8 shrink-0", n.kind === "overdue" && "bg-[color:color-mix(in_oklab,var(--dc-danger)_12%,transparent)] text-[color:var(--dc-danger)]")}>
                     <Icon className="size-4" aria-hidden="true" />
@@ -424,7 +429,7 @@ function Notifications() {
                     <span className="text-[11px] text-muted-foreground">{n.time}</span>
                     {n.unread ? <span className="size-2 rounded-full bg-[color:var(--dc-accent)]" aria-label="Unread" /> : null}
                   </span>
-                </button>
+                </Button>
               </li>
             )
           })}
@@ -447,13 +452,8 @@ function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={
-          <button
-            type="button"
-            aria-label="Account menu"
-            className="grid size-8 shrink-0 place-items-center rounded-full bg-[color:var(--dc-highlight)] text-[12px] font-bold text-[color:var(--dc-highlight-fg)] outline-none focus-visible:ring-3 focus-visible:ring-ring/40 in-[.dc-brutal]:ring-[1.5px] in-[.dc-brutal]:ring-[color:var(--dc-ink)]"
-          />
-        }
+        aria-label="Account menu"
+        className="grid size-8 shrink-0 place-items-center rounded-full bg-[color:var(--dc-highlight)] text-[12px] font-bold text-[color:var(--dc-highlight-fg)] outline-none focus-visible:ring-3 focus-visible:ring-ring/40 in-[.dc-brutal]:ring-[1.5px] in-[.dc-brutal]:ring-[color:var(--dc-ink)]"
       >
         {ME.initials}
       </DropdownMenuTrigger>

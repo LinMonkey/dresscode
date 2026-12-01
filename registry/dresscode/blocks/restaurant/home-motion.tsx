@@ -18,6 +18,10 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 
+import { Button } from "@/components/ui/button"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 
 import { photo } from "./assets"
@@ -31,7 +35,41 @@ import {
   type MenuItem,
 } from "./data"
 import { money, nextOpenDaysFromIso, to } from "./site"
-import { OpenStatusInline, Photo, useInView, useReducedMotion, useTodayIso } from "./ui"
+import { BARE, TAB, TAB_LIST, WRAP_LABEL } from "./styles"
+import { OpenStatusInline, Photo, SizedValue, useInView, useReducedMotion, useTodayIso } from "./ui"
+
+/** The quick reservation bar's selects: white words on the photo, the chevron where the native
+ *  arrow sat. */
+const HERO_SELECT =
+  "h-9 w-[calc-size(fit-content,round(up,size,1px))] cursor-pointer gap-2 rounded-none border-0 bg-transparent py-0 pr-0 pl-1 text-[13px] leading-[normal] font-medium text-white transition-none data-[size=default]:h-9 dark:bg-transparent dark:hover:bg-transparent [&>svg]:text-white"
+
+/** One select of the quick reservation bar. */
+function HeroSelect({
+  label,
+  value,
+  onChange,
+  options,
+}: {
+  label: string
+  value: string
+  onChange: (v: string) => void
+  options: { value: string; label: string }[]
+}) {
+  return (
+    <Select value={value} onValueChange={(v) => onChange(String(v))} items={options}>
+      <SelectTrigger aria-label={label} className={HERO_SELECT}>
+        <SizedValue labels={options.map((o) => o.label)} />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((o) => (
+          <SelectItem key={o.value} value={o.value}>
+            {o.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}
 
 /* Halden Signature 1: Dynamic "Tonight" / next open weekday + one-shot Split-flap + Reserve bar -- */
 
@@ -74,9 +112,6 @@ export function HaldenHeroContent({ base }: { base: string }) {
     if (effectiveDate) params.set("date", effectiveDate)
     router.push(`${to(base, "reserve")}?${params.toString()}`)
   }
-
-  const selectClass =
-    "h-9 cursor-pointer bg-transparent pr-2 text-[13px] font-medium text-white outline-none focus-visible:underline [&_option]:bg-neutral-900 [&_option]:text-white"
 
   return (
     <div ref={ref} className="mx-auto w-full max-w-[1280px] px-5 pt-36 pb-8 sm:px-8 sm:pb-10 lg:px-10">
@@ -144,54 +179,45 @@ export function HaldenHeroContent({ base }: { base: string }) {
           aria-label="Quick reservation"
           className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/20 pt-4 text-[13px] text-white/90"
         >
-          <label className="inline-flex items-center gap-1.5">
+          <Label className={cn(WRAP_LABEL, "inline-flex items-center gap-1.5")}>
             <span className="sr-only">Guests</span>
-            <select value={guests} onChange={(e) => setGuests(e.target.value)} className={selectClass} aria-label="Party size">
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-                <option key={n} value={String(n)}>
-                  {n} {n === 1 ? "guest" : "guests"}
-                </option>
-              ))}
-            </select>
-          </label>
+            <HeroSelect
+              label="Party size"
+              value={guests}
+              onChange={setGuests}
+              options={[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ value: String(n), label: `${n} ${n === 1 ? "guest" : "guests"}` }))}
+            />
+          </Label>
           <span className="h-3.5 w-px bg-white/25" aria-hidden="true" />
-          <label className="inline-flex items-center gap-1.5">
+          <Label className={cn(WRAP_LABEL, "inline-flex items-center gap-1.5")}>
             <span className="sr-only">Date</span>
-            <select
+            <HeroSelect
+              label="Date"
               value={effectiveDate}
-              onChange={(e) => setChosenDate(e.target.value)}
-              className={selectClass}
-              aria-label="Date"
-            >
-              {openDays.length === 0 ? (
-                <option value="">Choose evening</option>
-              ) : (
-                openDays.map((day) => (
-                  <option key={day.iso} value={day.iso}>
-                    {day.isToday ? `Tonight · ${day.shortLabel}` : day.shortLabel}
-                  </option>
-                ))
-              )}
-            </select>
-          </label>
+              onChange={setChosenDate}
+              options={
+                openDays.length === 0
+                  ? [{ value: "", label: "Choose evening" }]
+                  : openDays.map((day) => ({ value: day.iso, label: day.isToday ? `Tonight · ${day.shortLabel}` : day.shortLabel }))
+              }
+            />
+          </Label>
           <span className="h-3.5 w-px bg-white/25" aria-hidden="true" />
-          <label className="inline-flex items-center gap-1.5">
+          <Label className={cn(WRAP_LABEL, "inline-flex items-center gap-1.5")}>
             <span className="sr-only">Time</span>
-            <select value={time} onChange={(e) => setTime(e.target.value)} className={selectClass} aria-label="Time">
-              {TONIGHT_SLOTS.map((s) => (
-                <option key={s} value={s}>
-                  {s} PM
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
+            <HeroSelect label="Time" value={time} onChange={setTime} options={TONIGHT_SLOTS.map((s) => ({ value: s, label: `${s} PM` }))} />
+          </Label>
+          <Button
             type="submit"
-            className="ml-auto inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            variant="link"
+            className={cn(
+              BARE,
+              "ml-auto inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white",
+            )}
           >
             Find a table
             <ArrowRight className="size-3.5" aria-hidden="true" />
-          </button>
+          </Button>
         </form>
         <p className="mt-3 text-[12px] text-white/65">{openNote}</p>
       </div>
@@ -258,14 +284,15 @@ export function HoverDishList({ base, dishes }: { base: string; dishes: MenuItem
                 </div>
                 <div className="flex shrink-0 items-center gap-4">
                   {dish.photo ? (
-                    <button
+                    <Button
                       type="button"
+                      variant="link"
                       onClick={() => setExpandedSlug(isOpenMobile ? null : dish.slug)}
                       aria-expanded={isOpenMobile}
-                      className="cursor-pointer text-[12px] text-muted-foreground underline underline-offset-4 lg:hidden"
+                      className={cn(BARE, "cursor-pointer text-[12px] text-muted-foreground underline underline-offset-4 hover:underline lg:hidden")}
                     >
                       {isOpenMobile ? "Hide photo" : "Preview"}
-                    </button>
+                    </Button>
                   ) : null}
                   <span className="dc-num text-[14px] text-foreground">{money(dish.price)}</span>
                 </div>
@@ -359,34 +386,28 @@ export function BakeScheduleHero({ base }: { base: string }) {
       {/* Lower half: upcoming schedule + quiet breathing room on left; bake photo ~50% on bottom-right */}
       <div className="mt-6 grid gap-10 lg:mt-8 lg:grid-cols-2 lg:items-start lg:gap-12">
         <div className="flex flex-col justify-between">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-[14px]" role="tablist" aria-label="Oven schedule">
-            {BAKE_SCHEDULE.map((slot, i) => {
-              const active = i === index
-              return (
+          <Tabs value={String(index)} onValueChange={(v) => setIndex(Number(v))} className="contents">
+            <TabsList aria-label="Oven schedule" className={cn(TAB_LIST, "flex flex-wrap items-center gap-x-2 gap-y-2 text-[14px]")}>
+              {BAKE_SCHEDULE.map((slot, i) => (
                 <span key={slot.slug} className="inline-flex items-center gap-2">
                   {i > 0 ? (
                     <span aria-hidden="true" className="text-muted-foreground/50">
                       ·
                     </span>
                   ) : null}
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setIndex(i)}
+                  <TabsTrigger
+                    value={String(i)}
                     className={cn(
-                      "cursor-pointer pb-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--ring)]",
-                      active
-                        ? "border-b border-foreground font-medium text-foreground"
-                        : "text-muted-foreground hover:text-foreground",
+                      TAB,
+                      "pb-0.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--ring)] data-active:border-b data-active:border-foreground data-active:font-medium data-active:text-foreground dark:data-active:border-foreground",
                     )}
                   >
                     <span className="dc-num">{slot.time}</span> {slot.item}
-                  </button>
+                  </TabsTrigger>
                 </span>
-              )
-            })}
-          </div>
+              ))}
+            </TabsList>
+          </Tabs>
           <p className="mt-4 max-w-[28em] text-[13px] leading-relaxed text-muted-foreground">{current.note}</p>
           <div className="mt-6">
             <Link

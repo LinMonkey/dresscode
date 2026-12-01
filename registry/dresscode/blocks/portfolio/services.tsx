@@ -5,6 +5,7 @@ import { ArrowUpRight, CalendarDays, Check, Plus } from "lucide-react"
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 
 import { ContactForm } from "./contact-form"
@@ -100,13 +101,16 @@ export function ServicesPage({ base, variant }: { base: string; variant: Variant
         </h2>
         <div className="border-t border-border md:col-span-8">
           {FAQ.map((f) => (
-            <details key={f.q} className="group border-b border-border">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] font-medium [&::-webkit-details-marker]:hidden">
+            <Collapsible key={f.q} className="group border-b border-border">
+              <CollapsibleTrigger className="flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left text-[17px] font-medium">
                 {f.q}
-                <Plus className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-45" aria-hidden="true" />
-              </summary>
-              <p className="max-w-[620px] pb-6 text-[16px] leading-relaxed text-muted-foreground">{f.a}</p>
-            </details>
+                <Plus className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-data-open:rotate-45" aria-hidden="true" />
+              </CollapsibleTrigger>
+              {/* Closed answers stay in the page (find in page opens them), as a details element does. */}
+              <CollapsibleContent hiddenUntilFound>
+                <p className="max-w-[620px] pb-6 text-[16px] leading-relaxed text-muted-foreground">{f.a}</p>
+              </CollapsibleContent>
+            </Collapsible>
           ))}
         </div>
       </section>

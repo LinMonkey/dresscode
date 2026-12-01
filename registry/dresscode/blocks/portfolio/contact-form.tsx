@@ -6,24 +6,33 @@ import { Check } from "lucide-react"
 import { useState, type FormEvent, type ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
 import { PERSON, SERVICES } from "./data"
+import { CHIP_LABEL } from "./ui"
 
 const BUDGETS = ["Under €10k", "€10k – 25k", "€25k – 50k", "€50k or more"]
 const WHEN = ["As soon as possible", "Next quarter", "Just exploring"]
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>
 
-function Chip({ type, name, value, children }: { type: "checkbox" | "radio"; name: string; value: string; children: ReactNode }) {
+/** A chip around a hidden checkbox (several can be on) or a radio (inside a RadioGroup, one is on). */
+function Chip({ type, name, value, children }: { type: "checkbox" | "radio"; name?: string; value: string; children: ReactNode }) {
   return (
-    <label className="inline-flex h-9 cursor-pointer items-center rounded-full border border-border px-3.5 text-[14px] transition-colors select-none hover:bg-muted has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background">
-      <input type={type} name={name} value={value} className="sr-only" />
+    <Label
+      className={cn(
+        CHIP_LABEL,
+        "inline-flex h-9 cursor-pointer items-center rounded-full border border-border px-3.5 text-[14px] transition-colors select-none hover:bg-muted has-data-checked:border-foreground has-data-checked:bg-foreground has-data-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background",
+      )}
+    >
+      {type === "checkbox" ? <Checkbox name={name} value={value} className="sr-only absolute" /> : <RadioGroupItem value={value} className="sr-only absolute" />}
       {children}
-    </label>
+    </Label>
   )
 }
 
@@ -108,23 +117,23 @@ export function ContactForm({ className }: { className?: string }) {
       </fieldset>
       <fieldset className="grid gap-3">
         <legend className="mb-3 text-[14px] font-medium">Budget</legend>
-        <div className="flex flex-wrap gap-2">
+        <RadioGroup name="budget" aria-label="Budget" className="flex w-auto flex-wrap gap-2">
           {BUDGETS.map((b) => (
-            <Chip key={b} type="radio" name="budget" value={b}>
+            <Chip key={b} type="radio" value={b}>
               {b}
             </Chip>
           ))}
-        </div>
+        </RadioGroup>
       </fieldset>
       <fieldset className="grid gap-3">
         <legend className="mb-3 text-[14px] font-medium">When</legend>
-        <div className="flex flex-wrap gap-2">
+        <RadioGroup name="when" aria-label="When" className="flex w-auto flex-wrap gap-2">
           {WHEN.map((w) => (
-            <Chip key={w} type="radio" name="when" value={w}>
+            <Chip key={w} type="radio" value={w}>
               {w}
             </Chip>
           ))}
-        </div>
+        </RadioGroup>
       </fieldset>
       <Field id="pf-message" label="About the project" error={errors.message}>
         <Textarea

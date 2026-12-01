@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
@@ -16,6 +18,7 @@ import { cn } from "@/lib/utils"
 import type { SharedDialog } from "./context"
 import { CheckRow, FormField, SimpleSelect, opts } from "./controls"
 import { INVOICES, TODAY, clientById, money, type Role } from "./data"
+import { accentRadio, choiceLabel } from "./ui"
 
 export const dialogCard = "dc-card gap-5 p-5 ring-0 sm:max-w-[480px]"
 export const dialogFooter = "-mx-5 -mb-5 rounded-b-[var(--dc-radius-card)] border-border px-5 py-4"
@@ -258,20 +261,23 @@ export function InviteDialog({ open, onOpenChange }: { open: boolean; onOpenChan
       </FormField>
       <fieldset className="grid gap-2">
         <legend className="mb-1.5 text-[13px] font-medium">Role</legend>
-        {(Object.keys(ROLE_NOTES) as Exclude<Role, "Owner">[]).map((r) => (
-          <label
-            key={r}
-            className={cn(
-              "flex cursor-pointer items-start gap-3 rounded-[calc(var(--radius)+2px)] border border-border px-3 py-2.5 transition-colors has-[:checked]:border-[color:var(--dc-accent)] has-[:checked]:bg-[color:color-mix(in_oklab,var(--dc-accent)_6%,transparent)]",
-            )}
-          >
-            <input type="radio" name="invite-role" value={r} checked={role === r} onChange={() => setRole(r)} className="mt-1 accent-[color:var(--dc-accent)]" />
-            <span>
-              <span className="block text-[14px] font-medium">{r}</span>
-              <span className="block text-[12px] text-muted-foreground">{ROLE_NOTES[r]}</span>
-            </span>
-          </label>
-        ))}
+        <RadioGroup name="invite-role" value={role} onValueChange={(r) => setRole(r as Exclude<Role, "Owner">)} aria-label="Role" className="gap-2">
+          {(Object.keys(ROLE_NOTES) as Exclude<Role, "Owner">[]).map((r) => (
+            <Label
+              key={r}
+              className={cn(
+                choiceLabel,
+                "flex cursor-pointer items-start gap-3 rounded-[calc(var(--radius)+2px)] border border-border px-3 py-2.5 transition-colors has-data-checked:border-[color:var(--dc-accent)] has-data-checked:bg-[color:color-mix(in_oklab,var(--dc-accent)_6%,transparent)]",
+              )}
+            >
+              <RadioGroupItem value={r} className={cn(accentRadio, "mt-1")} />
+              <span>
+                <span className="block text-[14px] font-medium">{r}</span>
+                <span className="block text-[12px] text-muted-foreground">{ROLE_NOTES[r]}</span>
+              </span>
+            </Label>
+          ))}
+        </RadioGroup>
       </fieldset>
       <FormField label="Personal note" htmlFor="inv-note" hint="Optional. Shows above the link in the email.">
         <Textarea id="inv-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Welcome aboard! This is where we send invoices." rows={2} />

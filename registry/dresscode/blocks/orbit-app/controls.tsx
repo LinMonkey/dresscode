@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { TableHead } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 
-import { flat } from "./ui"
+import { bare, flat } from "./ui"
 
 export type Option = { value: string; label: string }
 export const opts = (...labels: string[]): Option[] => labels.map((l) => ({ value: l, label: l }))
@@ -108,14 +108,18 @@ export function SearchBox({
         className="h-8 bg-[color:var(--card)] pr-8 pl-8 [&::-webkit-search-cancel-button]:hidden"
       />
       {value ? (
-        <button
+        <Button
           type="button"
+          variant="link"
           aria-label="Clear search"
           onClick={() => onChange("")}
-          className="absolute top-1/2 right-1.5 grid size-5 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+          className={cn(
+            bare,
+            "absolute top-1/2 right-1.5 grid size-5 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground active:not-aria-[haspopup]:-translate-y-1/2",
+          )}
         >
           <X className="size-3.5" />
-        </button>
+        </Button>
       ) : null}
     </div>
   )
@@ -143,10 +147,12 @@ export function SortHead<K extends string>({
   const Icon = !active ? ArrowUpDown : sort.dir === "asc" ? ArrowUp : ArrowDown
   return (
     <TableHead aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : "none"} className={cn(align === "right" && "text-right", className)}>
-      <button
+      <Button
         type="button"
+        variant="link"
         onClick={() => onSort({ key: column, dir: active && sort.dir === "desc" ? "asc" : "desc" })}
         className={cn(
+          bare,
           "-mx-1.5 inline-flex h-7 items-center gap-1 rounded-[calc(var(--radius)-2px)] px-1.5 text-[12px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
           active && "text-foreground",
           align === "right" && "flex-row-reverse",
@@ -154,7 +160,7 @@ export function SortHead<K extends string>({
       >
         {label}
         <Icon className={cn("size-3.5", !active && "opacity-50")} aria-hidden="true" />
-      </button>
+      </Button>
     </TableHead>
   )
 }

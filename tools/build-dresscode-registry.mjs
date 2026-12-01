@@ -918,7 +918,7 @@ function blockItem(b) {
     docs: [
       ...(b.docs ?? [`${b.title}: the blocks are in ${b.target}/ and the page is at /${b.page.target.replace(/^app\//, "").replace(/\/page\.tsx$/, "")}.`]),
       `It reads lib/dresscode-theme.ts, so install a DressCode theme first (any of the nine), e.g. npx shadcn@latest add ${url("mono")}`,
-      "Built on shadcn/ui with Base UI (components.json style base-*): the menus and sheet use Base UI's render prop.",
+      "Built on shadcn/ui with Base UI (components.json style base-*): every button, field, select, checkbox, switch, slider, tab and menu is your own shadcn/ui component (the CLI adds the ones you don't have), wearing the template's look through its className, and the menus and sheet use Base UI's render prop.",
     ].join("\n"),
   }
 }

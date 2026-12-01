@@ -6,6 +6,7 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 
 import { BRANDS, type Variant } from "./data"
@@ -99,18 +100,20 @@ function PhoneMenu({
   overlay?: boolean
 }) {
   return (
-    <details className="group relative lg:hidden">
-      <summary
+    // A disclosure, as the details element it replaced: no open/close animation, the links stay in the page.
+    <Collapsible className="group relative lg:hidden">
+      <CollapsibleTrigger
         className={cn(
-          "grid size-9 cursor-pointer list-none place-items-center rounded-[var(--radius)] border [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)]",
+          "grid size-9 cursor-pointer place-items-center rounded-[var(--radius)] border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)]",
           overlay ? "border-white/30 text-white" : "border-border text-foreground",
         )}
         aria-label="Open navigation menu"
       >
         <Menu className="size-4" aria-hidden="true" />
-      </summary>
-      <nav
-        aria-label="Mobile navigation"
+      </CollapsibleTrigger>
+      <CollapsibleContent
+        keepMounted
+        render={<nav aria-label="Mobile navigation" />}
         className="absolute top-11 right-0 z-50 grid w-56 rounded-[var(--dc-radius-card)] border border-border bg-card p-2 text-[14px] text-foreground"
       >
         {items.map((n) => (
@@ -122,8 +125,8 @@ function PhoneMenu({
             {n.label}
           </Link>
         ))}
-      </nav>
-    </details>
+      </CollapsibleContent>
+    </Collapsible>
   )
 }
 

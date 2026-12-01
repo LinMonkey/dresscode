@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils"
 
 import { useOrbit } from "./context"
 import { CheckRow, FormField, SimpleSelect, opts } from "./controls"
-import { LogoMark, StatusPill } from "./ui"
+import { LogoMark, StatusPill, bare } from "./ui"
 
 const EMAIL = /^\S+@\S+\.\S+$/
 
@@ -73,14 +73,18 @@ function PasswordInput({ id, value, onChange, invalid, autoComplete }: { id: str
   return (
     <div className="relative">
       <Input id={id} type={show ? "text" : "password"} value={value} onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} aria-invalid={invalid} className="h-10 pr-10" />
-      <button
+      <Button
         type="button"
+        variant="link"
         onClick={() => setShow((s) => !s)}
         aria-label={show ? "Hide password" : "Show password"}
-        className="absolute top-1/2 right-1.5 grid size-7 -translate-y-1/2 place-items-center rounded-[calc(var(--radius)-2px)] text-muted-foreground hover:bg-muted hover:text-foreground"
+        className={cn(
+          bare,
+          "absolute top-1/2 right-1.5 grid size-7 -translate-y-1/2 place-items-center rounded-[calc(var(--radius)-2px)] text-muted-foreground hover:bg-muted hover:text-foreground active:not-aria-[haspopup]:-translate-y-1/2",
+        )}
       >
         {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-      </button>
+      </Button>
     </div>
   )
 }

@@ -15,6 +15,26 @@ export { StatusPill }
 /** Ghost and link buttons stay flat in Pop: only filled and outlined buttons wear the hard shadow. */
 export const flat = "dc-flat"
 
+/**
+ * <Button variant="link"> as a bare control (an icon button, a text link that acts, a list row): the link
+ * variant brings no background, and this clears its height, padding, radius, type, alignment and press
+ * nudge, so the control's own classes (which follow it) set the look. Flat in Pop, like ghost buttons.
+ */
+export const bare =
+  "dc-flat inline-block h-auto shrink justify-normal gap-0 rounded-none border-0 p-0 text-[1em] font-[number:inherit] text-current whitespace-normal transition-none hover:no-underline active:not-aria-[haspopup]:translate-y-0"
+
+/** <Toggle> as a card (a summary card that filters the list): the card's surface, radius and type kept, the
+ *  toggle's own size, fill and focus edge cleared. The card's classes (dc-card, padding) follow it. */
+export const cardToggle =
+  "block h-auto min-w-0 gap-0 rounded-[var(--dc-radius-card)] bg-card text-[1em] font-[number:inherit] whitespace-normal hover:bg-card aria-pressed:bg-card focus-visible:border-[color:var(--dc-card-border)]"
+
+/** <RadioGroupItem> the size of the native radio it replaced, in the accent the native one wore. */
+export const accentRadio =
+  "size-[13px] data-checked:border-[color:var(--dc-accent)] data-checked:bg-transparent dark:data-checked:bg-transparent [&_[data-slot=radio-group-indicator]_span]:size-[7px] [&_[data-slot=radio-group-indicator]_span]:bg-[color:var(--dc-accent)]"
+
+/** <Label> around a radio card: the label's own type and layout cleared, so its children set them. */
+export const choiceLabel = "gap-0 text-[1em] leading-[inherit] font-[number:inherit] select-auto"
+
 /** An inner card: a hairline box inside a panel, never a shadow. */
 export const inner = "rounded-[calc(var(--radius)+2px)] border border-border"
 

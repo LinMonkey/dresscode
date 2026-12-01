@@ -16,11 +16,16 @@ import { Suspense, useMemo, useState, type FormEvent } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
 import { ALL_RESERVATION_SLOTS, BOOKED_SLOTS_BY_DOW, BRANDS, HALDEN_HOURS, type Variant } from "./data"
 import { PageFrame, PageIntro, WRAP } from "./shell"
 import { buildReservationIcs, nextOpenDaysFromIso, parseLocalIso, to } from "./site"
+import { BARE, FIELD, FIELD_LABEL, TEXTAREA, WRAP_LABEL } from "./styles"
 import { useTodayIso } from "./ui"
 
 export type ReservationPayload = {
@@ -45,8 +50,6 @@ async function onReserve(payload: ReservationPayload): Promise<{ confirmationCod
   return { confirmationCode: code }
 }
 
-const INPUT =
-  "h-11 w-full rounded-[var(--radius)] border border-[color:var(--input)] bg-card px-3.5 text-[14px] text-foreground placeholder:text-muted-foreground focus:border-[color:var(--ring)] focus:outline-none focus:ring-2 focus:ring-[color:var(--ring)]/20"
 
 function ReserveFlowInner({ base, variant }: { base: string; variant: Variant }) {
   const searchParams = useSearchParams()
@@ -151,16 +154,17 @@ function ReserveFlowInner({ base, variant }: { base: string; variant: Variant })
           <p className="mt-3 text-[14px] text-muted-foreground">
             Your table has been released. We hope to welcome you another evening soon.
           </p>
-          <button
+          <Button
             type="button"
+            variant="link"
             onClick={() => {
               setCancelled(false)
               setConfirmed(null)
             }}
-            className="mt-6 cursor-pointer text-[13px] font-medium text-foreground underline underline-offset-4"
+            className={cn(BARE, "mt-6 cursor-pointer text-[13px] font-medium text-foreground underline underline-offset-4")}
           >
             Book a different evening
-          </button>
+          </Button>
         </div>
       </section>
     )
@@ -189,28 +193,31 @@ function ReserveFlowInner({ base, variant }: { base: string; variant: Variant })
             <p className="mt-3 text-[13px] text-muted-foreground">Kitchen note: {confirmed.allergies}</p>
           ) : null}
           <div className="mt-8 flex flex-wrap items-center gap-6 text-[13px]">
-            <button
+            <Button
               type="button"
+              variant="link"
               onClick={downloadIcs}
-              className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-foreground underline underline-offset-4 hover:opacity-75"
+              className={cn(BARE, "inline-flex cursor-pointer items-center gap-1.5 font-medium text-foreground underline underline-offset-4 hover:underline hover:opacity-75")}
             >
               <CalendarPlus className="size-4" aria-hidden="true" />
               Add to calendar (.ics)
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="link"
               onClick={() => setConfirmed(null)}
-              className="cursor-pointer text-muted-foreground underline underline-offset-4 hover:text-foreground"
+              className={cn(BARE, "cursor-pointer text-muted-foreground underline underline-offset-4 hover:text-foreground hover:underline")}
             >
               Change reservation
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="link"
               onClick={() => setCancelled(true)}
-              className="cursor-pointer text-[color:var(--dc-danger)] underline underline-offset-4 hover:opacity-80"
+              className={cn(BARE, "cursor-pointer text-[color:var(--dc-danger)] underline underline-offset-4 hover:underline hover:opacity-80")}
             >
               Cancel table
-            </button>
+            </Button>
           </div>
         </div>
       </section>
@@ -228,28 +235,32 @@ function ReserveFlowInner({ base, variant }: { base: string; variant: Variant })
 
           <div className="mt-5">
             <p className="text-[12px] text-muted-foreground">Guests</p>
-            <div className="mt-2 grid grid-cols-8 gap-1" role="radiogroup" aria-label="Number of guests">
+            <RadioGroup
+              value={String(guests)}
+              onValueChange={(v) => setGuests(Number(v))}
+              aria-label="Number of guests"
+              className="mt-2 grid grid-cols-8 gap-1"
+            >
               {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
                 const selected = guests === n
                 return (
-                  <button
+                  // A tile that is the radio's label; the radio itself is visually hidden.
+                  <Label
                     key={n}
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    onClick={() => setGuests(n)}
                     className={cn(
-                      "dc-num h-10 cursor-pointer rounded-[var(--radius)] text-[14px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)]",
+                      WRAP_LABEL,
+                      "dc-num relative flex h-10 cursor-pointer items-center justify-center rounded-[var(--radius)] text-[14px] transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[color:var(--ring)]",
                       selected
                         ? "bg-foreground text-background font-medium shadow-[inset_0_0_0_2px_var(--foreground)]"
                         : "text-foreground shadow-[inset_0_0_0_1px_var(--border)] hover:bg-muted",
                     )}
                   >
+                    <RadioGroupItem value={String(n)} className="sr-only absolute" />
                     {n}
-                  </button>
+                  </Label>
                 )
               })}
-            </div>
+            </RadioGroup>
             <p className="mt-3 text-[12px] text-muted-foreground">
               Nine or more guests?{" "}
               <Link href={to(base, "private-dining")} className="text-foreground underline underline-offset-4">
@@ -297,20 +308,22 @@ function ReserveFlowInner({ base, variant }: { base: string; variant: Variant })
               Halden is closed on Mondays. Please pick Tuesday through Sunday on the calendar.
             </p>
           ) : (
-            <ul className="mt-5 divide-y divide-border border-y border-border" role="radiogroup" aria-label="Available seating times">
+            <RadioGroup
+              render={<ul />}
+              value={effectiveTime}
+              onValueChange={(v) => setTime(String(v))}
+              aria-label="Available seating times"
+              className="mt-5 block divide-y divide-border border-y border-border"
+            >
               {ALL_RESERVATION_SLOTS.map((slot) => {
                 const full = booked.has(slot)
                 const selected = !full && effectiveTime === slot
                 return (
                   <li key={slot}>
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      disabled={full}
-                      onClick={() => setTime(slot)}
+                    <Label
                       className={cn(
-                        "flex w-full items-center justify-between px-3 py-3.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[color:var(--ring)]",
+                        WRAP_LABEL,
+                        "relative flex w-full items-center justify-between px-3 py-3.5 text-left transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-[-2px] has-focus-visible:outline-[color:var(--ring)]",
                         full
                           ? "cursor-not-allowed text-muted-foreground/45 line-through"
                           : selected
@@ -318,15 +331,16 @@ function ReserveFlowInner({ base, variant }: { base: string; variant: Variant })
                             : "cursor-pointer text-foreground hover:bg-muted/60",
                       )}
                     >
+                      <RadioGroupItem value={slot} disabled={full} className="sr-only absolute" />
                       <span className="dc-num text-[17px]">{slot} PM</span>
                       <span className="text-[12px] text-muted-foreground">
                         {full ? "Booked" : selected ? "Selected" : "Dining room"}
                       </span>
-                    </button>
+                    </Label>
                   </li>
                 )
               })}
-            </ul>
+            </RadioGroup>
           )}
         </section>
 
@@ -338,74 +352,74 @@ function ReserveFlowInner({ base, variant }: { base: string; variant: Variant })
 
           <div className="mt-5 grid gap-4">
             <div>
-              <label htmlFor="res-name" className="block text-[12px] text-muted-foreground">
+              <Label htmlFor="res-name" className={FIELD_LABEL}>
                 Full name
-              </label>
-              <input
+              </Label>
+              <Input
                 id="res-name"
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your full name"
-                className={cn(INPUT, "mt-1.5")}
+                className={cn(FIELD, "mt-1.5")}
               />
             </div>
 
             <div>
-              <label htmlFor="res-email" className="block text-[12px] text-muted-foreground">
+              <Label htmlFor="res-email" className={FIELD_LABEL}>
                 Email address
-              </label>
-              <input
+              </Label>
+              <Input
                 id="res-email"
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className={cn(INPUT, "mt-1.5")}
+                className={cn(FIELD, "mt-1.5")}
               />
             </div>
 
             <div>
-              <label htmlFor="res-phone" className="block text-[12px] text-muted-foreground">
+              <Label htmlFor="res-phone" className={FIELD_LABEL}>
                 Phone number
-              </label>
-              <input
+              </Label>
+              <Input
                 id="res-phone"
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Phone number (optional)"
-                className={cn(INPUT, "mt-1.5")}
+                className={cn(FIELD, "mt-1.5")}
               />
             </div>
 
             <div>
-              <label htmlFor="res-allergies" className="block text-[12px] text-muted-foreground">
+              <Label htmlFor="res-allergies" className={FIELD_LABEL}>
                 Dietary restrictions or allergies
-              </label>
-              <input
+              </Label>
+              <Input
                 id="res-allergies"
                 type="text"
                 value={allergies}
                 onChange={(e) => setAllergies(e.target.value)}
                 placeholder="Allergies or dietary notes"
-                className={cn(INPUT, "mt-1.5")}
+                className={cn(FIELD, "mt-1.5")}
               />
             </div>
 
             <div>
-              <label htmlFor="res-notes" className="block text-[12px] text-muted-foreground">
+              <Label htmlFor="res-notes" className={FIELD_LABEL}>
                 Notes for the dining room (optional)
-              </label>
-              <textarea
+              </Label>
+              <Textarea
                 id="res-notes"
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Occasion, seating preference, or high chair"
-                className={cn(INPUT, "mt-1.5 h-auto py-2.5")}
+                className={cn(TEXTAREA, "mt-1.5")}
               />
             </div>
 

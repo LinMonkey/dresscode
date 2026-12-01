@@ -5,7 +5,10 @@
 import { Heart, Moon, Sun } from "lucide-react"
 import { useSyncExternalStore } from "react"
 
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+
+import { BARE } from "./styles"
 
 // Light or dark lives on <html class="dark">, like shadcn/ui and next-themes. The switch flips it and
 // remembers the choice under the key next-themes uses ("theme").
@@ -29,16 +32,17 @@ export function setDarkMode(dark: boolean) {
 export function ModeToggle({ className }: { className?: string }) {
   const dark = useDarkMode()
   return (
-    <button
+    <Button
       type="button"
+      variant="link"
       onClick={() => setDarkMode(!dark)}
       aria-label="Dark mode"
       aria-pressed={dark}
-      className={cn("grid size-9 shrink-0 cursor-pointer place-items-center rounded-[var(--radius)] text-current transition-colors hover:bg-foreground/5", className)}
+      className={cn(BARE, "grid size-9 shrink-0 cursor-pointer place-items-center rounded-[var(--radius)] text-current transition-colors hover:bg-foreground/5", className)}
     >
       <Moon className="size-[18px] dark:hidden" aria-hidden="true" />
       <Sun className="hidden size-[18px] dark:block" aria-hidden="true" />
-    </button>
+    </Button>
   )
 }
 
@@ -80,8 +84,9 @@ export function SaveButton({ slug, label, className }: { slug: string; label: st
   const { saved, toggle } = useSaved()
   const on = saved.includes(slug)
   return (
-    <button
+    <Button
       type="button"
+      variant="link"
       onClick={(e) => {
         e.preventDefault()
         e.stopPropagation()
@@ -90,12 +95,13 @@ export function SaveButton({ slug, label, className }: { slug: string; label: st
       aria-pressed={on}
       aria-label={on ? `Remove ${label} from saved homes` : `Save ${label}`}
       className={cn(
+        BARE,
         "grid size-9 cursor-pointer place-items-center rounded-full bg-white/95 text-[#0f1a2e] shadow-sm transition-transform hover:scale-105 active:scale-95",
         className,
       )}
     >
       <Heart className={cn("size-[18px] transition-colors", on && "fill-[color:var(--dc-primary)] text-[color:var(--dc-primary)]")} aria-hidden="true" />
-    </button>
+    </Button>
   )
 }
 

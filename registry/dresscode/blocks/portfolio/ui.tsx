@@ -11,6 +11,23 @@ import { cn } from "@/lib/utils"
 
 import { PERSON } from "./data"
 
+/**
+ * Class strings for the shadcn/ui components when they wear the site's own look. Each one clears what the
+ * component brings of its own (height, padding, radius, type, alignment, muted hover, press nudge), so the
+ * control's classes, which follow it, set everything; the component keeps its focus ring and behaviour.
+ * BARE: <Button variant="link"> as a bare control (a cover that opens, an icon button, a list row). It
+ * keeps a drawn cover's own SVG size, and dc-flat keeps Pop's ink outline off it.
+ */
+export const BARE =
+  "dc-flat inline-block h-auto shrink justify-normal gap-0 rounded-none border-0 p-0 text-[1em] font-[number:inherit] text-current whitespace-normal transition-none hover:no-underline active:not-aria-[haspopup]:translate-y-0 [&_svg:not([class*='size-'])]:size-auto"
+/** <ToggleGroupItem> or <Toggle> as a chip or a segment. */
+export const TOGGLE =
+  "inline-block h-auto min-w-0 shrink-0 justify-normal gap-0 rounded-none px-0 text-[1em] font-[number:inherit] whitespace-normal transition-none hover:bg-transparent hover:text-current aria-pressed:bg-transparent"
+/** <ToggleGroup> as a plain row of chips. */
+export const TOGGLE_ROW = "w-auto items-stretch rounded-none"
+/** <Label> as a chip around a hidden checkbox or radio: the label's own line height, weight and selection cleared. */
+export const CHIP_LABEL = "gap-0 leading-[inherit] font-[number:inherit] select-auto"
+
 const subscribeClock = (on: () => void) => {
   const id = window.setInterval(on, 15_000)
   return () => window.clearInterval(id)

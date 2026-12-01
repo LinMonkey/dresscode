@@ -5,9 +5,10 @@ import { Check, Minus } from "lucide-react"
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
-import { Container, Section, SectionHeading } from "./shared"
+import { Container, Section, SectionHeading, TOGGLE } from "./shared"
 
 const PLANS = [
   {
@@ -44,27 +45,29 @@ export function Pricing() {
       <Container>
         <SectionHeading id="pricing-title" split kicker="Pricing" title="Simple pricing that grows with you" body="Start free. Upgrade when Orbit is saving you more than it costs." />
         <div className="mt-10 flex">
-          <div role="radiogroup" aria-label="Billing period" className="inline-flex rounded-full border border-border bg-muted p-1 text-[14px]">
+          <ToggleGroup
+            value={[yearly ? "yearly" : "monthly"]}
+            onValueChange={(v) => v[0] && setYearly(v[0] === "yearly")}
+            aria-label="Billing period"
+            className="inline-flex w-auto items-stretch gap-0 rounded-full border border-border bg-muted p-1 text-[14px]"
+          >
             {[
-              [false, "Monthly"],
-              [true, "Yearly"],
+              ["monthly", "Monthly"],
+              ["yearly", "Yearly"],
             ].map(([v, label]) => (
-              <button
-                key={String(label)}
-                type="button"
-                role="radio"
-                aria-checked={yearly === v}
-                onClick={() => setYearly(v as boolean)}
+              <ToggleGroupItem
+                key={v}
+                value={v}
                 className={cn(
-                  "inline-flex h-9 items-center gap-2 rounded-full px-4 font-semibold text-muted-foreground transition-colors",
-                  yearly === v && "bg-card text-foreground shadow-sm",
+                  TOGGLE,
+                  "inline-flex h-9 items-center gap-2 rounded-full px-4 font-semibold text-muted-foreground transition-colors hover:text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm",
                 )}
               >
                 {label}
-                {v ? <span className="dc-pill dc-pill-hl h-5 px-1.5 text-[11px]">2 months free</span> : null}
-              </button>
+                {v === "yearly" ? <span className="dc-pill dc-pill-hl h-5 px-1.5 text-[11px]">2 months free</span> : null}
+              </ToggleGroupItem>
             ))}
-          </div>
+          </ToggleGroup>
         </div>
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {PLANS.map((p) => {

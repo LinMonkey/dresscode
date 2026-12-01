@@ -6,6 +6,7 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 
 import { BRAND, type Variant } from "./data"
@@ -56,18 +57,19 @@ function SkipLink() {
 
 function PhoneMenu({ base, items, className }: { base: string; items: { label: string; path: string; page?: string }[]; className?: string }) {
   return (
-    <details className={cn("group relative lg:hidden", className)}>
-      <summary className="grid size-9 cursor-pointer list-none place-items-center rounded-[var(--radius)] border border-current/20 [&::-webkit-details-marker]:hidden" aria-label="Menu">
+    <Collapsible className={cn("group relative lg:hidden", className)}>
+      <CollapsibleTrigger className="grid size-9 cursor-pointer place-items-center rounded-[var(--radius)] border border-current/20" aria-label="Menu">
         <Menu className="size-4" aria-hidden="true" />
-      </summary>
-      <nav aria-label="Main" className="dc-card absolute top-11 right-0 z-50 grid w-56 p-2 text-[15px] text-foreground">
+      </CollapsibleTrigger>
+      {/* Kept in the page while closed, as the links of the old <details> were. */}
+      <CollapsibleContent keepMounted render={<nav aria-label="Main" />} className="dc-card absolute top-11 right-0 z-50 grid w-56 p-2 text-[15px] text-foreground">
         {items.map((n) => (
           <Link key={n.path} href={to(base, n.path)} className="rounded-md px-3 py-2 hover:bg-muted">
             {n.label}
           </Link>
         ))}
-      </nav>
-    </details>
+      </CollapsibleContent>
+    </Collapsible>
   )
 }
 

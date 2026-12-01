@@ -7,7 +7,11 @@
 import { Moon, Sun } from "lucide-react"
 import { useSyncExternalStore } from "react"
 
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { type Mode, THEMES } from "@/registry/dresscode/themes"
+
+import { BARE } from "./shared"
 
 const listeners = new Set<() => void>()
 function subscribe(listener: () => void) {
@@ -49,16 +53,17 @@ export function ThemeSwitcher({ current, base, defaultMode = "light" }: { curren
       aria-label="Themes"
       className="fixed inset-x-0 bottom-4 z-50 mx-auto flex w-max max-w-[calc(100vw-1.5rem)] gap-1 overflow-x-auto rounded-full border border-black/10 bg-white/90 p-1.5 font-[system-ui] text-[13px] text-neutral-900 shadow-[0_8px_30px_rgb(0_0_0/0.18)] backdrop-blur"
     >
-      <button
+      <Button
         type="button"
+        variant="link"
         onClick={() => setMode(next)}
         aria-label={`Switch to ${next} mode`}
         title={`Switch to ${next} mode`}
-        className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 font-medium hover:bg-black/5"
+        className={cn(BARE, "flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 font-medium hover:bg-black/5")}
       >
         {mode === "dark" ? <Moon className="size-3.5" aria-hidden="true" /> : <Sun className="size-3.5" aria-hidden="true" />}
         {mode === "dark" ? "Dark" : "Light"}
-      </button>
+      </Button>
       <span aria-hidden="true" className="my-1 w-px shrink-0 bg-black/10" />
       {THEMES.map((t) => {
         const c = t.modes[mode]

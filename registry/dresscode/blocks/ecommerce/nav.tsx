@@ -7,7 +7,9 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useId, useMemo, useRef, useState } from "react"
 
+import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
@@ -16,18 +18,19 @@ import { Photo, Price } from "./cards"
 import { BRAND, CATEGORIES, PRODUCTS, type Variant } from "./data"
 import { bestSelling, POPULAR_SEARCHES, search, shopPath, to } from "./site"
 import { drawer, useCart } from "./store"
+import { BARE } from "./styles"
 
 export function CartButton({ look }: { look: Variant }) {
   const { lines } = useCart()
   const count = lines.reduce((n, l) => n + l.qty, 0)
   if (look === "brand")
     return (
-      <button type="button" onClick={() => drawer.open()} className="h-9 cursor-pointer rounded-[var(--radius)] px-2 text-[15px] hover:bg-muted" aria-label={`Cart, ${count} items`}>
+      <Button type="button" variant="link" onClick={() => drawer.open()} className={cn(BARE, "h-9 cursor-pointer rounded-[var(--radius)] px-2 text-[15px] hover:bg-muted")} aria-label={`Cart, ${count} items`}>
         Cart ({count})
-      </button>
+      </Button>
     )
   return (
-    <button type="button" onClick={() => drawer.open()} className="relative flex cursor-pointer flex-col items-center gap-0.5 rounded-[var(--radius)] px-2 py-1 text-[12px] hover:bg-muted" aria-label={`Cart, ${count} items`}>
+    <Button type="button" variant="link" onClick={() => drawer.open()} className={cn(BARE, "relative flex cursor-pointer flex-col items-center gap-0.5 rounded-[var(--radius)] px-2 py-1 text-[12px] hover:bg-muted")} aria-label={`Cart, ${count} items`}>
       <ShoppingBag className="size-[22px]" strokeWidth={1.6} aria-hidden="true" />
       <span className="max-sm:sr-only">Cart</span>
       {count ? (
@@ -35,7 +38,7 @@ export function CartButton({ look }: { look: Variant }) {
           {count}
         </span>
       ) : null}
-    </button>
+    </Button>
   )
 }
 
@@ -156,7 +159,7 @@ export function SearchBox({ base, className }: { base: string; className?: strin
           Search
         </label>
         <Search className="pointer-events-none absolute top-1/2 left-3.5 size-[18px] -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-        <input
+        <Input
           id={`${id}-q`}
           type="search"
           value={q}
@@ -181,7 +184,7 @@ export function SearchBox({ base, className }: { base: string; className?: strin
               setActive((a) => Math.max(-1, a - 1))
             } else if (e.key === "Escape") setOpen(false)
           }}
-          className="h-11 w-full rounded-full border border-[color:var(--input)] bg-card pr-4 pl-10 text-[15px] placeholder:text-muted-foreground focus:border-[color:var(--ring)] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 w-full rounded-full border border-[color:var(--input)] bg-card py-0 pr-4 pl-10 text-[15px] transition-none placeholder:text-muted-foreground focus:border-[color:var(--ring)] focus:outline-none focus-visible:ring-0 md:text-[15px] dark:bg-card [&::-webkit-search-cancel-button]:hidden"
         />
       </form>
       {open ? (
@@ -200,9 +203,9 @@ export function SearchButton({ base, className }: { base: string; className?: st
   const [q, setQ] = useState("")
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} aria-label="Search" className={cn("grid size-9 cursor-pointer place-items-center rounded-[var(--radius)] hover:bg-muted", className)}>
+      <Button type="button" variant="link" onClick={() => setOpen(true)} aria-label="Search" className={cn(BARE, "grid size-9 cursor-pointer place-items-center rounded-[var(--radius)] hover:bg-muted", className)}>
         <Search className="size-[19px]" aria-hidden="true" />
-      </button>
+      </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="top-[12vh] max-w-[min(640px,calc(100%-2rem))] translate-y-0 gap-0 p-0 sm:max-w-[640px]" showCloseButton={false}>
           <DialogTitle className="sr-only">Search {BRAND.name}</DialogTitle>
@@ -216,10 +219,10 @@ export function SearchButton({ base, className }: { base: string; className?: st
             className="flex items-center gap-2 border-b border-border px-4"
           >
             <Search className="size-5 text-muted-foreground" aria-hidden="true" />
-            <input autoFocus type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search linen, stoneware, merino…" aria-label="Search" className="h-14 flex-1 bg-transparent text-[17px] outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden" />
-            <button type="button" onClick={() => setOpen(false)} className="grid size-8 cursor-pointer place-items-center rounded-full hover:bg-muted" aria-label="Close search">
+            <Input autoFocus type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search linen, stoneware, merino…" aria-label="Search" className="h-14 w-auto flex-1 rounded-none border-0 bg-transparent px-0 py-0 text-[17px] transition-none outline-none placeholder:text-muted-foreground focus-visible:ring-0 md:text-[17px] dark:bg-transparent [&::-webkit-search-cancel-button]:hidden" />
+            <Button type="button" variant="link" onClick={() => setOpen(false)} className={cn(BARE, "grid size-8 cursor-pointer place-items-center rounded-full hover:bg-muted")} aria-label="Close search">
               <X className="size-4" aria-hidden="true" />
-            </button>
+            </Button>
           </form>
           <div className="max-h-[60vh] overflow-auto">
             <Suggestions base={base} q={q} active={-1} onPick={() => setOpen(false)} id="ec-search-dialog" />

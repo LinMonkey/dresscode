@@ -50,12 +50,13 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Table, TableBody, TableCell, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Toggle } from "@/components/ui/toggle"
 import { cn } from "@/lib/utils"
 
 import { useOrbit, useParam } from "./context"
 import { Head, Pager, SearchBox, SortHead, type Sort } from "./controls"
 import { CLIENTS, INVOICES, TODAY_DAY, clientById, money, type Invoice, type InvoiceStatus } from "./data"
-import { ClientMark, EmptyState, PageHeader, Panel, StatusPill, flat } from "./ui"
+import { ClientMark, EmptyState, PageHeader, Panel, StatusPill, bare, cardToggle, flat } from "./ui"
 
 type Tab = "All" | InvoiceStatus
 const TABS: { id: Tab; label: string }[] = [
@@ -205,15 +206,15 @@ function Invoices({ initial, initialClients = [] }: { initial: Tab; initialClien
           const list = rows.filter((r) => r.status === s.tab)
           const active = tab === s.tab
           return (
-            <button
+            <Toggle
               key={s.tab}
-              type="button"
-              onClick={() => {
-                setTab(active ? "All" : s.tab)
+              pressed={active}
+              onPressedChange={(on) => {
+                setTab(on ? s.tab : "All")
                 reset()
               }}
-              aria-pressed={active}
               className={cn(
+                cardToggle,
                 "dc-card p-4 text-left transition-[box-shadow,transform] outline-none hover:-translate-y-px focus-visible:ring-3 focus-visible:ring-ring/40",
                 active && "ring-2 ring-[color:var(--dc-accent)]",
               )}
@@ -225,7 +226,7 @@ function Invoices({ initial, initialClients = [] }: { initial: Tab; initialClien
               <span className={cn("dc-num mt-1.5 block text-[22px] font-semibold tracking-tight", s.tone && list.length && "text-[color:var(--dc-danger)]")}>
                 {money(list.reduce((t, r) => t + r.amount, 0))}
               </span>
-            </button>
+            </Toggle>
           )
         })}
       </div>
@@ -352,9 +353,9 @@ function Invoices({ initial, initialClients = [] }: { initial: Tab; initialClien
           {allOnPage && filtered.length > pageIds.length && selected.length < filtered.length ? (
             <p className="basis-full text-[13px] text-muted-foreground">
               All {pageIds.length} on this page are selected.{" "}
-              <button type="button" className="font-semibold text-[color:var(--dc-accent)] hover:underline" onClick={() => setSelected(filtered.map((r) => r.id))}>
+              <Button type="button" variant="link" className={cn(bare, "font-semibold text-[color:var(--dc-accent)] hover:underline")} onClick={() => setSelected(filtered.map((r) => r.id))}>
                 Select all {filtered.length} {tab === "All" ? "" : `${tab.toLowerCase()} `}invoices
-              </button>
+              </Button>
             </p>
           ) : null}
         </div>
@@ -523,9 +524,9 @@ function FilterChip({ label, onClear }: { label: string; onClear: () => void }) 
   return (
     <span className="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-muted/60 pr-1 pl-2.5 text-[12px] font-medium">
       {label}
-      <button type="button" aria-label={`Remove filter ${label}`} onClick={onClear} className="grid size-5 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+      <Button type="button" variant="link" aria-label={`Remove filter ${label}`} onClick={onClear} className={cn(bare, "grid size-5 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground")}>
         <X className="size-3" />
-      </button>
+      </Button>
     </span>
   )
 }

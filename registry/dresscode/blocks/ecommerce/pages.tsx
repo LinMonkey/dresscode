@@ -4,6 +4,7 @@
 import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react"
 import Link from "next/link"
 
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 
 import { Photo, ProductCard, Section } from "./cards"
@@ -336,15 +337,17 @@ export function HelpPage({ base, variant }: P) {
                 </h2>
                 <div className="mt-3 border-t border-border">
                   {g.items.map(([q, a]) => (
-                    <details key={q} className="group border-b border-border">
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[16px] font-medium [&::-webkit-details-marker]:hidden">
+                    <Collapsible key={q} className="group border-b border-border">
+                      <CollapsibleTrigger className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-[16px] font-medium">
                         {q}
-                        <span className="text-[20px] leading-none text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">
+                        <span className="text-[20px] leading-none text-muted-foreground transition-transform group-data-open:rotate-45" aria-hidden="true">
                           +
                         </span>
-                      </summary>
-                      <p className="pb-4 text-[15px] text-muted-foreground">{a}</p>
-                    </details>
+                      </CollapsibleTrigger>
+                      <CollapsibleContent hiddenUntilFound>
+                        <p className="pb-4 text-[15px] text-muted-foreground">{a}</p>
+                      </CollapsibleContent>
+                    </Collapsible>
                   ))}
                 </div>
               </section>

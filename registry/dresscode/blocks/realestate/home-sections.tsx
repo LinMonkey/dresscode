@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, KeyRound, Landmark, Search, Star, Tag } from 
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 
 import { Photo } from "./cards"
@@ -112,15 +113,18 @@ export function Questions({ base }: { base: string }) {
       </div>
       <div className="border-t border-border">
         {FAQ.map(([q, a], i) => (
-          <details key={q} className="group border-b border-border" open={i === 0}>
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-semibold [&::-webkit-details-marker]:hidden">
+          <Collapsible key={q} className="group border-b border-border" defaultOpen={i === 0}>
+            <CollapsibleTrigger className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-[17px] font-semibold">
               {q}
-              <span className="grid size-7 shrink-0 place-items-center rounded-full border border-border text-[18px] leading-none transition-transform group-open:rotate-45" aria-hidden="true">
+              <span className="grid size-7 shrink-0 place-items-center rounded-full border border-border text-[18px] leading-none transition-transform group-data-open:rotate-45" aria-hidden="true">
                 +
               </span>
-            </summary>
-            <p className="max-w-[44em] pb-5 text-[16px] leading-relaxed text-muted-foreground">{a}</p>
-          </details>
+            </CollapsibleTrigger>
+            {/* Closed answers stay in the page (for search engines and find in page); the panel has no padding of its own. */}
+            <CollapsibleContent hiddenUntilFound>
+              <p className="max-w-[44em] pb-5 text-[16px] leading-relaxed text-muted-foreground">{a}</p>
+            </CollapsibleContent>
+          </Collapsible>
         ))}
       </div>
     </div>

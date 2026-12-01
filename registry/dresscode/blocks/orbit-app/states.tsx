@@ -11,13 +11,15 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { cn } from "@/lib/utils"
 
 import { useOrbit } from "./context"
 import { FormField, SimpleSelect, opts } from "./controls"
 import { dialogCard, dialogFooter } from "./dialogs"
 import { CLIENTS, INVOICES, clientById, money } from "./data"
-import { ClientMark, EmptyState, LogoMark, PageHeader, Panel, StatusPill, inner } from "./ui"
+import { ClientMark, EmptyState, LogoMark, PageHeader, Panel, StatusPill, accentRadio, choiceLabel, inner } from "./ui"
 
 const SUGGESTED = [
   { id: "fernwood-studio", amount: 4200, pattern: "8 of the last 9 months" },
@@ -147,23 +149,28 @@ function RetainerDialog({ open, onOpenChange, preset }: { open: boolean; onOpenC
           </div>
           <fieldset className="grid gap-2">
             <legend className="mb-1.5 text-[13px] font-medium">Each time</legend>
-            {(
-              [
-                ["send", "Send it automatically", "Best when the amount never changes."],
-                ["draft", "Create a draft for me to check", "You get an email to review and send."],
-              ] as const
-            ).map(([v, t, b]) => (
-              <label
-                key={v}
-                className="flex cursor-pointer items-start gap-3 rounded-[calc(var(--radius)+2px)] border border-border px-3 py-2.5 has-[:checked]:border-[color:var(--dc-accent)] has-[:checked]:bg-[color:color-mix(in_oklab,var(--dc-accent)_6%,transparent)]"
-              >
-                <input type="radio" name="retainer-mode" checked={mode === v} onChange={() => setMode(v)} className="mt-1 accent-[color:var(--dc-accent)]" />
-                <span>
-                  <span className="block text-[14px] font-medium">{t}</span>
-                  <span className="block text-[12px] text-muted-foreground">{b}</span>
-                </span>
-              </label>
-            ))}
+            <RadioGroup name="retainer-mode" value={mode} onValueChange={(v) => setMode(v as typeof mode)} aria-label="Each time" className="gap-2">
+              {(
+                [
+                  ["send", "Send it automatically", "Best when the amount never changes."],
+                  ["draft", "Create a draft for me to check", "You get an email to review and send."],
+                ] as const
+              ).map(([v, t, b]) => (
+                <Label
+                  key={v}
+                  className={cn(
+                    choiceLabel,
+                    "flex cursor-pointer items-start gap-3 rounded-[calc(var(--radius)+2px)] border border-border px-3 py-2.5 has-data-checked:border-[color:var(--dc-accent)] has-data-checked:bg-[color:color-mix(in_oklab,var(--dc-accent)_6%,transparent)]",
+                  )}
+                >
+                  <RadioGroupItem value={v} className={cn(accentRadio, "mt-1")} />
+                  <span>
+                    <span className="block text-[14px] font-medium">{t}</span>
+                    <span className="block text-[12px] text-muted-foreground">{b}</span>
+                  </span>
+                </Label>
+              ))}
+            </RadioGroup>
           </fieldset>
         </div>
         <DialogFooter className={dialogFooter}>

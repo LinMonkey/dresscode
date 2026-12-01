@@ -469,7 +469,11 @@ function SendDialog({
           <FormField label="To" htmlFor="sd-to">
             <div className="flex min-h-8 flex-wrap items-center gap-1.5 rounded-[var(--radius)] border border-input px-2 py-1">
               <span className="dc-pill dc-pill-muted">{to}</span>
-              <input id="sd-to" className="min-w-24 flex-1 bg-transparent text-[14px] outline-none" placeholder="Add another…" />
+              <Input
+                id="sd-to"
+                className="h-auto w-auto min-w-24 flex-1 rounded-none border-0 bg-transparent px-0 py-0 text-[14px] transition-none outline-none placeholder:text-current/50 focus-visible:ring-0 md:text-[14px] dark:bg-transparent"
+                placeholder="Add another…"
+              />
             </div>
           </FormField>
           <FormField label="Cc" htmlFor="sd-cc">

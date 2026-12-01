@@ -41,7 +41,6 @@ function ProductMenu() {
   return (
     <Popover>
       <PopoverTrigger
-        render={<button type="button" />}
         className="inline-flex h-9 items-center gap-1 rounded-[var(--radius)] px-3 text-[15px] text-foreground/80 transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40 data-popup-open:text-foreground"
       >
         Product <ChevronDown className="size-3.5 transition-transform in-data-popup-open:rotate-180" aria-hidden="true" />

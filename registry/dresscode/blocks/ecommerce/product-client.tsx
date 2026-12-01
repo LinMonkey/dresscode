@@ -8,7 +8,15 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react"
 
+import { Button } from "@/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Textarea } from "@/components/ui/textarea"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
 import { Dot, Photo, Price, ProductBadge } from "./cards"
@@ -16,7 +24,7 @@ import { REVIEWS, STORE, type Product, type Review } from "./data"
 import { Field } from "./forms"
 import { arrives, firstAvailable, formatDate, linePrice, money, photosOf, priceOf, productOf, stockOf, to } from "./site"
 import { cart, markViewed, useToday } from "./store"
-import { FIELD, OUTLINE, PRIMARY } from "./styles"
+import { BARE, FIELD, OUTLINE, PRIMARY, SELECT, TEXTAREA, TOGGLE } from "./styles"
 import { SaveButton, Stepper } from "./ui"
 
 const noop = () => () => {}
@@ -38,9 +46,9 @@ function Gallery({ photos, name, model }: { photos: string[]; name: string; mode
         >
           {photos.map((src, i) => (
             <li key={src + i} className="w-full shrink-0 snap-center px-4">
-              <button type="button" onClick={() => setView(i)} className="block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[var(--dc-radius-card)]" aria-label={`Open photo ${i + 1} of ${photos.length}`}>
+              <Button type="button" variant="link" onClick={() => setView(i)} className={cn(BARE, "block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[var(--dc-radius-card)]")} aria-label={`Open photo ${i + 1} of ${photos.length}`}>
                 <Photo src={src} alt={i ? "" : name} priority={i === 0} />
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -52,12 +60,12 @@ function Gallery({ photos, name, model }: { photos: string[]; name: string; mode
       <ul className="hidden grid-cols-2 gap-3 md:grid">
         {photos.map((src, i) => (
           <li key={src + i} className={cn("relative", odd && i === 0 && "col-span-2")}>
-            <button type="button" onClick={() => setView(i)} className={cn("group block w-full cursor-zoom-in overflow-hidden rounded-[var(--dc-radius-card)]", odd && i === 0 ? "aspect-[5/4]" : "aspect-[4/5]")} aria-label={`Open photo ${i + 1} of ${photos.length}`}>
+            <Button type="button" variant="link" onClick={() => setView(i)} className={cn(BARE, "group block w-full cursor-zoom-in overflow-hidden rounded-[var(--dc-radius-card)]", odd && i === 0 ? "aspect-[5/4]" : "aspect-[4/5]")} aria-label={`Open photo ${i + 1} of ${photos.length}`}>
               <Photo src={src} alt={i ? "" : name} priority={i < 2} imgClassName="transition-transform duration-500 group-hover:scale-[1.03]" />
               <span className="absolute top-3 right-3 grid size-8 place-items-center rounded-full bg-white/90 text-[#141414] opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
                 <Expand className="size-4" />
               </span>
-            </button>
+            </Button>
             {i === 0 && model ? <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[12px] text-[#141414]">{model}</span> : null}
           </li>
         ))}
@@ -74,12 +82,12 @@ function Gallery({ photos, name, model }: { photos: string[]; name: string; mode
               </div>
               {photos.length > 1 ? (
                 <>
-                  <button type="button" onClick={() => setView((view + photos.length - 1) % photos.length)} className="absolute top-1/2 left-3 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-[#141414] shadow" aria-label="Previous photo">
+                  <Button type="button" variant="link" onClick={() => setView((view + photos.length - 1) % photos.length)} className={cn(BARE, "absolute top-1/2 left-3 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-[#141414] shadow active:not-aria-[haspopup]:-translate-y-1/2")} aria-label="Previous photo">
                     <ChevronLeft className="size-5" aria-hidden="true" />
-                  </button>
-                  <button type="button" onClick={() => setView((view + 1) % photos.length)} className="absolute top-1/2 right-3 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-[#141414] shadow" aria-label="Next photo">
+                  </Button>
+                  <Button type="button" variant="link" onClick={() => setView((view + 1) % photos.length)} className={cn(BARE, "absolute top-1/2 right-3 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-[#141414] shadow active:not-aria-[haspopup]:-translate-y-1/2")} aria-label="Next photo">
                     <ChevronRight className="size-5" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </>
               ) : null}
               <p className="dc-num mt-2 text-center text-[13px] text-muted-foreground">
@@ -169,11 +177,11 @@ function NotifyMe({ what, open, onOpenChange }: { what: string; open: boolean; o
           <form onSubmit={submit} noValidate className="grid gap-4">
             <DialogDescription className="text-[15px]">{what} is sold out. Most sizes come back within three weeks.</DialogDescription>
             <Field label="Email" id="ec-notify-email" error={error}>
-              <input id="ec-notify-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error} className={FIELD} />
+              <Input id="ec-notify-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error} className={FIELD} />
             </Field>
-            <button type="submit" className={cn(PRIMARY, "h-11 text-[15px]")}>
+            <Button type="submit" className={cn(PRIMARY, "h-11 text-[15px]")}>
               Email me when it&apos;s back
-            </button>
+            </Button>
           </form>
         )}
       </DialogContent>
@@ -183,15 +191,38 @@ function NotifyMe({ what, open, onOpenChange }: { what: string; open: boolean; o
 
 /* The buy box ---------------------------------------------------------------------------------------- */
 
+const REVIEW_SORTS = [
+  { value: "new", label: "Most recent" },
+  { value: "old", label: "Oldest" },
+]
+// A select's field is as wide as its longest choice, as the native one was.
+const SELECT_FIELD = "cursor-pointer justify-between gap-2 pr-1.5 data-[size=default]:h-11 dark:hover:bg-card [&>svg]:text-foreground"
+
+/** The chosen label, in a box as wide as the longest of `labels`. */
+function SizedValue({ labels }: { labels: string[] }) {
+  return (
+    <span className="grid">
+      <SelectValue className="col-start-1 row-start-1" />
+      {labels.map((l) => (
+        <span key={l} aria-hidden="true" className="invisible col-start-1 row-start-1 whitespace-nowrap">
+          {l}
+        </span>
+      ))}
+    </span>
+  )
+}
+
 function Accordion({ title, children, open }: { title: string; children: ReactNode; open?: boolean }) {
   return (
-    <details open={open} className="group border-b border-border">
-      <summary className="flex cursor-pointer list-none items-center justify-between py-3.5 text-[16px] font-semibold [&::-webkit-details-marker]:hidden">
+    <Collapsible defaultOpen={open} className="group border-b border-border">
+      <CollapsibleTrigger className="flex w-full cursor-pointer items-center justify-between py-3.5 text-left text-[16px] font-semibold">
         {title}
-        <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
-      </summary>
-      <div className="pb-4 text-[15px] text-muted-foreground">{children}</div>
-    </details>
+        <ChevronDown className="size-4 transition-transform group-data-open:rotate-180" aria-hidden="true" />
+      </CollapsibleTrigger>
+      <CollapsibleContent hiddenUntilFound>
+        <div className="pb-4 text-[15px] text-muted-foreground">{children}</div>
+      </CollapsibleContent>
+    </Collapsible>
   )
 }
 
@@ -257,24 +288,27 @@ export function ProductView({ p }: { p: Product }) {
             <legend className="float-left mb-3 w-full text-[15px] font-semibold">
               Color: <span className="font-normal">{color}</span>
             </legend>
-            <div className="clear-both flex flex-wrap gap-3">
+            <ToggleGroup
+              value={color ? [color] : []}
+              onValueChange={(v) => v[0] && choose({ color: v[0], size: size && stockOf(p, v[0], size) > 0 ? size : undefined })}
+              aria-label="Color"
+              className="clear-both flex w-auto flex-wrap gap-3 rounded-none"
+            >
               {p.colors.map((c) => {
                 const on = c.name === color
                 return (
-                  <button
+                  <ToggleGroupItem
                     key={c.name}
-                    type="button"
-                    aria-pressed={on}
+                    value={c.name}
                     aria-label={c.name}
                     title={c.name}
-                    onClick={() => choose({ color: c.name, size: size && stockOf(p, c.name, size) > 0 ? size : undefined })}
-                    className={cn("grid size-11 cursor-pointer place-items-center rounded-full transition-shadow", on ? "shadow-[0_0_0_2px_var(--foreground)]" : "hover:shadow-[0_0_0_1px_var(--border)]")}
+                    className={cn(TOGGLE, "grid size-11 place-items-center rounded-full transition-shadow", on ? "shadow-[0_0_0_2px_var(--foreground)]" : "hover:shadow-[0_0_0_1px_var(--border)]")}
                   >
                     <Dot color={c} className="size-[34px]" />
-                  </button>
+                  </ToggleGroupItem>
                 )
               })}
-            </div>
+            </ToggleGroup>
           </fieldset>
         ) : null}
 
@@ -285,39 +319,49 @@ export function ProductView({ p }: { p: Product }) {
                 {sizeLabel}: <span className="font-normal">{size ?? "choose one"}</span>
               </span>
               {apparel ? (
-                <button type="button" onClick={() => setGuide(true)} className="inline-flex cursor-pointer items-center gap-1.5 text-[14px] font-medium text-[color:var(--dc-accent)] underline underline-offset-4 hover:no-underline">
+                <Button type="button" variant="link" onClick={() => setGuide(true)} className={cn(BARE, "inline-flex cursor-pointer items-center gap-1.5 text-[14px] font-medium text-[color:var(--dc-accent)] underline underline-offset-4 hover:no-underline")}>
                   <Ruler className="size-4" aria-hidden="true" /> Size guide
-                </button>
+                </Button>
               ) : null}
             </legend>
-            <div className="clear-both grid gap-2" style={{ gridTemplateColumns: `repeat(${p.sizes.length > 3 ? p.sizes.length : Math.max(2, p.sizes.length)}, minmax(0, 1fr))` }}>
+            <ToggleGroup
+              value={size ? [size] : []}
+              onValueChange={(v) => {
+                const name = v[0]
+                if (!name) return
+                if (stockOf(p, color, name) <= 0) setNotify(`${name}${color ? ` in ${color}` : ""}`)
+                else choose({ color, size: name })
+              }}
+              aria-label={sizeLabel}
+              className="clear-both grid w-auto gap-2 rounded-none"
+              style={{ gridTemplateColumns: `repeat(${p.sizes.length > 3 ? p.sizes.length : Math.max(2, p.sizes.length)}, minmax(0, 1fr))` }}
+            >
               {p.sizes.map((s) => {
                 const sold = stockOf(p, color, s.name) <= 0
                 return (
-                  <button
+                  <ToggleGroupItem
                     key={s.name}
-                    type="button"
-                    aria-pressed={s.name === size}
+                    value={s.name}
                     aria-label={sold ? `${s.name}, sold out` : s.name}
-                    onClick={() => (sold ? setNotify(`${s.name}${color ? ` in ${color}` : ""}`) : choose({ color, size: s.name }))}
                     className={cn(
-                      "relative h-11 cursor-pointer overflow-hidden rounded-[var(--radius)] border border-[color:var(--input)] px-2 text-[15px] transition-colors hover:border-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:font-semibold aria-pressed:text-primary-foreground",
-                      sold && "bg-muted text-muted-foreground line-through decoration-1 hover:border-[color:var(--input)]",
+                      TOGGLE,
+                      "relative block h-11 overflow-hidden rounded-[var(--radius)] border border-[color:var(--input)] px-2 text-[15px] transition-colors hover:border-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:font-semibold aria-pressed:text-primary-foreground",
+                      sold && "bg-muted text-muted-foreground line-through decoration-1 hover:border-[color:var(--input)] hover:bg-muted hover:text-muted-foreground",
                     )}
                   >
                     {s.name}
                     {s.price && s.price !== p.price ? <span className="ml-1 text-[12px] opacity-80">{money(s.price)}</span> : null}
-                  </button>
+                  </ToggleGroupItem>
                 )
               })}
-            </div>
+            </ToggleGroup>
             {soldOutSizes.length ? (
               <p className="mt-3 text-[14px] text-muted-foreground">
                 {soldOutSizes.map((s) => s.name).join(", ")}
                 {color ? ` in ${color}` : ""} {soldOutSizes.length > 1 ? "are" : "is"} sold out —{" "}
-                <button type="button" onClick={() => setNotify(`${soldOutSizes[0].name}${color ? ` in ${color}` : ""}`)} className="cursor-pointer font-medium text-[color:var(--dc-accent)] underline underline-offset-4 hover:no-underline">
+                <Button type="button" variant="link" onClick={() => setNotify(`${soldOutSizes[0].name}${color ? ` in ${color}` : ""}`)} className={cn(BARE, "cursor-pointer font-medium text-[color:var(--dc-accent)] underline underline-offset-4 hover:no-underline")}>
                   Notify me
-                </button>
+                </Button>
               </p>
             ) : null}
             {p.fitNote ? <p className="mt-2 text-[14px] text-muted-foreground">{p.fitNote}</p> : null}
@@ -326,9 +370,9 @@ export function ProductView({ p }: { p: Product }) {
 
         <div className="flex gap-3 pt-5">
           <Stepper value={qty} onChange={(n) => setQty(Math.max(1, n))} label={p.name} size="lg" max={Math.max(1, Math.min(10, Number.isFinite(stock) ? stock : 10))} />
-          <button type="button" onClick={add} disabled={out} className={cn(PRIMARY, "h-12 flex-1 text-[16px]", needsSize && "opacity-90")} aria-describedby={needsSize ? "ec-need-size" : undefined}>
+          <Button type="button" onClick={add} disabled={out} className={cn(PRIMARY, "h-12 flex-1 text-[16px]", needsSize && "opacity-90")} aria-describedby={needsSize ? "ec-need-size" : undefined}>
             {out ? "Sold out" : needsSize ? `Choose a ${sizeLabel.toLowerCase()}` : added ? "Added — add another?" : <>Add to cart — {money(price * qty)}</>}
-          </button>
+          </Button>
           <SaveButton slug={p.slug} label={p.name} variant="square" />
         </div>
         {needsSize ? (
@@ -404,19 +448,22 @@ function PairCard({ base, p }: { base: string; p: Product }) {
         <p className="dc-num text-[15px] font-semibold">{money(linePrice({ slug: p.slug, size }))}</p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {p.sizes?.length ? (
-            <span className="relative">
-              <select value={size} onChange={(e) => setSize(e.target.value)} aria-label={`${p.sizeLabel ?? "Size"} for ${p.name}`} className="h-9 cursor-pointer appearance-none rounded-[var(--radius)] border border-[color:var(--input)] bg-card pr-8 pl-3 text-[14px]">
+            <Select value={size} onValueChange={(v) => setSize(String(v))} items={p.sizes.map((s) => ({ value: s.name, label: p.category === "apparel" ? `Size ${s.name}` : s.name }))}>
+              <SelectTrigger aria-label={`${p.sizeLabel ?? "Size"} for ${p.name}`} className={SELECT}>
+                <SizedValue labels={p.sizes.map((s) => (p.category === "apparel" ? `Size ${s.name}` : s.name))} />
+              </SelectTrigger>
+              <SelectContent>
                 {p.sizes.map((s) => (
-                  <option key={s.name} value={s.name} disabled={stockOf(p, first.color, s.name) <= 0}>
+                  <SelectItem key={s.name} value={s.name} disabled={stockOf(p, first.color, s.name) <= 0}>
                     {p.category === "apparel" ? `Size ${s.name}` : s.name}
-                  </option>
+                  </SelectItem>
                 ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2" aria-hidden="true" />
-            </span>
+              </SelectContent>
+            </Select>
           ) : null}
-          <button
+          <Button
             type="button"
+            variant="outline"
             onClick={() => {
               cart.add({ slug: p.slug, color: first.color, size }, { open: false })
               setDone(true)
@@ -424,7 +471,7 @@ function PairCard({ base, p }: { base: string; p: Product }) {
             className={cn(OUTLINE, "h-9 px-4 text-[14px]")}
           >
             {done ? "Added" : "+ Add"}
-          </button>
+          </Button>
         </div>
       </div>
     </li>
@@ -503,43 +550,50 @@ function WriteReview({ p, open, onOpenChange }: { p: Product; open: boolean; onO
             <DialogDescription className="text-[15px]">{p.name}. Reviews are from people who bought it; we post the good and the bad.</DialogDescription>
             {p.sizes?.length ? (
               <Field label={`${p.sizeLabel ?? "Size"} you bought`} id="ec-r-size">
-                <select id="ec-r-size" name="size" className={FIELD}>
-                  {p.sizes.map((s) => (
-                    <option key={s.name}>{s.name}</option>
-                  ))}
-                </select>
+                <Select name="size" defaultValue={p.sizes[0].name} items={p.sizes.map((s) => ({ value: s.name, label: s.name }))}>
+                  <SelectTrigger id="ec-r-size" className={cn(FIELD, SELECT_FIELD)}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {p.sizes.map((s) => (
+                      <SelectItem key={s.name} value={s.name}>
+                        {s.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </Field>
             ) : null}
             {p.fit ? (
               <fieldset>
                 <legend className="text-[14px] font-medium">How does it fit?</legend>
-                <div className="mt-2 grid grid-cols-3 gap-2 text-[14px]">
-                  {["Runs small", "True to size", "Runs large"].map((x, i) => (
-                    <label key={x} className="flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius)] border border-[color:var(--input)] px-2 py-2.5 has-checked:border-primary has-checked:bg-muted">
-                      <input type="radio" name="fit" value={x} defaultChecked={i === 1} className="sr-only" />
+                <RadioGroup name="fit" defaultValue="True to size" aria-label="How does it fit?" className="mt-2 grid grid-cols-3 gap-2 text-[14px]">
+                  {["Runs small", "True to size", "Runs large"].map((x) => (
+                    <Label key={x} className="flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius)] border border-[color:var(--input)] px-2 py-2.5 text-[14px] leading-[inherit] font-normal select-auto has-[[data-checked]]:border-primary has-[[data-checked]]:bg-muted">
+                      <RadioGroupItem value={x} className="sr-only absolute" />
                       {x}
-                    </label>
+                    </Label>
                   ))}
-                </div>
+                </RadioGroup>
               </fieldset>
             ) : null}
             <Field label="Title" id="ec-r-title" error={errors.title}>
-              <input id="ec-r-title" name="title" maxLength={80} aria-invalid={!!errors.title} className={FIELD} />
+              <Input id="ec-r-title" name="title" maxLength={80} aria-invalid={!!errors.title} className={FIELD} />
             </Field>
             <Field label="Review" id="ec-r-body" error={errors.body}>
-              <textarea id="ec-r-body" name="body" rows={4} aria-invalid={!!errors.body} className={cn(FIELD, "h-auto py-2.5")} />
+              <Textarea id="ec-r-body" name="body" rows={4} aria-invalid={!!errors.body} className={TEXTAREA} />
             </Field>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Name" id="ec-r-name" error={errors.name} hint="First name and last initial.">
-                <input id="ec-r-name" name="name" placeholder="Sam R." aria-invalid={!!errors.name} className={FIELD} />
+                <Input id="ec-r-name" name="name" placeholder="Sam R." aria-invalid={!!errors.name} className={FIELD} />
               </Field>
               <Field label="Email" id="ec-r-email" hint="To check your order. Never shown.">
-                <input id="ec-r-email" name="email" type="email" autoComplete="email" className={FIELD} />
+                <Input id="ec-r-email" name="email" type="email" autoComplete="email" className={FIELD} />
               </Field>
             </div>
-            <button type="submit" className={cn(PRIMARY, "h-11 text-[15px]")}>
+            <Button type="submit" className={cn(PRIMARY, "h-11 text-[15px]")}>
               Submit review
-            </button>
+            </Button>
           </form>
         )}
       </DialogContent>
@@ -566,30 +620,35 @@ export function Reviews({ p }: { p: Product }) {
           <p className="text-[16px]">{all.length ? `${all.length} reviews from people who bought it.` : "No reviews yet."}</p>
         )}
         <p className="mt-6 text-[14px] text-muted-foreground">From verified buyers</p>
-        <button type="button" onClick={() => setWrite(true)} className={cn(OUTLINE, "mt-2 h-10 px-5 text-[15px]")}>
+        <Button type="button" variant="outline" onClick={() => setWrite(true)} className={cn(OUTLINE, "mt-2 h-10 px-5 text-[15px]")}>
           Write a review
-        </button>
+        </Button>
       </div>
       <div>
         {all.length ? (
           <>
             <div className="flex flex-wrap items-center gap-2">
               {sizes.length > 1 ? (
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Size">
-                  {["", ...sizes].map((s) => (
-                    <button key={s || "all"} type="button" aria-pressed={size === s} onClick={() => setSize(s)} className="h-8 cursor-pointer rounded-full border border-[color:var(--input)] px-3.5 text-[14px] hover:border-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground">
-                      {s || "All sizes"}
-                    </button>
+                <ToggleGroup value={[size || "all"]} onValueChange={(v) => v[0] && setSize(v[0] === "all" ? "" : v[0])} aria-label="Size" className="flex w-auto flex-wrap gap-2 rounded-none">
+                  {["all", ...sizes].map((s) => (
+                    <ToggleGroupItem key={s} value={s} className={cn(TOGGLE, "h-8 rounded-full border border-[color:var(--input)] px-3.5 text-[14px] hover:border-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground")}>
+                      {s === "all" ? "All sizes" : s}
+                    </ToggleGroupItem>
                   ))}
-                </div>
+                </ToggleGroup>
               ) : null}
-              <span className="relative ml-auto">
-                <select value={sort} onChange={(e) => setSort(e.target.value as "new" | "old")} aria-label="Sort reviews" className="h-9 cursor-pointer appearance-none rounded-[var(--radius)] border border-[color:var(--input)] bg-card pr-8 pl-3 text-[14px]">
-                  <option value="new">Most recent</option>
-                  <option value="old">Oldest</option>
-                </select>
-                <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2" aria-hidden="true" />
-              </span>
+              <Select value={sort} onValueChange={(v) => setSort(v as "new" | "old")} items={REVIEW_SORTS}>
+                <SelectTrigger aria-label="Sort reviews" className={cn(SELECT, "ml-auto")}>
+                  <SizedValue labels={REVIEW_SORTS.map((s) => s.label)} />
+                </SelectTrigger>
+                <SelectContent>
+                  {REVIEW_SORTS.map((s) => (
+                    <SelectItem key={s.value} value={s.value}>
+                      {s.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             <ul className="mt-4 divide-y divide-border">
               {list.map((r) => (

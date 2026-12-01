@@ -6,11 +6,14 @@ import Link from "next/link"
 import { useState, useSyncExternalStore } from "react"
 
 import { Button } from "@/components/ui/button"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 
 import { ListingCard, Photo } from "./cards"
 import { LISTINGS, type Listing } from "./data"
 import { fullAddress, hoodOf, money, payment, plain, to } from "./site"
+import { BARE, BOX_LABEL, SELECT } from "./styles"
 import { useSaved } from "./ui"
 
 const noop = () => () => {}
@@ -139,9 +142,15 @@ export function CompareHomes({ base }: { base: string }) {
                   <div className="aspect-[4/3] overflow-hidden rounded-[var(--dc-radius-card)]">
                     <Photo src={l.photos[0]} alt="" />
                   </div>
-                  <button type="button" onClick={() => update(chosen.filter((c) => c.slug !== l.slug).map((c) => c.slug))} aria-label={`Remove ${fullAddress(l)}`} className="absolute top-2 right-2 grid size-8 cursor-pointer place-items-center rounded-full bg-white/95 text-[#0f1a2e] shadow">
+                  <Button
+                    type="button"
+                    variant="link"
+                    onClick={() => update(chosen.filter((c) => c.slug !== l.slug).map((c) => c.slug))}
+                    aria-label={`Remove ${fullAddress(l)}`}
+                    className={cn(BARE, "absolute top-2 right-2 grid size-8 cursor-pointer place-items-center rounded-full bg-white/95 text-[#0f1a2e] shadow")}
+                  >
                     <X className="size-4" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
                 <Link href={to(base, "homes", l.slug)} className="mt-3 block font-semibold hover:underline">
                   {fullAddress(l)}
@@ -150,23 +159,30 @@ export function CompareHomes({ base }: { base: string }) {
             ))}
             {chosen.length < 3 ? (
               <th scope="col" className="px-3 pb-4 align-top">
-                <label className="grid aspect-[4/3] cursor-pointer place-items-center rounded-[var(--dc-radius-card)] border-2 border-dashed border-border text-[14px] font-medium text-muted-foreground hover:bg-muted">
+                <Label className={cn(BOX_LABEL, "grid aspect-[4/3] cursor-pointer place-items-center gap-0 rounded-[var(--dc-radius-card)] border-2 border-dashed border-border text-[14px] font-medium text-muted-foreground hover:bg-muted")}>
                   <span className="grid place-items-center gap-2">
                     <Plus className="size-5" aria-hidden="true" /> Add a home
-                    <select
-                      value=""
-                      onChange={(e) => e.target.value && update([...chosen.map((c) => c.slug), e.target.value])}
-                      className="h-9 max-w-[180px] rounded-[var(--radius)] border border-[color:var(--input)] bg-background px-2 text-[14px] text-foreground"
-                    >
-                      <option value="">Choose…</option>
-                      {others.map((l) => (
-                        <option key={l.slug} value={l.slug}>
-                          {fullAddress(l)}
-                        </option>
-                      ))}
-                    </select>
+                    <Select value={null} onValueChange={(v) => v && update([...chosen.map((c) => c.slug), String(v)])} items={[{ value: null, label: "Choose…" }, ...others.map((l) => ({ value: l.slug, label: fullAddress(l) }))]}>
+                      {/* A native select this wide: every address is longer than the 180px it was capped at. */}
+                      <SelectTrigger
+                        aria-label="Add a home"
+                        className={cn(
+                          SELECT,
+                          "h-9 w-[180px] max-w-[180px] rounded-[var(--radius)] border border-[color:var(--input)] bg-background pl-3 text-[14px] text-foreground data-[size=default]:h-9 data-placeholder:text-foreground dark:bg-background dark:hover:bg-background",
+                        )}
+                      >
+                        <SelectValue className="min-w-0 truncate" />
+                      </SelectTrigger>
+                      <SelectContent alignItemWithTrigger={false}>
+                        {others.map((l) => (
+                          <SelectItem key={l.slug} value={l.slug}>
+                            {fullAddress(l)}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </span>
-                </label>
+                </Label>
               </th>
             ) : null}
           </tr>

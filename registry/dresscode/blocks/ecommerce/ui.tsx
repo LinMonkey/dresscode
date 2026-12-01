@@ -5,11 +5,13 @@
 import { Heart, Minus, Moon, Plus, Sun } from "lucide-react"
 import { useState, useSyncExternalStore } from "react"
 
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 import type { Product } from "./data"
 import { cart, toggleSaved, useSaved } from "./store"
 import { firstAvailable, stockOf } from "./site"
+import { BARE } from "./styles"
 
 // Light or dark lives on <html class="dark">, like shadcn/ui and next-themes. The switch flips it and
 // remembers the choice under the key next-themes uses ("theme").
@@ -33,18 +35,19 @@ export function setDarkMode(dark: boolean) {
 export function ModeToggle({ className }: { className?: string }) {
   const dark = useDarkMode()
   return (
-    <button
+    <Button
       type="button"
+      variant="link"
       onClick={() => setDarkMode(!dark)}
       aria-label="Dark mode"
       aria-pressed={dark}
-      className={cn("inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] px-2 text-current transition-colors hover:bg-foreground/5", className)}
+      className={cn(BARE, "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] px-2 text-current transition-colors hover:bg-foreground/5", className)}
     >
       <Moon className="size-4 dark:hidden" aria-hidden="true" />
       <Sun className="hidden size-4 dark:block" aria-hidden="true" />
       <span className="dark:hidden">Dark</span>
       <span className="hidden dark:inline">Light</span>
-    </button>
+    </Button>
   )
 }
 
@@ -52,8 +55,9 @@ export function SaveButton({ slug, label, className, variant = "float" }: { slug
   const saved = useSaved()
   const on = saved.includes(slug)
   return (
-    <button
+    <Button
       type="button"
+      variant="link"
       onClick={(e) => {
         e.preventDefault()
         e.stopPropagation()
@@ -62,6 +66,7 @@ export function SaveButton({ slug, label, className, variant = "float" }: { slug
       aria-pressed={on}
       aria-label={on ? `Remove ${label} from saved` : `Save ${label}`}
       className={cn(
+        BARE,
         "grid shrink-0 cursor-pointer place-items-center transition-transform active:scale-95",
         variant === "float"
           ? "size-8 rounded-full bg-white text-[#1a1a1a] shadow-[0_1px_3px_rgb(0_0_0/0.12)] hover:scale-105"
@@ -70,7 +75,7 @@ export function SaveButton({ slug, label, className, variant = "float" }: { slug
       )}
     >
       <Heart className={cn("size-[17px] transition-colors", on && "fill-[color:var(--dc-danger)] text-[color:var(--dc-danger)]")} aria-hidden="true" />
-    </button>
+    </Button>
   )
 }
 
@@ -79,15 +84,15 @@ export function Stepper({ value, onChange, label, size = "md", max = 99, classNa
   const w = size === "sm" ? "w-8" : size === "lg" ? "w-11" : "w-9"
   return (
     <div className={cn("inline-flex items-center rounded-[var(--radius)] border border-[color:var(--input)] bg-card", h, className)} role="group" aria-label={`Quantity of ${label}`}>
-      <button type="button" onClick={() => onChange(value - 1)} aria-label="One fewer" className={cn("grid h-full cursor-pointer place-items-center rounded-l-[var(--radius)] hover:bg-muted", w)}>
+      <Button type="button" variant="link" onClick={() => onChange(value - 1)} aria-label="One fewer" className={cn(BARE, "grid h-full cursor-pointer place-items-center rounded-l-[var(--radius)] hover:bg-muted", w)}>
         <Minus className="size-3.5" aria-hidden="true" />
-      </button>
+      </Button>
       <span className="dc-num min-w-7 text-center text-[15px] tabular-nums" aria-live="polite">
         {value}
       </span>
-      <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label="One more" className={cn("grid h-full cursor-pointer place-items-center rounded-r-[var(--radius)] hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40", w)}>
+      <Button type="button" variant="link" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label="One more" className={cn(BARE, "grid h-full cursor-pointer place-items-center rounded-r-[var(--radius)] hover:bg-muted disabled:pointer-events-auto disabled:cursor-not-allowed disabled:opacity-40", w)}>
         <Plus className="size-3.5" aria-hidden="true" />
-      </button>
+      </Button>
     </div>
   )
 }
@@ -106,19 +111,21 @@ export function QuickAdd({ p, look }: { p: Product; look: "department" | "brand"
   if (!p.sizes?.length) {
     return (
       <div className={shell}>
-        <button
+        <Button
           type="button"
+          variant="link"
           onClick={(e) => {
             e.preventDefault()
             add()
           }}
           className={cn(
-            "h-9 w-full cursor-pointer rounded-[var(--radius)] text-[14px] font-semibold shadow-sm",
+            BARE,
+            "block h-9 w-full cursor-pointer rounded-[var(--radius)] text-[14px] font-semibold shadow-sm",
             look === "department" ? "bg-primary text-primary-foreground hover:opacity-90" : "bg-white text-[#141414] hover:bg-white/90",
           )}
         >
           {done ? "Added" : "Quick add"}
-        </button>
+        </Button>
       </div>
     )
   }
@@ -130,19 +137,20 @@ export function QuickAdd({ p, look }: { p: Product; look: "department" | "brand"
           {p.sizes.map((s) => {
             const out = stockOf(p, color, s.name) <= 0
             return (
-              <button
+              <Button
                 key={s.name}
                 type="button"
+                variant="link"
                 disabled={out}
                 onClick={(e) => {
                   e.preventDefault()
                   add(s.name)
                 }}
                 aria-label={out ? `${s.name}, sold out` : `Add ${s.name}`}
-                className="h-7 min-w-9 cursor-pointer rounded-[calc(var(--radius)-2px)] border border-black/20 px-2 text-[12px] font-medium hover:border-black disabled:cursor-not-allowed disabled:text-black/35 disabled:line-through"
+                className={cn(BARE, "h-7 min-w-9 cursor-pointer rounded-[calc(var(--radius)-2px)] border border-black/20 px-2 text-[12px] font-medium hover:border-black disabled:pointer-events-auto disabled:cursor-not-allowed disabled:text-black/35 disabled:line-through disabled:opacity-100")}
               >
                 {s.name}
-              </button>
+              </Button>
             )
           })}
         </div>

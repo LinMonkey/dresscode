@@ -6,9 +6,12 @@
 import { Moon, Sun } from "lucide-react"
 import { useEffect, useSyncExternalStore } from "react"
 
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { THEMES, type Mode } from "@/registry/dresscode/themes"
 
 import { initialMode, setMode, useMode } from "./mode"
+import { bare as bareButton } from "./ui"
 
 const subscribe = () => () => {}
 const isBare = () => new URLSearchParams(window.location.search).has("bare")
@@ -22,14 +25,15 @@ export function AppThemeSwitcher({ current, screen, root, defaultMode }: { curre
       aria-label="Themes"
       className="fixed inset-x-0 bottom-4 z-40 mx-auto flex w-max max-w-[calc(100vw-1.5rem)] gap-1 overflow-x-auto rounded-full border border-black/10 bg-white/90 p-1.5 font-[system-ui] text-[13px] text-neutral-900 shadow-[0_8px_30px_rgb(0_0_0/0.18)] backdrop-blur"
     >
-      <button
+      <Button
         type="button"
+        variant="link"
         onClick={() => setMode(mode === "dark" ? "light" : "dark")}
         aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-        className="grid size-8 shrink-0 place-items-center rounded-full hover:bg-black/5"
+        className={cn(bareButton, "grid size-8 shrink-0 place-items-center rounded-full hover:bg-black/5")}
       >
         {mode === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-      </button>
+      </Button>
       <span className="my-1 w-px shrink-0 bg-black/10" aria-hidden="true" />
       {THEMES.map((t) => (
         <a

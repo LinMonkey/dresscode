@@ -6,9 +6,11 @@ import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 import { PlateImage } from "./covers"
 import type { Project } from "./data"
+import { BARE } from "./ui"
 
 export function Gallery({ project }: { project: Project }) {
   const [open, setOpen] = useState<number | null>(null)
@@ -18,7 +20,7 @@ export function Gallery({ project }: { project: Project }) {
       <ul className="columns-1 gap-5 sm:columns-2 lg:columns-3">
         {plates.map((plate, i) => (
           <li key={i} className="pf-rise mb-8 break-inside-avoid" style={{ animationDelay: `${80 + i * 60}ms` }}>
-            <button type="button" onClick={() => setOpen(i)} className="group block w-full cursor-zoom-in text-left" aria-label={`Open picture ${i + 1}: ${plate.caption}`}>
+            <Button type="button" variant="link" onClick={() => setOpen(i)} className={cn(BARE, "group block w-full cursor-zoom-in text-left")} aria-label={`Open picture ${i + 1}: ${plate.caption}`}>
               <span className="relative block overflow-hidden rounded-[var(--dc-radius-card)]" style={{ aspectRatio: plate.ratio }}>
                 <span className="block size-full transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.03]">
                   <PlateImage project={project} plate={plate} />
@@ -31,7 +33,7 @@ export function Gallery({ project }: { project: Project }) {
                 <span className="dc-num">{String(i + 1).padStart(2, "0")}</span>
                 {plate.caption}
               </span>
-            </button>
+            </Button>
           </li>
         ))}
       </ul>

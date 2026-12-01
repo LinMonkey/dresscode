@@ -9,11 +9,13 @@ import { Minus, PenLine, Plus, X } from "lucide-react"
 import Link from "next/link"
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react"
 
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 import { photo } from "./assets"
 import { HOODS, type Listing } from "./data"
 import { fullAddress, hoodOf, money, short, to } from "./site"
+import { BARE, CARD_BUTTON } from "./styles"
 
 export type Area = { x1: number; y1: number; x2: number; y2: number }
 
@@ -191,8 +193,9 @@ export function CityMap({ base, listings, active, onActive, area = null, onArea,
                 {still ? (
                   <span className="block size-5 -translate-y-1 rounded-full border-[3px] border-white bg-[color:var(--dc-primary)] shadow-md" aria-hidden="true" />
                 ) : (
-                  <button
+                  <Button
                     type="button"
+                    variant="link"
                     onClick={() => setOpen(open === l.slug ? null : l.slug)}
                     onPointerEnter={() => onActive?.(l.slug)}
                     onPointerLeave={() => onActive?.(null)}
@@ -201,13 +204,14 @@ export function CityMap({ base, listings, active, onActive, area = null, onArea,
                     aria-label={`${fullAddress(l)}, ${money(l.price, l.status)}`}
                     aria-expanded={open === l.slug}
                     className={cn(
+                      BARE,
                       "relative mb-2 block cursor-pointer rounded-full px-2.5 py-1 text-[13px] font-bold whitespace-nowrap shadow-[0_2px_8px_rgb(0_0_0/0.18)] transition-[background-color,color,scale] duration-200",
                       "after:absolute after:top-full after:left-1/2 after:size-2 after:-translate-x-1/2 after:-translate-y-1 after:rotate-45 after:bg-inherit",
                       on ? "scale-110 bg-[color:var(--dc-accent)] text-[color:var(--background)]" : "bg-card text-foreground hover:bg-[color:var(--dc-accent)] hover:text-[color:var(--background)]",
                     )}
                   >
                     {short(l.price, l.status)}
-                  </button>
+                  </Button>
                 )}
                 {open === l.slug && !still ? (
                   <Link
@@ -233,26 +237,37 @@ export function CityMap({ base, listings, active, onActive, area = null, onArea,
       {still ? null : (
         <div className="absolute top-3 right-3 z-30 flex items-start gap-2">
           {area ? (
-            <button type="button" onClick={() => onArea?.(null)} className="dc-card inline-flex h-10 cursor-pointer items-center gap-1.5 px-3 text-[14px] font-semibold shadow-md">
+            <Button type="button" variant="link" onClick={() => onArea?.(null)} className={cn(CARD_BUTTON, "dc-card inline-flex h-10 cursor-pointer items-center gap-1.5 px-3 text-[14px] font-semibold shadow-md")}>
               <X className="size-4" aria-hidden="true" /> Clear area
-            </button>
+            </Button>
           ) : (
-            <button
+            <Button
               type="button"
+              variant="link"
               onClick={() => setDrawing(!drawing)}
               aria-pressed={drawing}
-              className="dc-card inline-flex h-10 cursor-pointer items-center gap-1.5 px-3 text-[14px] font-semibold shadow-md aria-pressed:border-[color:var(--dc-accent)] aria-pressed:text-[color:var(--dc-accent)]"
+              className={cn(
+                CARD_BUTTON,
+                "dc-card inline-flex h-10 cursor-pointer items-center gap-1.5 px-3 text-[14px] font-semibold shadow-md aria-pressed:border-[color:var(--dc-accent)] aria-pressed:text-[color:var(--dc-accent)]",
+              )}
             >
               <PenLine className="size-4" aria-hidden="true" /> {drawing ? "Drag on the map" : "Draw area"}
-            </button>
+            </Button>
           )}
           <div className="dc-card grid overflow-hidden p-0 shadow-md">
-            <button type="button" onClick={() => zoomBy(1.4)} aria-label="Zoom in" className="grid size-10 cursor-pointer place-items-center hover:bg-muted">
+            <Button type="button" variant="link" onClick={() => zoomBy(1.4)} aria-label="Zoom in" className={cn(BARE, "grid size-10 cursor-pointer place-items-center hover:bg-muted")}>
               <Plus className="size-4" aria-hidden="true" />
-            </button>
-            <button type="button" onClick={() => zoomBy(1 / 1.4)} aria-label="Zoom out" className="grid size-10 cursor-pointer place-items-center border-t border-border hover:bg-muted">
+            </Button>
+            {/* border-[color:var(--border)], not border-border: the theme recolours a button's .border-border. */}
+            <Button
+              type="button"
+              variant="link"
+              onClick={() => zoomBy(1 / 1.4)}
+              aria-label="Zoom out"
+              className={cn(BARE, "grid size-10 cursor-pointer place-items-center border-t border-[color:var(--border)] hover:bg-muted")}
+            >
               <Minus className="size-4" aria-hidden="true" />
-            </button>
+            </Button>
           </div>
         </div>
       )}

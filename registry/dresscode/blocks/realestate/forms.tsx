@@ -8,13 +8,24 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
 import { HOODS, type HomeType, type Status } from "./data"
 import { searchPath, short, to } from "./site"
+import { BARE_INPUT, BOX_LABEL, FIELD_LABEL, SELECT, TAB, TAB_LIST, TOGGLE } from "./styles"
 
 const field = "h-12 rounded-[var(--radius)] border border-[color:var(--input)] bg-background px-3 text-[15px] text-foreground"
+// The hero's two selects: the field's look, the native arrow's place, no fill change in dark mode.
+const fieldSelect = cn(field, SELECT, "data-[size=default]:h-12 data-placeholder:text-foreground dark:bg-background dark:hover:bg-background")
+const TYPE_ITEMS: { value: HomeType | null; label: string }[] = [
+  { value: null, label: "Home type" },
+  ...(["House", "Condo", "Townhouse", "Loft"] as HomeType[]).map((t) => ({ value: t, label: t })),
+]
 
 export function HeroSearch({ base }: { base: string }) {
   const router = useRouter()
@@ -34,56 +45,73 @@ export function HeroSearch({ base }: { base: string }) {
     router.push(to(base, searchPath(status)) + (s ? `?${s}` : ""))
   }
   const prices = status === "rent" ? [2_000, 3_000, 4_000, 5_000] : [600_000, 800_000, 1_000_000, 1_500_000, 2_000_000, 3_000_000]
+  const priceItems = [{ value: null, label: "Price" }, ...prices.map((p) => ({ value: p, label: `Up to ${short(p, status === "rent" ? "rent" : undefined)}` }))]
   return (
     <form onSubmit={submit} className="dc-card w-full p-4 shadow-[0_24px_50px_-24px_rgb(0_0_0/0.45)] sm:p-5" role="search" aria-label="Find a home">
-      <div role="tablist" aria-label="What you want" className="mb-4 flex gap-6 border-b border-border">
-        {(["sale", "rent", "sold"] as Status[]).map((s) => (
-          <button
-            key={s}
-            type="button"
-            role="tab"
-            aria-selected={status === s}
-            onClick={() => {
-              setStatus(s)
-              setMax(0)
-            }}
-            className="-mb-px cursor-pointer border-b-[3px] border-transparent pb-2.5 text-[15px] font-medium text-muted-foreground aria-selected:border-[color:var(--dc-primary)] aria-selected:font-bold aria-selected:text-foreground"
-          >
-            {{ sale: "Buy", rent: "Rent", sold: "Sold" }[s]}
-          </button>
-        ))}
-      </div>
+      <Tabs
+        value={status}
+        onValueChange={(s) => {
+          setStatus(s as Status)
+          setMax(0)
+        }}
+        className="block"
+      >
+        <TabsList variant="line" aria-label="What you want" className={cn(TAB_LIST, "mb-4 flex gap-6 border-b border-border")}>
+          {(["sale", "rent", "sold"] as Status[]).map((s) => (
+            <TabsTrigger
+              key={s}
+              value={s}
+              className={cn(
+                TAB,
+                "-mb-px cursor-pointer border-b-[3px] border-transparent pb-2.5 text-[15px] font-medium data-active:border-[color:var(--dc-primary)] data-active:font-bold data-active:text-foreground dark:data-active:text-foreground dark:group-data-[variant=line]/tabs-list:data-active:border-[color:var(--dc-primary)]",
+              )}
+            >
+              {{ sale: "Buy", rent: "Rent", sold: "Sold" }[s]}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
       <div className="grid gap-2.5 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
-        <label className={cn(field, "flex items-center gap-2")}>
+        <Label className={cn(BOX_LABEL, field, "flex items-center gap-2")}>
           <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <span className="sr-only">City, neighborhood or address</span>
-          <input list="re-hoods" value={where} onChange={(e) => setWhere(e.target.value)} placeholder="City, neighborhood or address" className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground" />
+          <Input list="re-hoods" value={where} onChange={(e) => setWhere(e.target.value)} placeholder="City, neighborhood or address" className={cn(BARE_INPUT, "min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground")} />
           <datalist id="re-hoods">
             {HOODS.map((h) => (
               <option key={h.slug} value={h.name} />
             ))}
           </datalist>
-        </label>
-        <label className="sr-only" htmlFor="re-type">
+        </Label>
+        <Label className="sr-only" htmlFor="re-type">
           Home type
-        </label>
-        <select id="re-type" value={type} onChange={(e) => setType(e.target.value as HomeType | "")} className={cn(field, "cursor-pointer")}>
-          <option value="">Home type</option>
-          {(["House", "Condo", "Townhouse", "Loft"] as HomeType[]).map((t) => (
-            <option key={t}>{t}</option>
-          ))}
-        </select>
-        <label className="sr-only" htmlFor="re-price">
+        </Label>
+        <Select value={type || null} onValueChange={(v) => setType((v ?? "") as HomeType | "")} items={TYPE_ITEMS}>
+          <SelectTrigger id="re-type" className={fieldSelect}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {TYPE_ITEMS.map((t) => (
+              <SelectItem key={t.label} value={t.value}>
+                {t.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Label className="sr-only" htmlFor="re-price">
           Maximum price
-        </label>
-        <select id="re-price" value={max} onChange={(e) => setMax(Number(e.target.value))} className={cn(field, "cursor-pointer")}>
-          <option value={0}>Price</option>
-          {prices.map((p) => (
-            <option key={p} value={p}>
-              Up to {short(p, status === "rent" ? "rent" : undefined)}
-            </option>
-          ))}
-        </select>
+        </Label>
+        <Select value={max || null} onValueChange={(v) => setMax(Number(v) || 0)} items={priceItems}>
+          <SelectTrigger id="re-price" className={fieldSelect}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {priceItems.map((p) => (
+              <SelectItem key={p.label} value={p.value}>
+                {p.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Button type="submit" size="lg" className="h-12 px-7 text-[16px] font-bold">
           Search
         </Button>
@@ -104,11 +132,11 @@ export function ValuationStart({ base }: { base: string }) {
       }}
       className="mt-6 flex max-w-[560px] flex-col gap-2.5 sm:flex-row"
     >
-      <label className="flex h-12 flex-1 items-center gap-2 rounded-[var(--radius)] bg-[color:var(--dc-surface)] px-3 text-[color:var(--dc-ink)]">
+      <Label className={cn(BOX_LABEL, "flex h-12 flex-1 items-center gap-2 rounded-[var(--radius)] bg-[color:var(--dc-surface)] px-3 text-[color:var(--dc-ink)]")}>
         <MapPin className="size-4 shrink-0 opacity-60" aria-hidden="true" />
         <span className="sr-only">Your address</span>
-        <input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Enter your address" className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[color:var(--dc-muted)]" />
-      </label>
+        <Input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Enter your address" className={cn(BARE_INPUT, "min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[color:var(--dc-muted)] md:text-[15px]")} />
+      </Label>
       <Button type="submit" size="lg" className="h-12 px-5 text-[15px] font-bold">
         Get my valuation
       </Button>
@@ -149,9 +177,9 @@ export function NoteForm({ cta = "Send a note", id = "re-note", className }: { c
   if (state === "done") return <Done title={`Thank you, ${name}.`} body="We will reply within one working day, usually sooner." />
   const row = (key: string, label: string, input: ReactNode) => (
     <div className="grid gap-1.5">
-      <label htmlFor={`${id}-${key}`} className="text-[14px] font-medium">
+      <Label htmlFor={`${id}-${key}`} className={cn(FIELD_LABEL, "text-[14px] font-medium")}>
         {label}
-      </label>
+      </Label>
       {input}
       {errors[key] ? (
         <p id={`${id}-${key}-error`} className="text-[13px] text-[color:var(--dc-danger)]">
@@ -209,19 +237,28 @@ export function ValuationSteps() {
   const choice = (label: string, value: number | string, set: (v: never) => void, options: (number | string)[]) => (
     <fieldset>
       <legend className="mb-2 text-[14px] font-medium">{label}</legend>
-      <div className="flex flex-wrap gap-2">
+      <ToggleGroup
+        value={[String(value)]}
+        onValueChange={(v) => {
+          const o = options.find((x) => String(x) === v[0])
+          if (o !== undefined) (set as (v: typeof o) => void)(o)
+        }}
+        aria-label={label}
+        className="flex w-auto flex-wrap gap-2 rounded-none"
+      >
         {options.map((o) => (
-          <button
+          <ToggleGroupItem
             key={o}
-            type="button"
-            aria-pressed={value === o}
-            onClick={() => (set as (v: typeof o) => void)(o)}
-            className="h-11 min-w-12 cursor-pointer rounded-[var(--radius)] border border-[color:var(--input)] px-4 text-[15px] hover:bg-muted aria-pressed:border-[color:var(--dc-accent)] aria-pressed:bg-[color:color-mix(in_oklab,var(--dc-accent)_10%,transparent)] aria-pressed:font-semibold aria-pressed:text-[color:var(--dc-accent)]"
+            value={String(o)}
+            className={cn(
+              TOGGLE,
+              "h-11 min-w-12 cursor-pointer rounded-[var(--radius)] border border-[color:var(--input)] px-4 text-[15px] hover:bg-muted aria-pressed:border-[color:var(--dc-accent)] aria-pressed:bg-[color:color-mix(in_oklab,var(--dc-accent)_10%,transparent)] aria-pressed:font-semibold aria-pressed:text-[color:var(--dc-accent)]",
+            )}
           >
             {o}
-          </button>
+          </ToggleGroupItem>
         ))}
-      </div>
+      </ToggleGroup>
     </fieldset>
   )
 
@@ -237,9 +274,9 @@ export function ValuationSteps() {
       </ol>
       {step === 0 ? (
         <div className="grid gap-1.5">
-          <label htmlFor="re-val-address" className="text-[15px] font-medium">
+          <Label htmlFor="re-val-address" className={cn(FIELD_LABEL, "text-[15px] font-medium")}>
             The home&apos;s address
-          </label>
+          </Label>
           <Input id="re-val-address" ref={first} value={address} onChange={(e) => setAddress(e.target.value)} placeholder="908 Cedar Heights Road" autoComplete="street-address" className="h-12 text-[16px]" />
         </div>
       ) : step === 1 ? (
@@ -247,18 +284,18 @@ export function ValuationSteps() {
           {choice("Bedrooms", beds, setBeds as (v: never) => void, [1, 2, 3, 4, 5])}
           {choice("Bathrooms", baths, setBaths as (v: never) => void, [1, 2, 3, 4])}
           <div className="grid gap-1.5">
-            <label htmlFor="re-val-sqft" className="text-[14px] font-medium">
+            <Label htmlFor="re-val-sqft" className={cn(FIELD_LABEL, "text-[14px] font-medium")}>
               Living area, sq ft <span className="font-normal text-muted-foreground">(a guess is fine)</span>
-            </label>
+            </Label>
             <Input id="re-val-sqft" inputMode="numeric" value={sqft} onChange={(e) => setSqft(e.target.value.replace(/\D/g, ""))} className="h-11 max-w-48" />
           </div>
           {choice("Condition", condition, setCondition as (v: never) => void, ["Needs work", "Good", "Renovated"])}
         </div>
       ) : (
         <div className="grid gap-1.5">
-          <label htmlFor="re-val-email" className="text-[15px] font-medium">
+          <Label htmlFor="re-val-email" className={cn(FIELD_LABEL, "text-[15px] font-medium")}>
             Where should we send it?
-          </label>
+          </Label>
           <Input id="re-val-email" ref={first} type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" className="h-12 text-[16px]" />
           <p className="text-[13px] text-muted-foreground">No spam and no calls unless you ask for one.</p>
         </div>

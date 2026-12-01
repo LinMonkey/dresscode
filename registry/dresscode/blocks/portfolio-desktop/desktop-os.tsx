@@ -10,9 +10,11 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react"
 
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 
-import { LocalTime, ModeToggle, useReducedMotion } from "../portfolio/ui"
+import { BARE, LocalTime, ModeToggle, useReducedMotion } from "../portfolio/ui"
 
 /** Icons by name: the server passes names, since components cannot cross into the client. */
 const ICONS: Record<string, LucideIcon> = {
@@ -150,9 +152,9 @@ export function DesktopOS({ base, name, initials, city, windows, front, icons, d
         <span className="h-5 w-px bg-border max-lg:hidden" aria-hidden="true" />
         <nav aria-label="Main" className="flex items-center gap-4 max-lg:hidden">
           {menu.map((m) => (
-            <button key={m.label} type="button" onClick={() => launch(m)} className="cursor-pointer rounded px-1 py-0.5 hover:bg-muted">
+            <Button key={m.label} type="button" variant="link" onClick={() => launch(m)} className={cn(BARE, "cursor-pointer rounded px-1 py-0.5 hover:bg-muted")}>
               {m.label}
-            </button>
+            </Button>
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-3 sm:gap-4">
@@ -178,8 +180,9 @@ export function DesktopOS({ base, name, initials, city, windows, front, icons, d
             const on = selected === l.label
             return (
               <li key={l.label}>
-                <button
+                <Button
                   type="button"
+                  variant="link"
                   onPointerDown={(e) => {
                     touch.current = e.pointerType !== "mouse"
                     setSelected(l.label)
@@ -191,7 +194,8 @@ export function DesktopOS({ base, name, initials, city, windows, front, icons, d
                   onKeyDown={(e) => iconKey(l, e)}
                   onBlur={() => setSelected((s) => (s === l.label ? null : s))}
                   aria-label={`Open ${l.label}`}
-                  className="group mx-auto flex w-[84px] cursor-default flex-col items-center gap-1.5 rounded-lg p-1.5 text-center outline-none"
+                  // The icon's name shows focus, as on a desktop, so the button draws no ring of its own.
+                  className={cn(BARE, "group mx-auto flex w-[84px] cursor-default flex-col items-center gap-1.5 rounded-lg p-1.5 text-center outline-none focus-visible:ring-0")}
                 >
                   <span className="grid size-14 place-items-center rounded-2xl bg-card text-foreground shadow-[0_6px_18px_-8px_rgb(0_0_0/0.45)] transition-transform group-active:scale-95 lg:size-12 lg:bg-transparent lg:text-[color:var(--dc-band-fg)] lg:shadow-none">
                     <Icon className="size-7 lg:size-9 lg:stroke-[1.5]" aria-hidden="true" />
@@ -204,7 +208,7 @@ export function DesktopOS({ base, name, initials, city, windows, front, icons, d
                   >
                     {l.label}
                   </span>
-                </button>
+                </Button>
               </li>
             )
           })}
@@ -257,22 +261,23 @@ export function DesktopOS({ base, name, initials, city, windows, front, icons, d
                 onPointerCancel={onDragEnd}
                 className="flex h-11 shrink-0 touch-none items-center gap-2 border-b border-border bg-card px-3 select-none lg:cursor-grab lg:active:cursor-grabbing"
               >
-                <button
+                <Button
                   type="button"
+                  variant="link"
                   onClick={() => (w.id === front ? router.push(base) : setApp(null))}
-                  className="flex items-center gap-1 text-[15px] font-medium text-[color:var(--dc-accent)] lg:hidden"
+                  className={cn(BARE, "flex items-center gap-1 text-[15px] font-medium text-[color:var(--dc-accent)] lg:hidden")}
                 >
                   <ChevronLeft className="size-5" aria-hidden="true" /> Home
-                </button>
+                </Button>
                 <Icon className="size-4 text-muted-foreground max-lg:hidden" aria-hidden="true" />
                 <h2 className="truncate text-[15px] font-semibold max-lg:absolute max-lg:left-1/2 max-lg:-translate-x-1/2">{w.title}</h2>
                 <span className="ml-auto flex items-center gap-0.5 max-lg:hidden">
-                  <button type="button" onClick={() => minimize(w.id)} aria-label={`Minimize ${w.title}`} className="grid size-8 cursor-pointer place-items-center rounded-md hover:bg-muted">
+                  <Button type="button" variant="link" onClick={() => minimize(w.id)} aria-label={`Minimize ${w.title}`} className={cn(BARE, "grid size-8 cursor-pointer place-items-center rounded-md hover:bg-muted")}>
                     <Minus className="size-4" aria-hidden="true" />
-                  </button>
-                  <button type="button" onClick={() => close(w.id)} aria-label={`Close ${w.title}`} className="grid size-8 cursor-pointer place-items-center rounded-md hover:bg-muted">
+                  </Button>
+                  <Button type="button" variant="link" onClick={() => close(w.id)} aria-label={`Close ${w.title}`} className={cn(BARE, "grid size-8 cursor-pointer place-items-center rounded-md hover:bg-muted")}>
                     <X className="size-4" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </span>
               </header>
               <Body id={w.id === front ? "main" : undefined} className="dk-body min-h-0 flex-1 overflow-y-auto overscroll-contain bg-background">
@@ -295,17 +300,23 @@ export function DesktopOS({ base, name, initials, city, windows, front, icons, d
             const Icon = ICONS[l.icon]
             const live = l.open ? running.includes(l.open) : false
             return (
-              <button
+              <Button
                 key={l.label}
                 type="button"
+                variant="link"
                 onClick={() => launch(l)}
                 aria-label={l.label}
                 title={l.label}
-                className="group relative grid size-12 cursor-pointer place-items-center rounded-[14px] border border-border bg-card text-[color:var(--dc-accent)] transition-transform duration-200 hover:-translate-y-1.5 sm:size-[52px]"
+                // The edge is written as a color, not border-border, so the theme's outline-button rules leave it
+                // alone; a press keeps the hover lift.
+                className={cn(
+                  BARE,
+                  "group relative grid size-12 cursor-pointer place-items-center rounded-[14px] border border-[color:var(--border)] bg-card text-[color:var(--dc-accent)] transition-transform duration-200 hover:-translate-y-1.5 hover:active:not-aria-[haspopup]:-translate-y-1.5 sm:size-[52px]",
+                )}
               >
                 <Icon className="size-6" aria-hidden="true" />
                 <span className={cn("absolute -bottom-2 size-1 rounded-full bg-foreground transition-opacity", live ? "opacity-100" : "opacity-0")} aria-hidden="true" />
-              </button>
+              </Button>
             )
           })}
         </nav>
@@ -352,13 +363,13 @@ export function Terminal({ lines, commands }: { lines: string[]; commands: Recor
         <label htmlFor="dk-shell" className="shrink-0">
           $
         </label>
-        <input
+        <Input
           id="dk-shell"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           autoComplete="off"
           spellCheck={false}
-          className="min-w-0 flex-1 bg-transparent caret-current outline-none"
+          className="h-auto w-auto min-w-0 flex-1 rounded-none border-0 bg-transparent px-0 py-0 text-[1em] caret-current transition-none outline-none placeholder:text-current/50 focus-visible:ring-0 md:text-[1em] dark:bg-transparent"
           aria-label="Command"
         />
       </form>

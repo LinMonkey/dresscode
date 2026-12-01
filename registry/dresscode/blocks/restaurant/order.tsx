@@ -14,7 +14,12 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { Suspense, useEffect, useState, type FormEvent } from "react"
 
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
 import {
@@ -41,7 +46,8 @@ import {
   useCartDrawer,
   useOrders,
 } from "./store"
-import { Photo, Stepper } from "./ui"
+import { BARE, CATEGORY_TAB, FIELD, FIELD_LABEL, SELECT_BAR, TAB, TAB_LIST, TOGGLE, TOGGLE_GROUP, WRAP_LABEL } from "./styles"
+import { Photo, SizedValue, Stepper } from "./ui"
 
 /**
  * HOOK: Replace this function with your payment & POS provider (e.g. Stripe PaymentIntent,
@@ -53,8 +59,6 @@ async function submitOrder(order: PlacedOrder): Promise<{ id: string }> {
   return { id: order.id }
 }
 
-const INPUT =
-  "h-11 w-full rounded-[var(--radius)] border border-[color:var(--input)] bg-card px-3.5 text-[14px] text-foreground placeholder:text-muted-foreground focus:border-[color:var(--ring)] focus:outline-none focus:ring-2 focus:ring-[color:var(--ring)]/20"
 
 /* Cart Drawer (mounted in PageFrame) ------------------------------------------------------------ */
 
@@ -72,14 +76,15 @@ export function CartDrawer({ base, variant }: { base: string; variant: Variant }
             <SheetTitle className="dc-h text-[24px] leading-none">Your order</SheetTitle>
             {t.count > 0 ? <span className="dc-num text-[13px] text-muted-foreground">{itemCountLabel(t.count)}</span> : null}
           </div>
-          <button
+          <Button
             type="button"
+            variant="link"
             onClick={() => cartDrawer.close()}
             aria-label="Close order drawer"
-            className="grid size-8 cursor-pointer place-items-center rounded-[var(--radius)] text-[20px] hover:bg-muted"
+            className={cn(BARE, "grid size-8 cursor-pointer place-items-center rounded-[var(--radius)] text-[20px] hover:bg-muted")}
           >
             ×
-          </button>
+          </Button>
         </div>
 
         {state.lines.length === 0 ? (
@@ -127,13 +132,14 @@ export function CartDrawer({ base, variant }: { base: string; variant: Variant }
                       </div>
                       <div className="mt-2 flex items-center gap-3">
                         <Stepper value={line.qty} onChange={(n) => cart.setQty(line.slug, n)} label={line.name} />
-                        <button
+                        <Button
                           type="button"
+                          variant="link"
                           onClick={() => cart.remove(line.slug)}
-                          className="cursor-pointer text-[12px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                          className={cn(BARE, "cursor-pointer text-[12px] text-muted-foreground underline underline-offset-4 hover:text-foreground hover:underline")}
                         >
                           Remove
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   </li>
@@ -198,62 +204,60 @@ export function OrderPage({ base, variant }: { base: string; variant: Variant })
 
             {/* Pickup bar: Pick up at Old Mill · 8:30 */}
             <div className="mt-6 flex flex-wrap items-center gap-4 border-y border-border py-4 text-[13px]">
-              <label className="inline-flex items-center gap-2">
+              <Label htmlFor="rc-pickup-place" className={cn(WRAP_LABEL, "inline-flex items-center gap-2")}>
                 <span className="text-muted-foreground">Pick up at</span>
-                <select
+                <Select
                   value={activeLoc.slug}
-                  onChange={(e) => {
-                    const nextLoc = LOCATIONS.find((l) => l.slug === e.target.value)
-                    cart.setLocation(e.target.value, nextLoc?.pickupTimes[2] ?? nextLoc?.pickupTimes[0])
+                  onValueChange={(v) => {
+                    const nextLoc = LOCATIONS.find((l) => l.slug === v)
+                    cart.setLocation(String(v), nextLoc?.pickupTimes[2] ?? nextLoc?.pickupTimes[0])
                   }}
-                  aria-label="Pickup location"
-                  className="h-9 cursor-pointer rounded-[var(--radius)] border border-border bg-card px-2.5 font-medium text-foreground focus-visible:outline-2 focus-visible:outline-[color:var(--ring)]"
+                  items={brandLocs.map((l) => ({ value: l.slug, label: l.name }))}
                 >
-                  {brandLocs.map((l) => (
-                    <option key={l.slug} value={l.slug}>
-                      {l.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  <SelectTrigger id="rc-pickup-place" aria-label="Pickup location" className={cn(SELECT_BAR, "font-medium")}>
+                    <SizedValue labels={brandLocs.map((l) => l.name)} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {brandLocs.map((l) => (
+                      <SelectItem key={l.slug} value={l.slug}>
+                        {l.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Label>
 
-              <label className="inline-flex items-center gap-2">
+              <Label htmlFor="rc-pickup-time" className={cn(WRAP_LABEL, "inline-flex items-center gap-2")}>
                 <span className="text-muted-foreground">Time</span>
-                <select
+                <Select
                   value={pickupTime}
-                  onChange={(e) => cart.setPickupTime(e.target.value)}
-                  aria-label="Pickup time"
-                  className="dc-num h-9 cursor-pointer rounded-[var(--radius)] border border-border bg-card px-2.5 font-medium text-foreground focus-visible:outline-2 focus-visible:outline-[color:var(--ring)]"
+                  onValueChange={(v) => cart.setPickupTime(String(v))}
+                  items={activeLoc.pickupTimes.map((slot) => ({ value: slot, label: slot }))}
                 >
-                  {activeLoc.pickupTimes.map((slot) => (
-                    <option key={slot} value={slot}>
-                      {slot}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  <SelectTrigger id="rc-pickup-time" aria-label="Pickup time" className={cn(SELECT_BAR, "dc-num font-medium")}>
+                    <SizedValue labels={activeLoc.pickupTimes} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {activeLoc.pickupTimes.map((slot) => (
+                      <SelectItem key={slot} value={slot} className="dc-num">
+                        {slot}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Label>
             </div>
 
             {/* Category filter */}
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px]" role="tablist" aria-label="Order categories">
-              {["All", ...categories].map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  role="tab"
-                  aria-selected={cat === c}
-                  onClick={() => setCat(c)}
-                  className={cn(
-                    "cursor-pointer pb-1.5 transition-colors",
-                    cat === c
-                      ? "border-b-2 border-foreground font-medium text-foreground"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {c}
-                </button>
-              ))}
-            </div>
+            <Tabs value={cat} onValueChange={(v) => setCat(String(v))} className="block">
+              <TabsList aria-label="Order categories" className={cn(TAB_LIST, "mt-6 flex flex-wrap items-stretch gap-x-6 gap-y-2 text-[13px]")}>
+                {["All", ...categories].map((c) => (
+                  <TabsTrigger key={c} value={c} className={cn(TAB, CATEGORY_TAB)}>
+                    {c}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
 
             {/* Item grid with small square photos, aligned top & height */}
             <ul className="mt-8 grid gap-x-6 gap-y-6 sm:grid-cols-2">
@@ -295,16 +299,17 @@ export function OrderPage({ base, variant }: { base: string; variant: Variant })
                             label={item.name}
                           />
                         ) : (
-                          <button
+                          <Button
                             type="button"
+                            variant="link"
                             aria-label={`Add ${item.name} to order`}
                             onClick={() =>
                               cart.add({ slug: item.slug, name: item.name, price: item.price, photo: item.photo }, 1)
                             }
-                            className="cursor-pointer text-[13px] font-medium text-foreground underline underline-offset-4 hover:opacity-75"
+                            className={cn(BARE, "cursor-pointer text-[13px] font-medium text-foreground underline underline-offset-4 hover:underline hover:opacity-75")}
                           >
                             + Add to order
-                          </button>
+                          </Button>
                         )}
                       </div>
                     </div>
@@ -341,14 +346,15 @@ export function OrderPage({ base, variant }: { base: string; variant: Variant })
                       </div>
                       <div className="flex shrink-0 items-center gap-3">
                         <span className="dc-num text-foreground">{moneyExact(l.price * l.qty)}</span>
-                        <button
+                        <Button
                           type="button"
+                          variant="link"
                           onClick={() => cart.remove(l.slug)}
                           aria-label={`Remove ${l.name}`}
-                          className="cursor-pointer text-[12px] text-muted-foreground hover:text-foreground"
+                          className={cn(BARE, "cursor-pointer text-[12px] text-muted-foreground hover:text-foreground")}
                         >
                           ×
-                        </button>
+                        </Button>
                       </div>
                     </li>
                   ))}
@@ -433,13 +439,14 @@ export function CartPage({ base, variant }: { base: string; variant: Variant }) 
                     </div>
                     <div className="mt-3 flex items-center gap-4">
                       <Stepper value={line.qty} onChange={(n) => cart.setQty(line.slug, n)} label={line.name} />
-                      <button
+                      <Button
                         type="button"
+                        variant="link"
                         onClick={() => cart.remove(line.slug)}
-                        className="cursor-pointer text-[13px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                        className={cn(BARE, "cursor-pointer text-[13px] text-muted-foreground underline underline-offset-4 hover:text-foreground hover:underline")}
                       >
                         Remove
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 </li>
@@ -555,45 +562,43 @@ export function CheckoutPage({ base, variant }: { base: string; variant: Variant
               {/* Fulfillment */}
               <fieldset className="grid gap-4">
                 <legend className="text-[13px] font-medium text-foreground">Fulfillment</legend>
-                <div className="grid grid-cols-2 gap-3">
+                <ToggleGroup
+                  value={[state.fulfillment]}
+                  onValueChange={(v) => v[0] && cart.setFulfillment(v[0] === "delivery" ? "delivery" : "pickup")}
+                  aria-label="Fulfillment"
+                  className={cn(TOGGLE_GROUP, "grid grid-cols-2 items-stretch gap-3")}
+                >
                   {(
                     [
                       ["pickup", `Pick up at ${loc.name}`, `Ready at ${state.pickupTime}`],
                       ["delivery", "Local Port Avery delivery", "$4.50 courier fee"],
                     ] as const
-                  ).map(([val, title, sub]) => {
-                    const selected = state.fulfillment === val
-                    return (
-                      <button
-                        key={val}
-                        type="button"
-                        onClick={() => cart.setFulfillment(val)}
-                        aria-pressed={selected}
-                        className={cn(
-                          "cursor-pointer rounded-[var(--dc-radius-card)] p-4 text-left transition-colors",
-                          selected
-                            ? "bg-muted shadow-[inset_0_0_0_2px_var(--foreground)]"
-                            : "shadow-[inset_0_0_0_1px_var(--border)] hover:bg-muted/50",
-                        )}
-                      >
-                        <p className="text-[14px] font-medium text-foreground">{title}</p>
-                        <p className="mt-1 text-[12px] text-muted-foreground">{sub}</p>
-                      </button>
-                    )
-                  })}
-                </div>
+                  ).map(([val, title, sub]) => (
+                    <ToggleGroupItem
+                      key={val}
+                      value={val}
+                      className={cn(
+                        TOGGLE,
+                        "block cursor-pointer rounded-[var(--dc-radius-card)] p-4 text-left shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-muted/50 aria-pressed:bg-muted aria-pressed:shadow-[inset_0_0_0_2px_var(--foreground)]",
+                      )}
+                    >
+                      <p className="text-[14px] font-medium text-foreground">{title}</p>
+                      <p className="mt-1 text-[12px] text-muted-foreground">{sub}</p>
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
                 {state.fulfillment === "delivery" ? (
                   <div>
-                    <label htmlFor="co-address" className="block text-[12px] text-muted-foreground">
+                    <Label htmlFor="co-address" className={FIELD_LABEL}>
                       Delivery street address
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                       id="co-address"
                       type="text"
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="Street address in Port Avery"
-                      className={cn(INPUT, "mt-1.5")}
+                      className={cn(FIELD, "mt-1.5")}
                     />
                   </div>
                 ) : null}
@@ -604,58 +609,58 @@ export function CheckoutPage({ base, variant }: { base: string; variant: Variant
                 <legend className="text-[13px] font-medium text-foreground">Contact details</legend>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="co-name" className="block text-[12px] text-muted-foreground">
+                    <Label htmlFor="co-name" className={FIELD_LABEL}>
                       Full name
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                       id="co-name"
                       type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className={cn(INPUT, "mt-1.5")}
+                      className={cn(FIELD, "mt-1.5")}
                     />
                   </div>
                   <div>
-                    <label htmlFor="co-phone" className="block text-[12px] text-muted-foreground">
+                    <Label htmlFor="co-phone" className={FIELD_LABEL}>
                       Phone number
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                       id="co-phone"
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="Phone number (optional)"
-                      className={cn(INPUT, "mt-1.5")}
+                      className={cn(FIELD, "mt-1.5")}
                     />
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="co-email" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="co-email" className={FIELD_LABEL}>
                     Email for receipt & status updates
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     id="co-email"
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className={cn(INPUT, "mt-1.5")}
+                    className={cn(FIELD, "mt-1.5")}
                   />
                 </div>
                 <div>
-                  <label htmlFor="co-note" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="co-note" className={FIELD_LABEL}>
                     Kitchen / barista note (optional)
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     id="co-note"
                     type="text"
                     value={state.note}
                     onChange={(e) => cart.setNote(e.target.value)}
                     placeholder="Oat milk, slice sourdough loaf, extra napkins…"
-                    className={cn(INPUT, "mt-1.5")}
+                    className={cn(FIELD, "mt-1.5")}
                   />
                 </div>
               </fieldset>
@@ -663,27 +668,25 @@ export function CheckoutPage({ base, variant }: { base: string; variant: Variant
               {/* Tip */}
               <fieldset className="grid gap-3 border-t border-border pt-8">
                 <legend className="text-[13px] font-medium text-foreground">Team tip</legend>
-                <div className="grid grid-cols-4 gap-2">
-                  {[0, 10, 15, 20].map((pct) => {
-                    const selected = state.tipPct === pct
-                    return (
-                      <button
-                        key={pct}
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => cart.setTip(pct)}
-                        className={cn(
-                          "dc-num h-10 cursor-pointer rounded-[var(--radius)] text-[14px] transition-colors",
-                          selected
-                            ? "bg-foreground text-background font-medium shadow-[inset_0_0_0_2px_var(--foreground)]"
-                            : "shadow-[inset_0_0_0_1px_var(--border)] hover:bg-muted",
-                        )}
-                      >
-                        {pct}%
-                      </button>
-                    )
-                  })}
-                </div>
+                <ToggleGroup
+                  value={[String(state.tipPct)]}
+                  onValueChange={(v) => v[0] && cart.setTip(Number(v[0]))}
+                  aria-label="Team tip"
+                  className={cn(TOGGLE_GROUP, "grid grid-cols-4 items-stretch gap-2")}
+                >
+                  {[0, 10, 15, 20].map((pct) => (
+                    <ToggleGroupItem
+                      key={pct}
+                      value={String(pct)}
+                      className={cn(
+                        TOGGLE,
+                        "dc-num h-10 cursor-pointer rounded-[var(--radius)] text-[14px] shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-muted aria-pressed:bg-foreground aria-pressed:font-medium aria-pressed:text-background aria-pressed:shadow-[inset_0_0_0_2px_var(--foreground)]",
+                      )}
+                    >
+                      {pct}%
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
               </fieldset>
 
               {/* Payment — Pay at counter + integration hook note */}
@@ -839,17 +842,19 @@ function OrderStatusInner({ base, variant, id }: { base: string; variant: Varian
             <span>Demo status preview:</span>
             <div className="flex gap-3">
               {STEPS.map((s) => (
-                <button
+                <Button
                   key={s}
                   type="button"
+                  variant="link"
                   onClick={() => updateOrderStatus(order.id, s)}
                   className={cn(
-                    "cursor-pointer underline-offset-4 hover:text-foreground",
-                    order.status === s ? "font-medium text-foreground underline" : "hover:underline",
+                    BARE,
+                    "cursor-pointer underline-offset-4 hover:text-foreground hover:underline",
+                    order.status === s ? "font-medium text-foreground underline" : null,
                   )}
                 >
                   {stepLabel(s)}
-                </button>
+                </Button>
               ))}
             </div>
           </div>

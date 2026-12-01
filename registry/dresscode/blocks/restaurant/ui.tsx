@@ -6,12 +6,15 @@
 import { Minus, Moon, Plus, ShoppingBag, Sun } from "lucide-react"
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 
+import { Button } from "@/components/ui/button"
+import { SelectValue } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 
 import { photo } from "./assets"
 import type { DaySchedule } from "./data"
 import { computeOpenState, itemCountLabel, staticHoursSummary, type OpenState } from "./site"
 import { cartDrawer, cartTotals, useCart } from "./store"
+import { BARE } from "./styles"
 
 /* Light / Dark mode ----------------------------------------------------------------------------- */
 
@@ -41,19 +44,21 @@ export function setDarkMode(dark: boolean) {
 export function ModeToggle({ className }: { className?: string }) {
   const dark = useDarkMode()
   return (
-    <button
+    <Button
       type="button"
+      variant="link"
       onClick={() => setDarkMode(!dark)}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={dark}
       className={cn(
+        BARE,
         "grid size-9 shrink-0 cursor-pointer place-items-center rounded-[var(--radius)] text-current transition-colors hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)]",
         className,
       )}
     >
       <Moon className="size-[17px] dark:hidden" aria-hidden="true" />
       <Sun className="hidden size-[17px] dark:block" aria-hidden="true" />
-    </button>
+    </Button>
   )
 }
 
@@ -176,7 +181,21 @@ export function OpenStatusInline({
   )
 }
 
-/* Shared Photo, Cart trigger, Stepper ----------------------------------------------------------- */
+/* Shared Photo, Cart trigger, Stepper, select value --------------------------------------------- */
+
+/** A select's chosen label in a box as wide as the longest of `labels`, as a native select is. */
+export function SizedValue({ labels }: { labels: string[] }) {
+  return (
+    <span className="grid">
+      <SelectValue className="col-start-1 row-start-1 whitespace-nowrap" />
+      {labels.map((l) => (
+        <span key={l} aria-hidden="true" className="invisible col-start-1 row-start-1 whitespace-nowrap">
+          {l}
+        </span>
+      ))}
+    </span>
+  )
+}
 
 export function Photo({
   src,
@@ -205,20 +224,25 @@ export function CartTrigger({ className }: { className?: string }) {
   const state = useCart()
   const { count } = cartTotals(state)
   return (
-    <button
+    <Button
       type="button"
+      variant="link"
       onClick={() => cartDrawer.open()}
       aria-label={count ? `Open order bag, ${itemCountLabel(count)}` : "Open order bag"}
       className={cn(
+        BARE,
         "relative inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] px-2.5 text-[13px] text-current transition-colors hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)]",
         className,
       )}
     >
       <ShoppingBag className="size-4" aria-hidden="true" />
       <span className="dc-num font-medium">{count}</span>
-    </button>
+    </Button>
   )
 }
+
+const STEP =
+  "grid size-8 cursor-pointer place-items-center text-foreground/80 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--ring)]"
 
 export function Stepper({
   value,
@@ -231,25 +255,27 @@ export function Stepper({
 }) {
   return (
     <div className="inline-flex h-8 items-center border border-border rounded-[var(--radius)]">
-      <button
+      <Button
         type="button"
+        variant="link"
         onClick={() => onChange(value - 1)}
         aria-label={`Decrease quantity of ${label}`}
-        className="grid size-8 cursor-pointer place-items-center text-foreground/80 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--ring)]"
+        className={cn(BARE, STEP)}
       >
         <Minus className="size-3.5" aria-hidden="true" />
-      </button>
+      </Button>
       <span className="dc-num min-w-7 text-center text-[13px] font-medium" aria-live="polite">
         {value}
       </span>
-      <button
+      <Button
         type="button"
+        variant="link"
         onClick={() => onChange(value + 1)}
         aria-label={`Increase quantity of ${label}`}
-        className="grid size-8 cursor-pointer place-items-center text-foreground/80 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--ring)]"
+        className={cn(BARE, STEP)}
       >
         <Plus className="size-3.5" aria-hidden="true" />
-      </button>
+      </Button>
     </div>
   )
 }

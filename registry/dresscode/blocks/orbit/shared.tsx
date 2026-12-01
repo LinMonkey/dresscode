@@ -8,6 +8,16 @@ import { cn } from "@/lib/utils"
 export const onBandOutline =
   "in-[.dc-band]:border-[color:var(--dc-band-line)] in-[.dc-band]:bg-transparent in-[.dc-band]:text-[color:var(--dc-band-fg)] in-[.dc-band]:hover:bg-[color:color-mix(in_oklab,var(--dc-band-fg)_12%,transparent)]"
 
+/** <Button variant="link"> as a bare control (the theme picker's mode button): the link variant brings no
+ *  background, and this clears its height, padding, radius, type, alignment and press nudge, so the
+ *  control's own classes (which follow it) set the look. dc-flat keeps Pop's ink outline off it. */
+export const BARE =
+  "dc-flat inline-block h-auto shrink justify-normal gap-0 rounded-none border-0 p-0 text-[1em] font-[number:inherit] text-current whitespace-normal transition-none hover:no-underline active:not-aria-[haspopup]:translate-y-0"
+/** <ToggleGroupItem> (a segment of a switch): clears the item's own height, padding, radius, type and
+ *  muted hover, so the segment's classes (which follow it) set the look. */
+export const TOGGLE =
+  "inline-block h-auto min-w-0 shrink-0 justify-normal gap-0 rounded-none px-0 text-[1em] font-[number:inherit] whitespace-normal transition-none hover:bg-transparent hover:text-current aria-pressed:bg-transparent"
+
 export type Mark = "highlighter" | "accent" | "muted" | "italic" | "none"
 
 export function Container({ className, children }: { className?: string; children: ReactNode }) {

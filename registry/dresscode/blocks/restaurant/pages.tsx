@@ -7,9 +7,16 @@
 // Press (fictional only), FAQ, Careers, Privacy, Terms, and 404.
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, X } from "lucide-react"
 import Link from "next/link"
-import { useEffect, useState, type FormEvent } from "react"
+import { useState, type FormEvent } from "react"
 
 import { Button } from "@/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Textarea } from "@/components/ui/textarea"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
 import {
@@ -28,10 +35,30 @@ import {
 } from "./data"
 import { PageFrame, PageIntro, WRAP } from "./shell"
 import { formatDate, locationsFor, postOf, to } from "./site"
-import { OpenStatusInline, Photo } from "./ui"
+import { BARE, FIELD, FIELD_LABEL, SELECT_BAR, SELECT_FIELD, TEXTAREA, TOGGLE, TOGGLE_GROUP, WRAP_LABEL } from "./styles"
+import { OpenStatusInline, Photo, SizedValue } from "./ui"
 
-const INPUT =
-  "h-11 w-full rounded-[var(--radius)] border border-[color:var(--input)] bg-card px-3.5 text-[14px] text-foreground placeholder:text-muted-foreground focus:border-[color:var(--ring)] focus:outline-none focus:ring-2 focus:ring-[color:var(--ring)]/20"
+/** A full-width select field of plain text choices. */
+function SelectField({ id, value, onChange, options }: { id: string; value: string; onChange: (v: string) => void; options: string[] }) {
+  return (
+    <Select value={value} onValueChange={(v) => onChange(String(v))} items={options.map((o) => ({ value: o, label: o }))}>
+      <SelectTrigger id={id} className={cn(SELECT_FIELD, "mt-1.5")}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((o) => (
+          <SelectItem key={o} value={o}>
+            {o}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}
+
+/** A circled icon button on the dark photo viewer. */
+const VIEWER_BUTTON =
+  "grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border border-white/25 text-white hover:bg-white/10"
 
 /* About / Our Story (/about) -------------------------------------------------------------------- */
 
@@ -162,47 +189,48 @@ export function ContactPage({ base, variant }: { base: string; variant: Variant 
                 <p className="mt-2 text-[14px] text-muted-foreground">
                   Thank you, {name}. Someone on our team will reply to {email} shortly.
                 </p>
-                <button
+                <Button
                   type="button"
+                  variant="link"
                   onClick={() => {
                     setSent(false)
                     setMessage("")
                   }}
-                  className="mt-5 cursor-pointer text-[13px] underline underline-offset-4"
+                  className={cn(BARE, "mt-5 cursor-pointer text-[13px] underline underline-offset-4 hover:underline")}
                 >
                   Send another note
-                </button>
+                </Button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-6 grid gap-4">
                 <div>
-                  <label htmlFor="ct-name" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="ct-name" className={FIELD_LABEL}>
                     Name
-                  </label>
-                  <input id="ct-name" required value={name} onChange={(e) => setName(e.target.value)} className={cn(INPUT, "mt-1.5")} placeholder="Your full name" />
+                  </Label>
+                  <Input id="ct-name" required value={name} onChange={(e) => setName(e.target.value)} className={cn(FIELD, "mt-1.5")} placeholder="Your full name" />
                 </div>
                 <div>
-                  <label htmlFor="ct-email" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="ct-email" className={FIELD_LABEL}>
                     Email
-                  </label>
-                  <input id="ct-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={cn(INPUT, "mt-1.5")} placeholder="you@example.com" />
+                  </Label>
+                  <Input id="ct-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={cn(FIELD, "mt-1.5")} placeholder="you@example.com" />
                 </div>
                 <div>
-                  <label htmlFor="ct-topic" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="ct-topic" className={FIELD_LABEL}>
                     Topic
-                  </label>
-                  <select id="ct-topic" value={topic} onChange={(e) => setTopic(e.target.value)} className={cn(INPUT, "mt-1.5")}>
-                    <option>General inquiry</option>
-                    <option>Allergies & menu question</option>
-                    <option>{variant === "cafe" ? "Catering & wholesale" : "Private dining & events"}</option>
-                    <option>Press</option>
-                  </select>
+                  </Label>
+                  <SelectField
+                    id="ct-topic"
+                    value={topic}
+                    onChange={setTopic}
+                    options={["General inquiry", "Allergies & menu question", variant === "cafe" ? "Catering & wholesale" : "Private dining & events", "Press"]}
+                  />
                 </div>
                 <div>
-                  <label htmlFor="ct-msg" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="ct-msg" className={FIELD_LABEL}>
                     Message
-                  </label>
-                  <textarea id="ct-msg" rows={4} required value={message} onChange={(e) => setMessage(e.target.value)} className={cn(INPUT, "mt-1.5 h-auto py-2.5")} placeholder="How can we help?" />
+                  </Label>
+                  <Textarea id="ct-msg" rows={4} required value={message} onChange={(e) => setMessage(e.target.value)} className={cn(TEXTAREA, "mt-1.5")} placeholder="How can we help?" />
                 </div>
                 <Button type="submit" size="lg" className="mt-2 h-11 w-fit px-6 text-[14px]">
                   Send message
@@ -222,17 +250,6 @@ export function GalleryPage({ base, variant }: { base: string; variant: Variant 
   const items = GALLERY_ITEMS.filter((g) => g.brand === variant)
   const [openIdx, setOpenIdx] = useState<number | null>(null)
 
-  useEffect(() => {
-    if (openIdx === null) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenIdx(null)
-      else if (e.key === "ArrowRight") setOpenIdx((i) => (i === null ? null : (i + 1) % items.length))
-      else if (e.key === "ArrowLeft") setOpenIdx((i) => (i === null ? null : (i - 1 + items.length) % items.length))
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [openIdx, items.length])
-
   const active = openIdx !== null ? items[openIdx] : null
 
   return (
@@ -250,70 +267,83 @@ export function GalleryPage({ base, variant }: { base: string; variant: Variant 
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, idx) => (
             <li key={item.photo}>
-              <button
+              <Button
                 type="button"
+                variant="link"
                 onClick={() => setOpenIdx(idx)}
-                className="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--ring)]"
+                className={cn(BARE, "group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--ring)]")}
               >
                 <div className="aspect-[3/2] overflow-hidden rounded-[var(--dc-radius-card)] bg-muted">
                   <Photo src={item.photo} alt={item.caption} className="transition-transform duration-500 group-hover:scale-[1.03]" />
                 </div>
                 <p className="mt-2.5 text-[13px] text-muted-foreground">{item.caption}</p>
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
       </section>
 
-      {active && openIdx !== null ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={active.caption}
-          className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-black/92 p-6 text-white"
+      {/* The photo viewer: a full-screen dialog (focus moves in and back, Escape closes, arrows page). */}
+      <Dialog open={active !== null} onOpenChange={(o) => !o && setOpenIdx(null)}>
+        <DialogContent
+          showCloseButton={false}
+          aria-label={active?.caption}
+          // Escape closes (the dialog's own); the arrow keys page (the dialog keeps them from the page).
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") setOpenIdx((i) => (i === null ? null : (i + 1) % items.length))
+            else if (e.key === "ArrowLeft") setOpenIdx((i) => (i === null ? null : (i - 1 + items.length) % items.length))
+          }}
+          className="dc-theme inset-0 z-[70] flex w-auto max-w-none translate-none flex-col items-center justify-center gap-0 rounded-none bg-black/92 p-6 text-[1em] text-white ring-0 sm:max-w-none data-open:animate-none data-closed:animate-none"
         >
-          <button
-            type="button"
-            onClick={() => setOpenIdx(null)}
-            aria-label="Close photo viewer"
-            className="fixed top-5 right-5 grid size-10 cursor-pointer place-items-center rounded-full border border-white/25 text-white hover:bg-white/10"
-          >
-            <X className="size-5" aria-hidden="true" />
-          </button>
+          {active && openIdx !== null ? (
+            <>
+              <Button
+                type="button"
+                variant="link"
+                onClick={() => setOpenIdx(null)}
+                aria-label="Close photo viewer"
+                className={cn(BARE, VIEWER_BUTTON, "fixed top-5 right-5")}
+              >
+                <X className="size-5" aria-hidden="true" />
+              </Button>
 
-          <div className="flex w-full max-w-[1040px] items-center gap-4">
-            <button
-              type="button"
-              onClick={() => setOpenIdx((openIdx - 1 + items.length) % items.length)}
-              aria-label="Previous photo"
-              className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border border-white/25 hover:bg-white/10"
-            >
-              <ChevronLeft className="size-5" aria-hidden="true" />
-            </button>
+              <div className="flex w-full max-w-[1040px] items-center gap-4">
+                <Button
+                  type="button"
+                  variant="link"
+                  onClick={() => setOpenIdx((openIdx - 1 + items.length) % items.length)}
+                  aria-label="Previous photo"
+                  className={cn(BARE, VIEWER_BUTTON)}
+                >
+                  <ChevronLeft className="size-5" aria-hidden="true" />
+                </Button>
 
-            <figure className="min-w-0 flex-1">
-              <div className="mx-auto aspect-[3/2] max-h-[680px] overflow-hidden rounded-[var(--dc-radius-card)] bg-black">
-                <Photo src={active.photo} alt={active.caption} priority className="object-contain" />
+                <figure className="min-w-0 flex-1">
+                  <div className="mx-auto aspect-[3/2] max-h-[680px] overflow-hidden rounded-[var(--dc-radius-card)] bg-black">
+                    <Photo src={active.photo} alt={active.caption} priority className="object-contain" />
+                  </div>
+                  <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-[13px] text-white/80">
+                    <span>{active.caption}</span>
+                    <span className="dc-num shrink-0 text-white/60">
+                      {openIdx + 1} / {items.length}
+                    </span>
+                  </figcaption>
+                </figure>
+
+                <Button
+                  type="button"
+                  variant="link"
+                  onClick={() => setOpenIdx((openIdx + 1) % items.length)}
+                  aria-label="Next photo"
+                  className={cn(BARE, VIEWER_BUTTON)}
+                >
+                  <ChevronRight className="size-5" aria-hidden="true" />
+                </Button>
               </div>
-              <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-[13px] text-white/80">
-                <span>{active.caption}</span>
-                <span className="dc-num shrink-0 text-white/60">
-                  {openIdx + 1} / {items.length}
-                </span>
-              </figcaption>
-            </figure>
-
-            <button
-              type="button"
-              onClick={() => setOpenIdx((openIdx + 1) % items.length)}
-              aria-label="Next photo"
-              className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border border-white/25 hover:bg-white/10"
-            >
-              <ChevronRight className="size-5" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      ) : null}
+            </>
+          ) : null}
+        </DialogContent>
+      </Dialog>
     </PageFrame>
   )
 }
@@ -486,47 +516,43 @@ export function PrivateDiningPage({ base, variant }: { base: string; variant: Va
             <form onSubmit={handleSubmit} className="mt-6 grid gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="pd-name" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="pd-name" className={FIELD_LABEL}>
                     Your name
-                  </label>
-                  <input id="pd-name" required value={name} onChange={(e) => setName(e.target.value)} className={cn(INPUT, "mt-1.5")} placeholder="Your full name" />
+                  </Label>
+                  <Input id="pd-name" required value={name} onChange={(e) => setName(e.target.value)} className={cn(FIELD, "mt-1.5")} placeholder="Your full name" />
                 </div>
                 <div>
-                  <label htmlFor="pd-email" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="pd-email" className={FIELD_LABEL}>
                     Email
-                  </label>
-                  <input id="pd-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={cn(INPUT, "mt-1.5")} placeholder="you@example.com" />
+                  </Label>
+                  <Input id="pd-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={cn(FIELD, "mt-1.5")} placeholder="you@example.com" />
                 </div>
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label htmlFor="pd-space" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="pd-space" className={FIELD_LABEL}>
                     Room or service
-                  </label>
-                  <select id="pd-space" value={space} onChange={(e) => setSpace(e.target.value)} className={cn(INPUT, "mt-1.5")}>
-                    {spaces.map((s) => (
-                      <option key={s.name}>{s.name}</option>
-                    ))}
-                  </select>
+                  </Label>
+                  <SelectField id="pd-space" value={space} onChange={setSpace} options={spaces.map((s) => s.name)} />
                 </div>
                 <div>
-                  <label htmlFor="pd-guests" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="pd-guests" className={FIELD_LABEL}>
                     Estimated guests
-                  </label>
-                  <input id="pd-guests" type="number" min={6} max={120} value={guests} onChange={(e) => setGuests(e.target.value)} className={cn(INPUT, "mt-1.5")} />
+                  </Label>
+                  <Input id="pd-guests" type="number" min={6} max={120} value={guests} onChange={(e) => setGuests(e.target.value)} className={cn(FIELD, "mt-1.5")} />
                 </div>
                 <div>
-                  <label htmlFor="pd-date" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="pd-date" className={FIELD_LABEL}>
                     Preferred date
-                  </label>
-                  <input id="pd-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className={cn(INPUT, "mt-1.5")} />
+                  </Label>
+                  <Input id="pd-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className={cn(FIELD, "mt-1.5")} />
                 </div>
               </div>
               <div>
-                <label htmlFor="pd-notes" className="block text-[12px] text-muted-foreground">
+                <Label htmlFor="pd-notes" className={FIELD_LABEL}>
                   Tell us about the occasion
-                </label>
-                <textarea id="pd-notes" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} className={cn(INPUT, "mt-1.5 h-auto py-2.5")} placeholder="Occasion, timing, dietary notes" />
+                </Label>
+                <Textarea id="pd-notes" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} className={cn(TEXTAREA, "mt-1.5")} placeholder="Occasion, timing, dietary notes" />
               </div>
               <Button type="submit" size="lg" className="mt-2 h-11 w-fit px-6 text-[14px]">
                 Send inquiry
@@ -680,42 +706,42 @@ export function GiftCardsPage({ base, variant }: { base: string; variant: Varian
                 A ${finalAmount} digital card for {recipient} ({recipientEmail}) is ready to issue. Connect your payment provider in{" "}
                 <code className="font-mono text-[12px]">GiftCardsPage</code> to charge and email automatically.
               </p>
-              <button type="button" onClick={() => setDone(false)} className="mt-6 cursor-pointer text-[13px] underline underline-offset-4">
+              <Button type="button" variant="link" onClick={() => setDone(false)} className={cn(BARE, "mt-6 cursor-pointer text-[13px] underline underline-offset-4 hover:underline")}>
                 Create another gift card
-              </button>
+              </Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="grid gap-6">
               <fieldset>
                 <legend className="text-[12px] text-muted-foreground">Choose amount</legend>
-                <div className="mt-2 grid grid-cols-4 gap-2">
-                  {GIFT_AMOUNTS.map((amt) => {
-                    const selected = !custom && amount === amt
-                    return (
-                      <button
-                        key={amt}
-                        type="button"
-                        onClick={() => {
-                          setAmount(amt)
-                          setCustom("")
-                        }}
-                        className={cn(
-                          "dc-num h-11 cursor-pointer rounded-[var(--radius)] text-[15px] transition-colors",
-                          selected
-                            ? "bg-foreground text-background font-medium shadow-[inset_0_0_0_2px_var(--foreground)]"
-                            : "shadow-[inset_0_0_0_1px_var(--border)] hover:bg-muted",
-                        )}
-                      >
-                        ${amt}
-                      </button>
-                    )
-                  })}
-                </div>
+                <ToggleGroup
+                  value={custom ? [] : [String(amount)]}
+                  onValueChange={(v) => {
+                    if (!v[0]) return
+                    setAmount(Number(v[0]))
+                    setCustom("")
+                  }}
+                  aria-label="Amount"
+                  className={cn(TOGGLE_GROUP, "mt-2 grid grid-cols-4 items-stretch gap-2")}
+                >
+                  {GIFT_AMOUNTS.map((amt) => (
+                    <ToggleGroupItem
+                      key={amt}
+                      value={String(amt)}
+                      className={cn(
+                        TOGGLE,
+                        "dc-num h-11 cursor-pointer rounded-[var(--radius)] text-[15px] shadow-[inset_0_0_0_1px_var(--border)] transition-colors hover:bg-muted aria-pressed:bg-foreground aria-pressed:font-medium aria-pressed:text-background aria-pressed:shadow-[inset_0_0_0_2px_var(--foreground)]",
+                      )}
+                    >
+                      ${amt}
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
                 <div className="mt-3">
-                  <label htmlFor="gc-custom" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="gc-custom" className={FIELD_LABEL}>
                     Or enter custom amount ($15–$1,000)
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     id="gc-custom"
                     type="number"
                     min={15}
@@ -723,38 +749,38 @@ export function GiftCardsPage({ base, variant }: { base: string; variant: Varian
                     value={custom}
                     onChange={(e) => setCustom(e.target.value)}
                     placeholder="Custom amount"
-                    className={cn(INPUT, "mt-1.5")}
+                    className={cn(FIELD, "mt-1.5")}
                   />
                 </div>
               </fieldset>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="gc-to" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="gc-to" className={FIELD_LABEL}>
                     Recipient name
-                  </label>
-                  <input id="gc-to" required value={recipient} onChange={(e) => setRecipient(e.target.value)} className={cn(INPUT, "mt-1.5")} placeholder="Recipient's name" />
+                  </Label>
+                  <Input id="gc-to" required value={recipient} onChange={(e) => setRecipient(e.target.value)} className={cn(FIELD, "mt-1.5")} placeholder="Recipient's name" />
                 </div>
                 <div>
-                  <label htmlFor="gc-email" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="gc-email" className={FIELD_LABEL}>
                     Recipient email
-                  </label>
-                  <input id="gc-email" type="email" required value={recipientEmail} onChange={(e) => setRecipientEmail(e.target.value)} className={cn(INPUT, "mt-1.5")} placeholder="recipient@example.com" />
+                  </Label>
+                  <Input id="gc-email" type="email" required value={recipientEmail} onChange={(e) => setRecipientEmail(e.target.value)} className={cn(FIELD, "mt-1.5")} placeholder="recipient@example.com" />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="gc-from" className="block text-[12px] text-muted-foreground">
+                <Label htmlFor="gc-from" className={FIELD_LABEL}>
                   From
-                </label>
-                <input id="gc-from" value={from} onChange={(e) => setFrom(e.target.value)} className={cn(INPUT, "mt-1.5")} placeholder="Your name" />
+                </Label>
+                <Input id="gc-from" value={from} onChange={(e) => setFrom(e.target.value)} className={cn(FIELD, "mt-1.5")} placeholder="Your name" />
               </div>
 
               <div>
-                <label htmlFor="gc-note" className="block text-[12px] text-muted-foreground">
+                <Label htmlFor="gc-note" className={FIELD_LABEL}>
                   Personal message (optional)
-                </label>
-                <textarea id="gc-note" rows={3} value={message} onChange={(e) => setMessage(e.target.value)} className={cn(INPUT, "mt-1.5 h-auto py-2.5")} placeholder="Add a personal note" />
+                </Label>
+                <Textarea id="gc-note" rows={3} value={message} onChange={(e) => setMessage(e.target.value)} className={cn(TEXTAREA, "mt-1.5")} placeholder="Add a personal note" />
               </div>
 
               <Button type="submit" size="lg" className="h-11 w-fit px-6 text-[14px]">
@@ -893,33 +919,40 @@ export function EventsPage({ base, variant }: { base: string; variant: Variant }
                       {isDone ? (
                         <span className="font-medium text-[color:var(--dc-accent)]">Registered · Confirmation emailed</span>
                       ) : (
-                        <button
+                        <Button
                           type="button"
+                          variant="link"
                           onClick={() => setSelectedSlug(isOpen ? null : ev.slug)}
-                          className="cursor-pointer font-medium text-foreground underline underline-offset-4 hover:opacity-75"
+                          aria-expanded={isOpen}
+                          className={cn(BARE, "cursor-pointer font-medium text-foreground underline underline-offset-4 hover:underline hover:opacity-75")}
                         >
                           {isOpen ? "Close form" : "Reserve a seat →"}
-                        </button>
+                        </Button>
                       )}
                     </div>
 
                     {isOpen ? (
                       <form onSubmit={(e) => submitRsvp(e, ev.slug)} className="mt-6 grid max-w-[520px] gap-3 border-t border-border pt-5">
                         <div className="grid gap-3 sm:grid-cols-2">
-                          <input required placeholder="Your full name" value={guestName} onChange={(e) => setGuestName(e.target.value)} className={INPUT} aria-label="Full name" />
-                          <input type="email" required placeholder="you@example.com" value={guestEmail} onChange={(e) => setGuestEmail(e.target.value)} className={INPUT} aria-label="Email address" />
+                          <Input required placeholder="Your full name" value={guestName} onChange={(e) => setGuestName(e.target.value)} className={FIELD} aria-label="Full name" />
+                          <Input type="email" required placeholder="you@example.com" value={guestEmail} onChange={(e) => setGuestEmail(e.target.value)} className={FIELD} aria-label="Email address" />
                         </div>
                         <div className="flex items-center gap-3">
-                          <label className="text-[13px] text-muted-foreground">
+                          <Label htmlFor={`rc-seats-${ev.slug}`} className={cn(WRAP_LABEL, "block text-[13px] text-muted-foreground")}>
                             Seats:
-                            <select value={seats} onChange={(e) => setSeats(e.target.value)} className="ml-2 h-9 rounded-[var(--radius)] border border-border bg-card px-2 text-foreground">
-                              {[1, 2, 3, 4].map((n) => (
-                                <option key={n} value={String(n)}>
-                                  {n}
-                                </option>
-                              ))}
-                            </select>
-                          </label>
+                            <Select value={seats} onValueChange={(v) => setSeats(String(v))} items={["1", "2", "3", "4"].map((n) => ({ value: n, label: n }))}>
+                              <SelectTrigger id={`rc-seats-${ev.slug}`} className={cn(SELECT_BAR, "ml-2 inline-flex gap-2 pl-3 align-baseline")}>
+                                <SizedValue labels={["1", "2", "3", "4"]} />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {["1", "2", "3", "4"].map((n) => (
+                                  <SelectItem key={n} value={n}>
+                                    {n}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </Label>
                           <Button type="submit" size="sm" className="ml-auto h-9 px-5">
                             Confirm RSVP
                           </Button>
@@ -981,15 +1014,18 @@ export function FaqPage({ base, variant }: { base: string; variant: Variant }) {
       <section className={cn(WRAP, "pb-24")}>
         <div className="max-w-[760px] divide-y divide-border border-b border-border">
           {faqs.map((item) => (
-            <details key={item.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 text-[17px] font-medium text-foreground [&::-webkit-details-marker]:hidden">
+            // A disclosure, as the details element it replaced: no open/close animation, the answer stays in the page.
+            <Collapsible key={item.q} className="group py-5">
+              <CollapsibleTrigger className="flex w-full cursor-pointer items-baseline justify-between gap-4 text-left text-[17px] font-medium text-foreground">
                 <span>{item.q}</span>
-                <span className="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">
+                <span className="text-muted-foreground transition-transform group-data-open:rotate-45" aria-hidden="true">
                   +
                 </span>
-              </summary>
-              <p className="mt-3 max-w-[54em] text-[14px] leading-relaxed text-muted-foreground">{item.a}</p>
-            </details>
+              </CollapsibleTrigger>
+              <CollapsibleContent keepMounted render={<p />} className="mt-3 max-w-[54em] text-[14px] leading-relaxed text-muted-foreground">
+                {item.a}
+              </CollapsibleContent>
+            </Collapsible>
           ))}
         </div>
       </section>
@@ -1031,13 +1067,14 @@ export function CareersPage({ base, variant }: { base: string; variant: Variant 
                 <p className="mt-2 text-[14px] text-muted-foreground">{r.summary}</p>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[13px]">
                   <span className="dc-num text-foreground">{r.pay}</span>
-                  <button
+                  <Button
                     type="button"
+                    variant="link"
                     onClick={() => setRole(r.title)}
-                    className="cursor-pointer underline underline-offset-4 hover:opacity-75"
+                    className={cn(BARE, "cursor-pointer underline underline-offset-4 hover:underline hover:opacity-75")}
                   >
                     Apply for this role →
-                  </button>
+                  </Button>
                 </div>
               </li>
             ))}
@@ -1058,32 +1095,28 @@ export function CareersPage({ base, variant }: { base: string; variant: Variant 
             ) : (
               <form onSubmit={handleSubmit} className="mt-6 grid gap-4">
                 <div>
-                  <label htmlFor="cr-role" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="cr-role" className={FIELD_LABEL}>
                     Role
-                  </label>
-                  <select id="cr-role" value={role} onChange={(e) => setRole(e.target.value)} className={cn(INPUT, "mt-1.5")}>
-                    {roles.map((r) => (
-                      <option key={r.slug}>{r.title}</option>
-                    ))}
-                  </select>
+                  </Label>
+                  <SelectField id="cr-role" value={role} onChange={setRole} options={roles.map((r) => r.title)} />
                 </div>
                 <div>
-                  <label htmlFor="cr-name" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="cr-name" className={FIELD_LABEL}>
                     Full name
-                  </label>
-                  <input id="cr-name" required value={name} onChange={(e) => setName(e.target.value)} className={cn(INPUT, "mt-1.5")} placeholder="Your full name" />
+                  </Label>
+                  <Input id="cr-name" required value={name} onChange={(e) => setName(e.target.value)} className={cn(FIELD, "mt-1.5")} placeholder="Your full name" />
                 </div>
                 <div>
-                  <label htmlFor="cr-email" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="cr-email" className={FIELD_LABEL}>
                     Email
-                  </label>
-                  <input id="cr-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={cn(INPUT, "mt-1.5")} placeholder="you@example.com" />
+                  </Label>
+                  <Input id="cr-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={cn(FIELD, "mt-1.5")} placeholder="you@example.com" />
                 </div>
                 <div>
-                  <label htmlFor="cr-note" className="block text-[12px] text-muted-foreground">
+                  <Label htmlFor="cr-note" className={FIELD_LABEL}>
                     Brief background
-                  </label>
-                  <textarea id="cr-note" rows={4} value={note} onChange={(e) => setNote(e.target.value)} className={cn(INPUT, "mt-1.5 h-auto py-2.5")} placeholder="Kitchens, bakeries or cafes you've worked in" />
+                  </Label>
+                  <Textarea id="cr-note" rows={4} value={note} onChange={(e) => setNote(e.target.value)} className={cn(TEXTAREA, "mt-1.5")} placeholder="Kitchens, bakeries or cafes you've worked in" />
                 </div>
                 <Button type="submit" size="lg" className="mt-2 h-11 w-fit px-6 text-[14px]">
                   Send application

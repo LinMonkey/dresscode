@@ -20,6 +20,8 @@ import {
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -30,7 +32,7 @@ import { useOrbit, useParam } from "./context"
 import { FormField, Head, SimpleSelect, opts } from "./controls"
 import { ME, PENDING_INVITES, TEAM, clientById, type Role } from "./data"
 import { InvoiceDocument, STUDIO } from "./invoice-doc"
-import { EmptyState, PageHeader, Panel, Pill, flat } from "./ui"
+import { EmptyState, PageHeader, Panel, Pill, bare, choiceLabel, flat } from "./ui"
 
 const TABS = [
   { id: "profile", label: "Profile", icon: UserRound },
@@ -71,15 +73,19 @@ function Settings({ tab }: { tab: TabId }) {
           <ul className="flex gap-1 lg:flex-col">
             {TABS.map(({ id, label, icon: Icon }) => (
               <li key={id}>
-                <button
+                <Button
                   type="button"
+                  variant="link"
                   onClick={() => go(id)}
                   aria-current={tab === id ? "page" : undefined}
-                  className="flex h-9 w-full items-center gap-2.5 rounded-[var(--radius)] px-3 text-[14px] whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-[color:color-mix(in_oklab,var(--dc-accent)_12%,transparent)] aria-[current=page]:font-semibold aria-[current=page]:text-[color:var(--dc-accent)]"
+                  className={cn(
+                    bare,
+                    "flex h-9 w-full items-center gap-2.5 rounded-[var(--radius)] px-3 text-[14px] whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-[color:color-mix(in_oklab,var(--dc-accent)_12%,transparent)] aria-[current=page]:font-semibold aria-[current=page]:text-[color:var(--dc-accent)]",
+                  )}
                 >
                   <Icon className="size-4" aria-hidden="true" />
                   {label}
-                </button>
+                </Button>
               </li>
             ))}
           </ul>
@@ -310,36 +316,36 @@ function BusinessTab() {
                 <Upload className="size-5 text-muted-foreground" aria-hidden="true" />
                 <span className="text-[14px] font-medium">Drop a PNG or SVG, or browse</span>
                 <span className="text-[12px] text-muted-foreground">At least 400 px wide, on a transparent background</span>
-                <input type="file" accept="image/png,image/svg+xml" className="sr-only" onChange={() => toast.success("Logo uploaded")} />
+                <Input type="file" accept="image/png,image/svg+xml" className="sr-only size-px border-0 p-0" onChange={() => toast.success("Logo uploaded")} />
               </label>
             </div>
             <fieldset>
               <legend className="mb-2 text-[13px] font-medium">Color</legend>
-              <div className="flex flex-wrap gap-2">
+              <RadioGroup name="accent" value={accent} onValueChange={(v) => setAccent(v as string)} aria-label="Color" className="flex w-auto flex-wrap gap-2">
                 {ACCENTS.map((a) => (
-                  <label key={a.name} className="cursor-pointer">
-                    <input type="radio" name="accent" className="peer sr-only" checked={accent === a.value} onChange={() => setAccent(a.value)} />
-                    <span className="flex items-center gap-2 rounded-full border border-border py-1 pr-3 pl-1 text-[13px] transition-colors peer-checked:border-[color:var(--dc-ink)] peer-checked:font-semibold peer-focus-visible:ring-3 peer-focus-visible:ring-ring/40">
+                  <Label key={a.name} className={cn(choiceLabel, "block cursor-pointer")}>
+                    <RadioGroupItem value={a.value} className="sr-only absolute" />
+                    <span className="flex items-center gap-2 rounded-full border border-border py-1 pr-3 pl-1 text-[13px] transition-colors peer-data-checked:border-[color:var(--dc-ink)] peer-data-checked:font-semibold peer-focus-visible:ring-3 peer-focus-visible:ring-ring/40">
                       <span className="size-5 rounded-full ring-1 ring-black/10" style={{ background: a.value }} />
                       {a.name}
                     </span>
-                  </label>
+                  </Label>
                 ))}
-              </div>
+              </RadioGroup>
             </fieldset>
             <fieldset>
               <legend className="mb-2 text-[13px] font-medium">Layout</legend>
-              <div className="grid grid-cols-3 gap-3">
+              <RadioGroup name="layout" value={layout} onValueChange={(v) => setLayout(v as typeof layout)} aria-label="Layout" className="grid w-auto grid-cols-3 gap-3">
                 {LAYOUTS.map((l) => (
-                  <label key={l} className="cursor-pointer">
-                    <input type="radio" name="layout" className="peer sr-only" checked={layout === l} onChange={() => setLayout(l)} />
-                    <span className="block rounded-[calc(var(--radius)+2px)] border border-border p-2.5 transition-colors peer-checked:border-[color:var(--dc-accent)] peer-checked:ring-1 peer-checked:ring-[color:var(--dc-accent)] peer-focus-visible:ring-3">
+                  <Label key={l} className={cn(choiceLabel, "block cursor-pointer")}>
+                    <RadioGroupItem value={l} className="sr-only absolute" />
+                    <span className="block rounded-[calc(var(--radius)+2px)] border border-border p-2.5 transition-colors peer-data-checked:border-[color:var(--dc-accent)] peer-data-checked:ring-1 peer-data-checked:ring-[color:var(--dc-accent)] peer-focus-visible:ring-3">
                       <LayoutSketch layout={l} accent={accent} />
                       <span className="mt-2 block text-center text-[13px] font-medium">{l}</span>
                     </span>
-                  </label>
+                  </Label>
                 ))}
-              </div>
+              </RadioGroup>
             </fieldset>
             <div className="grid gap-4 sm:grid-cols-3">
               <FormField label="Number prefix" htmlFor="sb-prefix">
@@ -457,12 +463,12 @@ function RemindersTab() {
           {STEPS.map((s, i) => (
             <li key={s.id} className={cn("flex items-center gap-3 px-3 py-3 transition-colors", preview === s.id && "bg-muted/60", !on && "opacity-55")}>
               <span className="dc-num grid size-6 shrink-0 place-items-center rounded-full bg-muted text-[12px] font-semibold">{i + 1}</span>
-              <button type="button" onClick={() => setPreview(s.id)} className="min-w-0 flex-1 text-left" disabled={!on}>
+              <Button type="button" variant="link" onClick={() => setPreview(s.id)} className={cn(bare, "min-w-0 flex-1 text-left disabled:opacity-100")} disabled={!on}>
                 <span className="block text-[14px] font-medium">{s.title}</span>
                 <span className="block text-[12px] text-muted-foreground">
                   Email · {s.when < 0 ? "a nudge" : s.when === 0 ? "due today" : s.id === "after14" ? "mentions the late fee" : "with the PDF again"}
                 </span>
-              </button>
+              </Button>
               <Button variant="ghost" size="sm" className={cn(flat, "hidden text-[13px] sm:inline-flex")} onClick={() => setPreview(s.id)} disabled={!on}>
                 Preview
               </Button>

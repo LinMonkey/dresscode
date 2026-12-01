@@ -9,12 +9,19 @@ import { useEffect, useRef, useState, type FormEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Slider } from "@/components/ui/slider"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 
 import { photo } from "./assets"
 import { BRAND, MORTGAGE } from "./data"
 import { money, payment } from "./site"
+import { BARE, BOX_LABEL, TAB, TAB_LIST } from "./styles"
+
+/** A tour day or time: the label is the card, the radio inside it is visually hidden. */
+const SLOT = cn(BOX_LABEL, "cursor-pointer rounded-[var(--radius)] border border-[color:var(--input)] text-center hover:bg-muted has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 has-[[data-checked]]:border-[color:var(--dc-accent)]")
 
 /* Photos ------------------------------------------------------------------------------------- */
 
@@ -27,16 +34,17 @@ export function PhotoMosaic({ photos, alt, floorPlanHref }: { photos: string[]; 
     <>
       <div className="grid h-[clamp(260px,42vw,540px)] grid-cols-1 gap-1.5 overflow-hidden rounded-[var(--dc-radius-card)] sm:grid-cols-[2fr_1fr_1fr] sm:grid-rows-2">
         {shown.map((p, i) => (
-          <button
+          <Button
             key={i}
             type="button"
+            variant="link"
             onClick={() => setOpen(i)}
             aria-label={`Open photo ${i + 1} of ${count}`}
-            className={cn("group relative cursor-zoom-in overflow-hidden bg-muted", i === 0 ? "sm:row-span-2" : "max-sm:hidden")}
+            className={cn(BARE, "group relative cursor-zoom-in overflow-hidden bg-muted", i === 0 ? "sm:row-span-2" : "max-sm:hidden")}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photo(p)} alt={i === 0 ? alt : ""} loading={i === 0 ? "eager" : "lazy"} className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-          </button>
+          </Button>
         ))}
       </div>
       <div className="relative">
@@ -46,9 +54,14 @@ export function PhotoMosaic({ photos, alt, floorPlanHref }: { photos: string[]; 
               <LayoutPanelTop className="size-4" aria-hidden="true" /> Floor plan
             </a>
           </div>
-          <button type="button" onClick={() => setOpen(0)} className="inline-flex h-9 cursor-pointer items-center rounded-full bg-white/95 px-3.5 text-[13px] font-semibold text-[#0f1a2e] shadow-sm hover:bg-white">
+          <Button
+            type="button"
+            variant="link"
+            onClick={() => setOpen(0)}
+            className={cn(BARE, "inline-flex h-9 cursor-pointer items-center rounded-full bg-white/95 px-3.5 text-[13px] font-semibold text-[#0f1a2e] shadow-sm hover:bg-white")}
+          >
             View all {count} photos
-          </button>
+          </Button>
         </div>
       </div>
       <Dialog open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
@@ -70,15 +83,15 @@ export function PhotoMosaic({ photos, alt, floorPlanHref }: { photos: string[]; 
                   {open + 1} / {count}
                 </span>
                 <span className="flex gap-1">
-                  <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="grid size-9 cursor-pointer place-items-center rounded-full hover:bg-white/15">
+                  <Button type="button" variant="link" onClick={() => go(-1)} aria-label="Previous photo" className={cn(BARE, "grid size-9 cursor-pointer place-items-center rounded-full hover:bg-white/15")}>
                     <ChevronLeft className="size-5" aria-hidden="true" />
-                  </button>
-                  <button type="button" onClick={() => go(1)} aria-label="Next photo" className="grid size-9 cursor-pointer place-items-center rounded-full hover:bg-white/15">
+                  </Button>
+                  <Button type="button" variant="link" onClick={() => go(1)} aria-label="Next photo" className={cn(BARE, "grid size-9 cursor-pointer place-items-center rounded-full hover:bg-white/15")}>
                     <ChevronRight className="size-5" aria-hidden="true" />
-                  </button>
-                  <button type="button" onClick={() => setOpen(null)} aria-label="Close" className="grid size-9 cursor-pointer place-items-center rounded-full hover:bg-white/15">
+                  </Button>
+                  <Button type="button" variant="link" onClick={() => setOpen(null)} aria-label="Close" className={cn(BARE, "grid size-9 cursor-pointer place-items-center rounded-full hover:bg-white/15")}>
                     <X className="size-5" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </span>
               </figcaption>
             </figure>
@@ -92,8 +105,9 @@ export function PhotoMosaic({ photos, alt, floorPlanHref }: { photos: string[]; 
 export function ShareButton({ title, className }: { title: string; className?: string }) {
   const [done, setDone] = useState(false)
   return (
-    <button
+    <Button
       type="button"
+      variant="link"
       onClick={async () => {
         const url = window.location.href
         try {
@@ -103,11 +117,11 @@ export function ShareButton({ title, className }: { title: string; className?: s
           window.setTimeout(() => setDone(false), 1800)
         } catch {}
       }}
-      className={cn("inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] border border-[color:var(--input)] bg-card px-3 text-[14px] font-medium hover:bg-muted", className)}
+      className={cn(BARE, "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] border border-[color:var(--input)] bg-card px-3 text-[14px] font-medium hover:bg-muted", className)}
     >
       {done ? <Check className="size-4" aria-hidden="true" /> : <Share2 className="size-4" aria-hidden="true" />}
       <span aria-live="polite">{done ? "Link copied" : "Share"}</span>
-    </button>
+    </Button>
   )
 }
 
@@ -217,48 +231,45 @@ export function TourCard({ address, agentName, agentPhone, agentPhoto, agentRole
         </div>
       ) : (
         <>
-          <div role="radiogroup" aria-label="Day" className="mt-3 grid grid-cols-4 gap-2">
+          <RadioGroup value={String(day)} onValueChange={(v) => setDay(Number(v))} aria-label="Day" className="mt-3 grid grid-cols-4 gap-2">
             {(days.length ? days : Array.from({ length: 4 }, () => null)).map((d, i) => (
-              <button
+              <Label
                 key={i}
-                type="button"
-                role="radio"
-                aria-checked={day === i}
-                onClick={() => setDay(i)}
-                className="grid h-16 cursor-pointer place-items-center rounded-[var(--radius)] border border-[color:var(--input)] text-center hover:bg-muted aria-checked:border-[color:var(--dc-accent)] aria-checked:bg-[color:color-mix(in_oklab,var(--dc-accent)_8%,transparent)] aria-checked:ring-1 aria-checked:ring-[color:var(--dc-accent)]"
+                className={cn(
+                  SLOT,
+                  "grid h-16 place-items-center gap-0 has-[[data-checked]]:bg-[color:color-mix(in_oklab,var(--dc-accent)_8%,transparent)] has-[[data-checked]]:ring-1 has-[[data-checked]]:ring-[color:var(--dc-accent)]",
+                )}
               >
+                <RadioGroupItem value={String(i)} aria-label={d ? longFmt.format(d) : `Day ${i + 1}`} className="sr-only absolute" />
                 <span className="text-[13px] text-muted-foreground">{d ? dayFmt.format(d) : " "}</span>
                 <span className="dc-h -mt-1 text-[22px] leading-none tabular-nums">{d ? dateFmt.format(d) : " "}</span>
-              </button>
+              </Label>
             ))}
-          </div>
-          <div role="radiogroup" aria-label="Time" className="mt-2 grid grid-cols-4 gap-2">
+          </RadioGroup>
+          <RadioGroup value={time} onValueChange={(v) => setTime(String(v))} aria-label="Time" className="mt-2 grid grid-cols-4 gap-2">
             {times.map((t) => (
-              <button
+              <Label
                 key={t}
-                type="button"
-                role="radio"
-                aria-checked={time === t}
-                onClick={() => setTime(t)}
-                className="h-10 cursor-pointer rounded-[var(--radius)] border border-[color:var(--input)] text-[14px] tabular-nums hover:bg-muted aria-checked:border-[color:var(--dc-accent)] aria-checked:font-semibold aria-checked:text-[color:var(--dc-accent)]"
+                className={cn(SLOT, "flex h-10 items-center justify-center gap-0 text-[14px] tabular-nums has-[[data-checked]]:font-semibold has-[[data-checked]]:text-[color:var(--dc-accent)]")}
               >
+                <RadioGroupItem value={t} className="sr-only absolute" />
                 {t}
-              </button>
+              </Label>
             ))}
-          </div>
+          </RadioGroup>
           {step === "pick" ? (
             <Button size="lg" className="mt-4 h-12 w-full text-[16px] font-semibold" onClick={() => setStep("details")}>
               Request a tour
             </Button>
           ) : (
             <form onSubmit={submit} noValidate className="mt-4 grid gap-2.5">
-              <label className="sr-only" htmlFor="re-tour-name">
+              <Label className="sr-only" htmlFor="re-tour-name">
                 Your name
-              </label>
+              </Label>
               <Input id="re-tour-name" ref={nameRef} name="name" placeholder="Your name" autoComplete="name" className="h-11" />
-              <label className="sr-only" htmlFor="re-tour-email">
+              <Label className="sr-only" htmlFor="re-tour-email">
                 Email
-              </label>
+              </Label>
               <Input id="re-tour-email" name="email" type="email" placeholder="Email" autoComplete="email" className="h-11" />
               {error ? (
                 <p role="alert" className="text-[14px] text-[color:var(--dc-danger)]">
@@ -305,10 +316,10 @@ export function PaymentCalculator({ price, editablePrice = false }: { price: num
     <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
       <div className="grid gap-5">
         {editablePrice ? (
-          <label className="grid gap-1.5 text-[14px] font-medium">
+          <Label className={cn(BOX_LABEL, "grid gap-1.5 text-[14px] font-medium")}>
             Home price
             <Input type="number" min={50000} step={5000} value={home} onChange={(e) => setHome(Math.max(0, Number(e.target.value)))} className="h-11 text-[16px]" />
-          </label>
+          </Label>
         ) : null}
         {(
           [
@@ -418,22 +429,24 @@ export function FloorPlan({ floors, beds }: { floors: 1 | 2; beds: number }) {
   const [tab, setTab] = useState(0)
   if (floors === 1) return <Plan rooms={flat(beds)} />
   return (
-    <div>
-      <div role="tablist" aria-label="Floor" className="mb-4 flex gap-4 border-b border-border">
+    <Tabs value={tab} onValueChange={(v) => setTab(Number(v))} className="block">
+      <TabsList variant="line" aria-label="Floor" className={cn(TAB_LIST, "mb-4 flex gap-4 border-b border-border")}>
         {["Ground floor", "Upper floor"].map((t, i) => (
-          <button
+          <TabsTrigger
             key={t}
-            type="button"
-            role="tab"
-            aria-selected={tab === i}
-            onClick={() => setTab(i)}
-            className="-mb-px cursor-pointer border-b-2 border-transparent pb-2 text-[15px] text-muted-foreground aria-selected:border-[color:var(--dc-accent)] aria-selected:font-semibold aria-selected:text-[color:var(--dc-accent)]"
+            value={i}
+            className={cn(
+              TAB,
+              "-mb-px cursor-pointer border-b-2 border-transparent pb-2 text-[15px] data-active:border-[color:var(--dc-accent)] data-active:font-semibold data-active:text-[color:var(--dc-accent)] dark:data-active:text-[color:var(--dc-accent)] dark:group-data-[variant=line]/tabs-list:data-active:border-[color:var(--dc-accent)]",
+            )}
           >
             {t}
-          </button>
+          </TabsTrigger>
         ))}
-      </div>
-      <div role="tabpanel">{tab === 0 ? <Plan rooms={GROUND} /> : <Plan rooms={upper(beds)} />}</div>
-    </div>
+      </TabsList>
+      <TabsContent value={tab} className="flex-none text-[1em]">
+        {tab === 0 ? <Plan rooms={GROUND} /> : <Plan rooms={upper(beds)} />}
+      </TabsContent>
+    </Tabs>
   )
 }

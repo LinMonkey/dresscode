@@ -9,6 +9,13 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react"
 
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 
 import { CodeBox, LineThumb } from "./cart"
@@ -16,7 +23,7 @@ import { BRAND, GIFT_CARDS, ORDERS, STATES, STORE } from "./data"
 import { StatusSteps } from "./forms"
 import { arrives, arrivesBy, formatLong, lineName, linePrice, lineVariant, money, productOf, round2, to, totals, type Line } from "./site"
 import { addOrder, cart, nextOrderNumber, setDetails, useCart, useDetails, useOrders, useToday, type CheckoutDetails, type PlacedOrder } from "./store"
-import { FIELD, LINK, OUTLINE, PRIMARY } from "./styles"
+import { BARE, CHECK, CHOICE_LABEL, FIELD, LINK, OUTLINE, PRIMARY, TAB } from "./styles"
 
 /** HOOK: take the payment and create the order on your server. The sample keeps it on this device. */
 async function placeOrder(order: PlacedOrder): Promise<{ number: number }> {
@@ -26,6 +33,7 @@ async function placeOrder(order: PlacedOrder): Promise<{ number: number }> {
 }
 
 const noop = () => () => {}
+const STATE_ITEMS = STATES.map(([value, label]) => ({ value, label }))
 
 /* Fields ------------------------------------------------------------------------------------------------------- */
 
@@ -48,12 +56,16 @@ function Boxed({ label, id, error, children, className }: { label: string; id: s
   )
 }
 
-const BOXED_INPUT = "h-[52px] w-full rounded-[var(--radius)] bg-transparent px-3 pt-5 text-[15px] text-foreground outline-none placeholder:text-muted-foreground/70"
+// The <Input> inside a box: the box draws the edge and the focus ring, so the field has neither.
+const BOXED_INPUT =
+  "h-[52px] w-full rounded-[var(--radius)] border-0 bg-transparent px-3 pt-5 pb-0 text-[15px] text-foreground transition-none outline-none placeholder:text-muted-foreground/70 focus-visible:ring-0 aria-invalid:ring-0 md:text-[15px] dark:bg-transparent dark:aria-invalid:ring-0"
+// The <SelectTrigger> inside a box, its chevron where the box's other chevrons sit.
+const BOXED_SELECT = `${BOXED_INPUT} cursor-pointer justify-between gap-2 pr-3 data-placeholder:text-foreground data-[size=default]:h-[52px] dark:hover:bg-transparent [&>svg]:-mt-5 [&>svg]:text-foreground`
 
 function Text({ label, id, value, onChange, error, className, ...rest }: { label: string; id: string; value: string; onChange: (v: string) => void; error?: string; className?: string } & Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value" | "id">) {
   return (
     <Boxed label={label} id={id} error={error} className={className}>
-      <input id={id} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} className={BOXED_INPUT} {...rest} />
+      <Input id={id} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} className={BOXED_INPUT} {...rest} />
     </Boxed>
   )
 }
@@ -149,9 +161,9 @@ function Summary({ lines, t, code, state, gift, onGift, className }: { lines: Li
             <dt className="flex items-center gap-2">
               Gift card {gift}
               {onGift ? (
-                <button type="button" onClick={onGift} className="cursor-pointer text-[13px] text-muted-foreground underline underline-offset-4">
+                <Button type="button" variant="link" onClick={onGift} className={cn(BARE, "cursor-pointer text-[13px] text-muted-foreground underline underline-offset-4 hover:text-muted-foreground")}>
                   Remove
-                </button>
+                </Button>
               ) : null}
             </dt>
             <dd className="dc-num">−{money(t.giftCard, true)}</dd>
@@ -282,12 +294,12 @@ export function CheckoutView({ base }: { base: string }) {
     <div className="mx-auto grid w-full max-w-[1240px] lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
       {/* Phones: the summary folds away at the top. */}
       <div className="border-b border-border bg-muted/60 lg:hidden">
-        <button type="button" onClick={() => setSummaryOpen(!summaryOpen)} aria-expanded={summaryOpen} className="flex w-full cursor-pointer items-center justify-between px-4 py-4 text-[15px] sm:px-6">
+        <Button type="button" variant="link" onClick={() => setSummaryOpen(!summaryOpen)} aria-expanded={summaryOpen} className={cn(BARE, "flex w-full cursor-pointer items-center justify-between px-4 py-4 text-[15px] sm:px-6")}>
           <span className="flex items-center gap-2 font-medium text-[color:var(--dc-accent)]">
             {summaryOpen ? "Hide" : "Show"} order summary <ChevronDown className={cn("size-4 transition-transform", summaryOpen && "rotate-180")} aria-hidden="true" />
           </span>
           <span className="dc-num text-[17px] font-semibold">{money(t.total, true)}</span>
-        </button>
+        </Button>
         {summaryOpen ? <Summary lines={state.lines} t={t} code={state.code} state={d.state} gift={gift} onGift={() => setGift("")} className="px-4 pb-6 sm:px-6" /> : null}
       </div>
 
@@ -309,10 +321,10 @@ export function CheckoutView({ base }: { base: string }) {
             <span id="ec-co-contact">Contact</span>
           </Heading>
           <Text label="Email" id="ec-co-email" type="email" autoComplete="email" value={d.email} onChange={(email) => set({ email })} error={err("email")} />
-          <label className="mt-3 flex cursor-pointer items-center gap-3 text-[15px]">
-            <input type="checkbox" checked={d.news} onChange={(e) => set({ news: e.target.checked })} className="size-5 accent-[color:var(--dc-primary)]" />
+          <Label className={cn(CHOICE_LABEL, "mt-3")}>
+            <Checkbox checked={d.news} onCheckedChange={(news) => set({ news })} className={CHECK} />
             Email me about new products and restocks
-          </label>
+          </Label>
         </section>
 
         <section aria-labelledby="ec-co-delivery" className="grid gap-3">
@@ -320,10 +332,14 @@ export function CheckoutView({ base }: { base: string }) {
             <span id="ec-co-delivery">Delivery</span>
           </Heading>
           <Boxed label="Country / Region" id="ec-co-country">
-            <select id="ec-co-country" value={d.country} onChange={(e) => set({ country: e.target.value })} className={cn(BOXED_INPUT, "cursor-pointer appearance-none")}>
-              <option>United States</option>
-            </select>
-            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2" aria-hidden="true" />
+            <Select value={d.country} onValueChange={(country) => set({ country: String(country) })} name="country" autoComplete="country-name">
+              <SelectTrigger id="ec-co-country" className={BOXED_SELECT}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="United States">United States</SelectItem>
+              </SelectContent>
+            </Select>
           </Boxed>
           <div className="grid gap-3 sm:grid-cols-2">
             <Text label="First name" id="ec-co-first" autoComplete="given-name" value={d.first} onChange={(first) => set({ first })} error={err("first")} />
@@ -334,15 +350,18 @@ export function CheckoutView({ base }: { base: string }) {
           <div className="grid gap-3 sm:grid-cols-[1.2fr_1fr_1fr]">
             <Text label="City" id="ec-co-city" autoComplete="address-level2" value={d.city} onChange={(city) => set({ city })} error={err("city")} />
             <Boxed label="State" id="ec-co-state" error={err("state")}>
-              <select id="ec-co-state" value={d.state} onChange={(e) => set({ state: e.target.value })} autoComplete="address-level1" aria-invalid={!!err("state")} className={cn(BOXED_INPUT, "cursor-pointer appearance-none pr-8")}>
-                <option value="">Choose…</option>
-                {STATES.map(([code, name]) => (
-                  <option key={code} value={code}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2" aria-hidden="true" />
+              <Select value={d.state || null} onValueChange={(state) => set({ state: state ? String(state) : "" })} items={STATE_ITEMS} name="state" autoComplete="address-level1">
+                <SelectTrigger id="ec-co-state" aria-invalid={!!err("state")} className={BOXED_SELECT}>
+                  <SelectValue placeholder="Choose…" />
+                </SelectTrigger>
+                <SelectContent>
+                  {STATE_ITEMS.map((s) => (
+                    <SelectItem key={s.value} value={s.value}>
+                      {s.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </Boxed>
             <Text label="ZIP code" id="ec-co-zip" inputMode="numeric" autoComplete="postal-code" value={d.zip} onChange={(zip) => set({ zip })} error={err("zip")} />
           </div>
@@ -353,29 +372,30 @@ export function CheckoutView({ base }: { base: string }) {
           <Heading>
             <span id="ec-co-ship">Shipping method</span>
           </Heading>
-          <div className="grid gap-2" role="radiogroup" aria-labelledby="ec-co-ship">
+          <RadioGroup value={d.shipping} onValueChange={(shipping) => set({ shipping: shipping as CheckoutDetails["shipping"] })} aria-labelledby="ec-co-ship" className="grid gap-2">
             {(
               [
                 ["standard", `Standard · ${STORE.standardDays[0]}–${STORE.standardDays[1]} business days`, `Arrives ${arrives(today, STORE.standardDays)}`, t.toFree > 0 ? money(STORE.standardShipping, true) : "Free"],
                 ["express", `Express · ${STORE.expressDays[0]}–${STORE.expressDays[1]} business days`, `Arrives ${arrivesBy(today, STORE.expressDays)}`, money(STORE.expressShipping, true)],
               ] as const
             ).map(([id, label, when, price]) => (
-              <label key={id} className={cn("flex cursor-pointer items-center gap-3 rounded-[var(--radius)] border px-4 py-3.5 text-[15px] transition-colors", d.shipping === id ? "border-foreground shadow-[inset_0_0_0_1px_var(--foreground)]" : "border-[color:var(--input)] hover:border-foreground/50")}>
-                <input type="radio" name="shipping" value={id} checked={d.shipping === id} onChange={() => set({ shipping: id })} className="size-[18px] accent-[color:var(--dc-primary)]" />
+              <Label key={id} className={cn(CHOICE_LABEL, "rounded-[var(--radius)] border px-4 py-3.5 transition-colors", d.shipping === id ? "border-foreground shadow-[inset_0_0_0_1px_var(--foreground)]" : "border-[color:var(--input)] hover:border-foreground/50")}>
+                <RadioGroupItem value={id} className="size-[18px]" />
                 <span className="flex-1">
                   {label} <span className="text-muted-foreground">· {when}</span>
                 </span>
                 <span className="dc-num font-medium">{price}</span>
-              </label>
+              </Label>
             ))}
-          </div>
+          </RadioGroup>
         </section>
 
         <section aria-labelledby="ec-co-pay">
           <Heading>
             <span id="ec-co-pay">Payment</span>
           </Heading>
-          <div className="grid grid-cols-3 rounded-[var(--radius)] border border-[color:var(--input)] p-1" role="tablist" aria-label="Payment method">
+          <Tabs value={pay} onValueChange={(v) => setPay(v as Pay)} className="block">
+          <TabsList aria-label="Payment method" className="grid h-auto w-full grid-cols-3 rounded-[var(--radius)] border border-[color:var(--input)] bg-transparent p-1 text-current group-data-horizontal/tabs:h-auto">
             {(
               [
                 ["card", "Card"],
@@ -383,12 +403,12 @@ export function CheckoutView({ base }: { base: string }) {
                 ["gift", "Gift card"],
               ] as const
             ).map(([id, label]) => (
-              <button key={id} type="button" role="tab" aria-selected={pay === id} onClick={() => setPay(id)} className="h-10 cursor-pointer rounded-[calc(var(--radius)-3px)] text-[15px] font-medium aria-selected:bg-primary aria-selected:text-primary-foreground">
+              <TabsTrigger key={id} value={id} className={cn(TAB, "h-10 rounded-[calc(var(--radius)-3px)] text-[15px] font-medium group-data-[variant=default]/tabs-list:data-active:shadow-none data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground")}>
                 {label}
-              </button>
+              </TabsTrigger>
             ))}
-          </div>
-          <div className="mt-3 rounded-[var(--radius)] border border-[color:var(--input)] p-3" role="tabpanel">
+          </TabsList>
+          <TabsContent value={pay} className="mt-3 flex-none rounded-[var(--radius)] border border-[color:var(--input)] p-3 text-[1em]">
             {pay === "card" ? (
               <div className="grid gap-3">
                 <Text
@@ -418,10 +438,10 @@ export function CheckoutView({ base }: { base: string }) {
                   <Text label="CVC" id="ec-co-cvc" inputMode="numeric" autoComplete="cc-csc" placeholder="123" value={card.cvc} onChange={(v) => setCard({ ...card, cvc: v.replace(/\D/g, "").slice(0, 4) })} error={err("cvc")} />
                 </div>
                 <Text label="Name on card" id="ec-co-cardName" autoComplete="cc-name" value={card.name} onChange={(name) => setCard({ ...card, name })} error={err("cardName")} />
-                <label className="mt-1 flex cursor-pointer items-center gap-3 text-[15px]">
-                  <input type="checkbox" checked={billingSame} onChange={(e) => setBillingSame(e.target.checked)} className="size-5 accent-[color:var(--dc-primary)]" />
+                <Label className={cn(CHOICE_LABEL, "mt-1")}>
+                  <Checkbox checked={billingSame} onCheckedChange={(on) => setBillingSame(on)} className={CHECK} />
                   Billing address same as delivery
-                </label>
+                </Label>
                 {!billingSame ? (
                   <div className="grid gap-3 rounded-[var(--radius)] bg-muted p-3">
                     <Text label="Billing address" id="ec-co-bill1" autoComplete="billing address-line1" value="" onChange={() => {}} readOnly placeholder="Your payment provider collects this" />
@@ -439,9 +459,10 @@ export function CheckoutView({ base }: { base: string }) {
             ) : (
               <div className="grid gap-2 p-1">
                 <div className="flex gap-2">
-                  <input value={giftDraft} onChange={(e) => setGiftDraft(e.target.value.toUpperCase())} placeholder="Gift card code" aria-label="Gift card code" aria-invalid={!!giftError} className={cn(FIELD, "dc-num")} />
-                  <button
+                  <Input value={giftDraft} onChange={(e) => setGiftDraft(e.target.value.toUpperCase())} placeholder="Gift card code" aria-label="Gift card code" aria-invalid={!!giftError} className={cn(FIELD, "dc-num")} />
+                  <Button
                     type="button"
+                    variant="outline"
                     onClick={() => {
                       const c = giftDraft.trim()
                       if (GIFT_CARDS[c]) {
@@ -450,10 +471,10 @@ export function CheckoutView({ base }: { base: string }) {
                         setGiftDraft("")
                       } else setGiftError("We couldn't find that gift card.")
                     }}
-                    className={cn(OUTLINE, "h-11 bg-card px-4 text-[15px]")}
+                    className={cn(OUTLINE, "h-11 bg-card px-4 text-[15px] dark:bg-card")}
                   >
                     Apply
-                  </button>
+                  </Button>
                 </div>
                 {giftError ? <p className="text-[13px] text-[color:var(--dc-danger)]">{giftError}</p> : null}
                 {gift ? (
@@ -467,13 +488,14 @@ export function CheckoutView({ base }: { base: string }) {
                 {err("gift") ? <p className="text-[13px] text-[color:var(--dc-danger)]">{err("gift")}</p> : null}
               </div>
             )}
-          </div>
+          </TabsContent>
+          </Tabs>
         </section>
 
         <div>
-          <button type="submit" disabled={busy} className={cn(PRIMARY, "h-14 w-full text-[18px]")}>
+          <Button type="submit" disabled={busy} className={cn(PRIMARY, "h-14 w-full text-[18px]")}>
             {busy ? "Placing your order…" : pay === "later" && t.total > 0 ? <>Continue to pay later · {money(t.total, true)}</> : <>Pay {money(t.total, true)}</>}
-          </button>
+          </Button>
           <p className="mt-3 text-center text-[13px] text-muted-foreground">
             By placing your order you agree to our{" "}
             <Link href={to(base, "help")} className="underline underline-offset-2">

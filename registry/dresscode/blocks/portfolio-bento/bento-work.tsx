@@ -7,12 +7,13 @@ import Link from "next/link"
 import { useState } from "react"
 import { flushSync } from "react-dom"
 
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
 import { ProjectCover } from "../portfolio/covers"
 import { PROJECTS, type Tag } from "../portfolio/data"
 import { to } from "../portfolio/site"
-import { useReducedMotion } from "../portfolio/ui"
+import { TOGGLE, TOGGLE_ROW, useReducedMotion } from "../portfolio/ui"
 
 type Filter = "All" | Tag
 
@@ -35,19 +36,20 @@ export function BentoWork({ base, limit }: { base: string; limit?: number }) {
 
   return (
     <>
-      <div role="group" aria-label="Filter work" className="flex flex-wrap gap-2">
+      <ToggleGroup value={[filter]} onValueChange={(v) => v[0] && pick(v[0] as Filter)} aria-label="Filter work" className={cn(TOGGLE_ROW, "flex flex-wrap gap-2")}>
         {tags.map((t) => (
-          <button
+          <ToggleGroupItem
             key={t}
-            type="button"
-            aria-pressed={filter === t}
-            onClick={() => pick(t)}
-            className="dc-flat inline-flex h-9 cursor-pointer items-center rounded-full border-[length:var(--dc-bw)] border-[color:var(--dc-card-border)] bg-card px-4 text-[14px] font-medium transition-colors hover:bg-muted aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+            value={t}
+            className={cn(
+              TOGGLE,
+              "dc-flat inline-flex h-9 cursor-pointer items-center rounded-full border-[length:var(--dc-bw)] border-[color:var(--dc-card-border)] bg-card px-4 text-[14px] font-medium transition-colors hover:bg-muted aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background",
+            )}
           >
             {t}
-          </button>
+          </ToggleGroupItem>
         ))}
-      </div>
+      </ToggleGroup>
       <ul className="mt-6 grid auto-rows-[minmax(0,1fr)] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {shown.map((p, i) => (
           <li key={p.slug} className={cn(WIDE[i % WIDE.length] && "sm:col-span-2")} style={{ viewTransitionName: `pb-work-${p.slug}` }}>

@@ -7,6 +7,8 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState, useSyncExternalStore } from "react"
 
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 
 import { Photo, ProductCard } from "./cards"
@@ -36,10 +38,10 @@ export function SearchView({ base, look }: { base: string; look: Variant }) {
         className="relative max-w-[640px]"
       >
         <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-        <input value={value} onChange={(e) => setDraft(e.target.value)} placeholder="Search everything" aria-label="Search" className="h-13 w-full rounded-full border border-[color:var(--input)] bg-card pr-28 pl-12 text-[17px] outline-none focus:border-[color:var(--ring)]" />
-        <button type="submit" className={cn(PRIMARY, "absolute top-1.5 right-1.5 h-10 rounded-full px-5 text-[15px]")}>
+        <Input value={value} onChange={(e) => setDraft(e.target.value)} placeholder="Search everything" aria-label="Search" className="h-13 w-full rounded-full border border-[color:var(--input)] bg-card py-0 pr-28 pl-12 text-[17px] transition-none outline-none placeholder:text-current/50 focus:border-[color:var(--ring)] focus-visible:ring-0 md:text-[17px] dark:bg-card" />
+        <Button type="submit" className={cn(PRIMARY, "absolute top-1.5 right-1.5 h-10 rounded-full px-5 text-[15px]")}>
           Search
-        </button>
+        </Button>
       </form>
       <div className="mt-4 flex flex-wrap items-center gap-2 text-[14px]">
         <span className="text-muted-foreground">Popular:</span>

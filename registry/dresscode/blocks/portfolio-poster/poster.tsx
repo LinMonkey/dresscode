@@ -8,6 +8,7 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 
 import { AboutPage, ResumePage } from "../portfolio/about"
@@ -70,26 +71,28 @@ export function PosterHeader({ base, current }: { base: string; current: PageId 
           <Button size="sm" className="h-9 px-4" nativeButton={false} render={<Link href={to(base, "contact")} />}>
             Let&apos;s talk
           </Button>
-          <details className="group relative md:hidden">
-            <summary className="grid size-9 cursor-pointer list-none place-items-center rounded-md border border-border [&::-webkit-details-marker]:hidden" aria-label="Menu">
+          <Collapsible className="group relative md:hidden">
+            <CollapsibleTrigger className="grid size-9 cursor-pointer place-items-center rounded-md border border-border" aria-label="Menu">
               <Menu className="size-4" aria-hidden="true" />
-            </summary>
-            <nav aria-label="Main" className="dc-card absolute top-11 right-0 z-40 grid w-48 p-2 text-[15px]">
-              {[
-                ...NAV,
-                { label: "Résumé", path: "resume", page: "resume" as PageId },
-                {
-                  label: "Contact",
-                  path: "contact",
-                  page: "contact" as PageId,
-                },
-              ].map((n) => (
-                <Link key={n.path} href={to(base, n.path)} className="rounded-md px-3 py-2 hover:bg-muted">
-                  {n.label}
-                </Link>
-              ))}
-            </nav>
-          </details>
+            </CollapsibleTrigger>
+            <CollapsibleContent hiddenUntilFound>
+              <nav aria-label="Main" className="dc-card absolute top-11 right-0 z-40 grid w-48 p-2 text-[15px]">
+                {[
+                  ...NAV,
+                  { label: "Résumé", path: "resume", page: "resume" as PageId },
+                  {
+                    label: "Contact",
+                    path: "contact",
+                    page: "contact" as PageId,
+                  },
+                ].map((n) => (
+                  <Link key={n.path} href={to(base, n.path)} className="rounded-md px-3 py-2 hover:bg-muted">
+                    {n.label}
+                  </Link>
+                ))}
+              </nav>
+            </CollapsibleContent>
+          </Collapsible>
         </div>
       </div>
     </header>

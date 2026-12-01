@@ -6,14 +6,19 @@ import { ArrowRight, Gift, Lock, ShoppingBag, Truck } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
+import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
 import { Photo } from "./cards"
 import { DISCOUNTS, STORE, type Product } from "./data"
 import { bestSelling, firstAvailable, isGiftCard, lineCover, lineName, linePrice, lineVariant, money, productOf, stockOf, to, totals, type Line } from "./site"
 import { cart, drawer, useCart, useDrawer } from "./store"
-import { FIELD, LINK, OUTLINE, PRIMARY } from "./styles"
+import { BARE, CHECK, CHOICE_LABEL, FIELD, LINK, OUTLINE, PRIMARY, TEXTAREA } from "./styles"
 import { Stepper } from "./ui"
 
 /** "Your order ships free." or "You're $12.00 away from free shipping.", with a bar from $0 to $75. */
@@ -65,9 +70,9 @@ export function CartLine({ base, line, onNavigate, highlight }: { base: string; 
         {lineVariant(line) ? <p className="mt-1 text-[14px] text-muted-foreground">{lineVariant(line)}</p> : null}
         <div className="mt-3 flex items-center gap-4">
           <Stepper value={line.qty} onChange={(n) => cart.setQty(line.id, n)} label={name} size="sm" />
-          <button type="button" onClick={() => cart.remove(line.id)} className="cursor-pointer text-[14px] text-muted-foreground underline underline-offset-4 hover:text-foreground">
+          <Button type="button" variant="link" onClick={() => cart.remove(line.id)} className={cn(BARE, "cursor-pointer text-[14px] text-muted-foreground underline underline-offset-4 hover:text-foreground")}>
             Remove
-          </button>
+          </Button>
         </div>
       </div>
     </li>
@@ -101,9 +106,9 @@ function Upsell({ base, p, onNavigate }: { base: string; p: Product; onNavigate?
           <p className="text-[13px] text-muted-foreground">{[color, size].filter(Boolean).join(" / ")}</p>
           <p className="dc-num text-[14px] font-semibold">{money(linePrice({ slug: p.slug, size }), true)}</p>
         </div>
-        <button type="button" onClick={() => cart.add({ slug: p.slug, color, size }, { open: false })} className={cn(OUTLINE, "h-9 bg-card px-3 text-[14px]")}>
+        <Button type="button" variant="outline" onClick={() => cart.add({ slug: p.slug, color, size }, { open: false })} className={cn(OUTLINE, "h-9 bg-card px-3 text-[14px] dark:bg-card")}>
           + Add
-        </button>
+        </Button>
       </div>
     </div>
   )
@@ -113,19 +118,19 @@ function GiftNote() {
   const { giftNote, note } = useCart()
   return (
     <div>
-      <label className="flex cursor-pointer items-center gap-3 text-[15px]">
-        <input type="checkbox" checked={giftNote} onChange={(e) => cart.setGiftNote(e.target.checked)} className="size-5 accent-[color:var(--dc-primary)]" />
+      <Label className={CHOICE_LABEL}>
+        <Checkbox checked={giftNote} onCheckedChange={(on) => cart.setGiftNote(on)} className={CHECK} />
         Add a gift note
-      </label>
+      </Label>
       {giftNote ? (
-        <textarea
+        <Textarea
           value={note}
           onChange={(e) => cart.setGiftNote(true, e.target.value)}
           maxLength={240}
           rows={3}
           placeholder="Happy birthday! Love, Sam"
           aria-label="Gift note"
-          className={cn(FIELD, "mt-2 h-auto py-2")}
+          className={cn(TEXTAREA, "mt-2 py-2")}
         />
       ) : null}
       {giftNote ? <p className="mt-1 text-[13px] text-muted-foreground">We&apos;ll print it on a card and leave out the receipt.</p> : null}
@@ -161,11 +166,11 @@ export function CartDrawer({ base }: { base: string }) {
         <div className="flex items-center gap-3 px-6 pt-6 pb-4">
           <SheetTitle className="dc-h text-[26px] leading-none">Your cart</SheetTitle>
           {t.count ? <span className="dc-num grid h-7 min-w-7 place-items-center rounded-full bg-muted px-2 text-[14px] font-semibold">{t.count}</span> : null}
-          <button type="button" onClick={close} className="ml-auto grid size-9 cursor-pointer place-items-center rounded-full hover:bg-muted" aria-label="Close cart">
+          <Button type="button" variant="link" onClick={close} className={cn(BARE, "ml-auto grid size-9 cursor-pointer place-items-center rounded-full hover:bg-muted")} aria-label="Close cart">
             <span aria-hidden="true" className="text-[22px] leading-none">
               ×
             </span>
-          </button>
+          </Button>
         </div>
         {!state.lines.length ? (
           <EmptyCart base={base} onNavigate={close} />
@@ -232,10 +237,10 @@ export function CodeBox({ className }: { className?: string }) {
           apply()
         }}
       >
-        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Discount code or gift card" aria-label="Discount code" aria-invalid={!!error} aria-describedby={error ? "ec-code-error" : undefined} className={cn(FIELD, "uppercase placeholder:normal-case")} />
-        <button type="submit" className={cn(OUTLINE, "h-11 bg-card px-4 text-[15px]")}>
+        <Input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Discount code or gift card" aria-label="Discount code" aria-invalid={!!error} aria-describedby={error ? "ec-code-error" : undefined} className={cn(FIELD, "uppercase placeholder:normal-case")} />
+        <Button type="submit" variant="outline" className={cn(OUTLINE, "h-11 bg-card px-4 text-[15px] dark:bg-card")}>
           Apply
-        </button>
+        </Button>
       </form>
       {error ? (
         <p id="ec-code-error" className="mt-1.5 text-[13px] text-[color:var(--dc-danger)]">
@@ -246,9 +251,9 @@ export function CodeBox({ className }: { className?: string }) {
         <p className="mt-2.5 flex items-center gap-2 text-[14px]">
           <span className="inline-flex h-8 items-center gap-2 rounded-[var(--radius)] bg-muted pr-1.5 pl-3 font-medium">
             {code}
-            <button type="button" onClick={() => cart.setCode("")} className="grid size-5 cursor-pointer place-items-center rounded-full hover:bg-foreground/10" aria-label={`Remove ${code}`}>
+            <Button type="button" variant="link" onClick={() => cart.setCode("")} className={cn(BARE, "grid size-5 cursor-pointer place-items-center rounded-full hover:bg-foreground/10")} aria-label={`Remove ${code}`}>
               ×
-            </button>
+            </Button>
           </span>
           <span className="text-muted-foreground">{DISCOUNTS[code].label}</span>
         </p>

@@ -10,12 +10,13 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type Po
 import { flushSync } from "react-dom"
 
 import { Button } from "@/components/ui/button"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
 import { ProjectCover } from "./covers"
 import { PROJECTS, TAGS, type Project, type Tag, type Variant } from "./data"
 import { to } from "./site"
-import { useReducedMotion } from "./ui"
+import { BARE, TOGGLE, TOGGLE_ROW, useReducedMotion } from "./ui"
 
 type Filter = Tag | "All"
 
@@ -38,19 +39,20 @@ const shownFor = (filter: Filter) => PROJECTS.filter((p) => filter === "All" || 
 
 export function FilterChips({ value, onChange, className }: { value: Filter; onChange: (f: Filter) => void; className?: string }) {
   return (
-    <div role="group" aria-label="Filter work" className={cn("flex flex-wrap gap-1.5", className)}>
+    <ToggleGroup value={[value]} onValueChange={(v) => v[0] && onChange(v[0] as Filter)} aria-label="Filter work" className={cn(TOGGLE_ROW, "flex flex-wrap gap-1.5", className)}>
       {(["All", ...TAGS] as Filter[]).map((t) => (
-        <button
+        <ToggleGroupItem
           key={t}
-          type="button"
-          aria-pressed={value === t}
-          onClick={() => onChange(t)}
-          className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border px-3.5 text-[14px] transition-colors hover:bg-muted aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+          value={t}
+          className={cn(
+            TOGGLE,
+            "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border px-3.5 text-[14px] transition-colors hover:bg-muted aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background",
+          )}
         >
           {t} <span className="dc-num text-[12px] opacity-60">{shownFor(t).length}</span>
-        </button>
+        </ToggleGroupItem>
       ))}
-    </div>
+    </ToggleGroup>
   )
 }
 
@@ -183,9 +185,9 @@ function CoverCard({ p, base, onOpen, hidden, ratio }: { p: Project; base: strin
   )
   const cls = "group block w-full cursor-pointer text-left outline-none"
   return onOpen ? (
-    <button type="button" onClick={onOpen} className={cls} aria-label={`Open ${p.title}`}>
+    <Button type="button" variant="link" onClick={onOpen} className={cn(BARE, cls)} aria-label={`Open ${p.title}`}>
       {body}
-    </button>
+    </Button>
   ) : (
     <Link href={to(base, "work", p.slug)} className={cls}>
       {body}
@@ -333,24 +335,25 @@ export function WorkBrowser({ base, variant }: { base: string; variant: Variant 
     <>
       <div className="flex flex-wrap items-center justify-between gap-4 pb-8">
         <FilterChips value={filter} onChange={(f) => update(f, view)} />
-        <div role="group" aria-label="View" className="flex rounded-full border border-border p-0.5">
+        <ToggleGroup value={[view]} onValueChange={(v) => v[0] && update(filter, v[0] as WorkView)} aria-label="View" className={cn(TOGGLE_ROW, "flex gap-0 rounded-full border border-border p-0.5")}>
           {(
             [
               ["index", "List", List],
               ["grid", "Grid", LayoutGrid],
             ] as const
           ).map(([v, label, Icon]) => (
-            <button
+            <ToggleGroupItem
               key={v}
-              type="button"
-              aria-pressed={view === v}
-              onClick={() => update(filter, v)}
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] text-muted-foreground transition-colors hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+              value={v}
+              className={cn(
+                TOGGLE,
+                "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] text-muted-foreground transition-colors hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-background",
+              )}
             >
               <Icon className="size-3.5" aria-hidden="true" /> {label}
-            </button>
+            </ToggleGroupItem>
           ))}
-        </div>
+        </ToggleGroup>
       </div>
       {view === "index" ? <WorkIndex base={base} projects={shown} /> : <CoverGrid base={base} projects={shown} />}
       <p className="sr-only" role="status">

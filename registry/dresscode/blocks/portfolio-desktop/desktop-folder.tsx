@@ -4,11 +4,13 @@
 import Link from "next/link"
 import { useState } from "react"
 
+import { Toggle } from "@/components/ui/toggle"
 import { cn } from "@/lib/utils"
 
 import { ProjectCover } from "../portfolio/covers"
 import { PROJECTS, type Tag } from "../portfolio/data"
 import { to } from "../portfolio/site"
+import { TOGGLE } from "../portfolio/ui"
 
 export function ProjectsFolder({ base }: { base: string }) {
   const [kind, setKind] = useState<"All work" | Tag>("All work")
@@ -18,17 +20,20 @@ export function ProjectsFolder({ base }: { base: string }) {
   return (
     <div className="flex min-h-full flex-col">
       <div className="flex min-h-0 flex-1 max-sm:flex-col">
+        {/* One toggle per kind, each its own tab stop: the list stands on a laptop and lies down on a phone. */}
         <nav aria-label="Kinds" className="shrink-0 border-border bg-card p-2 max-sm:flex max-sm:gap-1 max-sm:overflow-x-auto max-sm:border-b sm:w-40 sm:border-r sm:p-3">
           {kinds.map((k) => (
-            <button
+            <Toggle
               key={k}
-              type="button"
-              aria-pressed={kind === k}
-              onClick={() => setKind(k)}
-              className="block w-full shrink-0 cursor-pointer rounded-md px-3 py-2 text-left text-[15px] whitespace-nowrap text-muted-foreground hover:bg-muted aria-pressed:bg-[color:color-mix(in_oklab,var(--dc-accent)_12%,transparent)] aria-pressed:font-semibold aria-pressed:text-[color:var(--dc-accent)] max-sm:w-auto"
+              pressed={kind === k}
+              onPressedChange={() => setKind(k)}
+              className={cn(
+                TOGGLE,
+                "block w-full shrink-0 cursor-pointer rounded-md px-3 py-2 text-left text-[15px] whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-muted-foreground aria-pressed:bg-[color:color-mix(in_oklab,var(--dc-accent)_12%,transparent)] aria-pressed:font-semibold aria-pressed:text-[color:var(--dc-accent)] max-sm:w-auto",
+              )}
             >
               {k}
-            </button>
+            </Toggle>
           ))}
         </nav>
         <ul className="grid flex-1 content-start gap-x-4 gap-y-5 p-4 sm:grid-cols-2 sm:p-5 xl:grid-cols-3">

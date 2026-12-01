@@ -9,6 +9,8 @@ import Link from "next/link"
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
 import { photo } from "./assets"
@@ -25,6 +27,7 @@ import {
 import { PageFrame, WRAP } from "./shell"
 import { menuItemOf, money, to } from "./site"
 import { cart } from "./store"
+import { BARE, CATEGORY_TAB, TAB, TAB_LIST, TOGGLE, TOGGLE_GROUP } from "./styles"
 import { Photo } from "./ui"
 
 export function MenuPage({ base, variant }: { base: string; variant: Variant }) {
@@ -35,10 +38,6 @@ export function MenuPage({ base, variant }: { base: string; variant: Variant }) 
   const [activeCategory, setActiveCategory] = useState<string>("All")
   const [selectedDietary, setSelectedDietary] = useState<DietaryTag[]>([])
   const [hovered, setHovered] = useState<MenuItem>(items[0])
-
-  const toggleDietary = (tag: DietaryTag) => {
-    setSelectedDietary((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]))
-  }
 
   const filtered = items.filter((item) => {
     if (activeCategory !== "All" && item.category !== activeCategory) return false
@@ -54,28 +53,15 @@ export function MenuPage({ base, variant }: { base: string; variant: Variant }) 
       <section className={cn(WRAP, "pt-12 pb-20 sm:pt-16 sm:pb-28")}>
         {/* Top bar: categories + Print link */}
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border pb-5">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2" role="tablist" aria-label="Menu categories">
-            {["All", ...categories].map((cat) => {
-              const active = activeCategory === cat
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveCategory(cat)}
-                  className={cn(
-                    "cursor-pointer pb-1.5 text-[14px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--ring)]",
-                    active
-                      ? "border-b-2 border-foreground font-medium text-foreground"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
+          <Tabs value={activeCategory} onValueChange={(v) => setActiveCategory(String(v))} className="contents">
+            <TabsList aria-label="Menu categories" className={cn(TAB_LIST, "flex flex-wrap items-center gap-x-6 gap-y-2")}>
+              {["All", ...categories].map((cat) => (
+                <TabsTrigger key={cat} value={cat} className={cn(TAB, CATEGORY_TAB, "text-[14px]")}>
                   {cat}
-                </button>
-              )
-            })}
-          </div>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
 
           <Link
             href={to(base, "menu", "print")}
@@ -86,40 +72,40 @@ export function MenuPage({ base, variant }: { base: string; variant: Variant }) 
         </div>
 
         {/* Multi-select dietary & allergen filter row */}
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]">
+        <ToggleGroup
+          multiple
+          value={selectedDietary}
+          onValueChange={(v) => setSelectedDietary(DIETARY_FILTERS.filter((tag) => v.includes(tag)))}
+          aria-label="Dietary filters"
+          className={cn(TOGGLE_GROUP, "mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]")}
+        >
           <span className="text-muted-foreground">Filter:</span>
-          {DIETARY_FILTERS.map((tag) => {
-            const on = selectedDietary.includes(tag)
-            return (
-              <button
-                key={tag}
-                type="button"
-                aria-pressed={on}
-                onClick={() => toggleDietary(tag)}
-                className={cn(
-                  "cursor-pointer rounded-[var(--radius)] px-2.5 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)]",
-                  on
-                    ? "bg-foreground text-background font-medium"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                )}
-              >
-                {tag}
-              </button>
-            )
-          })}
+          {DIETARY_FILTERS.map((tag) => (
+            <ToggleGroupItem
+              key={tag}
+              value={tag}
+              className={cn(
+                TOGGLE,
+                "cursor-pointer rounded-[var(--radius)] px-2.5 py-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)] aria-pressed:bg-foreground aria-pressed:font-medium aria-pressed:text-background",
+              )}
+            >
+              {tag}
+            </ToggleGroupItem>
+          ))}
           {selectedDietary.length > 0 || activeCategory !== "All" ? (
-            <button
+            <Button
               type="button"
+              variant="link"
               onClick={() => {
                 setSelectedDietary([])
                 setActiveCategory("All")
               }}
-              className="ml-auto cursor-pointer text-[12px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
+              className={cn(BARE, "ml-auto cursor-pointer text-[12px] text-muted-foreground underline underline-offset-4 hover:text-foreground hover:underline")}
             >
               Clear filters
-            </button>
+            </Button>
           ) : null}
-        </div>
+        </ToggleGroup>
 
         {/* Two-column editorial layout: printed dish list left, sticky preview right */}
         <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start lg:gap-16">
@@ -131,16 +117,17 @@ export function MenuPage({ base, variant }: { base: string; variant: Variant }) 
                 <p className="mt-2 text-[14px] text-muted-foreground">
                   Our kitchen adapts many dishes on request—try clearing one filter or let us know your allergies when booking.
                 </p>
-                <button
+                <Button
                   type="button"
+                  variant="link"
                   onClick={() => {
                     setSelectedDietary([])
                     setActiveCategory("All")
                   }}
-                  className="mt-5 cursor-pointer text-[13px] font-medium text-foreground underline underline-offset-4"
+                  className={cn(BARE, "mt-5 cursor-pointer text-[13px] font-medium text-foreground underline underline-offset-4 hover:underline")}
                 >
                   Reset all filters
-                </button>
+                </Button>
               </div>
             ) : (
               <ul className="divide-y divide-border border-y border-border">
@@ -170,8 +157,9 @@ export function MenuPage({ base, variant }: { base: string; variant: Variant }) 
                       <div className="flex shrink-0 flex-col items-end gap-2">
                         <span className="dc-num text-[16px] font-medium text-foreground">{money(item.price)}</span>
                         {item.orderable ? (
-                          <button
+                          <Button
                             type="button"
+                            variant="link"
                             aria-label={`Add ${item.name} to order`}
                             onClick={() =>
                               cart.add(
@@ -180,10 +168,10 @@ export function MenuPage({ base, variant }: { base: string; variant: Variant }) 
                                 { open: true },
                               )
                             }
-                            className="cursor-pointer text-[12px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                            className={cn(BARE, "cursor-pointer text-[12px] text-muted-foreground underline underline-offset-4 hover:text-foreground hover:underline")}
                           >
                             + Add
-                          </button>
+                          </Button>
                         ) : null}
                       </div>
                     </div>
