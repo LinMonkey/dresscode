@@ -113,7 +113,7 @@ npx shadcn@latest add LinMonkey/dresscode/hero-centered
 
 ## Use with AI
 
-Claude Code, Cursor, Codex and v0 can install and use all of this: one prompt sets a project up, and shadcn's MCP
+Claude Code, Cursor and Codex can install and use all of this: one prompt sets a project up, and shadcn's MCP
 server lets them browse and install by name. Setup for each tool: [dresscodeui.com/docs/ai](https://dresscodeui.com/docs/ai).
 For the AI itself: [llms.txt](https://dresscodeui.com/llms.txt), the whole site in one file at
 [llms-full.txt](https://dresscodeui.com/llms-full.txt), and every page as Markdown at its address plus `.md`
