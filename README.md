@@ -101,6 +101,25 @@ npx shadcn@latest registry add "@dresscode=https://dresscodeui.com/r/dresscode/{
 npx shadcn@latest add @dresscode/sorbet @dresscode/orbit-landing
 ```
 
+## Install from GitHub
+
+The registry is also at the root of this repository, so the shadcn CLI installs straight from GitHub, with the same
+names (add `#<tag or commit>` to pin a version):
+
+```bash
+npx shadcn@latest add LinMonkey/dresscode/sorbet
+npx shadcn@latest add LinMonkey/dresscode/hero-centered
+```
+
+## Use with AI
+
+Claude Code, Cursor, Codex and v0 can install and use all of this: one prompt sets a project up, and shadcn's MCP
+server lets them browse and install by name. Setup for each tool: [dresscodeui.com/docs/ai](https://dresscodeui.com/docs/ai).
+For the AI itself: [llms.txt](https://dresscodeui.com/llms.txt), the whole site in one file at
+[llms-full.txt](https://dresscodeui.com/llms-full.txt), and every page as Markdown at its address plus `.md`
+(for example [themes/sorbet.md](https://dresscodeui.com/themes/sorbet.md)). `context7.json` holds the rules
+[Context7](https://context7.com) gives coding agents.
+
 ## What's here
 
 - `registry/dresscode/themes.ts`: the 9 themes (every color role in both modes, fonts, corners) and how they map
@@ -115,7 +134,10 @@ npx shadcn@latest add @dresscode/sorbet @dresscode/orbit-landing
   `components/dresscode/<category>-<block>.tsx`), and the category's `meta.ts`.
 - `tools/build-dresscode-registry.mjs`: builds `public/r/dresscode` from those sources and refuses a theme that fails
   `tools/dresscode-contrast.mjs`.
-- `registry.json` and `public/r/dresscode`: the shadcn registry, exactly what https://dresscodeui.com/r/dresscode serves.
+- `public/r/dresscode`: the built shadcn registry, exactly what https://dresscodeui.com/r/dresscode serves.
+- `registry.json`: the same registry as a source for the GitHub install: each item points at its files in this
+  repository. `registry/github/<item>` holds the files the generator writes or rewrites for an item (a theme's
+  `lib/dresscode-theme.ts`, the pages a template installs), as they install.
 - `examples/orbit`, `examples/orbit-app`, `examples/portfolio`, `examples/realestate`, `examples/store` and
   `examples/restaurant`: the
   pages the templates install into `app/`; `examples/portfolio-<style>`: the pages each portfolio style installs

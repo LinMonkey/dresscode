@@ -1,0 +1,21 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "DressCode UI",
+  "description": "Ready-made themes for shadcn/ui, with templates, components and blocks that wear every theme. Installs with the shadcn CLI.",
+  "excludeFolders": [
+    "public",
+    "registry/github",
+    "node_modules"
+  ],
+  "rules": [
+    "Set the project up with shadcn/ui on Base UI first: npx shadcn@latest init -b base",
+    "Install a theme first, then templates, components and blocks: npx shadcn@latest add https://dresscodeui.com/r/dresscode/<name>.json, or LinMonkey/dresscode/<name> straight from GitHub.",
+    "For short names, add \"@dresscode\": \"https://dresscodeui.com/r/dresscode/{name}.json\" to \"registries\" in components.json, then npx shadcn@latest add @dresscode/<name>.",
+    "Style with the theme's CSS variables through Tailwind (bg-background, text-foreground, bg-card, bg-primary, border-border, text-muted-foreground); never hard-code colors or fonts.",
+    "Use the dc-h class on headings and dc-num on figures; cards are shadcn/ui's Card or the dc-card class; at most one full-width dc-band section per page.",
+    "Build pages from shadcn/ui components and DressCode blocks before writing new components.",
+    "No purple-to-blue gradients, no ALL-CAPS labels, no arrows after button or link text.",
+    "Every page on dresscodeui.com has a Markdown version at its address plus .md (https://dresscodeui.com/themes/sorbet.md); everything in one file: https://dresscodeui.com/llms-full.txt",
+    "Paid templates install from the @dresscode-pro registry with the license key in DRESSCODE_LICENSE_KEY in .env.local; never print the key. Setup: https://dresscodeui.com/docs/ai#paid-templates"
+  ]
+}
