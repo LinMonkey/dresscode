@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-grouped",
+  "type": "registry:block",
+  "title": "Combobox: Grouped results",
+  "description": "Webhook events grouped by resource, with a label per group; typing filters every group and hides the empty ones.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "card",
+    "combobox",
+    "field",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/combobox/examples/grouped.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/combobox-grouped.tsx",
+      "content": "\"use client\"\n\n// Sending a test webhook. The event list is grouped by resource: items is an array of groups, the list's\n// function child draws a ComboboxGroup with a ComboboxLabel per group, and ComboboxCollection draws that\n// group's items. Typing filters inside every group at once and drops the groups left empty.\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport {\n  Combobox,\n  ComboboxCollection,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxGroup,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxLabel,\n  ComboboxList,\n  ComboboxSeparator,\n} from \"@/components/ui/combobox\"\nimport { Field, FieldLabel } from \"@/components/ui/field\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\ntype EventType = { value: string; label: string }\ntype Group = { value: string; items: EventType[] }\n\nconst events = (...names: string[]) => names.map((n) => ({ value: n, label: n }))\n\nconst GROUPS: Group[] = [\n  { value: \"Invoices\", items: events(\"invoice.created\", \"invoice.finalized\", \"invoice.paid\", \"invoice.payment_failed\", \"invoice.voided\") },\n  { value: \"Customers\", items: events(\"customer.created\", \"customer.updated\", \"customer.deleted\") },\n  { value: \"Subscriptions\", items: events(\"subscription.created\", \"subscription.renewed\", \"subscription.past_due\", \"subscription.canceled\") },\n  { value: \"Payouts\", items: events(\"payout.created\", \"payout.paid\", \"payout.failed\") },\n]\n\nexport default function ComboboxGroupedExample() {\n  const [event, setEvent] = React.useState<EventType | null>(null)\n  const [state, setState] = React.useState<\"idle\" | \"sending\" | \"sent\">(\"idle\")\n\n  function send() {\n    setState(\"sending\")\n    window.setTimeout(() => setState(\"sent\"), 900)\n  }\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Send a test event</CardTitle>\n        <CardDescription className=\"truncate\">To https://api.mesacoffee.com/hooks/billing</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Field>\n          <FieldLabel htmlFor=\"combobox-grouped-event\">Event</FieldLabel>\n          <Combobox\n            items={GROUPS}\n            value={event}\n            onValueChange={(v) => {\n              setEvent(v)\n              setState(\"idle\")\n            }}\n          >\n            <ComboboxInput id=\"combobox-grouped-event\" placeholder=\"Search events, e.g. paid\" className=\"w-full\" />\n            <ComboboxContent>\n              <ComboboxEmpty>No event by that name.</ComboboxEmpty>\n              <ComboboxList>\n                {(group: Group, index: number) => (\n                  <ComboboxGroup key={group.value} items={group.items}>\n                    {index > 0 ? <ComboboxSeparator /> : null}\n                    <ComboboxLabel>{group.value}</ComboboxLabel>\n                    <ComboboxCollection>\n                      {(e: EventType) => (\n                        <ComboboxItem key={e.value} value={e} className=\"font-mono text-xs\">\n                          {e.label}\n                        </ComboboxItem>\n                      )}\n                    </ComboboxCollection>\n                  </ComboboxGroup>\n                )}\n              </ComboboxList>\n            </ComboboxContent>\n          </Combobox>\n        </Field>\n      </CardContent>\n      <CardFooter className=\"justify-between gap-3\">\n        <p role=\"status\" aria-live=\"polite\" className=\"min-w-0 truncate text-sm text-muted-foreground\">\n          {state === \"sent\" && event ? `Sent ${event.label}: 200 OK in 182 ms` : state === \"sending\" ? \"Sending…\" : \"\"}\n        </p>\n        <Button disabled={!event || state === \"sending\"} onClick={send} className=\"shrink-0\">\n          {state === \"sending\" ? <Spinner data-icon=\"inline-start\" aria-hidden /> : null}\n          Send test\n        </Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/combobox-grouped.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

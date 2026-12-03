@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-sizes",
+  "type": "registry:block",
+  "title": "Button: Sizes and icon buttons",
+  "description": "xs, sm, default and lg side by side, each with its square icon button, labelled for screen readers and with a tooltip.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/button/examples/sizes.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/button-sizes.tsx",
+      "content": "\"use client\"\n\n// The four heights side by side, each with the square icon button of the same size. Icon buttons carry an\n// aria-label (what a screen reader says) and a tooltip (what a mouse user sees).\nimport { Bell, Plus } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from \"@/components/ui/tooltip\"\n\nconst SIZES = [\n  { size: \"xs\", icon: \"icon-xs\", note: \"24px, dense tables\" },\n  { size: \"sm\", icon: \"icon-sm\", note: \"28px, toolbars\" },\n  { size: \"default\", icon: \"icon\", note: \"32px, forms\" },\n  { size: \"lg\", icon: \"icon-lg\", note: \"36px, page actions\" },\n] as const\n\nexport default function ButtonSizesExample() {\n  return (\n    <TooltipProvider>\n      <div className=\"grid w-full max-w-lg gap-3\">\n        {SIZES.map((s) => (\n          <div key={s.size} className=\"grid grid-cols-[48px_1fr] items-center gap-3 sm:grid-cols-[72px_1fr_140px] sm:gap-4\">\n            <code className=\"text-xs text-muted-foreground\">{s.size}</code>\n            <div className=\"flex items-center gap-2\">\n              <Button size={s.size}>\n                <Plus data-icon=\"inline-start\" />\n                New invoice\n              </Button>\n              <Button size={s.size} variant=\"outline\">\n                Cancel\n              </Button>\n              <Tooltip>\n                <TooltipTrigger render={<Button size={s.icon} variant=\"ghost\" aria-label=\"Notifications\" />}>\n                  <Bell />\n                </TooltipTrigger>\n                <TooltipContent>Notifications</TooltipContent>\n              </Tooltip>\n            </div>\n            <p className=\"hidden text-xs text-muted-foreground sm:block\">{s.note}</p>\n          </div>\n        ))}\n      </div>\n    </TooltipProvider>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/button-sizes.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

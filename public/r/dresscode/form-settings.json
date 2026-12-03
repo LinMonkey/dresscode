@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-settings",
+  "type": "registry:block",
+  "title": "Form: Switch, Select, RadioGroup and Checkbox",
+  "description": "A settings form with every kind of control in a FormField; Save shows the object onFormSubmit receives.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "radio-group",
+    "select",
+    "switch",
+    "https://dresscodeui.com/r/dresscode/form.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/form/examples/settings.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/form-settings.tsx",
+      "content": "\"use client\"\n\n// Every kind of control in one settings form: a Select, a Switch, a RadioGroup and two Checkboxes, each in a\n// FormField with a name. They're Base UI controls, so the field wires them up the same way it does an input,\n// and onFormSubmit receives one object keyed by those names, with real booleans for the switch and boxes.\n// Save shows what was sent.\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Checkbox } from \"@/components/ui/checkbox\"\nimport { RadioGroup, RadioGroupItem } from \"@/components/ui/radio-group\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\nimport { Switch } from \"@/components/ui/switch\"\nimport {\n  Form,\n  FormActions,\n  FormDescription,\n  FormField,\n  FormFieldset,\n  FormItem,\n  FormLabel,\n  FormLegend,\n} from \"@/components/ui/form\"\n\nconst DIGEST = [\n  { value: \"daily\", label: \"Every morning\" },\n  { value: \"weekly\", label: \"Monday mornings\" },\n  { value: \"never\", label: \"Never\" },\n]\nconst NOTIFY = [\n  { value: \"all\", label: \"All activity\", hint: \"Comments, edits and new cards.\" },\n  { value: \"mentions\", label: \"Mentions and assignments\", hint: \"Only when someone needs you.\" },\n  { value: \"none\", label: \"Nothing\", hint: \"Check the inbox when you like.\" },\n]\n\nexport default function FormSettingsExample() {\n  const [sent, setSent] = React.useState<Record<string, unknown> | null>(null)\n\n  return (\n    <Form className=\"w-full max-w-md gap-5\" onFormSubmit={(values) => setSent(values)}>\n      <FormField name=\"digest\">\n        <FormLabel>Email digest</FormLabel>\n        <Select items={DIGEST} defaultValue=\"weekly\">\n          <SelectTrigger className=\"w-full sm:w-56\">\n            <SelectValue />\n          </SelectTrigger>\n          <SelectContent>\n            {DIGEST.map((d) => (\n              <SelectItem key={d.value} value={d.value}>\n                {d.label}\n              </SelectItem>\n            ))}\n          </SelectContent>\n        </Select>\n        <FormDescription>A summary of what changed on your boards.</FormDescription>\n      </FormField>\n\n      <FormField name=\"push\">\n        <FormItem className=\"items-center justify-between gap-4 rounded-lg border p-3\">\n          <div className=\"grid gap-1\">\n            <FormLabel className=\"font-medium\">Push notifications</FormLabel>\n            <FormDescription>On your phone, when the app is closed.</FormDescription>\n          </div>\n          <Switch defaultChecked />\n        </FormItem>\n      </FormField>\n\n      <FormField name=\"notify\">\n        <FormFieldset render={<RadioGroup defaultValue=\"mentions\" />}>\n          <FormLegend className=\"text-sm\">Notify me about</FormLegend>\n          {NOTIFY.map((n) => (\n            <FormItem key={n.value}>\n              <RadioGroupItem value={n.value} className=\"mt-0.5\" />\n              <div className=\"grid gap-0.5\">\n                <FormLabel>{n.label}</FormLabel>\n                <span className=\"text-sm text-muted-foreground\">{n.hint}</span>\n              </div>\n            </FormItem>\n          ))}\n        </FormFieldset>\n      </FormField>\n\n      <FormFieldset>\n        <FormLegend className=\"text-sm\">Also email me</FormLegend>\n        <FormField name=\"productNews\">\n          <FormItem>\n            <Checkbox className=\"mt-0.5\" />\n            <FormLabel>Product news, about once a month</FormLabel>\n          </FormItem>\n        </FormField>\n        <FormField name=\"tips\">\n          <FormItem>\n            <Checkbox defaultChecked className=\"mt-0.5\" />\n            <FormLabel>Tips for new features I haven&apos;t tried</FormLabel>\n          </FormItem>\n        </FormField>\n      </FormFieldset>\n\n      <FormActions>\n        <Button type=\"submit\">Save preferences</Button>\n      </FormActions>\n      <div role=\"status\" aria-live=\"polite\">\n        {sent ? (\n          <pre className=\"rounded-lg bg-muted p-3 text-xs break-all whitespace-pre-wrap\">\n            <code>{`onFormSubmit(${JSON.stringify(sent)})`}</code>\n          </pre>\n        ) : null}\n      </div>\n    </Form>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/form-settings.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

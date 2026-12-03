@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-server-errors",
+  "type": "registry:block",
+  "title": "Form: Errors from the server",
+  "description": "After a submit, the server's { field: message } object goes to Form's errors prop and lands under each field.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "input",
+    "input-group",
+    "spinner",
+    "https://dresscodeui.com/r/dresscode/form.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/form/examples/server-errors.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/form-server-errors.tsx",
+      "content": "\"use client\"\n\n// Errors that only the server knows: the form passes the browser's checks, the request comes back with\n// { slug: \"...\", email: \"...\" }, and handing that object to Form's errors prop puts each message under its\n// field and focuses the first one. Editing a field clears its own error. Try it as it is, then change both\n// values and submit again.\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from \"@/components/ui/input-group\"\nimport { Spinner } from \"@/components/ui/spinner\"\nimport { Form, FormActions, FormDescription, FormField, FormLabel, FormMessage } from \"@/components/ui/form\"\n\nconst TAKEN_SLUGS = [\"northwind\", \"acme\", \"studio\"]\nconst TAKEN_EMAILS = [\"maya@northwind.studio\"]\n\n// Stands in for your API: resolves with field errors, or with nothing when the workspace was created.\nfunction createWorkspace(values: { slug: string; email: string }) {\n  return new Promise<Record<string, string> | null>((resolve) =>\n    window.setTimeout(() => {\n      const errors: Record<string, string> = {}\n      if (TAKEN_SLUGS.includes(values.slug)) errors.slug = `${values.slug} is taken. Try ${values.slug}-team or ${values.slug}-hq.`\n      if (TAKEN_EMAILS.includes(values.email.toLowerCase())) errors.email = \"That email already has an account. Sign in instead, or use another.\"\n      resolve(Object.keys(errors).length ? errors : null)\n    }, 900),\n  )\n}\n\nexport default function FormServerErrorsExample() {\n  const [errors, setErrors] = React.useState<Record<string, string>>({})\n  const [pending, setPending] = React.useState(false)\n  const [created, setCreated] = React.useState(\"\")\n\n  async function submit(values: Record<string, unknown>) {\n    setPending(true)\n    setCreated(\"\")\n    const result = await createWorkspace({ slug: String(values.slug), email: String(values.email) })\n    setPending(false)\n    setErrors(result ?? {})\n    if (!result) setCreated(`northwind.app/${String(values.slug)} is ready.`)\n  }\n\n  return (\n    <Form className=\"w-full max-w-sm gap-5\" errors={errors} onFormSubmit={submit}>\n      <div className=\"grid gap-1\">\n        <h2 className=\"font-heading text-lg font-medium\">New workspace</h2>\n        <p className=\"text-sm text-muted-foreground\">You can change both later in Settings.</p>\n      </div>\n\n      <FormField name=\"slug\">\n        <FormLabel>Workspace URL</FormLabel>\n        <InputGroup>\n          <InputGroupAddon>\n            <InputGroupText>northwind.app/</InputGroupText>\n          </InputGroupAddon>\n          <InputGroupInput\n            required\n            defaultValue=\"northwind\"\n            pattern=\"[a-z0-9-]{3,30}\"\n            autoComplete=\"off\"\n          />\n        </InputGroup>\n        <FormDescription>3 to 30 lowercase letters, numbers or dashes.</FormDescription>\n        <FormMessage />\n      </FormField>\n\n      <FormField name=\"email\">\n        <FormLabel>Your email</FormLabel>\n        <Input type=\"email\" required defaultValue=\"maya@northwind.studio\" autoComplete=\"email\" />\n        <FormMessage />\n      </FormField>\n\n      <FormActions>\n        <Button type=\"submit\" disabled={pending}>\n          {pending ? <Spinner data-icon=\"inline-start\" /> : null}\n          {pending ? \"Creating…\" : \"Create workspace\"}\n        </Button>\n        <p role=\"status\" aria-live=\"polite\" className=\"text-sm text-muted-foreground\">\n          {created}\n        </p>\n      </FormActions>\n    </Form>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/form-server-errors.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

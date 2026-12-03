@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-variants",
+  "type": "registry:block",
+  "title": "Button: Every variant in a toolbar",
+  "description": "A document's header with all six variants doing the job each is for: publish, preview, share, more, delete and a link.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/button/examples/variants.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/button-variants.tsx",
+      "content": "\"use client\"\n\n// A document's header that uses all six variants for the job each one is for: the one main action (default),\n// the safe secondary ones (outline, secondary), a quiet icon (ghost), the dangerous one (destructive) and a\n// plain link to history (link).\nimport * as React from \"react\"\nimport { Eye, MoreHorizontal, Share2, Trash2 } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent } from \"@/components/ui/card\"\n\nexport default function ButtonVariantsExample() {\n  const [published, setPublished] = React.useState(false)\n  return (\n    <Card className=\"w-full max-w-2xl\">\n      <CardContent className=\"flex flex-col gap-4\">\n        <div className=\"flex flex-wrap items-center gap-2\">\n          <p className=\"font-heading text-lg font-medium\">Q3 pricing update</p>\n          <Badge variant={published ? \"default\" : \"secondary\"}>{published ? \"Published\" : \"Draft\"}</Badge>\n          <Button variant=\"link\" className=\"ml-auto h-auto px-0\">\n            Version history\n          </Button>\n        </div>\n        <p className=\"text-sm text-muted-foreground\">Last edited by Maya Chen, 4 minutes ago. Two comments are still open.</p>\n        <div className=\"flex flex-wrap items-center gap-2\">\n          <Button onClick={() => setPublished((p) => !p)}>{published ? \"Unpublish\" : \"Publish\"}</Button>\n          <Button variant=\"outline\">\n            <Eye data-icon=\"inline-start\" />\n            Preview\n          </Button>\n          <Button variant=\"secondary\">\n            <Share2 data-icon=\"inline-start\" />\n            Share\n          </Button>\n          <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\">\n            <MoreHorizontal />\n          </Button>\n          <Button variant=\"destructive\" className=\"sm:ml-auto\">\n            <Trash2 data-icon=\"inline-start\" />\n            Delete\n          </Button>\n        </div>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/button-variants.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

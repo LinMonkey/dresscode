@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-confirm",
+  "type": "registry:block",
+  "title": "Button: Delete with confirmation",
+  "description": "A destructive button that asks first: type the project's name to unlock the final delete.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "alert-dialog",
+    "button",
+    "card",
+    "input",
+    "label"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/button/examples/confirm.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/button-confirm.tsx",
+      "content": "\"use client\"\n\n// A delete that asks first. The destructive button opens an alert dialog; the final Delete stays disabled\n// until the project's name is typed, which stops a reflex click from removing it.\nimport * as React from \"react\"\nimport { Trash2 } from \"lucide-react\"\n\nimport {\n  AlertDialog,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\n\nconst PROJECT = \"acme-website\"\n\nexport default function ButtonConfirmExample() {\n  const [open, setOpen] = React.useState(false)\n  const [typed, setTyped] = React.useState(\"\")\n  const [deleted, setDeleted] = React.useState(false)\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Delete project</CardTitle>\n        <CardDescription>\n          {deleted ? \"acme-website was deleted. This example resets when you reload.\" : \"Removes acme-website, its 14 deployments and its domains. This can't be undone.\"}\n        </CardDescription>\n      </CardHeader>\n      <CardFooter>\n        <AlertDialog\n          open={open}\n          onOpenChange={(o) => {\n            setOpen(o)\n            if (!o) setTyped(\"\")\n          }}\n        >\n          <AlertDialogTrigger render={<Button variant=\"destructive\" disabled={deleted} />}>\n            <Trash2 data-icon=\"inline-start\" />\n            Delete project\n          </AlertDialogTrigger>\n          <AlertDialogContent>\n            <AlertDialogHeader>\n              <AlertDialogTitle>Delete acme-website?</AlertDialogTitle>\n              <AlertDialogDescription>Its deployments, domains and environment variables go with it. Type the project&apos;s name to confirm.</AlertDialogDescription>\n            </AlertDialogHeader>\n            <div className=\"grid gap-2\">\n              <Label htmlFor=\"btn-confirm-name\">Project name</Label>\n              <Input id=\"btn-confirm-name\" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={PROJECT} autoComplete=\"off\" />\n            </div>\n            <AlertDialogFooter>\n              <AlertDialogCancel>Cancel</AlertDialogCancel>\n              <Button\n                variant=\"destructive\"\n                disabled={typed !== PROJECT}\n                onClick={() => {\n                  setDeleted(true)\n                  setOpen(false)\n                }}\n              >\n                Delete\n              </Button>\n            </AlertDialogFooter>\n          </AlertDialogContent>\n        </AlertDialog>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/button-confirm.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-small",
+  "type": "registry:block",
+  "title": "Card: Small cards",
+  "description": "size=\"sm\" cards for plan usage: tighter padding and title, a meter each, a footer only where it's needed.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "progress"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/card/examples/small.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/card-small.tsx",
+      "content": "// Plan usage in small cards. size=\"sm\" on Card drops its padding and gaps from 16px to 12px and the title to\n// text-sm, so three meters fit in a sidebar or a dense dashboard row. Each meter is a Progress with its own\n// label and value, and the one near its limit gets a footer with what happens next.\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Progress, ProgressLabel, ProgressValue } from \"@/components/ui/progress\"\n\nconst USAGE = [\n  { id: \"invoices\", title: \"Invoices sent\", used: 182, limit: 250, unit: \"\", note: \"\" },\n  { id: \"storage\", title: \"File storage\", used: 4.6, limit: 5, unit: \" GB\", note: \"Uploads stop at 5 GB. Add 50 GB for $4 a month.\" },\n  { id: \"clients\", title: \"Client portals\", used: 9, limit: 25, unit: \"\", note: \"\" },\n]\n\nexport default function CardSmallExample() {\n  return (\n    <div className=\"grid w-full max-w-3xl items-start gap-3 sm:grid-cols-3\">\n      {USAGE.map((u) => {\n        const pct = Math.round((u.used / u.limit) * 100)\n        return (\n          <Card key={u.id} size=\"sm\">\n            <CardHeader>\n              <CardTitle>{u.title}</CardTitle>\n              <CardDescription>Resets on January 1</CardDescription>\n            </CardHeader>\n            <CardContent>\n              <Progress value={pct}>\n                <ProgressLabel className=\"sr-only\">{u.title}</ProgressLabel>\n                <span className=\"text-sm tabular-nums\">\n                  {u.used}\n                  {u.unit} of {u.limit}\n                  {u.unit}\n                </span>\n                <ProgressValue />\n              </Progress>\n            </CardContent>\n            {u.note && pct >= 90 ? <CardFooter className=\"text-xs text-muted-foreground\">{u.note}</CardFooter> : null}\n          </Card>\n        )\n      })}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/card-small.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

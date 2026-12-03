@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs-scroll",
+  "type": "registry:block",
+  "title": "Tabs: Many tabs that scroll on phones",
+  "description": "Eight API reference sections in a row that scrolls sideways, with the picked tab scrolled into view.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge",
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/tabs/examples/scroll.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/tabs-scroll.tsx",
+      "content": "\"use client\"\n\n// API reference sections as eight tabs. On a phone they don't fit, so the list sits in a row that scrolls\n// sideways (overflow-x-auto, the list w-max) instead of wrapping or squashing the labels. When a tab is\n// picked, the active one is scrolled into view, so a half-hidden tab slides in after a tap or the arrow keys.\nimport * as React from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from \"@/components/ui/tabs\"\n\nconst SECTIONS = [\n  { id: \"overview\", label: \"Overview\", method: \"\", path: \"https://api.northwind.dev/v2\", note: \"Every request is JSON over HTTPS and every response has a request id.\" },\n  { id: \"auth\", label: \"Authentication\", method: \"\", path: \"Authorization: Bearer <key>\", note: \"Send your secret key in the Authorization header. Test keys never touch live data.\" },\n  { id: \"customers\", label: \"Customers\", method: \"GET\", path: \"/v2/customers\", note: \"Lists customers, newest first, 20 to a page. Filter by email or created date.\" },\n  { id: \"invoices\", label: \"Invoices\", method: \"POST\", path: \"/v2/invoices\", note: \"Creates a draft invoice for a customer. Add line items before you finalize it.\" },\n  { id: \"payments\", label: \"Payments\", method: \"GET\", path: \"/v2/payments/:id\", note: \"Retrieves one payment with its status, amount, fee and the invoice it paid.\" },\n  { id: \"refunds\", label: \"Refunds\", method: \"POST\", path: \"/v2/refunds\", note: \"Refunds a payment in full or in part. Refunds over 90 days old are refused.\" },\n  { id: \"webhooks\", label: \"Webhooks\", method: \"POST\", path: \"/v2/webhook_endpoints\", note: \"Registers a URL for events such as invoice.paid. Each event is signed.\" },\n  { id: \"errors\", label: \"Errors\", method: \"\", path: \"HTTP 400, 401, 404, 409, 429\", note: \"Errors come back with a type, a message and the parameter that caused them.\" },\n]\n\nexport default function TabsScrollExample() {\n  const list = React.useRef<HTMLDivElement>(null)\n\n  function reveal() {\n    // After React has drawn the new active tab, bring it fully into the scrolling row.\n    window.requestAnimationFrame(() => {\n      list.current?.querySelector<HTMLElement>(\"[data-active]\")?.scrollIntoView({ behavior: \"smooth\", block: \"nearest\", inline: \"nearest\" })\n    })\n  }\n\n  return (\n    <Tabs defaultValue=\"overview\" onValueChange={reveal} className=\"w-full max-w-2xl min-w-0\">\n      <div className=\"-mx-1 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]\">\n        <TabsList ref={list} variant=\"line\" className=\"w-max\">\n          {SECTIONS.map((s) => (\n            <TabsTrigger key={s.id} value={s.id} className=\"flex-none px-2\">\n              {s.label}\n            </TabsTrigger>\n          ))}\n        </TabsList>\n      </div>\n      {SECTIONS.map((s) => (\n        <TabsContent key={s.id} value={s.id} className=\"grid gap-3 rounded-xl border p-4\">\n          <p className=\"font-heading text-base font-medium\">{s.label}</p>\n          <p className=\"text-muted-foreground\">{s.note}</p>\n          <div className=\"flex min-w-0 items-center gap-2 rounded-lg bg-muted/50 px-3 py-2\">\n            {s.method ? <Badge variant={s.method === \"GET\" ? \"secondary\" : \"outline\"}>{s.method}</Badge> : null}\n            <code className=\"truncate text-xs\">{s.path}</code>\n          </div>\n        </TabsContent>\n      ))}\n    </Tabs>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/tabs-scroll.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-pricing",
+  "type": "registry:block",
+  "title": "Card: Pricing card with seats",
+  "description": "A seat stepper and a yearly switch work out the price; the discount badge sits in CardAction.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "button-group",
+    "card",
+    "label",
+    "separator",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/card/examples/pricing.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/card-pricing.tsx",
+      "content": "\"use client\"\n\n// A pricing card that works out its own total. A seat stepper (a ButtonGroup with the count between its\n// buttons) and a billing switch change the price above them, CardAction shows the yearly discount, and the\n// call to action fills the footer. The price is a live region, so screen readers hear each new total.\nimport * as React from \"react\"\nimport { Check, Minus, Plus } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup, ButtonGroupText } from \"@/components/ui/button-group\"\nimport { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Label } from \"@/components/ui/label\"\nimport { Separator } from \"@/components/ui/separator\"\nimport { Switch } from \"@/components/ui/switch\"\n\nconst PER_SEAT = 12\nconst FEATURES = [\"Unlimited invoices and quotes\", \"Online card and bank payments\", \"Shared client list and templates\", \"Reminders for late payments\"]\n\nexport default function CardPricingExample() {\n  const [seats, setSeats] = React.useState(3)\n  const [yearly, setYearly] = React.useState(true)\n  const monthly = seats * PER_SEAT * (yearly ? 0.8 : 1)\n\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Team</CardTitle>\n        <CardDescription>For studios billing together.</CardDescription>\n        <CardAction>{yearly ? <Badge>20% off</Badge> : null}</CardAction>\n      </CardHeader>\n      <CardContent className=\"grid gap-4\">\n        <p aria-live=\"polite\">\n          <span className=\"font-heading text-4xl font-medium tabular-nums\">${monthly.toFixed(monthly % 1 ? 2 : 0)}</span>\n          <span className=\"text-muted-foreground\"> a month{yearly ? `, billed $${(monthly * 12).toFixed(0)} yearly` : \"\"}</span>\n        </p>\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <ButtonGroup aria-label=\"Seats\">\n            <Button variant=\"outline\" size=\"icon\" aria-label=\"Remove a seat\" disabled={seats <= 1} onClick={() => setSeats((s) => s - 1)}>\n              <Minus />\n            </Button>\n            <ButtonGroupText className=\"w-20 justify-center tabular-nums\">\n              {seats} {seats === 1 ? \"seat\" : \"seats\"}\n            </ButtonGroupText>\n            <Button variant=\"outline\" size=\"icon\" aria-label=\"Add a seat\" disabled={seats >= 20} onClick={() => setSeats((s) => s + 1)}>\n              <Plus />\n            </Button>\n          </ButtonGroup>\n          <div className=\"flex items-center gap-2\">\n            <Switch id=\"card-pricing-yearly\" checked={yearly} onCheckedChange={setYearly} />\n            <Label htmlFor=\"card-pricing-yearly\">Pay yearly</Label>\n          </div>\n        </div>\n        <Separator />\n        <ul className=\"grid gap-2\">\n          {FEATURES.map((f) => (\n            <li key={f} className=\"flex items-center gap-2\">\n              <Check className=\"size-4 shrink-0 text-muted-foreground\" aria-hidden />\n              {f}\n            </li>\n          ))}\n        </ul>\n      </CardContent>\n      <CardFooter>\n        <Button className=\"w-full\">Start a 14-day trial</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/card-pricing.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

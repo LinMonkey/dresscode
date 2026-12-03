@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-creatable",
+  "type": "registry:block",
+  "title": "Combobox: Create an option",
+  "description": "An expense category you can find or, when nothing matches, create from what you typed.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "card",
+    "combobox",
+    "field"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/combobox/examples/creatable.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/combobox-creatable.tsx",
+      "content": "\"use client\"\n\n// Filing an expense under a category, or a new one. While the typed text matches no category exactly, a\n// \"Create\" item joins the end of the list; choosing it adds the category and selects it. The new\n// categories stay in the list (in a real app, save them to the server too).\nimport * as React from \"react\"\nimport { Plus } from \"lucide-react\"\n\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from \"@/components/ui/combobox\"\nimport { Field, FieldDescription, FieldLabel } from \"@/components/ui/field\"\n\ntype Category = { value: string; label: string; create?: true }\n\nconst START: Category[] = [\"Equipment\", \"Meals\", \"Office supplies\", \"Software\", \"Travel\", \"Training\"].map((label) => ({\n  value: label.toLowerCase(),\n  label,\n}))\n\nexport default function ComboboxCreatableExample() {\n  const [categories, setCategories] = React.useState(START)\n  const [category, setCategory] = React.useState<Category | null>(null)\n  const [query, setQuery] = React.useState(\"\")\n  const [added, setAdded] = React.useState<string | null>(null)\n\n  const typed = query.trim()\n  const exact = categories.some((c) => c.label.toLowerCase() === typed.toLowerCase())\n  const items: Category[] = typed && !exact ? [...categories, { value: `create:${typed}`, label: typed, create: true }] : categories\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Fieldhouse Coworking, Kings Cross</CardTitle>\n        <CardDescription>£420.00 · Card ending 4417 · Paid on the 1st</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Field>\n          <FieldLabel htmlFor=\"combobox-creatable-category\">Category</FieldLabel>\n          <Combobox\n            items={items}\n            autoHighlight\n            value={category}\n            onInputValueChange={setQuery}\n            onValueChange={(v) => {\n              if (v?.create) {\n                const made = { value: v.label.toLowerCase(), label: v.label }\n                setCategories((prev) => [...prev, made].sort((a, b) => a.label.localeCompare(b.label)))\n                setCategory(made)\n                setAdded(made.label)\n              } else {\n                setCategory(v)\n                setAdded(null)\n              }\n            }}\n            isItemEqualToValue={(a: Category, b: Category) => a.value === b.value}\n          >\n            <ComboboxInput id=\"combobox-creatable-category\" aria-describedby=\"combobox-creatable-hint\" placeholder=\"Find or create a category\" className=\"w-full\" />\n            <ComboboxContent>\n              <ComboboxList>\n                {(c: Category) =>\n                  c.create ? (\n                    <ComboboxItem key={c.value} value={c}>\n                      <Plus aria-hidden className=\"text-muted-foreground\" />\n                      Create “{c.label}”\n                    </ComboboxItem>\n                  ) : (\n                    <ComboboxItem key={c.value} value={c}>\n                      {c.label}\n                    </ComboboxItem>\n                  )\n                }\n              </ComboboxList>\n            </ComboboxContent>\n          </Combobox>\n          <FieldDescription id=\"combobox-creatable-hint\" role=\"status\" aria-live=\"polite\">\n            {added ? `Created “${added}” and filed the expense under it.` : \"Type a name that isn't in the list to create it.\"}\n          </FieldDescription>\n        </Field>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/combobox-creatable.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

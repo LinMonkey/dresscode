@@ -30,3 +30,6 @@ SOFTWARE.
 The fonts the themes load come from Google Fonts with next/font and are licensed under the SIL Open Font License
 1.1: Geist, Geist Mono, Inter, Inter Tight, Fraunces, Instrument Sans, Instrument Serif, Manrope, Bricolage
 Grotesque, DM Sans, Plus Jakarta Sans, Barlow and Barlow Condensed.
+
+The Drawer and Carousel in `registry/dresscode/components/drawer` and `carousel` are shadcn/ui's own code (MIT, above).
+The Carousel runs on [Embla Carousel](https://github.com/davidjerleke/embla-carousel) (MIT), installed as a dependency.

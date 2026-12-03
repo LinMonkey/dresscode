@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion-expand-all",
+  "type": "registry:block",
+  "title": "Accordion: Expand all and collapse all",
+  "description": "A project brief whose controlled value is set to every section or to none, with a count of open sections.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "accordion",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/accordion/examples/expand-all.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/accordion-expand-all.tsx",
+      "content": "\"use client\"\n\n// A project brief with Expand all and Collapse all. The accordion is controlled (value + onValueChange) and\n// `multiple`, so the buttons just set the value to every id or to none. Each button is disabled when it\n// would do nothing, and a count tells you how many sections are open.\nimport * as React from \"react\"\nimport { ChevronsDownUp, ChevronsUpDown } from \"lucide-react\"\n\nimport { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from \"@/components/ui/accordion\"\nimport { Button } from \"@/components/ui/button\"\n\nconst SECTIONS = [\n  { id: \"goal\", title: \"Goal\", body: \"Cut the time from proposal to signed contract from 9 days to 4, without adding a new tool for clients.\" },\n  { id: \"scope\", title: \"Scope\", body: \"A shorter proposal template, e-signature inside the proposal page and an automatic reminder after 3 days. Contracts over $20,000 stay manual.\" },\n  { id: \"timeline\", title: \"Timeline\", body: \"Template by January 15, signing by February 5, reminders by February 19. A review with sales one week after each step.\" },\n  { id: \"risks\", title: \"Risks\", body: \"Larger clients may need their legal team to sign on paper. We keep a PDF download for them and track how often it is used.\" },\n  { id: \"budget\", title: \"Budget\", body: \"Two designers for three weeks and one engineer for five. No new subscriptions.\" },\n]\nconst ALL = SECTIONS.map((s) => s.id)\n\nexport default function AccordionExpandAllExample() {\n  const [open, setOpen] = React.useState<string[]>([\"goal\"])\n\n  return (\n    <div className=\"w-full max-w-xl\">\n      <div className=\"flex flex-wrap items-center gap-2\">\n        <h2 className=\"mr-auto font-heading text-lg font-medium\">Faster contracts, project brief</h2>\n        <Button variant=\"outline\" size=\"sm\" disabled={open.length === ALL.length} onClick={() => setOpen(ALL)}>\n          <ChevronsUpDown data-icon=\"inline-start\" />\n          Expand all\n        </Button>\n        <Button variant=\"outline\" size=\"sm\" disabled={open.length === 0} onClick={() => setOpen([])}>\n          <ChevronsDownUp data-icon=\"inline-start\" />\n          Collapse all\n        </Button>\n      </div>\n      <p className=\"mt-1 text-sm text-muted-foreground\" aria-live=\"polite\">\n        {open.length} of {ALL.length} sections open\n      </p>\n      <Accordion multiple value={open} onValueChange={setOpen} className=\"mt-2\">\n        {SECTIONS.map((s) => (\n          <AccordionItem key={s.id} value={s.id}>\n            <AccordionTrigger>{s.title}</AccordionTrigger>\n            <AccordionContent>\n              <p className=\"text-muted-foreground\">{s.body}</p>\n            </AccordionContent>\n          </AccordionItem>\n        ))}\n      </Accordion>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/accordion-expand-all.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

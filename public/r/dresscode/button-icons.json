@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-icons",
+  "type": "registry:block",
+  "title": "Button: Icons and shortcuts",
+  "description": "An icon before the label, a keyboard shortcut after it, and a menu button whose icon turns as it opens.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu",
+    "kbd"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/button/examples/icons.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/button-icons.tsx",
+      "content": "\"use client\"\n\n// Icons placed with data-icon (the padding on that side shrinks to fit), a keyboard shortcut after a label,\n// and a menu button whose chevron turns while its menu is open (aria-expanded on the button).\nimport { ChevronDown, Download, FileText, Search, Sheet } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\nimport { Kbd, KbdGroup } from \"@/components/ui/kbd\"\n\nexport default function ButtonIconsExample() {\n  return (\n    <div className=\"flex w-full max-w-xl flex-col items-start gap-6\">\n      <div className=\"flex flex-wrap items-center gap-2\">\n        <Button variant=\"outline\">\n          <Download data-icon=\"inline-start\" />\n          Download invoice\n        </Button>\n        <Button variant=\"outline\" className=\"w-56 justify-start text-muted-foreground\">\n          <Search data-icon=\"inline-start\" />\n          Search docs\n          <KbdGroup className=\"ml-auto\">\n            <Kbd>Ctrl</Kbd>\n            <Kbd>K</Kbd>\n          </KbdGroup>\n        </Button>\n      </div>\n      <div className=\"flex flex-wrap items-center gap-2\">\n        <DropdownMenu>\n          <DropdownMenuTrigger render={<Button className=\"group\" />}>\n            Export\n            <ChevronDown data-icon=\"inline-end\" className=\"transition-transform group-aria-expanded:rotate-180\" />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align=\"start\">\n            <DropdownMenuItem>\n              <FileText />\n              PDF\n            </DropdownMenuItem>\n            <DropdownMenuItem>\n              <Sheet />\n              CSV\n            </DropdownMenuItem>\n          </DropdownMenuContent>\n        </DropdownMenu>\n        <Button variant=\"secondary\" size=\"sm\">\n          <FileText data-icon=\"inline-start\" />\n          Attach file\n        </Button>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/button-icons.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

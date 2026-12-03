@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-custom",
+  "type": "registry:block",
+  "title": "Toast: Custom content with toast.custom",
+  "description": "A new chat message drawn in your own JSX, with an avatar, a preview the settings can hide, and buttons that dismiss it by id.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0",
+    "sonner@^2.0.8"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "card",
+    "label",
+    "sonner",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/toast/examples/custom.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/toast-custom.tsx",
+      "content": "\"use client\"\n\n// toast.custom draws the whole toast yourself: here a new chat message with the sender, a preview and two\n// buttons. It gets the toast's id, so its buttons can close it with toast.dismiss(id). The settings above it\n// decide what it shows: turn previews off and the message text is hidden. w-(--width) gives it Sonner's own\n// toast width (356px); on phones Sonner stretches it to the screen.\nimport * as React from \"react\"\nimport { X } from \"lucide-react\"\nimport { toast } from \"sonner\"\n\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Label } from \"@/components/ui/label\"\nimport { Switch } from \"@/components/ui/switch\"\n\nexport default function ToastCustomExample() {\n  const [preview, setPreview] = React.useState(true)\n  const [last, setLast] = React.useState(\"\")\n\n  function notify() {\n    toast.custom(\n      (id) => (\n        <div className=\"flex w-(--width) max-w-full items-start gap-3 rounded-xl border bg-popover p-3 text-popover-foreground shadow-lg\">\n          <Avatar>\n            <AvatarFallback>PR</AvatarFallback>\n          </Avatar>\n          <div className=\"grid min-w-0 flex-1 gap-1\">\n            <p className=\"text-sm\">\n              <span className=\"font-medium\">Priya Raman</span> <span className=\"text-muted-foreground\">in #launch</span>\n            </p>\n            <p className=\"line-clamp-2 text-sm text-muted-foreground\">\n              {preview ? \"Final cut is up. Can you check the captions before 4pm? Two of them run long.\" : \"New message\"}\n            </p>\n            <div className=\"mt-1 flex gap-2\">\n              <Button\n                size=\"xs\"\n                onClick={() => {\n                  toast.dismiss(id)\n                  setLast(\"Opened #launch to reply to Priya.\")\n                }}\n              >\n                Reply\n              </Button>\n              <Button\n                size=\"xs\"\n                variant=\"outline\"\n                onClick={() => {\n                  toast.dismiss(id)\n                  setLast(\"Marked Priya's message as read.\")\n                }}\n              >\n                Mark as read\n              </Button>\n            </div>\n          </div>\n          <Button variant=\"ghost\" size=\"icon-xs\" aria-label=\"Close notification\" onClick={() => toast.dismiss(id)}>\n            <X />\n          </Button>\n        </div>\n      ),\n      { duration: 8000 },\n    )\n  }\n\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Message notifications</CardTitle>\n        <CardDescription>How new messages appear while you work.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Label className=\"flex items-start justify-between gap-4 leading-snug font-normal\">\n          <span className=\"grid gap-1\">\n            <span className=\"font-medium\">Show message preview</span>\n            <span className=\"text-muted-foreground\">Off hides the text on shared screens.</span>\n          </span>\n          <Switch checked={preview} onCheckedChange={setPreview} />\n        </Label>\n      </CardContent>\n      <CardFooter className=\"flex flex-wrap items-center gap-3\">\n        <Button variant=\"outline\" onClick={notify}>\n          Send a test notification\n        </Button>\n        <p role=\"status\" aria-live=\"polite\" className=\"text-sm text-muted-foreground\">\n          {last}\n        </p>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/toast-custom.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

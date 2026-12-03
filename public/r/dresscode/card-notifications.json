@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-notifications",
+  "type": "registry:block",
+  "title": "Card: Notification settings",
+  "description": "One switch per alert with a line of help, and a footer whose Save and Reset wake up only after a change.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "card",
+    "field",
+    "separator",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/card/examples/notifications.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/card-notifications.tsx",
+      "content": "\"use client\"\n\n// Notification settings in a card: one row per alert, each a Field with its label, a line of help and a\n// Switch, split by separators. The footer's Save only wakes up when something changed, Reset puts the\n// saved values back, and the result is read out from a live region.\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Field, FieldContent, FieldDescription, FieldLabel } from \"@/components/ui/field\"\nimport { Separator } from \"@/components/ui/separator\"\nimport { Switch } from \"@/components/ui/switch\"\n\nconst ROWS = [\n  { id: \"paid\", label: \"Invoice paid\", note: \"The moment a client pays, with the amount.\" },\n  { id: \"overdue\", label: \"Invoice overdue\", note: \"The morning after the due date passes.\" },\n  { id: \"comments\", label: \"Client comments\", note: \"When a client replies on an invoice or quote.\" },\n  { id: \"digest\", label: \"Weekly summary\", note: \"Every Monday: paid, unpaid and upcoming.\" },\n] as const\ntype Prefs = Record<(typeof ROWS)[number][\"id\"], boolean>\nconst SAVED: Prefs = { paid: true, overdue: true, comments: false, digest: true }\n\nexport default function CardNotificationsExample() {\n  const [saved, setSaved] = React.useState<Prefs>(SAVED)\n  const [prefs, setPrefs] = React.useState<Prefs>(SAVED)\n  const [news, setNews] = React.useState(\"\")\n  const dirty = ROWS.some((r) => prefs[r.id] !== saved[r.id])\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Email notifications</CardTitle>\n        <CardDescription>Sent to maya@northwind.studio</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-3\">\n        {ROWS.map((r, i) => (\n          <React.Fragment key={r.id}>\n            {i > 0 ? <Separator /> : null}\n            <Field orientation=\"horizontal\">\n              <FieldContent>\n                <FieldLabel htmlFor={`card-notifications-${r.id}`}>{r.label}</FieldLabel>\n                <FieldDescription id={`card-notifications-${r.id}-note`}>{r.note}</FieldDescription>\n              </FieldContent>\n              <Switch\n                id={`card-notifications-${r.id}`}\n                checked={prefs[r.id]}\n                aria-describedby={`card-notifications-${r.id}-note`}\n                onCheckedChange={(on) => {\n                  setPrefs((p) => ({ ...p, [r.id]: on }))\n                  setNews(\"\")\n                }}\n              />\n            </Field>\n          </React.Fragment>\n        ))}\n      </CardContent>\n      <CardFooter className=\"gap-2\">\n        <Button\n          disabled={!dirty}\n          onClick={() => {\n            setSaved(prefs)\n            setNews(\"Notification settings saved.\")\n          }}\n        >\n          Save\n        </Button>\n        <Button variant=\"ghost\" disabled={!dirty} onClick={() => setPrefs(saved)}>\n          Reset\n        </Button>\n        <p role=\"status\" aria-live=\"polite\" className=\"ml-auto text-sm text-muted-foreground\">\n          {news ? \"Saved\" : dirty ? \"Unsaved changes\" : \"\"}\n        </p>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/card-notifications.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

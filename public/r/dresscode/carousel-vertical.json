@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel-vertical",
+  "type": "registry:block",
+  "title": "Carousel: Vertical carousel",
+  "description": "Tomorrow's meetings three at a time on the y axis, moved by up and down buttons, a swipe or the arrow keys.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "https://dresscodeui.com/r/dresscode/carousel.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/carousel/examples/vertical.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/carousel-vertical.tsx",
+      "content": "// Tomorrow's agenda as a vertical carousel: orientation=\"vertical\" scrolls on the y axis, so the swipe goes\n// up and down and the Up and Down arrow keys move it. A vertical carousel needs a fixed height on\n// CarouselContent; basis-1/3 on each item shows three meetings at a time. The buttons keep their rotate-90\n// (their chevrons point up and down) and move into the header with \"static translate-x-0\".\nimport { MapPin, Video } from \"lucide-react\"\n\nimport {\n  Carousel,\n  CarouselContent,\n  CarouselItem,\n  CarouselNext,\n  CarouselPrevious,\n} from \"@/components/ui/carousel\"\n\nconst MEETINGS = [\n  { time: \"9:00\", end: \"9:15\", title: \"Studio stand-up\", where: \"Video call\", online: true },\n  { time: \"10:00\", end: \"11:00\", title: \"Harbor & Pine, logo review\", where: \"Room 2\", online: false },\n  { time: \"11:30\", end: \"12:00\", title: \"Invoice run for November\", where: \"Your desk\", online: false },\n  { time: \"13:00\", end: \"14:00\", title: \"Lunch with Fennel Bakery\", where: \"Market Street\", online: false },\n  { time: \"15:00\", end: \"15:30\", title: \"Atlas Gym, signage sizes\", where: \"Video call\", online: true },\n  { time: \"16:30\", end: \"17:00\", title: \"Plan next week\", where: \"Room 1\", online: false },\n]\n\nexport default function CarouselVerticalExample() {\n  return (\n    <Carousel orientation=\"vertical\" opts={{ align: \"start\" }} aria-label=\"Tomorrow's meetings\" className=\"w-full max-w-sm\">\n      <div className=\"mb-3 flex items-center justify-between gap-3\">\n        <div>\n          <h2 className=\"font-heading text-lg font-medium\">Tomorrow</h2>\n          <p className=\"text-sm text-muted-foreground\">6 meetings, Thursday, December 10</p>\n        </div>\n        <div className=\"flex gap-2\">\n          <CarouselPrevious className=\"static translate-x-0\" aria-label=\"Earlier meetings\" />\n          <CarouselNext className=\"static translate-x-0\" aria-label=\"Later meetings\" />\n        </div>\n      </div>\n      <CarouselContent className=\"-mt-2 h-[228px]\">\n        {MEETINGS.map((m, i) => (\n          <CarouselItem key={m.time} className=\"basis-1/3 pt-2\" aria-label={`${i + 1} of ${MEETINGS.length}`}>\n            <div className=\"flex h-full items-center gap-3 rounded-lg border px-3\">\n              <div className=\"w-12 shrink-0 text-sm tabular-nums\">\n                <p className=\"font-medium\">{m.time}</p>\n                <p className=\"text-xs text-muted-foreground\">{m.end}</p>\n              </div>\n              <div className=\"grid min-w-0 flex-1 gap-0.5\">\n                <p className=\"truncate text-sm font-medium\">{m.title}</p>\n                <p className=\"flex items-center gap-1 text-xs text-muted-foreground\">\n                  {m.online ? <Video className=\"size-3\" aria-hidden /> : <MapPin className=\"size-3\" aria-hidden />}\n                  {m.where}\n                </p>\n              </div>\n            </div>\n          </CarouselItem>\n        ))}\n      </CarouselContent>\n    </Carousel>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/carousel-vertical.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

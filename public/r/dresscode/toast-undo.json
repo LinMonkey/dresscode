@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-undo",
+  "type": "registry:block",
+  "title": "Toast: Archive with Undo",
+  "description": "Archive an email at once and bring it back from the toast's Undo action, in the same place in the list.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0",
+    "sonner@^2.0.8"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "sonner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/toast/examples/undo.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/toast-undo.tsx",
+      "content": "\"use client\"\n\n// Archive now, undo from the toast. The row leaves the list at once (no \"Are you sure?\"), and the toast's\n// action puts it back in the same place. The archived ids live in a Set, so undo only has to remove one.\nimport * as React from \"react\"\nimport { Archive, Inbox } from \"lucide-react\"\nimport { toast } from \"sonner\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\n\nconst MAIL = [\n  { id: \"m1\", from: \"Lena Ortiz\", subject: \"Contract for the March shoot\", time: \"9:41\" },\n  { id: \"m2\", from: \"Jonah Kim\", subject: \"Re: homepage copy, second pass\", time: \"8:15\" },\n  { id: \"m3\", from: \"Payouts\", subject: \"$2,480.00 is on its way to your bank\", time: \"Tue\" },\n  { id: \"m4\", from: \"Studio calendar\", subject: \"Walkthrough moved to Friday, 10:00\", time: \"Mon\" },\n]\n\nexport default function ToastUndoExample() {\n  const [archived, setArchived] = React.useState<Set<string>>(() => new Set())\n  const inbox = MAIL.filter((m) => !archived.has(m.id))\n\n  function archive(id: string, subject: string) {\n    setArchived((s) => new Set(s).add(id))\n    toast(\"Conversation archived\", {\n      description: subject,\n      action: {\n        label: \"Undo\",\n        onClick: () =>\n          setArchived((s) => {\n            const next = new Set(s)\n            next.delete(id)\n            return next\n          }),\n      },\n    })\n  }\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Inbox</CardTitle>\n        <CardDescription>{inbox.length ? `${inbox.length} conversations` : \"Nothing left to read.\"}</CardDescription>\n      </CardHeader>\n      <CardContent>\n        {inbox.length ? (\n          <ul className=\"-mx-2 grid\">\n            {inbox.map((m) => (\n              <li key={m.id} className=\"group flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-muted/60\">\n                <span aria-hidden className=\"grid size-8 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium text-muted-foreground\">\n                  {m.from[0]}\n                </span>\n                <div className=\"min-w-0 flex-1\">\n                  <div className=\"flex items-baseline gap-2\">\n                    <p className=\"truncate text-sm font-medium\">{m.from}</p>\n                    <span className=\"ml-auto shrink-0 text-xs text-muted-foreground\">{m.time}</span>\n                  </div>\n                  <p className=\"truncate text-sm text-muted-foreground\">{m.subject}</p>\n                </div>\n                <Button variant=\"ghost\" size=\"icon-sm\" aria-label={`Archive: ${m.subject}`} onClick={() => archive(m.id, m.subject)}>\n                  <Archive />\n                </Button>\n              </li>\n            ))}\n          </ul>\n        ) : (\n          <div className=\"grid justify-items-center gap-3 py-6 text-center\">\n            <Inbox className=\"size-6 text-muted-foreground\" aria-hidden />\n            <Button variant=\"outline\" size=\"sm\" onClick={() => setArchived(new Set())}>\n              Move all back to Inbox\n            </Button>\n          </div>\n        )}\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/toast-undo.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

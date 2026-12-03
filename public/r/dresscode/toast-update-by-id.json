@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-update-by-id",
+  "type": "registry:block",
+  "title": "Toast: Update one toast by its id",
+  "description": "Connecting turns into connected or not found in the same toast, Retry keeps it open, and Cancel removes it with toast.dismiss(id).",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0",
+    "sonner@^2.0.8"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "sonner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/toast/examples/update-by-id.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/toast-update-by-id.tsx",
+      "content": "\"use client\"\n\n// One toast that changes as the work goes on: toast.loading returns an id, and a later toast.success or\n// toast.error with that id replaces it in place instead of adding another. The first try can't find the\n// printer; its Retry calls preventDefault so the toast stays and turns back into \"Connecting…\". The card's\n// own Cancel removes the toast from code with toast.dismiss(id). An update keeps the old toast's options\n// unless you overwrite them, hence action: undefined.\nimport * as React from \"react\"\nimport { Printer } from \"lucide-react\"\nimport { toast } from \"sonner\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { cn } from \"@/lib/utils\"\n\ntype State = \"off\" | \"connecting\" | \"on\"\n\nexport default function ToastUpdateByIdExample() {\n  const [state, setState] = React.useState<State>(\"off\")\n  const attempts = React.useRef(0)\n  const timer = React.useRef<number | undefined>(undefined)\n  const toastId = React.useRef<string | number | undefined>(undefined)\n\n  React.useEffect(() => () => window.clearTimeout(timer.current), [])\n\n  function connect() {\n    setState(\"connecting\")\n    attempts.current += 1\n    const found = attempts.current > 1\n    const id = toast.loading(\"Connecting to Counter printer…\", {\n      id: toastId.current,\n      description: \"Looking for it on the shop's Wi-Fi.\",\n      action: undefined,\n    })\n    toastId.current = id\n    timer.current = window.setTimeout(() => {\n      if (found) {\n        setState(\"on\")\n        toast.success(\"Counter printer connected\", { id, description: \"A test receipt is printing now.\" })\n      } else {\n        setState(\"off\")\n        toast.error(\"Printer not found\", {\n          id,\n          description: \"Check that it's on and on the same Wi-Fi as this tablet.\",\n          action: {\n            label: \"Retry\",\n            onClick: (e) => {\n              e.preventDefault()\n              connect()\n            },\n          },\n        })\n      }\n    }, 1600)\n  }\n\n  function cancel() {\n    window.clearTimeout(timer.current)\n    toast.dismiss(toastId.current)\n    setState(\"off\")\n  }\n\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Receipt printer</CardTitle>\n        <CardDescription>Prints a receipt for every order paid at the counter.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <div className=\"flex items-center gap-3 rounded-lg border p-3\">\n          <Printer className=\"size-5 text-muted-foreground\" aria-hidden />\n          <div className=\"min-w-0 flex-1\">\n            <p className=\"text-sm font-medium\">Counter printer</p>\n            <p className=\"flex items-center gap-1.5 text-xs text-muted-foreground\">\n              <span aria-hidden className={cn(\"size-1.5 rounded-full\", state === \"on\" ? \"bg-primary\" : \"bg-muted-foreground/50\")} />\n              {state === \"on\" ? \"Connected\" : state === \"connecting\" ? \"Connecting…\" : \"Not connected\"}\n            </p>\n          </div>\n        </div>\n      </CardContent>\n      <CardFooter className=\"flex gap-2\">\n        {state === \"on\" ? (\n          <Button\n            variant=\"outline\"\n            onClick={() => {\n              setState(\"off\")\n              attempts.current = 0\n              toast.dismiss(toastId.current)\n              toast(\"Counter printer disconnected\")\n            }}\n          >\n            Disconnect\n          </Button>\n        ) : state === \"connecting\" ? (\n          <Button variant=\"outline\" onClick={cancel}>\n            Cancel\n          </Button>\n        ) : (\n          <Button onClick={connect}>Connect printer</Button>\n        )}\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/toast-update-by-id.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

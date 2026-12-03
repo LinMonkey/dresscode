@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel-loop",
+  "type": "registry:block",
+  "title": "Carousel: Looping tips",
+  "description": "Keyboard tips in a help card that wrap from the last to the first, with a \"Tip 2 of 6\" count.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "kbd",
+    "https://dresscodeui.com/r/dresscode/carousel.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/carousel/examples/loop.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/carousel-loop.tsx",
+      "content": "\"use client\"\n\n// Keyboard tips in a help card that go round and round: opts={{ loop: true }} joins the last slide to the\n// first, so Previous and Next never disable. The arrows sit under the slides (className=\"static\") next to\n// a \"Tip 2 of 6\" count read from the API, and each slide is a short tip with its shortcut in Kbd.\nimport * as React from \"react\"\n\nimport { Card, CardContent, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Kbd, KbdGroup } from \"@/components/ui/kbd\"\nimport {\n  Carousel,\n  CarouselContent,\n  CarouselItem,\n  CarouselNext,\n  CarouselPrevious,\n  type CarouselApi,\n} from \"@/components/ui/carousel\"\n\nconst TIPS = [\n  { keys: [\"Ctrl\", \"K\"], text: \"Search clients, invoices and settings from anywhere.\" },\n  { keys: [\"N\"], text: \"Start a new invoice from any list.\" },\n  { keys: [\"D\"], text: \"Duplicate the open invoice with today's date.\" },\n  { keys: [\"Shift\", \"S\"], text: \"Send the open invoice to the client's billing email.\" },\n  { keys: [\"G\", \"P\"], text: \"Go to Payments. G then C goes to Clients.\" },\n  { keys: [\"?\"], text: \"Show every shortcut on the page you're on.\" },\n]\n\nexport default function CarouselLoopExample() {\n  const [api, setApi] = React.useState<CarouselApi>()\n  const [current, setCurrent] = React.useState(0)\n\n  React.useEffect(() => {\n    if (!api) return\n    const onSelect = () => setCurrent(api.selectedScrollSnap())\n    api.on(\"select\", onSelect)\n    return () => {\n      api.off(\"select\", onSelect)\n    }\n  }, [api])\n\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Shortcuts worth knowing</CardTitle>\n      </CardHeader>\n      <CardContent>\n        <Carousel setApi={setApi} opts={{ loop: true }} aria-label=\"Keyboard tips\">\n          <CarouselContent>\n            {TIPS.map((t, i) => (\n              <CarouselItem key={t.text} aria-label={`Tip ${i + 1} of ${TIPS.length}`}>\n                <div className=\"grid min-h-28 content-center gap-3 rounded-lg bg-muted/60 p-4\">\n                  <KbdGroup>\n                    {t.keys.map((k) => (\n                      <Kbd key={k}>{k}</Kbd>\n                    ))}\n                  </KbdGroup>\n                  <p className=\"text-sm\">{t.text}</p>\n                </div>\n              </CarouselItem>\n            ))}\n          </CarouselContent>\n          <div className=\"mt-3 flex items-center justify-between\">\n            <p className=\"text-sm text-muted-foreground tabular-nums\" aria-live=\"polite\">\n              Tip {current + 1} of {TIPS.length}\n            </p>\n            <div className=\"flex gap-2\">\n              <CarouselPrevious className=\"static\" />\n              <CarouselNext className=\"static\" />\n            </div>\n          </div>\n        </Carousel>\n      </CardContent>\n      <CardFooter className=\"text-sm text-muted-foreground\">\n        Press <Kbd className=\"mx-1\">?</Kbd> any time for the full list.\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/carousel-loop.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-range-limits",
+  "type": "registry:block",
+  "title": "Calendar: A range of 3 to 14 days",
+  "description": "A rental whose return day must fall 3 to 14 days after pick-up, with the days outside that window disabled while you choose.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "date-fns@^4.4.0",
+    "react-day-picker@^10.0.2"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "calendar",
+    "card",
+    "skeleton"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/calendar/examples/range-limits.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/calendar-range-limits.tsx",
+      "content": "\"use client\"\n\n// Renting camera gear for 3 to 14 days. min and max hold the range to that length; on top of that, once\n// the pick-up day is chosen, the days too close or too far for a return are disabled, so the limit shows\n// in the calendar instead of only in an error. The hint under it says what to do next.\nimport * as React from \"react\"\nimport { addDays, differenceInCalendarDays, format, startOfToday } from \"date-fns\"\nimport type { DateRange } from \"react-day-picker\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Skeleton } from \"@/components/ui/skeleton\"\n\nconst MIN_DAYS = 3\nconst MAX_DAYS = 14\nconst DAILY = 45\n\nconst subscribe = () => () => {}\n/** Today on the client; null while the server renders, so the dates never go stale. */\nfunction useToday() {\n  const time = React.useSyncExternalStore(subscribe, () => startOfToday().getTime(), () => 0)\n  return React.useMemo(() => (time ? new Date(time) : null), [time])\n}\n\nexport default function CalendarRangeLimitsExample() {\n  const today = useToday()\n  const [range, setRange] = React.useState<DateRange | undefined>()\n\n  const days = range?.from && range.to ? differenceInCalendarDays(range.to, range.from) : 0\n  // While only the pick-up day is set, the return must fall 3 to 14 days after it.\n  const waitingForReturn = range?.from && !range.to\n  const returnWindow =\n    range?.from && waitingForReturn\n      ? [\n          { before: range.from },\n          { from: addDays(range.from, 1), to: addDays(range.from, MIN_DAYS - 1) },\n          { after: addDays(range.from, MAX_DAYS) },\n        ]\n      : []\n\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Full-frame cinema camera kit</CardTitle>\n        <CardDescription>Body, two lenses, four batteries and a case.</CardDescription>\n        <CardAction>\n          <Badge variant=\"secondary\">${DAILY} / day</Badge>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"grid justify-items-center gap-3\">\n        {today ? (\n          <Calendar\n            mode=\"range\"\n            min={MIN_DAYS}\n            max={MAX_DAYS}\n            selected={range}\n            onSelect={(next, triggerDate) => {\n              // A click after a finished range starts a new one on that day.\n              setRange(range?.from && range.to ? { from: triggerDate, to: undefined } : next)\n            }}\n            defaultMonth={today}\n            startMonth={today}\n            disabled={[{ before: addDays(today, 1) }, ...returnWindow]}\n            className=\"rounded-lg border [--cell-size:--spacing(9)]\"\n          />\n        ) : (\n          <Skeleton className=\"h-[316px] w-[270px] rounded-lg\" />\n        )}\n        <p role=\"status\" aria-live=\"polite\" className=\"text-center text-sm text-muted-foreground\">\n          {days > 0 && range?.from && range.to\n            ? `Pick up ${format(range.from, \"MMM d\")}, return ${format(range.to, \"MMM d\")}: ${days} days.`\n            : range?.from\n              ? `Pick up ${format(range.from, \"MMM d\")}. Return between ${format(addDays(range.from, MIN_DAYS), \"MMM d\")} and ${format(addDays(range.from, MAX_DAYS), \"MMM d\")}.`\n              : `Rentals run ${MIN_DAYS} to ${MAX_DAYS} days. Pick the pick-up day first.`}\n        </p>\n      </CardContent>\n      <CardFooter className=\"justify-between gap-3\">\n        <p className=\"text-sm\">\n          <span className=\"text-muted-foreground\">Total </span>\n          <span className=\"font-medium tabular-nums\">{days > 0 ? `$${days * DAILY}` : \"–\"}</span>\n        </p>\n        <Button disabled={days < MIN_DAYS}>Rent for {days > 0 ? `${days} days` : \"…\"}</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/calendar-range-limits.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

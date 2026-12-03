@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group",
+  "type": "registry:block",
+  "title": "Button: Button groups",
+  "description": "A split button, a zoom control with the level between its buttons, a pager and a text-alignment set, each one ButtonGroup.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "button-group",
+    "dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/button/examples/group.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/button-group.tsx",
+      "content": "\"use client\"\n\n// Four everyday button groups: a split button (the main action and a menu of the others), a zoom control\n// with its level between the buttons, a pager and a text-alignment set. ButtonGroup joins the borders and\n// corners and has role=\"group\"; each one gets an aria-label.\nimport * as React from \"react\"\nimport { AlignCenter, AlignLeft, AlignRight, ChevronDown, ChevronLeft, ChevronRight, Minus, Plus } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup, ButtonGroupText } from \"@/components/ui/button-group\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\n\nconst ALIGN = [\n  { id: \"left\", label: \"Align left\", Icon: AlignLeft },\n  { id: \"center\", label: \"Align center\", Icon: AlignCenter },\n  { id: \"right\", label: \"Align right\", Icon: AlignRight },\n]\n\nexport default function ButtonGroupExample() {\n  const [merge, setMerge] = React.useState(\"Merge pull request\")\n  const [zoom, setZoom] = React.useState(100)\n  const [page, setPage] = React.useState(3)\n  const [align, setAlign] = React.useState(\"left\")\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col items-start gap-5\">\n      <ButtonGroup aria-label=\"Merge\">\n        <Button>{merge}</Button>\n        <DropdownMenu>\n          <DropdownMenuTrigger render={<Button size=\"icon\" aria-label=\"More merge options\" />}>\n            <ChevronDown />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align=\"end\">\n            {[\"Merge pull request\", \"Squash and merge\", \"Rebase and merge\"].map((m) => (\n              <DropdownMenuItem key={m} onClick={() => setMerge(m)}>\n                {m}\n              </DropdownMenuItem>\n            ))}\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </ButtonGroup>\n\n      <div className=\"flex flex-wrap items-center gap-4\">\n        <ButtonGroup aria-label=\"Zoom\">\n          <Button variant=\"outline\" size=\"icon\" aria-label=\"Zoom out\" disabled={zoom <= 50} onClick={() => setZoom((z) => z - 25)}>\n            <Minus />\n          </Button>\n          <ButtonGroupText className=\"w-16 justify-center tabular-nums\" aria-live=\"polite\">\n            {zoom}%\n          </ButtonGroupText>\n          <Button variant=\"outline\" size=\"icon\" aria-label=\"Zoom in\" disabled={zoom >= 200} onClick={() => setZoom((z) => z + 25)}>\n            <Plus />\n          </Button>\n        </ButtonGroup>\n\n        <ButtonGroup aria-label=\"Text alignment\">\n          {ALIGN.map(({ id, label, Icon }) => (\n            <Button\n              key={id}\n              variant=\"outline\"\n              size=\"icon\"\n              aria-label={label}\n              aria-pressed={align === id}\n              onClick={() => setAlign(id)}\n              className=\"aria-pressed:bg-muted aria-pressed:text-foreground\"\n            >\n              <Icon />\n            </Button>\n          ))}\n        </ButtonGroup>\n      </div>\n\n      <ButtonGroup aria-label=\"Pages\">\n        <Button variant=\"outline\" size=\"icon\" aria-label=\"Previous page\" disabled={page === 1} onClick={() => setPage((p) => p - 1)}>\n          <ChevronLeft />\n        </Button>\n        <ButtonGroupText className=\"tabular-nums\">Page {page} of 8</ButtonGroupText>\n        <Button variant=\"outline\" size=\"icon\" aria-label=\"Next page\" disabled={page === 8} onClick={() => setPage((p) => p + 1)}>\n          <ChevronRight />\n        </Button>\n      </ButtonGroup>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/button-group.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

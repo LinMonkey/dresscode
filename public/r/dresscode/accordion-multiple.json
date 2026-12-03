@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion-multiple",
+  "type": "registry:block",
+  "title": "Accordion: One open or several",
+  "description": "A course outline with a switch for `multiple`; turning it off keeps only the week opened last.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "accordion",
+    "label",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/accordion/examples/multiple.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/accordion-multiple.tsx",
+      "content": "\"use client\"\n\n// A course outline that can work both ways. By default one week opens at a time; the switch sets `multiple`,\n// so several weeks stay open to compare. The value is controlled, so turning multiple off keeps only the\n// week opened last instead of leaving several open in a one-at-a-time accordion.\nimport * as React from \"react\"\nimport { CirclePlay, FileText } from \"lucide-react\"\n\nimport { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from \"@/components/ui/accordion\"\nimport { Label } from \"@/components/ui/label\"\nimport { Switch } from \"@/components/ui/switch\"\n\nconst WEEKS = [\n  {\n    id: \"week-1\",\n    title: \"Week 1: Pricing your work\",\n    lessons: [\n      { name: \"Day rate or project fee\", kind: \"video\", length: \"12 min\" },\n      { name: \"Worksheet: your real hourly cost\", kind: \"reading\", length: \"8 min\" },\n    ],\n  },\n  {\n    id: \"week-2\",\n    title: \"Week 2: Proposals that get signed\",\n    lessons: [\n      { name: \"The one-page proposal\", kind: \"video\", length: \"15 min\" },\n      { name: \"Three options, not one\", kind: \"video\", length: \"9 min\" },\n    ],\n  },\n  {\n    id: \"week-3\",\n    title: \"Week 3: Invoices and late payments\",\n    lessons: [\n      { name: \"Payment terms that hold\", kind: \"reading\", length: \"6 min\" },\n      { name: \"The polite reminder schedule\", kind: \"video\", length: \"11 min\" },\n    ],\n  },\n  {\n    id: \"week-4\",\n    title: \"Week 4: Taxes for freelancers\",\n    lessons: [\n      { name: \"Setting money aside each month\", kind: \"video\", length: \"14 min\" },\n      { name: \"Checklist: what to keep\", kind: \"reading\", length: \"5 min\" },\n    ],\n  },\n]\n\nexport default function AccordionMultipleExample() {\n  const [multiple, setMultiple] = React.useState(false)\n  const [open, setOpen] = React.useState<string[]>([\"week-1\"])\n\n  return (\n    <div className=\"w-full max-w-xl\">\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <h2 className=\"font-heading text-lg font-medium\">Freelance finances, 4 weeks</h2>\n        <div className=\"flex items-center gap-2\">\n          <Switch\n            id=\"accordion-multiple-switch\"\n            checked={multiple}\n            onCheckedChange={(on) => {\n              setMultiple(on)\n              if (!on) setOpen((v) => v.slice(-1))\n            }}\n          />\n          <Label htmlFor=\"accordion-multiple-switch\">Open several weeks</Label>\n        </div>\n      </div>\n      <Accordion multiple={multiple} value={open} onValueChange={setOpen} className=\"mt-3\">\n        {WEEKS.map((w) => (\n          <AccordionItem key={w.id} value={w.id}>\n            <AccordionTrigger>{w.title}</AccordionTrigger>\n            <AccordionContent>\n              <ul className=\"grid gap-2\">\n                {w.lessons.map((l) => (\n                  <li key={l.name} className=\"flex items-center gap-2\">\n                    {l.kind === \"video\" ? (\n                      <CirclePlay className=\"size-4 shrink-0 text-muted-foreground\" role=\"img\" aria-label=\"Video\" />\n                    ) : (\n                      <FileText className=\"size-4 shrink-0 text-muted-foreground\" role=\"img\" aria-label=\"Reading\" />\n                    )}\n                    <span className=\"min-w-0 flex-1\">{l.name}</span>\n                    <span className=\"shrink-0 text-xs text-muted-foreground tabular-nums\">{l.length}</span>\n                  </li>\n                ))}\n              </ul>\n            </AccordionContent>\n          </AccordionItem>\n        ))}\n      </Accordion>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/accordion-multiple.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

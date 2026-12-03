@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-week-numbers",
+  "type": "registry:block",
+  "title": "Calendar: Week numbers, weeks from Monday",
+  "description": "A timesheet where a click selects the whole ISO week, numbered at the start of each row, and lists that week's hours.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "date-fns@^4.4.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "calendar",
+    "card",
+    "skeleton"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/calendar/examples/week-numbers.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/calendar-week-numbers.tsx",
+      "content": "\"use client\"\n\n// A timesheet picked by week. ISOWeek starts weeks on Monday and numbers them the ISO way, showWeekNumber\n// puts that number at the start of each row, and a click on any day selects its whole week as a range\n// (the second argument of onSelect is the day that was clicked). The hours for that week fill the list.\nimport * as React from \"react\"\nimport { differenceInCalendarDays, eachDayOfInterval, endOfISOWeek, format, getISOWeek, isAfter, isWeekend, startOfISOWeek, startOfToday } from \"date-fns\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Card } from \"@/components/ui/card\"\nimport { Skeleton } from \"@/components/ui/skeleton\"\n\nconst EPOCH = new Date(2020, 0, 6)\n\n/** Sample logged hours, the same every time for the same day; nothing on weekends or in the future. */\nfunction hoursOn(day: Date, today: Date) {\n  if (isWeekend(day) || isAfter(day, today)) return 0\n  const n = differenceInCalendarDays(day, EPOCH)\n  return [7.5, 8, 6.5, 8, 8.5, 7, 6][((n % 7) + 7) % 7]\n}\n\nconst subscribe = () => () => {}\n/** Today on the client; null while the server renders, so the dates never go stale. */\nfunction useToday() {\n  const time = React.useSyncExternalStore(subscribe, () => startOfToday().getTime(), () => 0)\n  return React.useMemo(() => (time ? new Date(time) : null), [time])\n}\n\nexport default function CalendarWeekNumbersExample() {\n  const today = useToday()\n  const [picked, setPicked] = React.useState<Date>()\n  const anchor = picked ?? today\n\n  const week = anchor ? { from: startOfISOWeek(anchor), to: endOfISOWeek(anchor) } : undefined\n  const days = week && today ? eachDayOfInterval({ start: week.from, end: week.to }).map((d) => ({ day: d, hours: hoursOn(d, today) })) : []\n  const total = days.reduce((sum, d) => sum + d.hours, 0)\n\n  return (\n    <Card className=\"w-full max-w-2xl gap-0 py-0 sm:flex-row\">\n      <div className=\"flex justify-center border-b p-3 sm:border-r sm:border-b-0\">\n        {today && week ? (\n          <Calendar\n            mode=\"range\"\n            required\n            ISOWeek\n            showWeekNumber\n            selected={week}\n            onSelect={(_, clicked) => setPicked(clicked)}\n            disabled={{ after: endOfISOWeek(today) }}\n            className=\"bg-transparent [--cell-size:--spacing(9)]\"\n          />\n        ) : (\n          <Skeleton className=\"h-[316px] w-[306px] rounded-lg\" />\n        )}\n      </div>\n      <section aria-labelledby=\"calendar-week-title\" className=\"flex min-w-0 flex-1 flex-col gap-3 p-5\">\n        <div className=\"flex items-start justify-between gap-3\">\n          <div className=\"grid gap-0.5\">\n            <h3 id=\"calendar-week-title\" className=\"font-heading text-base font-medium\">\n              {week ? `Week ${getISOWeek(week.from)}` : \"This week\"}\n            </h3>\n            <p className=\"text-sm text-muted-foreground\" role=\"status\" aria-live=\"polite\">\n              {week ? `${format(week.from, \"MMM d\")} to ${format(week.to, \"MMM d, yyyy\")}` : \"\"}\n            </p>\n          </div>\n          <Badge variant={total >= 40 ? \"default\" : \"secondary\"} className=\"tabular-nums\">\n            {total} h of 40\n          </Badge>\n        </div>\n        <ul className=\"grid gap-1 text-sm\">\n          {days.map(({ day, hours }) => (\n            <li key={day.getTime()} className=\"flex items-center justify-between gap-3 border-b py-1.5 last:border-b-0\">\n              <span className={isWeekend(day) ? \"text-muted-foreground\" : undefined}>{format(day, \"EEEE d\")}</span>\n              <span className=\"text-muted-foreground tabular-nums\">{hours ? `${hours} h` : \"–\"}</span>\n            </li>\n          ))}\n        </ul>\n        <Button className=\"mt-auto\" disabled={!total}>\n          Submit week {week ? getISOWeek(week.from) : \"\"}\n        </Button>\n      </section>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/calendar-week-numbers.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-birthday",
+  "type": "registry:block",
+  "title": "Calendar: Month and year menus",
+  "description": "A contact's birthday picked with captionLayout=\"dropdown\", with the next birthday and age worked out beside it.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "date-fns@^4.4.0",
+    "lucide-react@^1.73.0",
+    "react-day-picker@^10.0.2"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "calendar",
+    "card",
+    "label",
+    "skeleton",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/calendar/examples/birthday.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/calendar-birthday.tsx",
+      "content": "\"use client\"\n\n// A contact's birthday in a CRM. captionLayout=\"dropdown\" swaps the caption for month and year menus\n// (native selects under the hood), so 1962 is two clicks away instead of seven hundred. startMonth and\n// endMonth bound the year menu, and locale keeps the month names in English whatever the browser's language.\n// The card works out the next birthday and how far off it is.\nimport * as React from \"react\"\nimport { addYears, differenceInCalendarDays, differenceInYears, format, isBefore, setYear, startOfToday } from \"date-fns\"\nimport { Cake } from \"lucide-react\"\nimport { enUS } from \"react-day-picker/locale\"\n\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Label } from \"@/components/ui/label\"\nimport { Skeleton } from \"@/components/ui/skeleton\"\nimport { Switch } from \"@/components/ui/switch\"\n\nconst subscribe = () => () => {}\n/** Today on the client; null while the server renders, so the dates never go stale. */\nfunction useToday() {\n  const time = React.useSyncExternalStore(subscribe, () => startOfToday().getTime(), () => 0)\n  return React.useMemo(() => (time ? new Date(time) : null), [time])\n}\n\nfunction nextBirthday(birth: Date, today: Date) {\n  const thisYear = setYear(birth, today.getFullYear())\n  return isBefore(thisYear, today) ? addYears(thisYear, 1) : thisYear\n}\n\nexport default function CalendarBirthdayExample() {\n  const today = useToday()\n  const [birth, setBirth] = React.useState<Date | undefined>(new Date(1988, 4, 17))\n  const [remind, setRemind] = React.useState(true)\n  const [month, setMonth] = React.useState<Date>(new Date(1988, 4, 1))\n\n  const next = birth && today ? nextBirthday(birth, today) : null\n  const inDays = next && today ? differenceInCalendarDays(next, today) : null\n\n  return (\n    <Card className=\"w-full max-w-2xl gap-0 py-0 sm:flex-row\">\n      <div className=\"grid content-start gap-4 border-b p-5 sm:w-64 sm:shrink-0 sm:border-r sm:border-b-0\">\n        <CardHeader className=\"flex items-center gap-3 px-0\">\n          <Avatar size=\"lg\">\n            <AvatarFallback>DO</AvatarFallback>\n          </Avatar>\n          <div className=\"grid gap-0.5\">\n            <CardTitle>Daniel Okafor</CardTitle>\n            <CardDescription>Head of Ops, Fieldline</CardDescription>\n          </div>\n        </CardHeader>\n        <div className=\"grid gap-1 text-sm\" role=\"status\" aria-live=\"polite\">\n          <p className=\"flex items-center gap-2 font-medium\">\n            <Cake className=\"size-4 text-muted-foreground\" aria-hidden />\n            {birth ? format(birth, \"MMMM d, yyyy\") : \"No birthday yet\"}\n          </p>\n          {birth && next && today && inDays !== null ? (\n            <p className=\"text-muted-foreground\">\n              {inDays === 0\n                ? `Turns ${differenceInYears(next, birth)} today.`\n                : `Turns ${differenceInYears(next, birth)} on ${format(next, \"EEEE, MMM d\")}, in ${inDays} ${inDays === 1 ? \"day\" : \"days\"}.`}\n            </p>\n          ) : null}\n        </div>\n        <div className=\"flex items-center justify-between gap-3\">\n          <Label htmlFor=\"calendar-birthday-remind\" className=\"font-normal\">\n            Remind me a week before\n          </Label>\n          <Switch id=\"calendar-birthday-remind\" checked={remind} onCheckedChange={setRemind} disabled={!birth} />\n        </div>\n      </div>\n      <CardContent className=\"flex flex-1 justify-center p-3 sm:p-4\">\n        {today ? (\n          <Calendar\n            mode=\"single\"\n            captionLayout=\"dropdown\"\n            locale={enUS}\n            selected={birth}\n            onSelect={setBirth}\n            month={month}\n            onMonthChange={setMonth}\n            startMonth={new Date(1930, 0)}\n            endMonth={today}\n            disabled={{ after: today }}\n            className=\"[--cell-size:--spacing(9)]\"\n          />\n        ) : (\n          <Skeleton className=\"h-[316px] w-[270px] rounded-lg\" />\n        )}\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/calendar-birthday.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

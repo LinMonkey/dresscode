@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-links",
+  "type": "registry:block",
+  "title": "Button: Links that look like buttons",
+  "description": "Plan cards whose calls to action are real links: the render prop draws an <a> with the button's look.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/button/examples/links.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/button-links.tsx",
+      "content": "\"use client\"\n\n// Plan cards whose calls to action go to other pages, so they are links, not buttons: render={<a />} with\n// nativeButton={false} draws an <a> with the button's look (it opens in a new tab, shows its address on hover\n// and search engines follow it). In Next.js, render a <Link> the same way.\nimport { Check } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\n\nconst PLANS = [\n  { name: \"Starter\", price: \"$0\", note: \"For trying it out\", features: [\"3 projects\", \"Email support\"], href: \"#signup\", cta: \"Start free\", variant: \"outline\" as const },\n  { name: \"Team\", price: \"$24\", note: \"Per seat, per month\", features: [\"Unlimited projects\", \"Shared libraries\", \"Priority support\"], href: \"#checkout\", cta: \"Choose Team\", variant: \"default\" as const, popular: true },\n]\n\nexport default function ButtonLinksExample() {\n  return (\n    <div className=\"grid w-full max-w-xl gap-4 sm:grid-cols-2\">\n      {PLANS.map((p) => (\n        <Card key={p.name} className={p.popular ? \"ring-2 ring-primary\" : undefined}>\n          <CardHeader>\n            <div className=\"flex items-center gap-2\">\n              <CardTitle>{p.name}</CardTitle>\n              {p.popular ? <Badge>Popular</Badge> : null}\n            </div>\n            <CardDescription>{p.note}</CardDescription>\n          </CardHeader>\n          <CardContent className=\"grid gap-3\">\n            <p className=\"font-heading text-3xl font-medium\">{p.price}</p>\n            <ul className=\"grid gap-1.5 text-sm\">\n              {p.features.map((f) => (\n                <li key={f} className=\"flex items-center gap-2\">\n                  <Check className=\"size-4 text-muted-foreground\" aria-hidden />\n                  {f}\n                </li>\n              ))}\n            </ul>\n          </CardContent>\n          <CardFooter className=\"mt-auto flex-col items-stretch gap-2\">\n            <Button nativeButton={false} render={<a href={p.href} />} variant={p.variant}>\n              {p.cta}\n            </Button>\n            <Button nativeButton={false} render={<a href=\"#compare\" />} variant=\"link\" size=\"sm\">\n              Compare plans\n            </Button>\n          </CardFooter>\n        </Card>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/button-links.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

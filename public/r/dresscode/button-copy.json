@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-copy",
+  "type": "registry:block",
+  "title": "Button: Copy with feedback",
+  "description": "Copy buttons for an API key and a command: the icon turns to a check and a live region says it was copied.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/button/examples/copy.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/button-copy.tsx",
+      "content": "\"use client\"\n\n// Copy buttons for an API key and an install command. The icon swaps to a check for two seconds and a live\n// region says \"Copied\", so the confirmation reaches screen readers too.\nimport * as React from \"react\"\nimport { Check, Copy } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\n\nfunction CopyButton({ value, label }: { value: string; label: string }) {\n  const [copied, setCopied] = React.useState(false)\n  React.useEffect(() => {\n    if (!copied) return\n    const t = window.setTimeout(() => setCopied(false), 2000)\n    return () => window.clearTimeout(t)\n  }, [copied])\n  return (\n    <>\n      <Button\n        variant=\"outline\"\n        size=\"icon-sm\"\n        aria-label={label}\n        onClick={() => {\n          navigator.clipboard?.writeText(value).catch(() => {})\n          setCopied(true)\n        }}\n      >\n        {copied ? <Check /> : <Copy />}\n      </Button>\n      <span role=\"status\" aria-live=\"polite\" className=\"sr-only\">\n        {copied ? \"Copied\" : \"\"}\n      </span>\n    </>\n  )\n}\n\nexport default function ButtonCopyExample() {\n  const key = \"acme_test_4f9c••••••••••3fQa\"\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>API access</CardTitle>\n        <CardDescription>Use the test key while you build. Keep it out of your code repository.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-4\">\n        <div className=\"grid gap-1.5\">\n          <p className=\"text-sm font-medium\">Secret key</p>\n          <div className=\"flex items-center gap-2 rounded-lg border bg-muted/40 py-1 pr-1 pl-3\">\n            <code className=\"min-w-0 flex-1 truncate text-sm\">{key}</code>\n            <CopyButton value={key} label=\"Copy secret key\" />\n          </div>\n        </div>\n        <div className=\"grid gap-1.5\">\n          <p className=\"text-sm font-medium\">Install the SDK</p>\n          <div className=\"flex items-center gap-2 rounded-lg border bg-muted/40 py-1 pr-1 pl-3\">\n            <code className=\"min-w-0 flex-1 truncate text-sm\">npm install @acme/sdk</code>\n            <CopyButton value=\"npm install @acme/sdk\" label=\"Copy install command\" />\n          </div>\n        </div>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/button-copy.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

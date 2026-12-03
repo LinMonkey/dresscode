@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-loading",
+  "type": "registry:block",
+  "title": "Button: Loading that keeps its width",
+  "description": "Save shows a spinner while it works, then Saved or a retry; the button never changes width and screen readers hear each state.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "input",
+    "label",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/button/examples/loading.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/button-loading.tsx",
+      "content": "\"use client\"\n\n// Save that shows its work: a spinner and \"Saving…\" while it runs, then \"Saved\" for a moment, or an error\n// with a retry. Both labels sit in one grid cell, so the button keeps the width of the longest; a polite live\n// region tells screen readers what happened. The second save here fails on purpose, to show the retry.\nimport * as React from \"react\"\nimport { Check, RotateCw } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\ntype State = \"idle\" | \"saving\" | \"saved\" | \"error\"\nconst LABEL: Record<State, string> = { idle: \"Save changes\", saving: \"Saving…\", saved: \"Saved\", error: \"Try again\" }\n\nexport default function ButtonLoadingExample() {\n  const [state, setState] = React.useState<State>(\"idle\")\n  const tries = React.useRef(0)\n\n  function save() {\n    setState(\"saving\")\n    tries.current += 1\n    const fails = tries.current === 2\n    window.setTimeout(() => {\n      setState(fails ? \"error\" : \"saved\")\n      if (!fails) window.setTimeout(() => setState(\"idle\"), 1600)\n    }, 1200)\n  }\n\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Workspace name</CardTitle>\n        <CardDescription>Shown on invoices and in emails to your clients.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-2\">\n        <Label htmlFor=\"btn-loading-name\">Name</Label>\n        <Input id=\"btn-loading-name\" defaultValue=\"Northwind Studio\" />\n      </CardContent>\n      <CardFooter className=\"flex items-center gap-3\">\n        <Button onClick={save} disabled={state === \"saving\"} variant={state === \"error\" ? \"destructive\" : \"default\"} className=\"grid\">\n          {/* Every label in the same cell: the widest sets the width, only the current one shows. */}\n          {(Object.keys(LABEL) as State[]).map((s) => (\n            <span key={s} aria-hidden={s !== state} className={s === state ? \"col-start-1 row-start-1 flex items-center gap-1.5\" : \"invisible col-start-1 row-start-1 flex items-center gap-1.5\"}>\n              {s === \"saving\" ? <Spinner /> : s === \"saved\" ? <Check /> : s === \"error\" ? <RotateCw /> : null}\n              {LABEL[s]}\n            </span>\n          ))}\n        </Button>\n        <p role=\"status\" aria-live=\"polite\" className=\"text-sm text-muted-foreground\">\n          {state === \"saved\" ? \"All changes saved.\" : state === \"error\" ? \"Couldn't save. Check your connection.\" : \"\"}\n        </p>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/button-loading.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

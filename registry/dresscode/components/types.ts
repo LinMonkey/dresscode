@@ -31,4 +31,17 @@ export type ComponentMeta = {
   /** What people search for that this page answers, e.g. "shadcn timeline". */
   keywords: string[]
   variants: ComponentVariant[]
+  /**
+   * Set when the page is about one of shadcn/ui's own components (button, tabs, dialog...): the page is headed
+   * `heading` ("Shadcn Toast (Sonner)"), it sits under "shadcn/ui components" in the library's sidebar, and the
+   * component's card on /components (`slug`, its id there) links to it. `add` is the stock item that
+   * `npx shadcn@latest add <add>` installs; without it the component is this folder's ui/ (form, drawer, carousel).
+   */
+  shadcn?: { heading: string; slug: string; add?: string }
+  /** How to use it: a short snippet and a few sentences, shown after the examples. */
+  usage?: { code: string; notes: string[] }
+  /** Keyboard and screen reader behaviour, one sentence each. */
+  a11y?: string[]
+  /** Questions people ask about it, answered in a sentence or three. */
+  faq?: { q: string; a: string }[]
 }

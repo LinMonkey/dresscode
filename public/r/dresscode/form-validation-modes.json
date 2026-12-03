@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-validation-modes",
+  "type": "registry:block",
+  "title": "Form: Validate on blur or as you type",
+  "description": "The email waits until you leave the field, the VAT number checks every keystroke, the website waits for the submit.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "input",
+    "https://dresscodeui.com/r/dresscode/form.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/form/examples/validation-modes.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/form-validation-modes.tsx",
+      "content": "\"use client\"\n\n// When to check, per field. validationMode=\"onBlur\" waits until you leave the field, so nobody sees \"invalid\n// email\" halfway through typing it. \"onChange\" checks every keystroke, right for a short code with a strict\n// shape. The website field keeps the default, \"onSubmit\": quiet until the first submit, then live.\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { Form, FormActions, FormDescription, FormField, FormLabel, FormMessage } from \"@/components/ui/form\"\n\nexport default function FormValidationModesExample() {\n  const [saved, setSaved] = React.useState(false)\n\n  return (\n    <Form className=\"w-full max-w-sm gap-5\" onFormSubmit={() => setSaved(true)} onChange={() => setSaved(false)}>\n      <div className=\"grid gap-1\">\n        <h2 className=\"font-heading text-lg font-medium\">Billing contact</h2>\n        <p className=\"text-sm text-muted-foreground\">Where invoices and receipts go.</p>\n      </div>\n\n      <FormField name=\"email\" validationMode=\"onBlur\">\n        <FormLabel>Billing email</FormLabel>\n        <Input type=\"email\" required autoComplete=\"email\" />\n        <FormDescription>Checked when you leave the field.</FormDescription>\n        <FormMessage match=\"valueMissing\">Enter the email that should get invoices.</FormMessage>\n        <FormMessage match=\"typeMismatch\">Check the address: it needs an @ and a domain.</FormMessage>\n      </FormField>\n\n      <FormField\n        name=\"vat\"\n        validationMode=\"onChange\"\n        validate={(value) => {\n          const v = String(value ?? \"\").replace(/\\s/g, \"\")\n          if (!v) return null\n          if (!/^[A-Z]*$/i.test(v.slice(0, 2))) return \"Start with the two-letter country code, like IE or DE.\"\n          if (v.length < 10) return `Keep going: at least ${10 - v.length} more ${10 - v.length === 1 ? \"character\" : \"characters\"}.`\n          if (!/^[A-Z]{2}[0-9A-Z]{8,12}$/i.test(v)) return \"Use letters and numbers only, 14 at most.\"\n          return null\n        }}\n      >\n        <FormLabel>VAT number (optional)</FormLabel>\n        <Input autoComplete=\"off\" placeholder=\"DE123456789\" className=\"uppercase placeholder:normal-case\" />\n        <FormDescription>Checked as you type.</FormDescription>\n        <FormMessage />\n      </FormField>\n\n      <FormField name=\"website\">\n        <FormLabel>Company website (optional)</FormLabel>\n        <Input type=\"url\" placeholder=\"https://\" autoComplete=\"url\" />\n        <FormDescription>Checked when you submit, then as you fix it.</FormDescription>\n        <FormMessage match=\"typeMismatch\">Include https:// at the start.</FormMessage>\n      </FormField>\n\n      <FormActions>\n        <Button type=\"submit\">Save contact</Button>\n        <p role=\"status\" aria-live=\"polite\" className=\"text-sm text-muted-foreground\">\n          {saved ? \"Saved. The next invoice uses these details.\" : \"\"}\n        </p>\n      </FormActions>\n    </Form>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/form-validation-modes.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

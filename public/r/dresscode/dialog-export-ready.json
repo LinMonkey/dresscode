@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog-export-ready",
+  "type": "registry:block",
+  "title": "Dialog: Opened from code",
+  "description": "No trigger: the modal opens itself when an export finishes, and finalFocus returns focus to the Export button.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "dialog",
+    "progress"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/dialog/examples/export-ready.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/dialog-export-ready.tsx",
+      "content": "\"use client\"\n\n// A modal opened from code, not by a trigger. The export runs with its progress on the page; when it's done,\n// setOpen(true) shows the result. With no DialogTrigger to return to, finalFocus sends focus back to the\n// Export button when the modal closes. Download is a real link to the file (a small CSV made in the browser).\nimport * as React from \"react\"\nimport { Download, FileSpreadsheet } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from \"@/components/ui/dialog\"\nimport { Progress, ProgressLabel, ProgressValue } from \"@/components/ui/progress\"\n\nconst CSV = \"order,date,customer,total\\n#1284,2026-12-02,Ana Duarte,48.00\\n#1283,2026-12-02,Leo Park,112.50\\n#1282,2026-12-01,Sam Okafor,23.90\\n\"\nconst HREF = `data:text/csv;charset=utf-8,${encodeURIComponent(CSV)}`\n\nexport default function DialogExportReadyExample() {\n  const [open, setOpen] = React.useState(false)\n  const [progress, setProgress] = React.useState<number | null>(null)\n  const exportButton = React.useRef<HTMLButtonElement>(null)\n  const timer = React.useRef<number | undefined>(undefined)\n\n  React.useEffect(\n    () => () => {\n      window.clearInterval(timer.current)\n      window.clearTimeout(timer.current)\n    },\n    [],\n  )\n\n  function startExport() {\n    let done = 0\n    setProgress(0)\n    timer.current = window.setInterval(() => {\n      done = Math.min(100, done + 20)\n      setProgress(done)\n      if (done < 100) return\n      window.clearInterval(timer.current)\n      // The work is finished: open the modal from code.\n      timer.current = window.setTimeout(() => {\n        setProgress(null)\n        setOpen(true)\n      }, 250)\n    }, 300)\n  }\n\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Orders</CardTitle>\n        <CardDescription>1,284 orders from September 1 to today.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-3\">\n        {progress !== null ? (\n          <Progress value={progress}>\n            <ProgressLabel className=\"font-normal text-muted-foreground\">Preparing your export…</ProgressLabel>\n            <ProgressValue />\n          </Progress>\n        ) : null}\n        <Button ref={exportButton} variant=\"outline\" className=\"w-fit\" onClick={startExport} disabled={progress !== null}>\n          <FileSpreadsheet data-icon=\"inline-start\" />\n          Export as CSV\n        </Button>\n      </CardContent>\n\n      <Dialog open={open} onOpenChange={setOpen}>\n        <DialogContent finalFocus={exportButton}>\n          <DialogHeader>\n            <DialogTitle>Your export is ready</DialogTitle>\n            <DialogDescription>orders-2026-12-03.csv, 1,284 rows. The link also works from Settings for 24 hours.</DialogDescription>\n          </DialogHeader>\n          <DialogFooter>\n            <DialogClose render={<Button variant=\"outline\" />}>Close</DialogClose>\n            <Button nativeButton={false} render={<a href={HREF} download=\"orders-2026-12-03.csv\" />} onClick={() => setOpen(false)}>\n              <Download data-icon=\"inline-start\" />\n              Download CSV\n            </Button>\n          </DialogFooter>\n        </DialogContent>\n      </Dialog>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/dialog-export-ready.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

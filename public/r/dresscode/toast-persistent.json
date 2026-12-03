@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-persistent",
+  "type": "registry:block",
+  "title": "Toast: A toast that stays",
+  "description": "An update notice with duration Infinity, a close button and a fixed id, so it waits for Reload or Later and never shows twice.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0",
+    "sonner@^2.0.8"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "sonner",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/toast/examples/persistent.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/toast-persistent.tsx",
+      "content": "\"use client\"\n\n// A toast that waits for an answer. duration: Infinity keeps \"Update ready\" on screen until it's used or\n// closed, closeButton adds the ×, and a fixed id (\"app-update\") means checking twice never shows it twice.\n// Reload swaps it for a short success toast; Later just closes it.\nimport * as React from \"react\"\nimport { RefreshCw } from \"lucide-react\"\nimport { toast } from \"sonner\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\nconst NEXT = \"2.5.0\"\n\nexport default function ToastPersistentExample() {\n  const [version, setVersion] = React.useState(\"2.4.3\")\n  const [checking, setChecking] = React.useState(false)\n\n  function check() {\n    setChecking(true)\n    window.setTimeout(() => {\n      setChecking(false)\n      if (version === NEXT) {\n        toast.success(\"You're up to date\", { description: `Version ${NEXT} is the latest.` })\n        return\n      }\n      toast(`Version ${NEXT} is ready`, {\n        id: \"app-update\",\n        description: \"Reload to get the new editor. Your drafts are saved.\",\n        duration: Infinity,\n        closeButton: true,\n        action: {\n          label: \"Reload\",\n          onClick: () => {\n            setVersion(NEXT)\n            toast.success(`Updated to ${NEXT}`, { description: \"Comments now sit beside the text.\" })\n          },\n        },\n        cancel: { label: \"Later\", onClick: () => {} },\n      })\n    }, 900)\n  }\n\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Northwind Docs</CardTitle>\n        <CardDescription>Version {version}</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-4\">\n        <p className=\"text-sm text-muted-foreground\">\n          Updates install when you reload. We only ask when one is ready, and the notice stays until you choose.\n        </p>\n        <Button variant=\"outline\" className=\"w-fit\" onClick={check} disabled={checking}>\n          {checking ? <Spinner data-icon=\"inline-start\" /> : <RefreshCw data-icon=\"inline-start\" />}\n          {checking ? \"Checking…\" : \"Check for updates\"}\n        </Button>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/toast-persistent.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

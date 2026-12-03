@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-team",
+  "type": "registry:block",
+  "title": "Card: Team members",
+  "description": "Members with avatars and a role select each, seats left in the header and an invite form in the footer.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "card",
+    "input",
+    "select"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/card/examples/team.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/card-team.tsx",
+      "content": "\"use client\"\n\n// A team card from workspace settings. CardAction shows the seats left; CardContent lists the members with\n// an avatar, their email and a role Select each (the owner's role is fixed); CardFooter invites a new\n// member by email. The list and the seat count update together, and the card says when the seats run out.\nimport * as React from \"react\"\n\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Input } from \"@/components/ui/input\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\nconst ROLES = [\"Admin\", \"Member\", \"Viewer\"]\nconst SEATS = 5\ntype Member = { email: string; name: string; role: string }\n\nconst START: Member[] = [\n  { name: \"Maya Chen\", email: \"maya@northwind.studio\", role: \"Owner\" },\n  { name: \"Leo Park\", email: \"leo@northwind.studio\", role: \"Admin\" },\n  { name: \"Ines Duarte\", email: \"ines@northwind.studio\", role: \"Viewer\" },\n]\n\nconst initials = (name: string) =>\n  name\n    .split(/[\\s.@]+/)\n    .filter(Boolean)\n    .slice(0, 2)\n    .map((p) => p[0]?.toUpperCase())\n    .join(\"\")\n\nexport default function CardTeamExample() {\n  const [members, setMembers] = React.useState(START)\n  const [email, setEmail] = React.useState(\"\")\n  const [news, setNews] = React.useState(\"\")\n  const left = SEATS - members.length\n  const valid = /^\\S+@\\S+\\.\\S+$/.test(email) && !members.some((m) => m.email === email)\n\n  function invite(event: React.FormEvent) {\n    event.preventDefault()\n    if (!valid || left === 0) return\n    setMembers((v) => [...v, { email, name: email.split(\"@\")[0], role: \"Member\" }])\n    setNews(`Invite sent to ${email}.`)\n    setEmail(\"\")\n  }\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Team</CardTitle>\n        <CardDescription>People who can see invoices and clients.</CardDescription>\n        <CardAction>\n          <Badge variant={left ? \"secondary\" : \"outline\"} className=\"tabular-nums\">\n            {left} of {SEATS} seats left\n          </Badge>\n        </CardAction>\n      </CardHeader>\n      <CardContent>\n        <ul className=\"grid gap-3\">\n          {members.map((m) => (\n            <li key={m.email} className=\"flex items-center gap-3\">\n              <Avatar>\n                <AvatarFallback>{initials(m.name)}</AvatarFallback>\n              </Avatar>\n              <div className=\"grid min-w-0 flex-1\">\n                <p className=\"truncate font-medium\">{m.name}</p>\n                <p className=\"truncate text-xs text-muted-foreground\">{m.email}</p>\n              </div>\n              {m.role === \"Owner\" ? (\n                <span className=\"w-24 px-2.5 text-sm text-muted-foreground\">Owner</span>\n              ) : (\n                <Select value={m.role} onValueChange={(role) => setMembers((v) => v.map((x) => (x.email === m.email ? { ...x, role: role as string } : x)))}>\n                  <SelectTrigger size=\"sm\" className=\"w-24\" aria-label={`Role for ${m.name}`}>\n                    <SelectValue />\n                  </SelectTrigger>\n                  <SelectContent>\n                    {ROLES.map((r) => (\n                      <SelectItem key={r} value={r}>\n                        {r}\n                      </SelectItem>\n                    ))}\n                  </SelectContent>\n                </Select>\n              )}\n            </li>\n          ))}\n        </ul>\n      </CardContent>\n      <CardFooter>\n        <form onSubmit={invite} className=\"flex w-full gap-2\">\n          <Input\n            type=\"email\"\n            aria-label=\"Email to invite\"\n            placeholder={left ? \"name@company.com\" : \"No seats left\"}\n            disabled={left === 0}\n            value={email}\n            onChange={(e) => setEmail(e.target.value)}\n          />\n          <Button type=\"submit\" disabled={!valid || left === 0}>\n            Invite\n          </Button>\n        </form>\n      </CardFooter>\n      <p role=\"status\" aria-live=\"polite\" className=\"sr-only\">\n        {news}\n      </p>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/card-team.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

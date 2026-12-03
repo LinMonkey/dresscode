@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-stats",
+  "type": "registry:block",
+  "title": "Card: KPI cards",
+  "description": "Three dashboard numbers, each with its label, a trend badge in CardAction and a footer with what it's compared against.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "card"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/card/examples/stats.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/card-stats.tsx",
+      "content": "// A row of KPI cards for an invoicing dashboard. Each card is CardHeader with the label as CardDescription,\n// the number as CardTitle and the change as a Badge in CardAction (the header's top-right slot), then a\n// CardFooter with what the number is compared against. The grid is one column on phones, three from sm.\nimport { TrendingDown, TrendingUp } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\n\nconst STATS = [\n  { label: \"Revenue\", value: \"$48,210\", change: \"+12.4%\", up: true, good: true, note: \"$42,890 in October\" },\n  { label: \"Unpaid invoices\", value: \"$6,380\", change: \"-8.1%\", up: false, good: true, note: \"14 invoices, 3 overdue\" },\n  { label: \"Days to get paid\", value: \"11.2\", change: \"+1.6\", up: true, good: false, note: \"Up from 9.6 last month\" },\n]\n\nexport default function CardStatsExample() {\n  return (\n    <div className=\"grid w-full max-w-3xl gap-4 sm:grid-cols-3\">\n      {STATS.map((s) => {\n        const Icon = s.up ? TrendingUp : TrendingDown\n        return (\n          <Card key={s.label}>\n            <CardHeader>\n              <CardDescription>{s.label}</CardDescription>\n              <CardTitle className=\"text-2xl tabular-nums\">{s.value}</CardTitle>\n              <CardAction>\n                <Badge variant={s.good ? \"secondary\" : \"destructive\"}>\n                  <Icon data-icon=\"inline-start\" aria-hidden />\n                  {s.change}\n                </Badge>\n              </CardAction>\n            </CardHeader>\n            <CardFooter className=\"text-muted-foreground\">{s.note}</CardFooter>\n          </Card>\n        )\n      })}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/card-stats.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

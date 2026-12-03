@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-navigation",
+  "type": "registry:block",
+  "title": "Drawer: Navigation from the left",
+  "description": "A menu button opens the app's pages from the left edge; choosing one marks it as current and closes the drawer.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "https://dresscodeui.com/r/dresscode/drawer.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/drawer/examples/navigation.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/drawer-navigation.tsx",
+      "content": "\"use client\"\n\n// A phone app's menu: the icon button opens a navigation drawer from the left (swipeDirection=\"left\"), and a\n// swipe back to the left closes it. Choosing a page marks it with aria-current, closes the drawer and\n// updates the header; focus returns to the menu button.\nimport * as React from \"react\"\nimport { CalendarDays, ChartColumn, FolderKanban, Inbox, LogOut, Menu, Settings } from \"lucide-react\"\n\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\nimport {\n  Drawer,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from \"@/components/ui/drawer\"\n\nconst PAGES = [\n  { id: \"inbox\", label: \"Inbox\", Icon: Inbox, count: 4, summary: \"4 unread messages, 2 of them from clients.\" },\n  { id: \"projects\", label: \"Projects\", Icon: FolderKanban, summary: \"6 active projects; Fieldnote rebrand is due Friday.\" },\n  { id: \"calendar\", label: \"Calendar\", Icon: CalendarDays, summary: \"3 meetings today, the first at 10:00.\" },\n  { id: \"reports\", label: \"Reports\", Icon: ChartColumn, summary: \"November's hours and invoices are ready to export.\" },\n  { id: \"settings\", label: \"Settings\", Icon: Settings, summary: \"Workspace name, members, billing and security.\" },\n]\n\nexport default function DrawerNavigationExample() {\n  const [open, setOpen] = React.useState(false)\n  const [page, setPage] = React.useState(\"inbox\")\n  const current = PAGES.find((p) => p.id === page) ?? PAGES[0]\n\n  return (\n    <div className=\"w-full max-w-sm overflow-hidden rounded-xl border\">\n      <header className=\"flex items-center gap-2 border-b px-2 py-2\">\n        <Drawer swipeDirection=\"left\" open={open} onOpenChange={setOpen}>\n          <DrawerTrigger render={<Button variant=\"ghost\" size=\"icon\" aria-label=\"Open menu\" />}>\n            <Menu />\n          </DrawerTrigger>\n          <DrawerContent>\n            <DrawerHeader className=\"flex-row items-center gap-3 md:gap-3\">\n              <Avatar>\n                <AvatarFallback>MC</AvatarFallback>\n              </Avatar>\n              <div className=\"min-w-0\">\n                <DrawerTitle className=\"truncate\">Northwind Studio</DrawerTitle>\n                <DrawerDescription className=\"truncate\">Maya Chen, Admin</DrawerDescription>\n              </div>\n            </DrawerHeader>\n            <nav aria-label=\"Main\" className=\"min-h-0 flex-1 overflow-y-auto p-2 pt-4\">\n              <ul className=\"grid gap-0.5\">\n                {PAGES.map(({ id, label, Icon, count }) => (\n                  <li key={id}>\n                    <a\n                      href={`#${id}`}\n                      aria-current={id === page ? \"page\" : undefined}\n                      onClick={(e) => {\n                        e.preventDefault()\n                        setPage(id)\n                        setOpen(false)\n                      }}\n                      className={cn(\n                        \"flex h-10 items-center gap-3 rounded-lg px-3 text-sm outline-none hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50\",\n                        id === page && \"bg-muted font-medium\",\n                      )}\n                    >\n                      <Icon className=\"size-4 text-muted-foreground\" aria-hidden />\n                      <span className=\"flex-1\">{label}</span>\n                      {count ? <Badge variant=\"secondary\">{count}</Badge> : null}\n                    </a>\n                  </li>\n                ))}\n              </ul>\n            </nav>\n            <DrawerFooter className=\"border-t pt-4\">\n              <Button variant=\"ghost\" className=\"justify-start\">\n                <LogOut data-icon=\"inline-start\" />\n                Sign out\n              </Button>\n            </DrawerFooter>\n          </DrawerContent>\n        </Drawer>\n        <h2 className=\"font-heading font-medium\">{current.label}</h2>\n      </header>\n      <div className=\"grid gap-1 p-4 text-sm\">\n        <p aria-live=\"polite\">{current.summary}</p>\n        <p className=\"text-muted-foreground\">Open the menu to switch pages.</p>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/drawer-navigation.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-link-action",
+  "type": "registry:block",
+  "title": "Toast: Description and a link",
+  "description": "Publish puts a real link in the toast's action slot; Schedule uses the cancel slot for Unschedule.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0",
+    "sonner@^2.0.8"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card",
+    "sonner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/toast/examples/link-action.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/toast-link-action.tsx",
+      "content": "\"use client\"\n\n// A toast with a description and somewhere to go next. \"Publish\" passes a real link as the action (any\n// React element works there, so it's an <a> styled as a small button, not a click handler). \"Schedule\"\n// uses the cancel slot for Unschedule, which runs its handler and closes the toast.\nimport * as React from \"react\"\nimport { CalendarClock } from \"lucide-react\"\nimport { toast } from \"sonner\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\n\ntype State = \"draft\" | \"scheduled\" | \"published\"\n\nexport default function ToastLinkActionExample() {\n  const [state, setState] = React.useState<State>(\"draft\")\n\n  function publish() {\n    setState(\"published\")\n    toast.success(\"Post published\", {\n      description: \"“Winter menu is here” is live on your journal and in the RSS feed.\",\n      action: (\n        <Button size=\"xs\" className=\"ml-auto\" nativeButton={false} render={<a href=\"#winter-menu\" />}>\n          View post\n        </Button>\n      ),\n    })\n  }\n\n  function schedule() {\n    setState(\"scheduled\")\n    toast(\"Scheduled for Friday, 9:00\", {\n      description: \"We'll publish it and send it to 1,204 subscribers.\",\n      cancel: { label: \"Unschedule\", onClick: () => setState(\"draft\") },\n    })\n  }\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <div className=\"flex items-center gap-2\">\n          <CardTitle>Winter menu is here</CardTitle>\n          <Badge variant={state === \"published\" ? \"default\" : \"secondary\"}>\n            {state === \"published\" ? \"Published\" : state === \"scheduled\" ? \"Scheduled\" : \"Draft\"}\n          </Badge>\n        </div>\n        <CardDescription>Journal post by Ana Duarte, 640 words, 3 photos.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <p className=\"line-clamp-3 text-sm text-muted-foreground\">\n          Braised short rib with celeriac, a blood orange salad and the return of the sticky toffee pudding. Here is\n          everything new on the menu from December 5, and the two dishes we&apos;re saying goodbye to.\n        </p>\n      </CardContent>\n      <CardFooter className=\"flex flex-wrap gap-2\">\n        <Button onClick={publish} disabled={state === \"published\"}>\n          Publish now\n        </Button>\n        <Button variant=\"outline\" onClick={schedule} disabled={state !== \"draft\"}>\n          <CalendarClock data-icon=\"inline-start\" />\n          Schedule\n        </Button>\n        {state === \"published\" ? (\n          <Button variant=\"ghost\" className=\"ml-auto\" onClick={() => setState(\"draft\")}>\n            Unpublish\n          </Button>\n        ) : null}\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/toast-link-action.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

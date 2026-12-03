@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-responsive",
+  "type": "registry:block",
+  "title": "Drawer: Dialog on desktop, Drawer on phones",
+  "description": "One Move to folder picker: a useMediaQuery hook shows it as a centered dialog on wide screens and a bottom sheet on phones.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "dialog",
+    "label",
+    "radio-group",
+    "https://dresscodeui.com/r/dresscode/drawer.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/drawer/examples/responsive.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/drawer-responsive.tsx",
+      "content": "\"use client\"\n\n// The same \"Move to folder\" picker as a centered Dialog on desktop and a bottom Drawer on phones, where it's\n// easier to reach with a thumb. A small useMediaQuery hook (matchMedia through useSyncExternalStore) picks\n// one; the open state, the choice and the content are shared, so resizing the window just swaps the shell.\nimport * as React from \"react\"\nimport { Folder, FolderInput } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/components/ui/dialog\"\nimport { Label } from \"@/components/ui/label\"\nimport { RadioGroup, RadioGroupItem } from \"@/components/ui/radio-group\"\nimport {\n  Drawer,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from \"@/components/ui/drawer\"\n\nconst FOLDERS = [\n  { id: \"clients\", name: \"Clients\", count: 24 },\n  { id: \"contracts\", name: \"Contracts\", count: 9 },\n  { id: \"invoices-2026\", name: \"Invoices 2026\", count: 61 },\n  { id: \"archive\", name: \"Archive\", count: 312 },\n]\n\nfunction useMediaQuery(query: string) {\n  return React.useSyncExternalStore(\n    (onChange) => {\n      const m = window.matchMedia(query)\n      m.addEventListener(\"change\", onChange)\n      return () => m.removeEventListener(\"change\", onChange)\n    },\n    () => window.matchMedia(query).matches,\n    () => true,\n  )\n}\n\nexport default function DrawerResponsiveExample() {\n  const isDesktop = useMediaQuery(\"(min-width: 768px)\")\n  const [open, setOpen] = React.useState(false)\n  const [choice, setChoice] = React.useState(\"contracts\")\n  const [folder, setFolder] = React.useState(\"Clients\")\n\n  const title = \"Move to folder\"\n  const description = \"Fieldnote-contract-v3.pdf, 412 KB\"\n  const triggerLabel = (\n    <>\n      <FolderInput data-icon=\"inline-start\" />\n      Move\n    </>\n  )\n  const picker = (\n    <RadioGroup aria-label=\"Folder\" value={choice} onValueChange={(v) => setChoice(String(v))} className=\"gap-1\">\n      {FOLDERS.map((f) => (\n        <Label key={f.id} className=\"h-11 gap-3 rounded-lg border px-3 font-normal has-data-checked:border-primary has-data-checked:bg-muted/60\">\n          <RadioGroupItem value={f.id} />\n          <Folder className=\"size-4 text-muted-foreground\" aria-hidden />\n          <span className=\"flex-1\">{f.name}</span>\n          <span className=\"text-xs text-muted-foreground tabular-nums\">{f.count} files</span>\n        </Label>\n      ))}\n    </RadioGroup>\n  )\n  const move = () => {\n    setFolder(FOLDERS.find((f) => f.id === choice)?.name ?? folder)\n    setOpen(false)\n  }\n\n  return (\n    <div className=\"flex w-full max-w-md items-center gap-3 rounded-xl border p-3\">\n      <div className=\"min-w-0 flex-1\">\n        <p className=\"truncate text-sm font-medium\">Fieldnote-contract-v3.pdf</p>\n        <p className=\"truncate text-xs text-muted-foreground\" aria-live=\"polite\">\n          In {folder}\n        </p>\n      </div>\n      {isDesktop ? (\n        <Dialog open={open} onOpenChange={setOpen}>\n          <DialogTrigger render={<Button variant=\"outline\" />}>{triggerLabel}</DialogTrigger>\n          <DialogContent>\n            <DialogHeader>\n              <DialogTitle>{title}</DialogTitle>\n              <DialogDescription>{description}</DialogDescription>\n            </DialogHeader>\n            {picker}\n            <DialogFooter>\n              <DialogClose render={<Button variant=\"outline\" />}>Cancel</DialogClose>\n              <Button onClick={move}>Move here</Button>\n            </DialogFooter>\n          </DialogContent>\n        </Dialog>\n      ) : (\n        <Drawer open={open} onOpenChange={setOpen} showSwipeHandle>\n          <DrawerTrigger render={<Button variant=\"outline\" />}>{triggerLabel}</DrawerTrigger>\n          <DrawerContent>\n            <DrawerHeader>\n              <DrawerTitle>{title}</DrawerTitle>\n              <DrawerDescription>{description}</DrawerDescription>\n            </DrawerHeader>\n            <div className=\"min-h-0 flex-1 overflow-y-auto p-4\">{picker}</div>\n            <DrawerFooter>\n              <Button onClick={move}>Move here</Button>\n              <DrawerClose render={<Button variant=\"outline\" />}>Cancel</DrawerClose>\n            </DrawerFooter>\n          </DrawerContent>\n        </Drawer>\n      )}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/drawer-responsive.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

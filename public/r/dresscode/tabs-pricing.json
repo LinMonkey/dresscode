@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs-pricing",
+  "type": "registry:block",
+  "title": "Tabs: Monthly and yearly pricing",
+  "description": "A pricing card whose billing period is two tabs, with plan choice cards that keep the pick when you switch.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card",
+    "field",
+    "radio-group",
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/tabs/examples/pricing.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/tabs-pricing.tsx",
+      "content": "\"use client\"\n\n// Monthly and yearly prices as two tabs inside a pricing card. Each panel is its own set of prices and notes,\n// so tabs fit (if only one number changed, a ToggleGroup would be lighter). The yearly trigger carries a\n// \"Save 20%\" badge, the plans are a RadioGroup of choice cards, and the plan you pick stays picked when you\n// switch billing because both panels read the same state.\nimport * as React from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Field, FieldContent, FieldDescription, FieldLabel, FieldTitle } from \"@/components/ui/field\"\nimport { RadioGroup, RadioGroupItem } from \"@/components/ui/radio-group\"\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from \"@/components/ui/tabs\"\n\nconst PLANS = [\n  { id: \"solo\", name: \"Solo\", monthly: 12, yearly: 115, note: \"One person, unlimited clients\" },\n  { id: \"team\", name: \"Team\", monthly: 29, yearly: 278, note: \"Up to 10 people, shared templates\" },\n]\ntype Billing = \"monthly\" | \"yearly\"\n\nexport default function TabsPricingExample() {\n  const [plan, setPlan] = React.useState(\"team\")\n  const [billing, setBilling] = React.useState<Billing>(\"yearly\")\n  const picked = PLANS.find((p) => p.id === plan) ?? PLANS[0]\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Choose a plan</CardTitle>\n        <CardDescription>Every plan has unlimited invoices and online payments.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Tabs value={billing} onValueChange={(v) => setBilling(v as Billing)}>\n          <TabsList className=\"w-full\">\n            <TabsTrigger value=\"monthly\">Monthly</TabsTrigger>\n            <TabsTrigger value=\"yearly\">\n              Yearly\n              <Badge variant=\"secondary\" className=\"h-4 px-1.5\">\n                Save 20%\n              </Badge>\n            </TabsTrigger>\n          </TabsList>\n          {([\"monthly\", \"yearly\"] as const).map((period) => (\n            <TabsContent key={period} value={period} className=\"grid gap-3 pt-2\">\n              <RadioGroup value={plan} onValueChange={(v) => setPlan(v as string)} aria-label={`Plans, billed ${period}`}>\n                {PLANS.map((p) => (\n                  <FieldLabel key={p.id} htmlFor={`tabs-pricing-${period}-${p.id}`}>\n                    <Field orientation=\"horizontal\">\n                      <RadioGroupItem value={p.id} id={`tabs-pricing-${period}-${p.id}`} />\n                      <FieldContent>\n                        <FieldTitle>{p.name}</FieldTitle>\n                        <FieldDescription className=\"text-xs\">{p.note}</FieldDescription>\n                      </FieldContent>\n                      <span className=\"text-right\">\n                        <span className=\"block font-heading text-lg font-medium tabular-nums\">${period === \"monthly\" ? p.monthly : p.yearly}</span>\n                        <span className=\"block text-xs text-muted-foreground\">{period === \"monthly\" ? \"a month\" : \"a year\"}</span>\n                      </span>\n                    </Field>\n                  </FieldLabel>\n                ))}\n              </RadioGroup>\n              <p className=\"text-xs text-muted-foreground\">\n                {period === \"monthly\" ? \"Billed every month. Cancel any time.\" : \"Billed once a year, 20% less than paying monthly.\"}\n              </p>\n            </TabsContent>\n          ))}\n        </Tabs>\n      </CardContent>\n      <CardFooter>\n        <Button className=\"w-full\">\n          Start {picked.name} at ${billing === \"monthly\" ? `${picked.monthly} a month` : `${picked.yearly} a year`}\n        </Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/tabs-pricing.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

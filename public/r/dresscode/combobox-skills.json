@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-skills",
+  "type": "registry:block",
+  "title": "Combobox: Several picks as chips",
+  "description": "Skills on a job post in multiple mode: a chip per pick, Backspace removes the last one, and the popup is anchored to the whole row.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "card",
+    "combobox",
+    "field"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/combobox/examples/skills.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/combobox-skills.tsx",
+      "content": "\"use client\"\n\n// Skills on a job post, picked with the stock combobox in multiple mode. ComboboxChips holds a chip per\n// pick and the text box; Backspace in an empty box removes the last chip, each chip has its own remove\n// button, and the popup is anchored to the whole chips row with useComboboxAnchor.\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport {\n  Combobox,\n  ComboboxChip,\n  ComboboxChips,\n  ComboboxChipsInput,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxValue,\n  useComboboxAnchor,\n} from \"@/components/ui/combobox\"\nimport { Field, FieldDescription, FieldLabel } from \"@/components/ui/field\"\n\nconst SKILLS = [\n  \"Accessibility\",\n  \"Agile\",\n  \"Analytics\",\n  \"Design systems\",\n  \"Docker\",\n  \"Figma\",\n  \"GraphQL\",\n  \"Kubernetes\",\n  \"Next.js\",\n  \"Node.js\",\n  \"PostgreSQL\",\n  \"Product discovery\",\n  \"Prototyping\",\n  \"Python\",\n  \"React\",\n  \"React Native\",\n  \"Rust\",\n  \"Swift\",\n  \"Tailwind CSS\",\n  \"Testing\",\n  \"TypeScript\",\n  \"User research\",\n]\n\nexport default function ComboboxSkillsExample() {\n  const anchor = useComboboxAnchor()\n  const [skills, setSkills] = React.useState<string[]>([\"React\", \"TypeScript\", \"Accessibility\"])\n\n  return (\n    <Card className=\"w-full max-w-lg\">\n      <CardHeader>\n        <CardTitle>Senior frontend engineer</CardTitle>\n        <CardDescription>Remote in Europe · Full time</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Field>\n          <FieldLabel htmlFor=\"combobox-skills-input\">Skills</FieldLabel>\n          <Combobox multiple autoHighlight items={SKILLS} value={skills} onValueChange={setSkills}>\n            <ComboboxChips ref={anchor} className=\"w-full\">\n              <ComboboxValue>\n                {(values: string[]) => (\n                  <>\n                    {values.map((s) => (\n                      <ComboboxChip key={s}>{s}</ComboboxChip>\n                    ))}\n                    <ComboboxChipsInput id=\"combobox-skills-input\" aria-describedby=\"combobox-skills-hint\" placeholder={values.length ? \"Add more\" : \"Search skills\"} />\n                  </>\n                )}\n              </ComboboxValue>\n            </ComboboxChips>\n            <ComboboxContent anchor={anchor}>\n              <ComboboxEmpty>No skill by that name.</ComboboxEmpty>\n              <ComboboxList>\n                {(s: string) => (\n                  <ComboboxItem key={s} value={s}>\n                    {s}\n                  </ComboboxItem>\n                )}\n              </ComboboxList>\n            </ComboboxContent>\n          </Combobox>\n          <FieldDescription id=\"combobox-skills-hint\">Candidates see these on the post and can filter by them. Five or fewer reads best.</FieldDescription>\n        </Field>\n      </CardContent>\n      <CardFooter className=\"justify-between gap-3\">\n        <p role=\"status\" aria-live=\"polite\" className=\"text-sm text-muted-foreground tabular-nums\">\n          {skills.length} {skills.length === 1 ? \"skill\" : \"skills\"}\n          {skills.length > 5 ? \", consider trimming\" : \"\"}\n        </p>\n        <Button disabled={!skills.length}>Save post</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/combobox-skills.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

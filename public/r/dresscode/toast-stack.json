@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-stack",
+  "type": "registry:block",
+  "title": "Toast: A stack of toasts",
+  "description": "Four reminders sent one after another stack up, then fan out under the pointer or with Alt+T.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0",
+    "sonner@^2.0.8"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card",
+    "sonner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/toast/examples/stack.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/toast-stack.tsx",
+      "content": "\"use client\"\n\n// Several toasts in a row: one reminder per overdue invoice, a beat apart. Sonner stacks them (three show,\n// the rest wait), and the stack fans out while the pointer is over it or after Alt+T, which also pauses\n// their timers so none closes while you read. Each row marks itself as it goes.\nimport * as React from \"react\"\nimport { Send } from \"lucide-react\"\nimport { toast } from \"sonner\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\n\nconst OVERDUE = [\n  { id: \"INV-0142\", client: \"Fieldnote Coffee\", amount: \"$1,200.00\", days: 12 },\n  { id: \"INV-0139\", client: \"Marlow & Pike\", amount: \"$860.00\", days: 19 },\n  { id: \"INV-0137\", client: \"Atlas Bike Co.\", amount: \"$3,450.00\", days: 24 },\n  { id: \"INV-0131\", client: \"Greywater Films\", amount: \"$540.00\", days: 31 },\n]\n\nexport default function ToastStackExample() {\n  const [sent, setSent] = React.useState<string[]>([])\n  const [sending, setSending] = React.useState(false)\n\n  function sendAll() {\n    setSending(true)\n    OVERDUE.forEach((inv, i) => {\n      window.setTimeout(() => {\n        setSent((s) => [...s, inv.id])\n        toast.success(`Reminder sent to ${inv.client}`, { description: `${inv.id}, ${inv.amount}, ${inv.days} days overdue` })\n        if (i === OVERDUE.length - 1) setSending(false)\n      }, 450 * (i + 1))\n    })\n  }\n\n  const allSent = sent.length === OVERDUE.length\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Overdue invoices</CardTitle>\n        <CardDescription>4 clients, $6,050.00 in total.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <ul className=\"grid divide-y\">\n          {OVERDUE.map((inv) => (\n            <li key={inv.id} className=\"flex items-center gap-3 py-2 text-sm\">\n              <div className=\"min-w-0 flex-1\">\n                <p className=\"truncate font-medium\">{inv.client}</p>\n                <p className=\"text-xs text-muted-foreground\">\n                  {inv.id} · {inv.days} days overdue\n                </p>\n              </div>\n              {sent.includes(inv.id) ? <Badge variant=\"secondary\">Reminded</Badge> : null}\n              <span className=\"tabular-nums\">{inv.amount}</span>\n            </li>\n          ))}\n        </ul>\n      </CardContent>\n      <CardFooter className=\"flex flex-wrap gap-2\">\n        <Button onClick={sendAll} disabled={sending || allSent}>\n          <Send data-icon=\"inline-start\" />\n          {allSent ? \"All reminded\" : sending ? \"Sending…\" : \"Send 4 reminders\"}\n        </Button>\n        {allSent ? (\n          <Button variant=\"ghost\" onClick={() => setSent([])}>\n            Reset\n          </Button>\n        ) : null}\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/toast-stack.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

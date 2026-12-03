@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-read-only",
+  "type": "registry:block",
+  "title": "Input: Read-only and disabled",
+  "description": "An editable name, a read-only ID you can select and copy, and a disabled email whose hint says who can change it.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "field",
+    "input",
+    "input-group"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/input/examples/read-only.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/input-read-only.tsx",
+      "content": "\"use client\"\n\n// Three kinds of field on one settings page. The workspace name is editable. The workspace ID is readOnly:\n// it can be focused, selected and copied, and it is sent with the form. The billing email is disabled:\n// skipped by Tab, not sent with the form, and its hint says who can change it.\nimport * as React from \"react\"\nimport { Check, Copy, Lock } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Field, FieldDescription, FieldGroup, FieldLabel } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from \"@/components/ui/input-group\"\n\nconst WORKSPACE_ID = \"ws_7Hq2Lr9KfX3m\"\n\nexport default function InputReadOnlyExample() {\n  const [copied, setCopied] = React.useState(false)\n  React.useEffect(() => {\n    if (!copied) return\n    const t = window.setTimeout(() => setCopied(false), 2000)\n    return () => window.clearTimeout(t)\n  }, [copied])\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Workspace</CardTitle>\n        <CardDescription>Settings for everyone in Northwind Studio.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <FieldGroup className=\"gap-4\">\n          <Field>\n            <FieldLabel htmlFor=\"input-ro-name\">Workspace name</FieldLabel>\n            <Input id=\"input-ro-name\" name=\"name\" defaultValue=\"Northwind Studio\" />\n          </Field>\n          <Field>\n            <FieldLabel htmlFor=\"input-ro-id\">Workspace ID</FieldLabel>\n            <InputGroup>\n              <InputGroupInput\n                id=\"input-ro-id\"\n                name=\"workspaceId\"\n                readOnly\n                value={WORKSPACE_ID}\n                onFocus={(e) => e.currentTarget.select()}\n                aria-describedby=\"input-ro-id-hint\"\n                className=\"font-mono text-sm\"\n              />\n              <InputGroupAddon align=\"inline-end\">\n                <InputGroupButton\n                  size=\"icon-xs\"\n                  aria-label=\"Copy workspace ID\"\n                  onClick={() => {\n                    navigator.clipboard?.writeText(WORKSPACE_ID).catch(() => {})\n                    setCopied(true)\n                  }}\n                >\n                  {copied ? <Check /> : <Copy />}\n                </InputGroupButton>\n              </InputGroupAddon>\n            </InputGroup>\n            <FieldDescription id=\"input-ro-id-hint\">Read-only. Use it when you call the API or write to support.</FieldDescription>\n            <span role=\"status\" aria-live=\"polite\" className=\"sr-only\">\n              {copied ? \"Workspace ID copied\" : \"\"}\n            </span>\n          </Field>\n          <Field data-disabled>\n            <FieldLabel htmlFor=\"input-ro-billing\">Billing email</FieldLabel>\n            <InputGroup>\n              <InputGroupInput id=\"input-ro-billing\" name=\"billingEmail\" type=\"email\" disabled defaultValue=\"finance@northwind.studio\" aria-describedby=\"input-ro-billing-hint\" />\n              <InputGroupAddon align=\"inline-end\">\n                <Lock aria-hidden />\n              </InputGroupAddon>\n            </InputGroup>\n            <FieldDescription id=\"input-ro-billing-hint\">Managed by your company&apos;s single sign-on. Ask an owner to change it.</FieldDescription>\n          </Field>\n        </FieldGroup>\n      </CardContent>\n      <CardFooter className=\"justify-end\">\n        <Button>Save</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/input-read-only.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}
