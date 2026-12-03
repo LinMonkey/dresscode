@@ -166,6 +166,54 @@
       "description": "Continue checks a step, opens the next and moves focus to it; steps not reached yet are disabled."
     },
     {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A text field for shadcn/ui that suggests as you type and keeps whatever is typed, built on Base UI's Autocomplete, in 7 real examples: product search with the matches in bold, an address lookup from an API, tags that complete in place, email domains, airports grouped by country, loading and error states, and a city field in a form."
+    },
+    {
+      "name": "autocomplete-search-suggestions",
+      "type": "registry:block",
+      "title": "Autocomplete: Search suggestions",
+      "description": "A shop's search box: product suggestions with photos and the typed letters in bold, and Enter searches whatever was typed."
+    },
+    {
+      "name": "autocomplete-address",
+      "type": "registry:block",
+      "title": "Autocomplete: Address autocomplete",
+      "description": "Addresses looked up as you type, after a pause, with a Searching… status; picking one fills city, state and ZIP."
+    },
+    {
+      "name": "autocomplete-inline",
+      "type": "registry:block",
+      "title": "Autocomplete: Inline completion",
+      "description": "Tags complete in place with the rest of the top match selected: keep typing, Backspace drops it, Enter adds the tag."
+    },
+    {
+      "name": "autocomplete-email",
+      "type": "registry:block",
+      "title": "Autocomplete: Email domains",
+      "description": "After the @, common domains finish the address, and a mistyped domain gets a “Did you mean”."
+    },
+    {
+      "name": "autocomplete-grouped",
+      "type": "registry:block",
+      "title": "Autocomplete: Grouped results",
+      "description": "From and To fields with airports grouped by country, found by city, airport name or three-letter code."
+    },
+    {
+      "name": "autocomplete-async-error",
+      "type": "registry:block",
+      "title": "Autocomplete: Loading and errors",
+      "description": "Help-center search on a slow or failing API: a status line, a Try again option you can reach by keyboard, and an empty state."
+    },
+    {
+      "name": "autocomplete-form-field",
+      "type": "registry:block",
+      "title": "Autocomplete: In a form",
+      "description": "A required city field with label, hint and error, where any town is accepted and the submitted value is shown."
+    },
+    {
       "name": "button-variants",
       "type": "registry:block",
       "title": "Button: Every variant in a toolbar",
@@ -688,6 +736,54 @@
       "description": "A menu button opens the app's pages from the left edge; choosing one marks it as current and closes the drawer."
     },
     {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File upload",
+      "description": "A file upload and dropzone for shadcn/ui with no extra dependencies, in 7 real examples: uploads with progress and retry, a profile photo, a CSV import read in the browser, message attachments with paste, product photos with a cover, rejected files explained and a form field sent as FormData."
+    },
+    {
+      "name": "file-upload-upload-queue",
+      "type": "registry:block",
+      "title": "File upload: Uploads with progress and retry",
+      "description": "Files upload three at a time with a progress bar each, cancel while sending, a failed one keeps its place with Retry, and a real XMLHttpRequest helper is ready for your endpoint."
+    },
+    {
+      "name": "file-upload-avatar",
+      "type": "registry:block",
+      "title": "File upload: Profile photo",
+      "description": "The round photo is the dropzone: one image up to 2 MB replaces the last, with Remove, Cancel and Save."
+    },
+    {
+      "name": "file-upload-csv-import",
+      "type": "registry:block",
+      "title": "File upload: CSV import",
+      "description": "One .csv read in the browser: rows and columns found, a preview table, and a clear message for empty, header-only or wrong files."
+    },
+    {
+      "name": "file-upload-attachments",
+      "type": "registry:block",
+      "title": "File upload: Message attachments",
+      "description": "A reply box that takes files dropped anywhere on it, picked with the paperclip or pasted as screenshots, shown as removable chips."
+    },
+    {
+      "name": "file-upload-product-photos",
+      "type": "registry:block",
+      "title": "File upload: Product photos",
+      "description": "Up to six photos in a grid, the four already uploaded and the new ones together; the star makes any of them the cover."
+    },
+    {
+      "name": "file-upload-restrictions",
+      "type": "registry:block",
+      "title": "File upload: Rejected files explained",
+      "description": "PDF or JPG, 5 MB, three files: every file a drop turns away is listed with the rule it broke, in plain words."
+    },
+    {
+      "name": "file-upload-form-field",
+      "type": "registry:block",
+      "title": "File upload: In a form",
+      "description": "A required résumé and optional work samples in a job application, validated on submit and sent as FormData."
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
@@ -784,6 +880,54 @@
       "description": "An invite field with its button inside, taking several addresses at once and keeping the bad ones with an error."
     },
     {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban board",
+      "description": "A drag and drop kanban board for shadcn/ui, built on dnd kit, in 7 real examples: a sprint task board, work-in-progress limits, a sales pipeline with live totals, a hiring pipeline with a Move to menu, adding and deleting cards, reordering columns and a compact board in a card. Keyboard and screen reader ready."
+    },
+    {
+      "name": "kanban-roadmap",
+      "type": "registry:block",
+      "title": "Kanban board: Task board",
+      "description": "A sprint board with labels, due dates, assignees and a count per column; onMove reports each drop."
+    },
+    {
+      "name": "kanban-wip-limits",
+      "type": "registry:block",
+      "title": "Kanban board: Work-in-progress limits",
+      "description": "Writing takes 3 stories and Editing 2: canMove refuses a full column, which turns red, and screen readers hear why."
+    },
+    {
+      "name": "kanban-sales-pipeline",
+      "type": "registry:block",
+      "title": "Kanban board: Sales pipeline",
+      "description": "Deals with amounts per stage; each column's total and the weighted pipeline change while a deal is dragged."
+    },
+    {
+      "name": "kanban-hiring",
+      "type": "registry:block",
+      "title": "Kanban board: Hiring pipeline with a move menu",
+      "description": "Candidates move by a grip handle, or with a Move to menu on each card that calls moveItem() from useKanban()."
+    },
+    {
+      "name": "kanban-add-cards",
+      "type": "registry:block",
+      "title": "Kanban board: Add and remove cards",
+      "description": "An inline Add card field per column (Enter adds, Escape closes) and Delete in each card's menu, with focus kept in place."
+    },
+    {
+      "name": "kanban-reorder-columns",
+      "type": "registry:block",
+      "title": "Kanban board: Reorder columns",
+      "description": "sortableColumns: drag whole columns by the grip in their header to rank them, and cards between them as usual."
+    },
+    {
+      "name": "kanban-compact",
+      "type": "registry:block",
+      "title": "Kanban board: Compact board in a card",
+      "description": "A sprint widget: three narrow columns inside a Card, with a progress bar that counts the points in Done."
+    },
+    {
       "name": "multi-select",
       "type": "registry:ui",
       "title": "Multi select",
@@ -860,6 +1004,54 @@
       "type": "registry:block",
       "title": "Navbar: Announcement bar",
       "description": "A dismissible announcement above a sticky navbar that turns solid with a border once the page scrolls."
+    },
+    {
+      "name": "search-bar",
+      "type": "registry:ui",
+      "title": "Search bar",
+      "description": "A search bar for shadcn/ui built on InputGroup: a real search form with a clear button, a ⌘K shortcut, a spinner, debounced live filtering and Escape to clear, in 7 real examples: a site header, a command palette, a table filter, recent searches, a scoped search, an expanding search and results with highlights."
+    },
+    {
+      "name": "search-bar-header",
+      "type": "registry:block",
+      "title": "Search bar: Site header search",
+      "description": "A shop's header with the bar and its ⌘K hint; Enter lists the products it found, and on phones the bar takes its own row."
+    },
+    {
+      "name": "search-bar-command-palette",
+      "type": "registry:block",
+      "title": "Search bar: Search that opens a command palette",
+      "description": "SearchBarTrigger looks like the bar but is a button: a click or ⌘K opens a command menu of pages and actions."
+    },
+    {
+      "name": "search-bar-table-filter",
+      "type": "registry:block",
+      "title": "Search bar: Filter a table",
+      "description": "Customers filter after a 300 ms pause with a spinner, the count is read out, and an empty result offers Clear search."
+    },
+    {
+      "name": "search-bar-recent",
+      "type": "registry:block",
+      "title": "Search bar: Recent searches",
+      "description": "Focus shows recent and popular searches under the bar as a combobox list: pick one to search, Delete or × removes one."
+    },
+    {
+      "name": "search-bar-scoped",
+      "type": "registry:block",
+      "title": "Search bar: Search with a scope",
+      "description": "A Select for All, Docs, Issues or People joined to the bar and a Search button; the scope arrives in the form data."
+    },
+    {
+      "name": "search-bar-expandable",
+      "type": "registry:block",
+      "title": "Search bar: Expanding search",
+      "description": "A toolbar's magnifier expands into the bar and focus follows it in; Escape or leaving it empty folds it back."
+    },
+    {
+      "name": "search-bar-results",
+      "type": "registry:block",
+      "title": "Search bar: Results with highlights",
+      "description": "A help center that searches as you type, marks the matched words, counts the results and suggests searches when none match."
     },
     {
       "name": "select-time-zones",
@@ -1024,6 +1216,54 @@
       "description": "Payouts stays disabled until the bank account is verified; the tab is still reachable and points to the reason."
     },
     {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time picker",
+      "description": "A time picker for shadcn/ui: a time field you type into hour by hour and minute by minute, with AM/PM or a 24-hour clock, optional seconds and min/max, plus a list of times in a popover. In 7 real examples: a meeting with busy times and durations, a 24-hour log filter with seconds, a week of opening hours, a date and time picker, booking slots, a call across time zones and a required field in a form."
+    },
+    {
+      "name": "time-picker-meeting",
+      "type": "registry:block",
+      "title": "Time picker: Meeting time",
+      "description": "Start and end on a 15-minute list: busy times are dimmed, the end list shows each call's length and moving the start keeps it."
+    },
+    {
+      "name": "time-picker-twenty-four-hour",
+      "type": "registry:block",
+      "title": "Time picker: 24-hour with seconds",
+      "description": "A From and To window over a service's logs, typed to the second; click a timestamp to start there, or swap a window that runs backwards."
+    },
+    {
+      "name": "time-picker-business-hours",
+      "type": "registry:block",
+      "title": "Time picker: Opening hours",
+      "description": "A week of rows with a switch per day; a closing time before the opening time is flagged under its row and blocks Save."
+    },
+    {
+      "name": "time-picker-date-time",
+      "type": "registry:block",
+      "title": "Time picker: Date and time",
+      "description": "A calendar and a time field in one popover, read back on the button as “Fri, Dec 11, 2026 at 3:30 PM”, with weekends off and quick times."
+    },
+    {
+      "name": "time-picker-time-slots",
+      "type": "registry:block",
+      "title": "Time picker: Booking slots",
+      "description": "Free half hours as a grid of options with booked ones struck through, and Another time falling back to the time field."
+    },
+    {
+      "name": "time-picker-time-zones",
+      "type": "registry:block",
+      "title": "Time picker: Across time zones",
+      "description": "Pick a call's time in one city and see it in New York, Lisbon and Bengaluru, with the times that suit everyone marked in the list."
+    },
+    {
+      "name": "time-picker-form-field",
+      "type": "registry:block",
+      "title": "Time picker: In a form",
+      "description": "A required time between 8:00 AM and 8:00 PM with a label, hint and error, posted as summary_time=18:30."
+    },
+    {
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
@@ -1100,6 +1340,54 @@
       "type": "registry:block",
       "title": "Toast: Update one toast by its id",
       "description": "Connecting turns into connected or not found in the same toast, Retry keeps it open, and Cancel removes it with toast.dismiss(id)."
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree view",
+      "description": "A tree view for shadcn/ui that follows the WAI-ARIA tree pattern, with no extra dependency, in 7 real examples: a file explorer, docs navigation, permissions with tri-state checkboxes, folders that load on expand, a filtered tree, teams with people and bulk selection."
+    },
+    {
+      "name": "tree-view-file-explorer",
+      "type": "registry:block",
+      "title": "Tree view: File explorer",
+      "description": "A code editor's sidebar: icons by file type, git status letters, and the file you open shown next to the tree."
+    },
+    {
+      "name": "tree-view-docs-nav",
+      "type": "registry:block",
+      "title": "Tree view: Documentation navigation",
+      "description": "Sections and pages as real links; the current page has aria-current and the sections above it start open."
+    },
+    {
+      "name": "tree-view-permissions",
+      "type": "registry:block",
+      "title": "Tree view: Permissions with checkboxes",
+      "description": "A role's permissions as tri-state checkboxes: checking a group checks all of it, and the summary counts what is allowed."
+    },
+    {
+      "name": "tree-view-lazy-load",
+      "type": "registry:block",
+      "title": "Tree view: Load on expand",
+      "description": "Folders fetch their contents when opened, with a spinner and a status message; one fails and offers a retry."
+    },
+    {
+      "name": "tree-view-filter",
+      "type": "registry:block",
+      "title": "Tree view: Filter the tree",
+      "description": "A search box keeps the matches and the categories above them, opens them, marks the matched letters and says when nothing matches."
+    },
+    {
+      "name": "tree-view-org-chart",
+      "type": "registry:block",
+      "title": "Tree view: Teams",
+      "description": "Departments, teams and people with avatars and head counts; selecting someone shows their card."
+    },
+    {
+      "name": "tree-view-bulk-actions",
+      "type": "registry:block",
+      "title": "Tree view: Select many",
+      "description": "Multiple selection with click, Shift and Ctrl+A, and a toolbar that moves or deletes the selected files."
     },
     {
       "name": "bento-grid-product",

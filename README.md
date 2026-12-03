@@ -65,8 +65,8 @@ from dresscodeui.com until you point them at yours. Live demos in every theme:
 
 ## Components
 
-10 components shadcn/ui doesn't ship, each with several examples (56 in all):
-charts, chat, color-picker, data-table, date-picker, multi-select, navbar, sidebar, stepper, timeline. Every example installs with one command, together with the component it is built on:
+16 components shadcn/ui doesn't ship, each with several examples (98 in all):
+autocomplete, charts, chat, color-picker, data-table, date-picker, file-upload, kanban, multi-select, navbar, search-bar, sidebar, stepper, time-picker, timeline, tree-view. Every example installs with one command, together with the component it is built on:
 
 ```bash
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/data-table-filters.json

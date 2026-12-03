@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-picker-form-field",
+  "type": "registry:block",
+  "title": "Time picker: In a form",
+  "description": "A required time between 8:00 AM and 8:00 PM with a label, hint and error, posted as summary_time=18:30.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "card",
+    "field",
+    "switch",
+    "https://dresscodeui.com/r/dresscode/time-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/time-picker/examples/form-field.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/time-picker-form-field.tsx",
+      "content": "\"use client\"\n\n// A required time in a settings form: when to send the daily summary, between 8:00 AM and 8:00 PM.\n// The picker posts \"HH:mm\" under its name, so the submit handler reads it from FormData like any\n// input. Field, FieldLabel, FieldDescription and FieldError wrap it; errors show on submit and then\n// update as you fix them.\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from \"@/components/ui/field\"\nimport { Switch } from \"@/components/ui/switch\"\nimport { TimePicker, formatTime, isTimeInRange } from \"@/components/ui/time-picker\"\n\nconst EARLIEST = \"08:00\"\nconst LATEST = \"20:00\"\n\nfunction check(value: string | null) {\n  if (!value) return \"Pick a time for your summary.\"\n  if (!isTimeInRange(value, EARLIEST, LATEST)) return `Pick a time between ${formatTime(EARLIEST)} and ${formatTime(LATEST)}.`\n  return null\n}\n\nexport default function TimePickerFormFieldExample() {\n  const [time, setTime] = React.useState<string | null>(null)\n  const [tried, setTried] = React.useState(false)\n  const [submitted, setSubmitted] = React.useState<string | null>(null)\n  const error = tried ? check(time) : null\n\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Daily summary</CardTitle>\n        <CardDescription>One email with yesterday&apos;s orders, refunds and low stock.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <form\n          noValidate\n          onSubmit={(event) => {\n            event.preventDefault()\n            setTried(true)\n            if (check(time)) {\n              setSubmitted(null)\n              return\n            }\n            const data = new FormData(event.currentTarget)\n            setSubmitted([...data.entries()].map(([key, value]) => `${key}=${value}`).join(\"\\n\"))\n          }}\n        >\n          <FieldGroup>\n            <Field data-invalid={!!error}>\n              <FieldLabel id=\"summary-time-label\" htmlFor=\"summary-time\">\n                Send it at\n              </FieldLabel>\n              <TimePicker\n                id=\"summary-time\"\n                name=\"summary_time\"\n                required\n                aria-labelledby=\"summary-time-label\"\n                aria-describedby={error ? \"summary-time-hint summary-time-error\" : \"summary-time-hint\"}\n                aria-invalid={!!error}\n                value={time}\n                onValueChange={(next) => {\n                  setTime(next)\n                  setSubmitted(null)\n                }}\n                min={EARLIEST}\n                max={LATEST}\n                step={30}\n                minuteStep={15}\n              />\n              <FieldDescription id=\"summary-time-hint\">\n                Any time from {formatTime(EARLIEST)} to {formatTime(LATEST)}, Lisbon time.\n              </FieldDescription>\n              <FieldError id=\"summary-time-error\">{error}</FieldError>\n            </Field>\n            <Field orientation=\"horizontal\">\n              <FieldContent>\n                <FieldLabel htmlFor=\"summary-weekends\">Skip weekends</FieldLabel>\n                <FieldDescription>No summary on Saturday and Sunday.</FieldDescription>\n              </FieldContent>\n              <Switch id=\"summary-weekends\" name=\"skip_weekends\" defaultChecked />\n            </Field>\n            <Button type=\"submit\" className=\"w-full\">\n              Save schedule\n            </Button>\n          </FieldGroup>\n        </form>\n        <div role=\"status\">\n          {submitted ? (\n            <div className=\"mt-4 grid gap-1.5 rounded-lg bg-muted p-3\">\n              <p className=\"text-sm font-medium\">Saved. The form sent:</p>\n              <pre className=\"font-mono text-xs whitespace-pre-wrap text-muted-foreground\">{submitted}</pre>\n            </div>\n          ) : null}\n        </div>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/time-picker-form-field.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

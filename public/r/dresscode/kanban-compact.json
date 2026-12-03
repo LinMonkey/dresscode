@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kanban-compact",
+  "type": "registry:block",
+  "title": "Kanban board: Compact board in a card",
+  "description": "A sprint widget: three narrow columns inside a Card, with a progress bar that counts the points in Done.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge",
+    "card",
+    "progress",
+    "https://dresscodeui.com/r/dresscode/kanban.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/kanban/examples/compact.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/kanban-compact.tsx",
+      "content": "\"use client\"\n\n// A small sprint board inside a Card, the kind that sits on a dashboard: three narrow columns, cards that\n// are just a title and their points, and a progress bar that counts the points in Done. The columns get a\n// narrower width through className; on a phone the board still scrolls sideways inside the card.\nimport * as React from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Progress, ProgressLabel, ProgressValue } from \"@/components/ui/progress\"\nimport {\n  Kanban,\n  KanbanBoard,\n  KanbanColumn,\n  KanbanColumnContent,\n  KanbanColumnHeader,\n  KanbanItem,\n  KanbanOverlay,\n  type KanbanValue,\n} from \"@/components/ui/kanban\"\n\ntype Story = { id: string; title: string; points: number }\n\nconst COLUMNS: Record<string, string> = { todo: \"To do\", doing: \"Doing\", done: \"Done\" }\n\nconst START: KanbanValue<Story> = {\n  todo: [\n    { id: \"p1\", title: \"Saved searches\", points: 5 },\n    { id: \"p2\", title: \"Bulk archive\", points: 3 },\n  ],\n  doing: [\n    { id: \"p3\", title: \"CSV import mapping\", points: 8 },\n    { id: \"p4\", title: \"Trial expiry email\", points: 2 },\n  ],\n  done: [\n    { id: \"p5\", title: \"Team invites\", points: 5 },\n    { id: \"p6\", title: \"Audit log filters\", points: 3 },\n  ],\n}\n\nconst points = (stories: Story[]) => stories.reduce((total, story) => total + story.points, 0)\n\nexport default function KanbanCompactExample() {\n  const [columns, setColumns] = React.useState(START)\n  const total = points(Object.values(columns).flat())\n  const done = points(columns.done)\n\n  return (\n    <Card className=\"w-full max-w-xl\">\n      <CardHeader>\n        <CardTitle>Sprint 14</CardTitle>\n        <CardDescription>Ends Friday · 4 days left</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-4\">\n        <Progress value={Math.round((done / total) * 100)}>\n          <ProgressLabel>\n            {done} of {total} points done\n          </ProgressLabel>\n          <ProgressValue />\n        </Progress>\n        <Kanban\n          value={columns}\n          onValueChange={setColumns}\n          getItemLabel={(story) => `${story.title}, ${story.points} points`}\n          getColumnLabel={(column) => COLUMNS[column]}\n        >\n          <KanbanBoard aria-label=\"Sprint 14 stories\" className=\"gap-2\">\n            {Object.entries(columns).map(([column, stories]) => (\n              <KanbanColumn key={column} value={column} className=\"w-40 gap-1.5 rounded-lg p-1.5 sm:min-w-0\">\n                <KanbanColumnHeader className=\"min-h-6 text-xs\">\n                  <span>{COLUMNS[column]}</span>\n                  <span className=\"font-normal text-muted-foreground tabular-nums\">{points(stories)} pts</span>\n                </KanbanColumnHeader>\n                <KanbanColumnContent className=\"min-h-14 gap-1.5\">\n                  {stories.map((story) => (\n                    <KanbanItem key={story.id} value={story.id} className=\"flex-row items-center justify-between gap-2 p-2 text-xs\">\n                      <span className=\"min-w-0 leading-snug font-medium\">{story.title}</span>\n                      <Badge variant=\"secondary\" className=\"tabular-nums\">\n                        {story.points}\n                      </Badge>\n                    </KanbanItem>\n                  ))}\n                </KanbanColumnContent>\n              </KanbanColumn>\n            ))}\n          </KanbanBoard>\n          <KanbanOverlay />\n        </Kanban>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/kanban-compact.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

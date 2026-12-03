@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kanban-reorder-columns",
+  "type": "registry:block",
+  "title": "Kanban board: Reorder columns",
+  "description": "sortableColumns: drag whole columns by the grip in their header to rank them, and cards between them as usual.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "https://dresscodeui.com/r/dresscode/kanban.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/kanban/examples/reorder-columns.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/kanban-reorder-columns.tsx",
+      "content": "\"use client\"\n\n// Feature requests grouped by product area, where the columns are a ranking: sortableColumns lets you drag\n// a whole column by the grip in its header (KanbanColumnHandle), or Tab to the grip, press Space and use\n// the left and right arrow keys. Cards still move between columns as usual. The column order is the key\n// order of the value, so the ranks in the headers follow along, and onColumnMove reports the drop.\nimport * as React from \"react\"\nimport { ThumbsUp } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport {\n  Kanban,\n  KanbanBoard,\n  KanbanColumn,\n  KanbanColumnContent,\n  KanbanColumnHandle,\n  KanbanColumnHeader,\n  KanbanItem,\n  KanbanOverlay,\n  type KanbanColumnMove,\n  type KanbanValue,\n} from \"@/components/ui/kanban\"\n\ntype Request = { id: string; title: string; votes: number }\n\nconst AREAS: Record<string, string> = { mobile: \"Mobile app\", billing: \"Billing\", integrations: \"Integrations\", reports: \"Reports\" }\n\nconst START: KanbanValue<Request> = {\n  mobile: [\n    { id: \"r1\", title: \"Offline mode for field notes\", votes: 128 },\n    { id: \"r2\", title: \"Face ID sign-in\", votes: 64 },\n  ],\n  billing: [\n    { id: \"r3\", title: \"Pay invoices by bank transfer\", votes: 91 },\n    { id: \"r4\", title: \"Credit notes\", votes: 23 },\n  ],\n  integrations: [\n    { id: \"r5\", title: \"Two-way Google Calendar sync\", votes: 152 },\n    { id: \"r6\", title: \"Zapier triggers for new clients\", votes: 47 },\n    { id: \"r7\", title: \"Slack alerts for overdue jobs\", votes: 38 },\n  ],\n  reports: [{ id: \"r8\", title: \"Export reports as PDF\", votes: 75 }],\n}\n\nexport default function KanbanReorderColumnsExample() {\n  const [areas, setAreas] = React.useState(START)\n  const [lastMove, setLastMove] = React.useState<KanbanColumnMove | null>(null)\n\n  return (\n    <div className=\"grid w-full gap-3\">\n      <p className=\"text-sm text-muted-foreground\">Rank the areas for next quarter: the first column gets the most time.</p>\n      <Kanban\n        value={areas}\n        onValueChange={setAreas}\n        sortableColumns\n        getItemLabel={(request) => request.title}\n        getColumnLabel={(area) => AREAS[area]}\n        onColumnMove={setLastMove}\n      >\n        <KanbanBoard aria-label=\"Feature requests by area\">\n          {Object.entries(areas).map(([area, requests], rank) => (\n            <KanbanColumn key={area} value={area}>\n              <KanbanColumnHeader className=\"gap-1.5\">\n                <KanbanColumnHandle className=\"-ml-1\" />\n                <span className=\"min-w-0 truncate\">{AREAS[area]}</span>\n                <Badge variant={rank === 0 ? \"default\" : \"secondary\"} className=\"ml-auto tabular-nums\">\n                  <span className=\"sr-only\">Rank </span>#{rank + 1}\n                </Badge>\n              </KanbanColumnHeader>\n              <KanbanColumnContent>\n                {requests.map((request) => (\n                  <KanbanItem key={request.id} value={request.id} className=\"flex-row items-start justify-between gap-3\">\n                    <p className=\"leading-snug font-medium\">{request.title}</p>\n                    <span className=\"flex shrink-0 items-center gap-1 text-xs text-muted-foreground tabular-nums\">\n                      <ThumbsUp className=\"size-3.5\" aria-hidden />\n                      {request.votes}\n                      <span className=\"sr-only\">votes</span>\n                    </span>\n                  </KanbanItem>\n                ))}\n              </KanbanColumnContent>\n            </KanbanColumn>\n          ))}\n        </KanbanBoard>\n        <KanbanOverlay />\n      </Kanban>\n      <p className=\"text-sm text-muted-foreground\">\n        {lastMove\n          ? `${AREAS[lastMove.column]} moved from rank ${lastMove.fromIndex + 1} to rank ${lastMove.toIndex + 1}.`\n          : \"Drag a column by the grip next to its name.\"}\n      </p>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/kanban-reorder-columns.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

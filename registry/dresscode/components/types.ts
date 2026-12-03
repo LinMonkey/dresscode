@@ -38,6 +38,13 @@ export type ComponentMeta = {
    * `npx shadcn@latest add <add>` installs; without it the component is this folder's ui/ (form, drawer, carousel).
    */
   shadcn?: { heading: string; slug: string; add?: string }
+  /**
+   * For one of our own components that people search for by a longer name (12-03: "shadcn file upload",
+   * "react dropzone"): `heading` is the page's H1 ("Shadcn File Upload") and leads its description; `title`
+   * (default: heading) leads the <title> ("Shadcn File Upload & React Dropzone"). Without it the page is headed
+   * with `title`. The component stays under DressCode's own components in the sidebar.
+   */
+  seo?: { heading: string; title?: string }
   /** How to use it: a short snippet and a few sentences, shown after the examples. */
   usage?: { code: string; notes: string[] }
   /** Keyboard and screen reader behaviour, one sentence each. */

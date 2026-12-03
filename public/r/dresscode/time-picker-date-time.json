@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-picker-date-time",
+  "type": "registry:block",
+  "title": "Time picker: Date and time",
+  "description": "A calendar and a time field in one popover, read back on the button as “Fri, Dec 11, 2026 at 3:30 PM”, with weekends off and quick times.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "date-fns@^4.4.0",
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "calendar",
+    "card",
+    "label",
+    "popover",
+    "https://dresscodeui.com/r/dresscode/time-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/time-picker/examples/date-time.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/time-picker-date-time.tsx",
+      "content": "\"use client\"\n\n// Schedule a newsletter: one button opens a calendar and a time field in the same popover and reads\n// back \"Fri, Dec 11, 2026 at 3:30 PM\". Sends go out on weekdays, so weekends are disabled in the\n// calendar; the time is typed or stepped 5 minutes at a time, and the quick picks fill it in one click.\nimport * as React from \"react\"\nimport { format } from \"date-fns\"\nimport { CalendarClock, Send } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Label } from \"@/components/ui/label\"\nimport { Popover, PopoverContent, PopoverTrigger } from \"@/components/ui/popover\"\nimport { TimeField, formatTime } from \"@/components/ui/time-picker\"\n\nconst QUICK = [\"09:00\", \"12:00\", \"17:00\"]\n\nexport default function TimePickerDateTimeExample() {\n  const [open, setOpen] = React.useState(false)\n  const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 11, 11))\n  const [time, setTime] = React.useState<string | null>(\"15:30\")\n  const [scheduled, setScheduled] = React.useState(false)\n\n  const label = date && time ? `${format(date, \"EEE, MMM d, yyyy\")} at ${formatTime(time)}` : date ? `${format(date, \"EEE, MMM d, yyyy\")}, no time yet` : \"Pick a date and time\"\n  const ready = !!date && !!time\n\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Schedule the December issue</CardTitle>\n        <CardDescription>The Larder goes to 4,812 subscribers. Times are New York time.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-2\">\n        <Label id=\"newsletter-when-label\">Send on</Label>\n        <Popover open={open} onOpenChange={setOpen}>\n          <PopoverTrigger\n            id=\"newsletter-when\"\n            aria-labelledby=\"newsletter-when-label newsletter-when\"\n            render={<Button variant=\"outline\" className=\"w-full justify-start font-normal\" />}\n          >\n            <CalendarClock data-icon=\"inline-start\" className=\"text-muted-foreground\" />\n            <span className={ready ? \"truncate\" : \"truncate text-muted-foreground\"}>{label}</span>\n          </PopoverTrigger>\n          <PopoverContent align=\"start\" className=\"w-auto gap-0 p-0\">\n            <Calendar\n              mode=\"single\"\n              selected={date}\n              onSelect={(next) => {\n                setDate(next)\n                setScheduled(false)\n              }}\n              defaultMonth={date ?? new Date(2026, 11, 1)}\n              disabled={{ dayOfWeek: [0, 6] }}\n              className=\"p-3 [--cell-size:--spacing(8)]\"\n            />\n            <div className=\"grid gap-2 border-t p-3\">\n              <Label id=\"newsletter-time-label\" htmlFor=\"newsletter-time\">\n                Time\n              </Label>\n              <TimeField\n                id=\"newsletter-time\"\n                aria-labelledby=\"newsletter-time-label\"\n                value={time}\n                onValueChange={(next) => {\n                  setTime(next)\n                  setScheduled(false)\n                }}\n                minuteStep={5}\n              />\n              <div role=\"group\" aria-label=\"Quick times\" className=\"flex gap-1.5\">\n                {QUICK.map((t) => (\n                  <Button\n                    key={t}\n                    variant={time === t ? \"secondary\" : \"ghost\"}\n                    size=\"xs\"\n                    aria-pressed={time === t}\n                    onClick={() => {\n                      setTime(t)\n                      setScheduled(false)\n                    }}\n                  >\n                    {formatTime(t)}\n                  </Button>\n                ))}\n              </div>\n              <Button size=\"sm\" className=\"mt-1\" onClick={() => setOpen(false)}>\n                Done\n              </Button>\n            </div>\n          </PopoverContent>\n        </Popover>\n        <p className=\"text-sm text-muted-foreground\">Issues go out on weekdays only, so weekends are greyed out.</p>\n      </CardContent>\n      <CardFooter className=\"flex flex-wrap items-center justify-between gap-3\">\n        <p role=\"status\" className=\"text-sm text-muted-foreground\">\n          {scheduled && date && time ? `Scheduled for ${format(date, \"EEEE, MMMM d\")} at ${formatTime(time)}.` : \"\"}\n        </p>\n        <Button disabled={!ready || scheduled} onClick={() => setScheduled(true)}>\n          <Send data-icon=\"inline-start\" />\n          Schedule\n        </Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/time-picker-date-time.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}
