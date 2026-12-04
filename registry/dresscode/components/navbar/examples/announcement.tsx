@@ -4,7 +4,7 @@
 // and turns solid with a border and a soft shadow once it sticks to the top of the window.
 // Dismissing the bar moves focus to the logo, so keyboard users are not left on a removed button.
 import * as React from "react"
-import { ArrowRight, BellRing, FileText, Menu, Orbit, Sparkles, Wallet, X } from "lucide-react"
+import { BellRing, FileText, Menu, Orbit, Sparkles, Wallet, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
@@ -19,7 +19,7 @@ const LINKS = [
 
 const FEATURES = [
   { icon: FileText, title: "Invoices in a minute", body: "Your logo, your words and 30 currencies. Duplicate last month's invoice and change two numbers." },
-  { icon: BellRing, title: "Reminders that sound like you", body: "Orbit drafts each follow-up in your tone and waits for your approval before it goes." },
+  { icon: BellRing, title: "Reminders that sound like you", body: "Acme drafts each follow-up in your tone and waits for your approval before it goes." },
   { icon: Wallet, title: "Paid the way clients like", body: "Cards, bank transfer and payment links, with the money in your account in two days." },
 ]
 
@@ -31,7 +31,7 @@ function Logo() {
       <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
         <Orbit className="size-4" aria-hidden="true" />
       </span>
-      Orbit
+      Acme
     </span>
   )
 }
@@ -47,7 +47,7 @@ export function AnnouncementBar({ onDismiss }: { onDismiss: () => void }) {
             href="#update"
             className="inline-flex items-center gap-1 rounded-sm font-semibold whitespace-nowrap underline underline-offset-4 outline-none hover:no-underline focus-visible:ring-3 focus-visible:ring-primary-foreground/60"
           >
-            Read the update <ArrowRight className="size-3.5" aria-hidden="true" />
+            Read the update
           </a>
         </p>
       </div>
@@ -76,7 +76,7 @@ function MobileMenu() {
           <SheetTitle>
             <Logo />
           </SheetTitle>
-          <SheetDescription className="sr-only">Pages on the Orbit site</SheetDescription>
+          <SheetDescription className="sr-only">Pages on the Acme site</SheetDescription>
         </SheetHeader>
         <nav aria-label="Main" className="flex-1 overflow-y-auto p-3">
           <ul className="grid gap-1">
@@ -150,7 +150,7 @@ export function AnnouncementNavbar() {
           Skip to content
         </a>
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          <a ref={logo} href="#top" aria-label="Orbit home" className={cn("justify-self-start rounded-md", focusRing)}>
+          <a ref={logo} href="#top" aria-label="Acme home" className={cn("justify-self-start rounded-md", focusRing)}>
             <Logo />
           </a>
           <nav aria-label="Main" className="hidden lg:block">
@@ -192,7 +192,7 @@ export default function NavbarAnnouncement() {
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <h2 className="max-w-2xl font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Get paid without chasing anyone</h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-              Orbit sends the invoice, follows up when it is late and tells you the moment it is paid. Scroll down and watch the navbar settle in.
+              Acme sends the invoice, follows up when it is late and tells you the moment it is paid. Scroll down and watch the navbar settle in.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button size="lg" className="px-4" nativeButton={false} render={<a href="#start" />}>
@@ -223,7 +223,7 @@ export default function NavbarAnnouncement() {
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
           <figure className="rounded-xl bg-muted/60 p-6 sm:p-8">
             <blockquote className="max-w-2xl text-lg leading-relaxed text-balance">
-              &ldquo;We used to spend Friday afternoons chasing invoices. Now Orbit does it, politely, and we spend Fridays on the work.&rdquo;
+              &ldquo;We used to spend Friday afternoons chasing invoices. Now Acme does it, politely, and we spend Fridays on the work.&rdquo;
             </blockquote>
             <figcaption className="mt-4 text-sm text-muted-foreground">Ada Lin, founder of Halden Studio</figcaption>
           </figure>

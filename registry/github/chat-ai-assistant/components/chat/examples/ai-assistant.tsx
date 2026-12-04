@@ -57,12 +57,12 @@ const MODELS = [
   { value: "deep", label: "Deep think", note: "Takes longer, checks its work", think: 2400 },
 ]
 
-const WEBHOOK_CODE = `import { verifySignature } from './lib/orbit'
+const WEBHOOK_CODE = `import { verifySignature } from './lib/acme'
 
 export async function POST(req: Request) {
   const body = await req.text()
-  const signature = req.headers.get('orbit-signature')
-  if (!verifySignature(body, signature, process.env.ORBIT_WEBHOOK_SECRET!)) {
+  const signature = req.headers.get('acme-signature')
+  if (!verifySignature(body, signature, process.env.ACME_WEBHOOK_SECRET!)) {
     return new Response('Bad signature', { status: 401 })
   }
 
@@ -76,14 +76,14 @@ export async function POST(req: Request) {
 const ANSWERS: Record<string, Block[][]> = {
   webhook: [
     [
-      { type: "p", text: "Here's a route handler that checks the signature, then marks the invoice as paid when Orbit sends an `invoice.paid` event:" },
-      { type: "code", language: "TypeScript", filename: "app/api/orbit/webhook/route.ts", code: WEBHOOK_CODE },
+      { type: "p", text: "Here's a route handler that checks the signature, then marks the invoice as paid when Acme sends an `invoice.paid` event:" },
+      { type: "code", language: "TypeScript", filename: "app/api/acme/webhook/route.ts", code: WEBHOOK_CODE },
       {
         type: "ol",
         items: [
           "Add the endpoint in **Settings → Developers → Webhooks** and pick the `invoice.paid` event.",
-          "Copy the signing secret into `ORBIT_WEBHOOK_SECRET`. Never commit it.",
-          "Respond quickly with a success status. Orbit retries for 24 hours if your server doesn't answer within 10 seconds.",
+          "Copy the signing secret into `ACME_WEBHOOK_SECRET`. Never commit it.",
+          "Respond quickly with a success status. Acme retries for 24 hours if your server doesn't answer within 10 seconds.",
         ],
       },
       { type: "p", text: "Want me to add the `invoice.payment_failed` event too?" },
@@ -93,7 +93,7 @@ const ANSWERS: Record<string, Block[][]> = {
       {
         type: "code",
         language: "TypeScript",
-        filename: "app/api/orbit/webhook/route.ts",
+        filename: "app/api/acme/webhook/route.ts",
         code: `export async function POST(req: Request) {
   const event = await req.json()
   if (event.type === 'invoice.paid') {
@@ -161,7 +161,7 @@ const ANSWERS: Record<string, Block[][]> = {
       { type: "p", text: "Clients see the fee as its own line on the invoice and in the reminder email." },
     ],
     [
-      { type: "p", text: "In short: a late fee is a line Orbit adds to an overdue invoice after a grace period you choose. Set it in **Settings → Payments → Late fees**, as a flat amount or a percentage." },
+      { type: "p", text: "In short: a late fee is a line Acme adds to an overdue invoice after a grace period you choose. Set it in **Settings → Payments → Late fees**, as a flat amount or a percentage." },
     ],
   ],
 }
@@ -187,7 +187,7 @@ function answersFor(topic: string, prompt: string): Block[][] {
   const short = prompt.length > 60 ? `${prompt.slice(0, 57).trimEnd()}…` : prompt
   return [
     [
-      { type: "p", text: `Here's how I'd go about “${short}” in Orbit:` },
+      { type: "p", text: `Here's how I'd go about “${short}” in Acme:` },
       {
         type: "ol",
         items: [
@@ -483,7 +483,7 @@ export default function ChatAiAssistant() {
           <Sparkles aria-hidden="true" className="size-4" />
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-sm font-semibold">Orbit assistant</h2>
+          <h2 className="truncate text-sm font-semibold">Acme assistant</h2>
           <p className="truncate text-xs text-muted-foreground">Answers from your invoices, clients and settings</p>
         </div>
         <Button type="button" variant="outline" size="sm" onClick={newChat} disabled={turns.length === 0}>
@@ -531,7 +531,7 @@ export default function ChatAiAssistant() {
                 <ChatMessageAvatar fallback={<Sparkles />} className="*:data-[slot=avatar-fallback]:bg-primary *:data-[slot=avatar-fallback]:text-primary-foreground" />
                 <ChatMessageContent className="max-w-none flex-1 gap-2">
                   <ChatMessageHeader>
-                    <ChatMessageName>Orbit assistant</ChatMessageName>
+                    <ChatMessageName>Acme assistant</ChatMessageName>
                     {turn.thoughtFor && turn.state !== "thinking" ? (
                       <span className="text-muted-foreground">
                         Thought for {turn.thoughtFor} {turn.thoughtFor === 1 ? "second" : "seconds"}
@@ -539,7 +539,7 @@ export default function ChatAiAssistant() {
                     ) : null}
                   </ChatMessageHeader>
                   {turn.state === "thinking" ? (
-                    <ChatTypingIndicator label="Orbit assistant is thinking" />
+                    <ChatTypingIndicator label="Acme assistant is thinking" />
                   ) : (
                     <ChatBubble variant="ghost" className="space-y-3">
                       <Blocks blocks={blocks} caret={turn.state === "streaming"} />
@@ -581,7 +581,7 @@ export default function ChatAiAssistant() {
             </ChatInputAttachments>
           ) : null}
           <ChatInputTextarea
-            aria-label="Message Orbit assistant"
+            aria-label="Message Acme assistant"
             placeholder="Ask about an invoice, a client or a setting…"
             onKeyDown={(e) => {
               if (e.key === "Escape" && busy) {
@@ -618,7 +618,7 @@ export default function ChatAiAssistant() {
             <ChatInputSubmit className="ml-2 max-sm:ml-auto" />
           </ChatInputToolbar>
         </ChatInput>
-        <p className="mt-2 text-center text-xs text-muted-foreground">Orbit assistant can make mistakes. Check totals before you send an invoice.</p>
+        <p className="mt-2 text-center text-xs text-muted-foreground">Acme assistant can make mistakes. Check totals before you send an invoice.</p>
       </div>
     </Chat>
   )

@@ -4,7 +4,7 @@
 // call to action at the far right. On phones the menu button moves to the left and opens a sheet
 // from that side; the logo stays centered.
 import * as React from "react"
-import { ArrowRight, Menu, Orbit } from "lucide-react"
+import { Menu, Orbit } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -33,7 +33,7 @@ function Logo({ className }: { className?: string }) {
       <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
         <Orbit className="size-4.5" aria-hidden="true" />
       </span>
-      Orbit
+      Acme
     </span>
   )
 }
@@ -64,7 +64,7 @@ function MobileMenu({ current }: { current: string }) {
           <SheetTitle>
             <Logo className="text-base" />
           </SheetTitle>
-          <SheetDescription className="sr-only">Pages on the Orbit site</SheetDescription>
+          <SheetDescription className="sr-only">Pages on the Acme site</SheetDescription>
         </SheetHeader>
         <nav aria-label="Main" className="flex-1 overflow-y-auto p-3">
           {[LEFT, RIGHT].map((group, i) => (
@@ -125,7 +125,7 @@ export function CenteredNavbar({ current = "#features" }: { current?: string }) 
           </div>
         </div>
 
-        <a href="#top" aria-label="Orbit home" className={cn("rounded-full", focusRing)}>
+        <a href="#top" aria-label="Acme home" className={cn("rounded-full", focusRing)}>
           <Logo />
         </a>
 
@@ -155,14 +155,14 @@ export default function NavbarCentered() {
       <div id="content" tabIndex={-1} className="mx-auto max-w-3xl px-4 py-14 text-center outline-none sm:px-6 sm:py-20">
         <h2 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Invoicing that feels like part of the studio</h2>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-          Your logo, your words, your currency. Orbit sends the invoice, follows up when it is late and tells you the moment it is paid.
+          Your logo, your words, your currency. Acme sends the invoice, follows up when it is late and tells you the moment it is paid.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Button size="lg" className="px-4" nativeButton={false} render={<a href="#start" />}>
             Start free trial
           </Button>
           <Button size="lg" variant="ghost" className="px-4" nativeButton={false} render={<a href="#tour" />}>
-            Take the tour <ArrowRight data-icon="inline-end" aria-hidden="true" />
+            Take the tour
           </Button>
         </div>
       </div>

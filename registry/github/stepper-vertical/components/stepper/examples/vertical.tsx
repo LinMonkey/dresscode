@@ -74,9 +74,9 @@ export default function StepperVertical() {
   return (
     <Card className="w-full max-w-xl">
       <CardHeader>
-        <CardTitle>{allDone ? "You're all set" : "Get started with Orbit"}</CardTitle>
+        <CardTitle>{allDone ? "You're all set" : "Get started with Acme"}</CardTitle>
         <CardDescription>
-          {allDone ? "Orbit is ready for your first real invoice." : `${doneCount} of ${STEPS.length} done · about ${(STEPS.length - doneCount) * 2} minutes left`}
+          {allDone ? "Acme is ready for your first real invoice." : `${doneCount} of ${STEPS.length} done · about ${(STEPS.length - doneCount) * 2} minutes left`}
         </CardDescription>
         <Progress value={(doneCount / STEPS.length) * 100} aria-label="Setup progress" className="mt-3" />
       </CardHeader>
@@ -127,7 +127,7 @@ export default function StepperVertical() {
                             Payouts go to the <span className="font-medium text-foreground">checking account ending 4402</span>.
                           </>
                         ) : (
-                          "Orbit asks your bank for read-only access to confirm the account. It never moves money on its own."
+                          "Acme asks your bank for read-only access to confirm the account. It never moves money on its own."
                         )}
                       </p>
                       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -175,7 +175,7 @@ export default function StepperVertical() {
                         </Button>
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        {imported ? `Imported ${imported}. Upload again to replace them.` : "Orbit looks for name, email and address columns."}
+                        {imported ? `Imported ${imported}. Upload again to replace them.` : "Acme looks for name, email and address columns."}
                       </p>
                     </div>
                   ) : null}

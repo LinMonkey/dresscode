@@ -86,7 +86,7 @@ function Logo() {
       <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
         <Orbit className="size-4" aria-hidden="true" />
       </span>
-      Orbit
+      Acme
       <span className="font-normal text-muted-foreground">Help</span>
     </span>
   )
@@ -213,7 +213,7 @@ function MobileMenu({ current }: { current: string }) {
             Contact support
           </Button>
           <Button size="lg" nativeButton={false} render={<a href="#app" onClick={() => setOpen(false)} />}>
-            Open Orbit
+            Open Acme
           </Button>
         </SheetFooter>
       </SheetContent>
@@ -257,7 +257,7 @@ export function SearchNavbar({ current = "#guides" }: { current?: string }) {
           Skip to content
         </a>
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-          <a href="#top" aria-label="Orbit help center home" className={cn("rounded-md", focusRing)}>
+          <a href="#top" aria-label="Acme help center home" className={cn("rounded-md", focusRing)}>
             <Logo />
           </a>
           <nav aria-label="Main" className="hidden lg:block">
@@ -302,7 +302,7 @@ export function SearchNavbar({ current = "#guides" }: { current?: string }) {
               <Search className="size-5" />
             </Button>
             <Button size="lg" className="hidden px-3.5 sm:inline-flex" nativeButton={false} render={<a href="#app" />}>
-              Open Orbit
+              Open Acme
             </Button>
             <MobileMenu current={current} />
           </div>

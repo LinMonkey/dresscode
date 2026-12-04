@@ -7,8 +7,6 @@
 // "absolute h-full" on Sidebar so it fills the window.
 import * as React from "react"
 import {
-  ArrowLeft,
-  ArrowRight,
   BookOpen,
   Braces,
   ChevronRight,
@@ -292,7 +290,7 @@ function VersionSwitcher({ version, onChange }: { version: string; onChange: (v:
               <BookOpen />
             </span>
             <span className="grid min-w-0 flex-1 text-left leading-tight">
-              <span className="truncate font-semibold">Orbit docs</span>
+              <span className="truncate font-semibold">Acme docs</span>
               <span className="truncate text-xs text-muted-foreground">{current.label}</span>
             </span>
             <ChevronsUpDown className="ml-auto text-muted-foreground" />
@@ -411,14 +409,14 @@ function Article({ version, onLatest }: { version: string; onLatest: () => void 
         <p className="text-xs text-muted-foreground">Guides · Updated Nov 18</p>
         <h2 className="mt-1 text-2xl font-semibold tracking-tight">Reminder schedules</h2>
         <p className="mt-3 text-base text-muted-foreground">
-          Orbit emails your client when an invoice is about to fall due and keeps nudging, politely, until it&apos;s paid.
+          Acme emails your client when an invoice is about to fall due and keeps nudging, politely, until it&apos;s paid.
         </p>
 
         <h3 id="how" className="mt-8 scroll-mt-4 text-lg font-semibold">
           How schedules work
         </h3>
         <p className="mt-2">
-          A schedule is a list of moments, counted from each invoice&apos;s due date. At each one, Orbit sends the matching email template. Reminders
+          A schedule is a list of moments, counted from each invoice&apos;s due date. At each one, Acme sends the matching email template. Reminders
           stop by themselves once the invoice is paid, voided or marked as sent by post.
         </p>
 
@@ -476,13 +474,13 @@ function Article({ version, onLatest }: { version: string; onLatest: () => void 
         <nav aria-label="Previous and next page" className="mt-6 grid gap-3 sm:grid-cols-2">
           <a href="#" className="rounded-lg border p-3 transition-colors hover:bg-muted">
             <span className="flex items-center gap-1 text-xs text-muted-foreground">
-              <ArrowLeft className="size-3.5" /> Previous
+              Previous
             </span>
             <span className="mt-0.5 block font-medium">Taxes and discounts</span>
           </a>
           <a href="#" className="rounded-lg border p-3 text-right transition-colors hover:bg-muted">
             <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
-              Next <ArrowRight className="size-3.5" />
+              Next
             </span>
             <span className="mt-0.5 block font-medium">Email templates</span>
           </a>

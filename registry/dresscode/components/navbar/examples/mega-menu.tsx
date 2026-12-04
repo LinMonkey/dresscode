@@ -76,7 +76,7 @@ function Logo() {
       <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
         <Orbit className="size-4" aria-hidden="true" />
       </span>
-      Orbit
+      Acme
     </span>
   )
 }
@@ -146,7 +146,7 @@ function ProductPanel({ onNavigate }: { onNavigate: () => void }) {
           <Badge>New</Badge>
           <span>
             <span className="block text-sm font-semibold text-foreground">Reminders that sound like you</span>
-            <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">Orbit drafts each follow-up in your tone. You approve it before it goes.</span>
+            <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">Acme drafts each follow-up in your tone. You approve it before it goes.</span>
           </span>
           <span aria-hidden="true" className="rounded-md border border-border bg-background p-3 text-xs leading-relaxed text-muted-foreground shadow-sm">
             <span className="block font-medium text-foreground">To Tom Okafor</span>
@@ -167,7 +167,7 @@ function ProductPanel({ onNavigate }: { onNavigate: () => void }) {
             Browse integrations
           </a>
           <a href="#features" onClick={onNavigate} className={cn("inline-flex items-center gap-1 rounded-sm font-medium underline-offset-4 hover:underline", focusRing)}>
-            All features <ArrowRight className="size-3.5" aria-hidden="true" />
+            All features
           </a>
         </span>
       </div>
@@ -213,7 +213,7 @@ function MobileMenu() {
           <SheetTitle>
             <Logo />
           </SheetTitle>
-          <SheetDescription className="sr-only">Pages on the Orbit site</SheetDescription>
+          <SheetDescription className="sr-only">Pages on the Acme site</SheetDescription>
         </SheetHeader>
         <nav aria-label="Main" className="flex-1 overflow-y-auto px-4 py-2">
           <Accordion>
@@ -278,7 +278,7 @@ export function MegaMenuNavbar() {
         Skip to content
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-        <a href="#top" aria-label="Orbit home" className={cn("rounded-md", focusRing)}>
+        <a href="#top" aria-label="Acme home" className={cn("rounded-md", focusRing)}>
           <Logo />
         </a>
         <nav aria-label="Main" className="hidden md:block">

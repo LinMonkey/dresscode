@@ -3,7 +3,7 @@
 // A simple navbar: logo, four links, sign in and the main call to action. On phones the links,
 // sign in and the call to action move into a sheet. The current page is marked with aria-current.
 import * as React from "react"
-import { ArrowRight, Menu, Orbit } from "lucide-react"
+import { Menu, Orbit } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
@@ -24,7 +24,7 @@ function Logo({ className }: { className?: string }) {
       <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
         <Orbit className="size-4" aria-hidden="true" />
       </span>
-      Orbit
+      Acme
     </span>
   )
 }
@@ -44,7 +44,7 @@ export function SimpleNavbar({ current = "#features" }: { current?: string }) {
         Skip to content
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-        <a href="#top" aria-label="Orbit home" className={cn("rounded-md", focusRing)}>
+        <a href="#top" aria-label="Acme home" className={cn("rounded-md", focusRing)}>
           <Logo />
         </a>
 
@@ -84,7 +84,7 @@ export function SimpleNavbar({ current = "#features" }: { current?: string }) {
                 <SheetTitle>
                   <Logo />
                 </SheetTitle>
-                <SheetDescription className="sr-only">Pages on the Orbit site</SheetDescription>
+                <SheetDescription className="sr-only">Pages on the Acme site</SheetDescription>
               </SheetHeader>
               <nav aria-label="Main" className="flex-1 overflow-y-auto p-3">
                 <ul className="grid gap-1">
@@ -128,10 +128,10 @@ export default function NavbarSimple() {
       <div id="content" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-14 outline-none sm:px-6 sm:py-20">
         <h2 className="max-w-2xl font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Invoices that get paid on time</h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-          Send a branded invoice in a minute, let Orbit follow up politely, and get paid by card or bank transfer. Made for studios of one to twenty.
+          Send a branded invoice in a minute, let Acme follow up politely, and get paid by card or bank transfer. Made for studios of one to twenty.
         </p>
         <a href="#features" className={cn("mt-6 inline-flex items-center gap-1 rounded-md text-sm font-medium underline-offset-4 hover:underline", focusRing)}>
-          See every feature <ArrowRight className="size-4" aria-hidden="true" />
+          See every feature
         </a>
       </div>
     </div>

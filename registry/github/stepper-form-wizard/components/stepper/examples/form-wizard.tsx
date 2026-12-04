@@ -4,7 +4,7 @@
 // Continue checks the step's fields and moves focus to the first one that needs fixing. A step gets
 // its check mark only once it passes, and the stepper will not jump past a step that is not done.
 import * as React from "react"
-import { ArrowLeft, ArrowRight, CalendarIcon, CircleCheck, Plus, Send, Trash2 } from "lucide-react"
+import { ArrowLeft, CalendarIcon, CircleCheck, Plus, Send, Trash2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
@@ -192,7 +192,7 @@ export default function StepperFormWizard() {
             </h3>
             <p className="mt-1 max-w-sm text-sm text-muted-foreground">
               Sent to {email} for {money(total)}, due {due ? day(due) : "on receipt"}.
-              {reminders ? " Orbit will remind them 3 days before it's due." : ""}
+              {reminders ? " Acme will remind them 3 days before it's due." : ""}
             </p>
             <Button variant="outline" className="mt-6" onClick={startOver}>
               Create another invoice
@@ -506,7 +506,6 @@ export default function StepperFormWizard() {
               {step < 4 ? (
                 <Button type="submit">
                   Continue
-                  <ArrowRight data-icon="inline-end" />
                 </Button>
               ) : (
                 <Button type="submit" disabled={sending}>

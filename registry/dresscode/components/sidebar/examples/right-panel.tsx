@@ -297,12 +297,12 @@ function NavSidebar({ items, filter, onFilter }: { items: Conversation[]; filter
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" tooltip="Orbit support" render={<a href="#" />}>
+            <SidebarMenuButton size="lg" tooltip="Acme support" render={<a href="#" />}>
               <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                 <LifeBuoy />
               </span>
               <span className="grid min-w-0 flex-1 text-left leading-tight">
-                <span className="truncate font-semibold">Orbit support</span>
+                <span className="truncate font-semibold">Acme support</span>
                 <span className="truncate text-xs text-muted-foreground">4 teammates online</span>
               </span>
             </SidebarMenuButton>

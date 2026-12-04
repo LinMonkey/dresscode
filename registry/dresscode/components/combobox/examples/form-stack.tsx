@@ -73,7 +73,7 @@ export default function ComboboxFormStackExample() {
       document.getElementById("combobox-form-framework")?.focus()
       return
     }
-    setCommand(`npx create-orbit@latest ${name} --framework ${framework}${database ? ` --db ${database}` : ""}`)
+    setCommand(`npx create-acme@latest ${name} --framework ${framework}${database ? ` --db ${database}` : ""}`)
   }
 
   return (

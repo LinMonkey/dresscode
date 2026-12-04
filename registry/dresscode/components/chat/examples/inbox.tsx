@@ -127,7 +127,7 @@ const CONVOS: Convo[] = [
   {
     id: "sam",
     name: "Sam Rivera",
-    company: "Orbit support",
+    company: "Acme support",
     initials: "SR",
     online: true,
     unread: 0,

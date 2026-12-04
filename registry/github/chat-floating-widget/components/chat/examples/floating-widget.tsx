@@ -38,7 +38,7 @@ const TEAM = [
 ]
 
 const GREETING: Msg[] = [
-  { id: "g1", from: "sam", time: "Just now", text: "Hi there! I'm Sam from Orbit support." },
+  { id: "g1", from: "sam", time: "Just now", text: "Hi there! I'm Sam from Acme support." },
   { id: "g2", from: "sam", time: "Just now", text: "Ask us anything about invoices, payments or your account. We usually reply in a couple of minutes." },
 ]
 
@@ -212,7 +212,7 @@ export default function ChatFloatingWidget() {
               </AvatarGroup>
               <div>
                 <h2 id={titleId} className="text-base font-semibold">
-                  Orbit support
+                  Acme support
                 </h2>
                 <p className="flex items-center gap-1.5 text-sm opacity-90">
                   <span aria-hidden="true" className="size-2 rounded-full bg-primary-foreground" />
@@ -239,7 +239,7 @@ export default function ChatFloatingWidget() {
             </Button>
           </header>
 
-          <ChatMessageList aria-label="Conversation with Orbit support" contentClassName="justify-start gap-4 px-3 py-4">
+          <ChatMessageList aria-label="Conversation with Acme support" contentClassName="justify-start gap-4 px-3 py-4">
             {messages.map((m, i) => {
               const mine = m.from === "me"
               const grouped = i > 0 && messages[i - 1].from === m.from
@@ -279,7 +279,7 @@ export default function ChatFloatingWidget() {
 
           <div className="border-t p-3">
             <ChatInput value={draft} onValueChange={setDraft} onSubmit={send} busy={sending} inputRef={inputRef} className="flex-row items-end">
-              <ChatInputTextarea aria-label="Message Orbit support" placeholder="Write a message…" className="min-h-9 py-1.5" />
+              <ChatInputTextarea aria-label="Message Acme support" placeholder="Write a message…" className="min-h-9 py-1.5" />
               <ChatInputSubmit size="icon-sm" className="mb-0.5" />
             </ChatInput>
             <p className="mt-2 text-center text-[11px] text-muted-foreground">Replies also go to your email. We never share it.</p>
@@ -290,7 +290,7 @@ export default function ChatFloatingWidget() {
       {!open && teaser && lastReply ? (
         <div className="fixed right-4 bottom-22 z-40 flex max-w-[min(18rem,calc(100vw-2rem))] animate-in items-start gap-2 rounded-xl border bg-popover p-3 text-sm text-popover-foreground shadow-lg duration-200 fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none sm:right-6 sm:bottom-24">
           <button type="button" onClick={show} className="min-w-0 flex-1 text-left outline-none focus-visible:underline">
-            <span className="block text-xs font-medium text-muted-foreground">{unseen ? "Sam replied" : "Sam from Orbit"}</span>
+            <span className="block text-xs font-medium text-muted-foreground">{unseen ? "Sam replied" : "Sam from Acme"}</span>
             <span className="line-clamp-2">{lastReply.text}</span>
           </button>
           <Button type="button" variant="ghost" size="icon-xs" aria-label="Dismiss" onClick={() => setTeaser(false)} className="-mt-1 -mr-1 text-muted-foreground">
@@ -305,7 +305,7 @@ export default function ChatFloatingWidget() {
         onClick={open ? hide : show}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        aria-label={open ? "Minimize chat" : unseen ? `Open chat, ${unseen} new ${unseen === 1 ? "reply" : "replies"}` : "Open chat with Orbit support"}
+        aria-label={open ? "Minimize chat" : unseen ? `Open chat, ${unseen} new ${unseen === 1 ? "reply" : "replies"}` : "Open chat with Acme support"}
         className={`fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform outline-none hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none sm:right-6 sm:bottom-6 ${open ? "max-sm:hidden" : ""}`}
       >
         {open ? <ChevronDown aria-hidden="true" className="size-6" /> : <MessageCircle aria-hidden="true" className="size-6" />}

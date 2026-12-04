@@ -481,7 +481,7 @@ export function AppHeader() {
       </a>
       <div className="flex h-14 items-center gap-3 px-4 sm:px-6">
         <MobileMenu />
-        <a href="#overview" aria-label="Orbit dashboard" className={cn("shrink-0 rounded-md", focusRing)}>
+        <a href="#overview" aria-label="Acme dashboard" className={cn("shrink-0 rounded-md", focusRing)}>
           <LogoMark />
         </a>
         <Breadcrumb className="min-w-0">

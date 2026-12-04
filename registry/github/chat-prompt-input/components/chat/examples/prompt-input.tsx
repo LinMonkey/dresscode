@@ -32,7 +32,7 @@ const ACCEPT = "image/*,.pdf,.csv,.xlsx,.docx,.txt"
 const MODES = [
   { value: "ask", label: "Ask", icon: MessageSquare, placeholder: "Ask about an invoice, a client or a payment…" },
   { value: "draft", label: "Draft", icon: PenLine, placeholder: "Describe the email, note or invoice to write…" },
-  { value: "analyse", label: "Analyse", icon: ChartLine, placeholder: "What should Orbit look into in your numbers?" },
+  { value: "analyse", label: "Analyse", icon: ChartLine, placeholder: "What should Acme look into in your numbers?" },
 ]
 
 const TRANSCRIPTS = [
@@ -221,7 +221,7 @@ export default function ChatPromptInput() {
               {sent.state === "sending"
                 ? "Sending…"
                 : sent.state === "answering"
-                  ? "Orbit assistant is writing an answer…"
+                  ? "Acme assistant is writing an answer…"
                   : sent.state === "stopped"
                     ? "You stopped the answer."
                     : `Answered in ${sent.seconds} s`}

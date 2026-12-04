@@ -112,7 +112,7 @@ export default function DatePickerDateTime() {
     <Card className="w-full max-w-md">
       <CardHeader>
         <CardTitle>Schedule a reminder</CardTitle>
-        <CardDescription>Orbit emails Pellucid Health about INV-1036, $2,450.00 and 15 days late.</CardDescription>
+        <CardDescription>Acme emails Pellucid Health about INV-1036, $2,450.00 and 15 days late.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         <div role="group" aria-label="Quick picks" className="flex flex-wrap gap-1.5">

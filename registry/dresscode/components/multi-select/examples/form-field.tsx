@@ -91,7 +91,7 @@ export default function MultiSelectFormField() {
     <Card className="mx-auto w-full max-w-lg">
       <CardHeader>
         <CardTitle>Schedule a report</CardTitle>
-        <CardDescription>Orbit sends it as a PDF on the 1st of every month.</CardDescription>
+        <CardDescription>Acme sends it as a PDF on the 1st of every month.</CardDescription>
       </CardHeader>
       <form key={formKey} noValidate onSubmit={submit} onChange={edited} className="contents">
         <CardContent className="grid gap-5">

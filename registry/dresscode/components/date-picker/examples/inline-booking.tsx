@@ -70,7 +70,7 @@ export default function DatePickerInlineBooking() {
           </Avatar>
           <div className="grid">
             <span className="text-sm font-medium">Ada Lin</span>
-            <span className="text-xs text-muted-foreground">Customer success, Orbit</span>
+            <span className="text-xs text-muted-foreground">Customer success, Acme</span>
           </div>
         </div>
         <div className="grid gap-1">

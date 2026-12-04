@@ -57,7 +57,7 @@ const INITIAL: Item[] = [
     id: "m3",
     from: "agent",
     time: "10:34 AM",
-    text: "Thanks for the screenshot, that helps. The decline came from the card network's fraud check, not from Orbit or the bank.",
+    text: "Thanks for the screenshot, that helps. The decline came from the card network's fraud check, not from Acme or the bank.",
   },
   {
     type: "msg",
@@ -83,7 +83,7 @@ function replyTo(text: string, hasImage: boolean) {
 
 const clock = () => new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
 
-/** A drawn screenshot of Orbit's payment page with the decline error, sized in em so it scales. */
+/** A drawn screenshot of Acme's payment page with the decline error, sized in em so it scales. */
 function PaymentScreenshot({ className }: { className?: string }) {
   return (
     <div className={`flex aspect-[16/10] flex-col gap-[0.9em] bg-background p-[1.4em] text-foreground ${className ?? ""}`}>
@@ -293,7 +293,7 @@ export default function ChatSupport() {
         <ChatMessageAvatar fallback={AGENT.initials} online size="lg" />
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-sm font-semibold">{AGENT.name}</h2>
-          <p className="truncate text-xs text-muted-foreground">Orbit support · usually replies in 2 minutes</p>
+          <p className="truncate text-xs text-muted-foreground">Acme support · usually replies in 2 minutes</p>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button type="button" variant="ghost" size="icon" aria-label="Conversation options" />}>

@@ -4,7 +4,7 @@
 // (a phone) the row collapses to "Step 2 of 4" with the current title and a segmented bar.
 // Linear: you can go back to any step, and forward only to steps you have already filled in.
 import * as React from "react"
-import { ArrowLeft, ArrowRight, CreditCard, FileText, Landmark, Layers, Minus, NotebookText, PackageCheck, PenTool, Plus } from "lucide-react"
+import { ArrowLeft, CreditCard, FileText, Landmark, Layers, Minus, NotebookText, PackageCheck, PenTool, Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -263,7 +263,6 @@ export default function StepperHorizontal() {
                 {step < steps.length ? (
                   <Button className="flex-1 @md:flex-none" onClick={() => go(step + 1)}>
                     Continue to {steps[step].title.toLowerCase()}
-                    <ArrowRight data-icon="inline-end" />
                   </Button>
                 ) : (
                   <Button className="flex-1 @md:flex-none" onClick={placeOrder} disabled={placing}>

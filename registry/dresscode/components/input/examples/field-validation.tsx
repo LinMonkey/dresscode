@@ -90,7 +90,7 @@ export default function InputFieldValidationExample() {
                 <FieldError id="input-validate-username-error">{shown("username")}</FieldError>
               ) : (
                 <FieldDescription id="input-validate-username-hint">
-                  Your page will be orbit.app/@{values.username || "username"}
+                  Your page will be example.com/@{values.username || "username"}
                 </FieldDescription>
               )}
             </Field>

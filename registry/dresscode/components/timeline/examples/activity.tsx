@@ -17,7 +17,7 @@ import {
 
 const EVENTS = [
   { icon: CreditCard, who: "Kato & Lee", what: "paid INV-1041", detail: "$1,860.00 by card, 4 days after the reminder.", when: "10 min ago", at: "2026-11-24T09:50" },
-  { icon: Mail, who: "Orbit", what: "sent a reminder to Pellucid Health", detail: "INV-1036 is 15 days late. The next one goes out on Friday.", when: "1 hour ago", at: "2026-11-24T09:00" },
+  { icon: Mail, who: "Acme", what: "sent a reminder to Pellucid Health", detail: "INV-1036 is 15 days late. The next one goes out on Friday.", when: "1 hour ago", at: "2026-11-24T09:00" },
   { icon: MessageSquare, who: "Tom Okafor", what: "commented on INV-1042", detail: "“Can we split this into two payments?”", when: "Yesterday", at: "2026-11-23T16:12", initials: "TO" },
   { icon: FileText, who: "Ada Lin", what: "created INV-1043 for Fernwood Studio", detail: "$4,200.00, due Dec 8.", when: "Nov 22", at: "2026-11-22T11:30", initials: "AL" },
   { icon: UserPlus, who: "Maya Lindqvist", what: "joined the workspace as an editor", when: "Nov 21", at: "2026-11-21T08:05", initials: "ML" },

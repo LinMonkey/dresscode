@@ -17,11 +17,11 @@ const TERMS = [7, 14, 30]
 const REMIND_BEFORE = 3
 
 function dueHint(due: Date | undefined, today: Date | undefined) {
-  if (!due || !today) return `Fernwood Studio sees this date on the invoice. Orbit sends a reminder ${REMIND_BEFORE} days before it.`
+  if (!due || !today) return `Fernwood Studio sees this date on the invoice. Acme sends a reminder ${REMIND_BEFORE} days before it.`
   const days = differenceInCalendarDays(due, today)
   if (days === 0) return "Due today, so no reminder goes out first."
   if (days <= REMIND_BEFORE) return `Due in ${days} ${days === 1 ? "day" : "days"}, too soon for a reminder.`
-  return `Due in ${days} days. Orbit reminds Fernwood Studio on ${format(subDays(due, REMIND_BEFORE), "EEE, MMM d")}.`
+  return `Due in ${days} days. Acme reminds Fernwood Studio on ${format(subDays(due, REMIND_BEFORE), "EEE, MMM d")}.`
 }
 
 export default function DatePickerSingle() {

@@ -171,7 +171,7 @@ function AppSidebar() {
                 <Orbit />
               </span>
               <span className="grid min-w-0 flex-1 text-left leading-tight">
-                <span className="truncate font-semibold">Orbit</span>
+                <span className="truncate font-semibold">Acme</span>
                 <span className="truncate text-xs text-muted-foreground">Ruiz Studio</span>
               </span>
             </SidebarMenuButton>
