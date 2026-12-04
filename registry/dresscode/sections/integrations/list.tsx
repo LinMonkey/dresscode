@@ -131,14 +131,14 @@ export default function IntegrationsList() {
         {groups.length ? (
           <div className="mt-12 space-y-12 sm:mt-14">
             {groups.map((g) => (
-              <div key={g.name} role="group" aria-labelledby={`${id}-${g.name}`} className="grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
+              <div key={g.name} role="group" aria-labelledby={`${id}-${g.name}`} className="grid grid-cols-1 gap-5 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
                 <div className="lg:border-t lg:border-border lg:pt-5">
                   <h3 id={`${id}-${g.name}`} className="dc-h text-[20px]">
                     {g.name} <span className="dc-num text-[15px] font-normal text-muted-foreground">{g.items.length}</span>
                   </h3>
                   <p className="mt-1 text-[14px] text-muted-foreground">{g.blurb}</p>
                 </div>
-                <ul className="grid gap-3 sm:grid-cols-2">
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {g.items.map(({ icon: Icon, name, body, status }) => (
                     <li key={name} className="dc-card flex items-start gap-3.5 p-4">
                       <span className="dc-icon shrink-0">

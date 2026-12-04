@@ -14,7 +14,7 @@ export default function TestimonialsFeatured() {
       <h2 id="testimonials-featured-title" className="sr-only">
         What Fernwood Studio says about Acme
       </h2>
-      <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+      <div className="mx-auto grid grid-cols-1 w-full max-w-[1200px] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
         <figure>
           <p aria-hidden="true" className="font-serif text-[26px] leading-none tracking-[-0.01em] italic">
             Fernwood<span className="text-[color:var(--dc-accent)]">.</span>

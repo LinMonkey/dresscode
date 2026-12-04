@@ -134,7 +134,7 @@ export default function SettingsTeam() {
         <h3 id={`${id}-invite`} className="text-[15px] font-semibold">
           Invite someone
         </h3>
-        <div className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_170px_auto] sm:items-end">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_170px_auto] sm:items-end">
           <div className="grid gap-1.5">
             <Label htmlFor={`${id}-email`} className="text-[13px]">
               Email address

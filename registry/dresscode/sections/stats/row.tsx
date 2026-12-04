@@ -15,7 +15,7 @@ export default function StatsRow() {
         <h2 id="stats-row-title" className="sr-only">
           Acme in numbers
         </h2>
-        <dl className="grid gap-px overflow-hidden rounded-[var(--dc-radius-card)] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-[var(--dc-radius-card)] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.value} className="flex flex-col-reverse justify-end bg-background p-7">
               <dt className="mt-3 text-[15px] leading-snug text-muted-foreground">{s.label}</dt>

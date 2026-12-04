@@ -116,7 +116,7 @@ export default function FeaturesCards() {
             Three jobs that used to eat a Friday afternoon, now done while you work on something else.
           </p>
         </div>
-        <ul className="mt-12 grid gap-4 lg:grid-cols-3 lg:gap-6">
+        <ul className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
           {CARDS.map(({ title, body, link, href, Vignette }) => (
             <li key={title} className="dc-card flex flex-col overflow-hidden">
               <div

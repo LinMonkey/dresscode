@@ -79,7 +79,7 @@ function Portal() {
 export default function FeaturesChecklist() {
   return (
     <section aria-labelledby="features-checklist-title" className="py-16 sm:py-24">
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+      <div className="mx-auto grid grid-cols-1 w-full max-w-[1200px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
         <div>
           <p className="text-sm font-semibold text-[color:var(--dc-accent)]">For your clients</p>
           <h2 id="features-checklist-title" className="dc-h mt-3 max-w-[520px] text-[32px] leading-[1.1] sm:text-[42px]">
@@ -88,7 +88,7 @@ export default function FeaturesChecklist() {
           <p className="mt-4 max-w-[520px] text-[17px] leading-relaxed text-muted-foreground">
             A clear invoice, a way to pay that suits them and a receipt afterwards. Acme handles the details you would forget.
           </p>
-          <ul className="mt-9 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          <ul className="mt-9 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
             {POINTS.map((p) => (
               <li key={p.title} className="flex gap-3">
                 <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[color:var(--dc-highlight)] text-[color:var(--dc-highlight-fg)]">

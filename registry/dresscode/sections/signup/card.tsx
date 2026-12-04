@@ -216,7 +216,7 @@ export default function SignupCard() {
                     />
                   ))}
                 </div>
-                <ul id={`${id}-rules`} aria-label="Password rules" className="mt-1 grid gap-x-4 gap-y-1.5 text-[13px] sm:grid-cols-2">
+                <ul id={`${id}-rules`} aria-label="Password rules" className="mt-1 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[13px] sm:grid-cols-2">
                   {RULES.map((r, i) => (
                     <li key={r.label} className={cn("flex items-center gap-2", met[i] ? "text-muted-foreground" : "text-foreground")}>
                       {met[i] ? (

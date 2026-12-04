@@ -24,7 +24,7 @@ export default function FeaturesGrid() {
             Acme covers the boring middle: the invoice, the chasing and the bookkeeping that follows.
           </p>
         </div>
-        <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">
+        <ul className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">
           {FEATURES.map(({ icon: Icon, title, body }) => (
             <li key={title}>
               <span className="dc-icon">

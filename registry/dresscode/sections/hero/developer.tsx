@@ -103,7 +103,7 @@ export default function HeroDeveloper() {
   const [lang, setLang] = useState<Lang>("node")
   return (
     <section aria-labelledby="hero-developer-title" className="py-16 sm:py-24">
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+      <div className="mx-auto grid grid-cols-1 w-full max-w-[1200px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
         <div className="max-w-[540px]">
           <span className="dc-pill dc-pill-line">Acme API · v1</span>
           <h1 id="hero-developer-title" className="dc-h mt-5 text-[40px] leading-[1.05] sm:text-[54px]">

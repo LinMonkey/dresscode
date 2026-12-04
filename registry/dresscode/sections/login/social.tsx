@@ -150,7 +150,7 @@ export default function LoginSocial() {
             </div>
           </div>
         ) : (
-          <div className="grid md:grid-cols-[1fr_auto_1fr]">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr]">
             <div className="p-6 sm:p-8">
               <h2 className="text-[15px] font-semibold">With an account you have</h2>
               <ul className="mt-4 grid gap-2.5">

@@ -60,7 +60,7 @@ export default function FooterWordmark() {
   return (
     <footer className="overflow-hidden border-t border-border pt-16">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.5fr]">
           <div className="max-w-[400px]">
             <p className="dc-h text-[26px] leading-[1.15] sm:text-[30px]">Get paid on time, without the awkward emails.</p>
             <Button size="lg" className="mt-6 h-11 px-5 text-[15px] font-semibold" nativeButton={false} render={<a href="#start" />}>

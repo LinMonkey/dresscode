@@ -44,7 +44,7 @@ export default function CtaSignup() {
       aria-labelledby={`${id}-title`}
       className="border-y border-border bg-[color:color-mix(in_oklab,var(--dc-ink)_3%,var(--background))] py-16 sm:py-20"
     >
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_minmax(0,500px)] lg:gap-16">
+      <div className="mx-auto grid grid-cols-1 w-full max-w-[1200px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_minmax(0,500px)] lg:gap-16">
         <div className="max-w-[560px]">
           <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Free for your first three clients</p>
           <h2 id={`${id}-title`} className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">

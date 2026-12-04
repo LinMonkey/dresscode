@@ -119,7 +119,7 @@ export default function StatesNotFound() {
         </div>
 
         <nav aria-label="Useful places" className="mt-12 w-full max-w-[520px]">
-          <ul className="grid gap-2 text-left sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-2 text-left sm:grid-cols-2">
             {LINKS.map((l) => (
               <li key={l.title} className="flex">
                 <a

@@ -57,7 +57,7 @@ export default function ContactOptions() {
 
         {/* Each card spans four rows of the list's grid (subgrid), so the dividers, the reply times and the
             buttons line up across a row of cards whatever the copy's length. */}
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CHANNELS.map(({ icon: Icon, title, body, speed, hours, action, fastest }) => (
             <li key={title} className="dc-card row-span-4 grid grid-rows-subgrid p-6">
               <div className="flex items-center justify-between gap-3">

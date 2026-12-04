@@ -53,7 +53,7 @@ export default function PricingTwoPlans() {
         </div>
 
         <div className="dc-card mx-auto mt-12 max-w-[960px] overflow-hidden">
-          <ul className="grid md:grid-cols-2">
+          <ul className="grid grid-cols-1 md:grid-cols-2">
             {PLANS.map((p) => (
               <li
                 key={p.name}

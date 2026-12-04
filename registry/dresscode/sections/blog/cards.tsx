@@ -71,7 +71,7 @@ export default function BlogCards() {
           </a>
         </div>
 
-        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           {POSTS.map((p) => (
             <li key={p.title}>
               <a

@@ -19,7 +19,7 @@ function InvoiceBuilder() {
         <p className="dc-h text-[18px]">New invoice</p>
         <span className="dc-num text-muted-foreground">INV-1043</span>
       </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <p className="text-[12px] font-semibold">Client</p>
           <p className="mt-1 flex h-9 items-center rounded-[var(--radius)] border border-input px-3">Fernwood Studio</p>
@@ -56,7 +56,7 @@ function InvoiceBuilder() {
 
 function ReminderPreview() {
   return (
-    <div aria-hidden="true" className="grid gap-3 text-[14px] sm:grid-cols-[1.2fr_1fr]">
+    <div aria-hidden="true" className="grid grid-cols-1 gap-3 text-[14px] sm:grid-cols-[1.2fr_1fr]">
       <div className="dc-card p-5">
         <p className="flex items-center gap-2 text-[12px] text-muted-foreground">
           <Mail className="size-3.5" /> To: tom@katolee.studio
@@ -150,7 +150,7 @@ function Row({
 }) {
   return (
     <section aria-labelledby={`${id}-title`} className="py-12 sm:py-16">
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto grid grid-cols-1 w-full max-w-[1200px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <div className={cn("max-w-[540px]", flip && "lg:order-2")}>
           <p className="text-sm font-semibold text-[color:var(--dc-accent)]">{kicker}</p>
           <h2 id={`${id}-title`} className="dc-h mt-3 text-[30px] leading-[1.1] sm:text-[40px]">

@@ -83,7 +83,7 @@ function Visual() {
 export default function HeroSplit() {
   return (
     <section aria-labelledby="hero-split-title" className="overflow-hidden py-16 sm:py-24">
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+      <div className="mx-auto grid grid-cols-1 w-full max-w-[1200px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <div className="max-w-[560px]">
           <span className="dc-pill dc-pill-hl">Free for your first three clients</span>
           <h1 id="hero-split-title" className="dc-h mt-5 text-[40px] leading-[1.05] sm:text-[56px]">

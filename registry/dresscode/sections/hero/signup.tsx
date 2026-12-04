@@ -103,7 +103,7 @@ export default function HeroSignup() {
             <span className="font-semibold text-foreground">4,000 freelancers</span> sent an invoice with Acme last month
           </p>
         </div>
-        <ul className="mt-8 grid gap-x-8 gap-y-2 text-[14px] text-muted-foreground sm:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-2 text-[14px] text-muted-foreground sm:grid-cols-3">
           {["Reminders in your tone", "Cards and bank transfer", "Export for your accountant"].map((t) => (
             <li key={t} className="inline-flex items-center justify-center gap-1.5">
               <Check className="size-4 text-[color:var(--dc-accent)]" aria-hidden="true" />

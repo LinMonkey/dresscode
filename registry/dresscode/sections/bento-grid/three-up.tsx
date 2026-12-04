@@ -138,7 +138,7 @@ export default function BentoGridThreeUp() {
             Where each invoice stands, how clients pay you and who needs a nudge, without opening a spreadsheet.
           </p>
         </div>
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Cell className="md:col-span-2" title="Every invoice, start to paid" body="See when it was sent, opened and chased, and the moment the money lands.">
             <Journey />
           </Cell>

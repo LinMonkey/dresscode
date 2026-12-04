@@ -49,7 +49,7 @@ export default function StatesEmpty() {
               or start another way
               <span className="h-px flex-1 bg-border" aria-hidden="true" />
             </div>
-            <ul className="mt-5 grid w-full max-w-[640px] gap-3 text-left sm:grid-cols-2">
+            <ul className="mt-5 grid grid-cols-1 w-full max-w-[640px] gap-3 text-left sm:grid-cols-2">
               {WAYS.map((w) => (
                 <li key={w.title} className="flex">
                   <a

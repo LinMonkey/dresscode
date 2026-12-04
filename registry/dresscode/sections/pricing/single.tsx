@@ -32,7 +32,7 @@ export default function PricingSingle() {
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">No tiers to compare and no features held back. One price for all of Acme, however many clients you bill.</p>
         </div>
 
-        <div className="dc-card mx-auto mt-12 grid max-w-[1040px] overflow-hidden lg:grid-cols-[1.55fr_1fr]">
+        <div className="dc-card mx-auto mt-12 grid grid-cols-1 max-w-[1040px] overflow-hidden lg:grid-cols-[1.55fr_1fr]">
           <div className="order-2 p-7 sm:p-10 lg:order-1">
             <h3 className="dc-h text-[24px] leading-tight">Acme Studio</h3>
             <p className="mt-2 max-w-[460px] text-muted-foreground">For freelancers and small studios who want invoices out the door and money in, without the follow-up emails.</p>
@@ -40,7 +40,7 @@ export default function PricingSingle() {
               <p className="shrink-0 text-[14px] font-semibold text-[color:var(--dc-accent)]">Everything included</p>
               <span aria-hidden="true" className="h-px flex-1 bg-border" />
             </div>
-            <ul className="mt-6 grid gap-x-8 gap-y-3.5 text-[15px] sm:grid-cols-2">
+            <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-3.5 text-[15px] sm:grid-cols-2">
               {INCLUDED.map((f) => (
                 <li key={f} className="flex gap-3">
                   <Check className="mt-0.5 size-[18px] shrink-0 text-[color:var(--dc-accent)]" aria-hidden="true" />

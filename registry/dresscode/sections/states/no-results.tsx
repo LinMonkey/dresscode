@@ -144,7 +144,7 @@ export default function StatesNoResults() {
               </tbody>
             </table>
           ) : (
-            <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:gap-12 lg:p-10">
+            <div className="grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:gap-12 lg:p-10">
               <div>
                 <span className="dc-icon size-12">
                   <SearchX className="size-5" aria-hidden="true" />

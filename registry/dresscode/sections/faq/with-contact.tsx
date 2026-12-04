@@ -20,7 +20,7 @@ const TEAM = ["AL", "KM", "JS"]
 export default function FaqWithContact() {
   return (
     <section aria-labelledby="faq-with-contact-title" className="py-16 sm:py-24">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <div className="mx-auto grid grid-cols-1 w-full max-w-[1200px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div className="lg:sticky lg:top-8 lg:self-start">
           <p className="text-sm font-semibold text-[color:var(--dc-accent)]">FAQ</p>
           <h2 id="faq-with-contact-title" className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">

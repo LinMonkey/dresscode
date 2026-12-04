@@ -33,7 +33,7 @@ export default function FaqTwoColumn() {
           </a>
         </div>
 
-        <dl className="mt-12 grid gap-x-14 md:grid-cols-2">
+        <dl className="mt-12 grid grid-cols-1 gap-x-14 md:grid-cols-2">
           {FAQS.map(([q, a]) => (
             <div key={q} className="border-t border-border py-7">
               <dt className="text-[17px] font-semibold">{q}</dt>

@@ -32,7 +32,7 @@ export default function FooterColumns() {
   return (
     <footer className="border-t border-border pt-16 pb-10">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
             <a href="#top" aria-label="Acme home" className={cn(link, "inline-flex")}>
               <Logo />

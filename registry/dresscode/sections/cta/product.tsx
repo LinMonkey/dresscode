@@ -61,7 +61,7 @@ export default function CtaProduct() {
   return (
     <section aria-labelledby="cta-product-title" className="py-16 sm:py-24">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <div className="grid overflow-hidden rounded-[calc(var(--dc-radius-card)*1.6)] border border-border bg-[color:color-mix(in_oklab,var(--dc-accent)_9%,var(--background))] lg:grid-cols-2">
+        <div className="grid grid-cols-1 overflow-hidden rounded-[calc(var(--dc-radius-card)*1.6)] border border-border bg-[color:color-mix(in_oklab,var(--dc-accent)_9%,var(--background))] lg:grid-cols-2">
           <div className="px-6 pt-12 pb-10 sm:px-12 sm:pt-16 lg:py-16 lg:pr-6 lg:pl-14">
             <p className="text-sm font-semibold text-[color:var(--dc-accent)]">One calm list</p>
             <h2 id="cta-product-title" className="dc-h mt-3 max-w-[520px] text-[32px] leading-[1.1] sm:text-[42px]">

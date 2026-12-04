@@ -64,7 +64,7 @@ export default function StatCardsTrend() {
         </Button>
       </div>
 
-      <dl className="dc-card mt-6 grid overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="dc-card mt-6 grid grid-cols-1 overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
         {STATS.map((s, i) => {
           const Arrow = s.up ? ArrowUpRight : ArrowDownRight
           return (

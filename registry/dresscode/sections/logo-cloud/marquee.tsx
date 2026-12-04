@@ -113,7 +113,7 @@ export default function LogoCloudMarquee() {
       <style href="dc-logo-marquee" precedence="default">
         {KEYFRAMES}
       </style>
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-6 px-5 sm:px-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
+      <div className="mx-auto grid grid-cols-1 w-full max-w-[1200px] items-center gap-6 px-5 sm:px-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
         <p id="logo-cloud-marquee-title" className="text-center text-[15px] leading-snug text-balance text-muted-foreground lg:text-left">
           <span className="font-semibold text-foreground">4,000 studios and freelancers</span> get paid with Acme
         </p>

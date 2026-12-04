@@ -120,6 +120,16 @@ For the AI itself: [llms.txt](https://dresscodeui.com/llms.txt), the whole site 
 (for example [themes/sorbet.md](https://dresscodeui.com/themes/sorbet.md)). `context7.json` holds the rules
 [Context7](https://context7.com) gives coding agents.
 
+The AI kit teaches your AI to build pages from these blocks: a Claude Code skill, a Cursor rule and a section for
+AGENTS.md, with free photos and motion. It installs with its theme:
+
+```bash
+npx shadcn@latest add LinMonkey/dresscode/ai-kit-sorbet
+node scripts/dresscode-agents.mjs   # adds the kit's section to AGENTS.md, for Codex
+```
+
+Any theme works in place of sorbet. More: [dresscodeui.com/docs/ai#ai-kit](https://dresscodeui.com/docs/ai#ai-kit).
+
 ## What's here
 
 - `registry/dresscode/themes.ts`: the 9 themes (every color role in both modes, fonts, corners) and how they map
@@ -134,6 +144,7 @@ For the AI itself: [llms.txt](https://dresscodeui.com/llms.txt), the whole site 
   `components/dresscode/<category>-<block>.tsx`), and the category's `meta.ts`.
 - `tools/build-dresscode-registry.mjs`: builds `public/r/dresscode` from those sources and refuses a theme that fails
   `tools/dresscode-contrast.mjs`.
+- `ai-kit/dist/<theme>`: the AI kit for each theme, as the `ai-kit-<theme>` items install it.
 - `public/r/dresscode`: the built shadcn registry, exactly what https://dresscodeui.com/r/dresscode serves.
 - `registry.json`: the same registry as a source for the GitHub install: each item points at its files in this
   repository. `registry/github/<item>` holds the files the generator writes or rewrites for an item (a theme's

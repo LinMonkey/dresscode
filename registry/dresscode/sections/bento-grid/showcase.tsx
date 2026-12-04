@@ -128,7 +128,7 @@ export default function BentoGridShowcase() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div className="dc-card flex flex-col overflow-hidden bg-[color:color-mix(in_oklab,var(--dc-accent)_8%,var(--card))] md:col-span-2 lg:row-span-2">
             <div className="p-6 sm:p-8">
               <h3 className="dc-h text-[24px] leading-snug sm:text-[28px]">Your month, before it happens</h3>

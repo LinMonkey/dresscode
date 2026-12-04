@@ -13,6 +13,7 @@
 //       npx shadcn@latest add https://dresscodeui.com/r/dresscode/portfolio.json
 //   public/r/dresscode/<component>[-<example>].json  a component and its examples (registry/dresscode/components)
 //   public/r/dresscode/<category>-<block>.json  a block, one file (registry/dresscode/sections)
+//   public/r/dresscode/ai-kit-<theme>.json   the theme with its AI kit (ai-kit/dist/<theme>, tools/build-ai-kit.mjs)
 //   public/r/dresscode/registry.json          the index
 //   private/registry/<name>.json              the paid templates (tools/paid-templates.mjs), NOT public: served to a
 //       license key by app/r/pro/[name], never as static files (tools/check-paid-boundary.mjs checks)
@@ -1177,6 +1178,45 @@ write(
   ].join("\n"),
 )
 write(`${SECTIONS_DIR}/generated-code.json`, json(blockCode))
+
+// ---------------------------------------------------------------------------------------------
+// The AI kit (12-04, kit v4.2.3): one item per theme, ai-kit-<theme>, from ai-kit/dist/<theme> (tools/build-ai-kit.mjs
+// writes it; it is committed). One command installs the theme and the kit: the Claude Code skill, the Cursor rule,
+// the motion and photo parts, the self-check and scripts/dresscode-agents.mjs, which puts the AGENTS.md section in
+// (shadcn won't change an AGENTS.md that is already there, and every Next.js 16 app has one). The photos stay on
+// dresscodeui.com (public/dresscode/photos/v1): registry files are text.
+const KIT_DIST = "ai-kit/dist"
+const walkFiles = (dir) => readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkFiles(`${dir}/${e.name}`) : [`${dir}/${e.name}`]))
+for (const t of THEMES) {
+  const dir = `${KIT_DIST}/${t.id}`
+  if (!existsSync(join(root, dir, ".claude/skills/dresscode/SKILL.md"))) throw new Error(`${dir}: no kit (node tools/build-ai-kit.mjs --theme all)`)
+  const files = walkFiles(dir)
+    .filter((p) => !p.endsWith("/AGENTS.md"))
+    .sort()
+    .map((path) => {
+      const rel = path.slice(dir.length + 1)
+      // Project-root files get "~/" (the CLI would otherwise put them under src/ in a src project).
+      return { path, type: "registry:file", target: /^(?:components|lib)\//.test(rel) ? rel : `~/${rel}`, content: read(path) }
+    })
+  const item = {
+    $schema: SCHEMA,
+    name: `ai-kit-${t.id}`,
+    type: "registry:item",
+    title: `AI kit: ${t.name}`,
+    description: `The ${t.name} theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion.`,
+    author: AUTHOR,
+    registryDependencies: [url(t.id)],
+    files,
+    css: { '@import "../components/dresscode/dresscode-motion.css"': {} },
+    docs: [
+      `The DressCode AI kit for ${t.name} is in: .claude/skills/dresscode (Claude Code), .cursor/rules/dresscode.mdc (Cursor), components/dresscode (motion and photos) and scripts/dresscode-check.mjs (the self-check).`,
+      "For Codex and other tools that read AGENTS.md, add the kit's section to it: node scripts/dresscode-agents.mjs",
+      "Then ask your AI for a page, e.g. a landing page for your product: it installs the blocks it needs from @dresscode.",
+    ].join("\n"),
+  }
+  outputs.push(item)
+  index.push({ name: item.name, type: item.type, title: item.title, description: item.description })
+}
 
 for (const item of fontItems.values()) {
   outputs.push(item)

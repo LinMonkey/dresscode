@@ -19,7 +19,7 @@ const INTEGRATIONS = [
 export default function IntegrationsGrid() {
   return (
     <section aria-labelledby="integrations-grid-title" className="py-16 sm:py-24">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.5fr] lg:items-center">
+      <div className="mx-auto grid grid-cols-1 w-full max-w-[1200px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.5fr] lg:items-center">
         <div className="max-w-[560px]">
           <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Integrations</p>
           <h2 id="integrations-grid-title" className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">

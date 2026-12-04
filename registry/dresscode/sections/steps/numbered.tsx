@@ -22,7 +22,7 @@ export default function StepsNumbered() {
             Three steps from a list of clients to money in the bank. You do the first two once.
           </p>
         </div>
-        <ol className="mt-14 grid gap-4 md:grid-cols-3">
+        <ol className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
           {STEPS.map((s, i) => (
             <li key={s.title} className="dc-card p-6">
               <span className="dc-num grid size-9 place-items-center rounded-full bg-primary text-[15px] font-semibold text-primary-foreground">

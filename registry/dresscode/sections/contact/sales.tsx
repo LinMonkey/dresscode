@@ -99,7 +99,7 @@ export default function ContactSales() {
   return (
     <section aria-labelledby={`${id}-title`} className="py-16 sm:py-24">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <div className="dc-card grid overflow-hidden lg:grid-cols-[1fr_1.1fr]">
+        <div className="dc-card grid grid-cols-1 overflow-hidden lg:grid-cols-[1fr_1.1fr]">
           <div className="dc-band flex flex-col p-6 sm:p-10 lg:p-12">
             <p className="text-sm font-semibold opacity-80">Book a demo</p>
             <h2 id={`${id}-title`} className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[40px]">
@@ -171,7 +171,7 @@ export default function ContactSales() {
                 </h3>
                 <p className="mt-1.5 text-[15px] text-muted-foreground">We will email you two times that fit. It takes a minute.</p>
 
-                <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div className="grid content-start gap-2">
                     <Label htmlFor={fid("email")}>Work email</Label>
                     <Input

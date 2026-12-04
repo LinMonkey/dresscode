@@ -78,7 +78,7 @@ export default function StatesError() {
         </a>
       </header>
 
-      <div className="mx-auto grid w-full max-w-[1100px] flex-1 items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+      <div className="mx-auto grid grid-cols-1 w-full max-w-[1100px] flex-1 items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
         <div className="max-w-[540px]">
           <span className="dc-pill dc-pill-danger">Error 500</span>
           <h1 id={`${id}-title`} className="dc-h mt-5 text-[36px] leading-[1.08] sm:text-[48px]">

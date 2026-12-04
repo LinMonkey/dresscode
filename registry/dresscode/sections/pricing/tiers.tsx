@@ -115,7 +115,7 @@ export default function PricingTiers() {
           {yearly ? "Showing yearly prices: Studio $10 and Agency $32 a month, billed once a year." : "Showing monthly prices: Studio $12 and Agency $39 a month."}
         </p>
 
-        <ul className="mt-10 grid gap-4 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
           {PLANS.map((p) => {
             const price = yearly ? p.yearly : p.monthly
             return (

@@ -94,7 +94,7 @@ export default function StatsCards() {
           </Button>
         </div>
 
-        <dl className="mt-12 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
           {STATS.map((s) => {
             const Arrow = s.direction === "up" ? ArrowUpRight : ArrowDownRight
             return (

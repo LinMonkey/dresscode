@@ -100,7 +100,7 @@ export default function ContactForm() {
 
   return (
     <section aria-labelledby={`${id}-title`} className="py-16 sm:py-24">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+      <div className="mx-auto grid grid-cols-1 w-full max-w-[1200px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <div className="max-w-[520px]">
           <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Talk to a person</p>
           <h2 id={`${id}-title`} className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">
@@ -151,7 +151,7 @@ export default function ContactForm() {
               <h3 id={`${id}-form-title`} className="dc-h text-[20px]">
                 Send us a message
               </h3>
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field id={fid("name")} label="Name" error={shown("name")}>
                   <Input
                     id={fid("name")}

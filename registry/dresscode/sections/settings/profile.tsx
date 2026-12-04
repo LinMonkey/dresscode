@@ -64,7 +64,7 @@ const initialsOf = (name: string) =>
 
 function Row({ label, htmlFor, labelId, hint, hintId, children }: { label: string; htmlFor?: string; labelId?: string; hint?: ReactNode; hintId?: string; children: ReactNode }) {
   return (
-    <div className="grid gap-x-8 gap-y-2.5 px-5 py-5 sm:grid-cols-[200px_minmax(0,1fr)] sm:px-6">
+    <div className="grid grid-cols-1 gap-x-8 gap-y-2.5 px-5 py-5 sm:grid-cols-[200px_minmax(0,1fr)] sm:px-6">
       <div className="sm:pt-[9px]">
         {htmlFor ? (
           <Label htmlFor={htmlFor} className="text-[14px]">

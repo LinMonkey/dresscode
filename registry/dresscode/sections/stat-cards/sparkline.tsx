@@ -107,7 +107,7 @@ function StatChartCard({
 }) {
   const Arrow = up ? ArrowUpRight : ArrowDownRight
   return (
-    <article className="dc-card grid gap-5 p-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-6">
+    <article className="dc-card grid grid-cols-1 gap-5 p-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-6">
       <div className="flex flex-col">
         <h3 className="text-[14px] font-medium text-muted-foreground">{title}</h3>
         <p className="dc-num mt-2 text-[30px] leading-none font-semibold tracking-tight">{value}</p>
@@ -147,7 +147,7 @@ export default function StatCardsSparkline() {
         <p className="mt-1.5 text-[15px] text-muted-foreground">How money moved in November, with the weeks and months behind it.</p>
       </div>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <StatChartCard
           title="Revenue, month to date"
           value={usd(NOV_RUN[NOV_RUN.length - 1])}

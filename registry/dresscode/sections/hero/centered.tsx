@@ -50,7 +50,7 @@ function Logo({ className }: { className?: string }) {
 function ProductShot({ className }: { className?: string }) {
   return (
     <div aria-hidden="true" className={cn("dc-card overflow-hidden text-left text-[13px]", className)}>
-      <div className="grid md:grid-cols-[200px_1fr]">
+      <div className="grid grid-cols-1 md:grid-cols-[200px_1fr]">
         <aside className="hidden border-r border-border bg-[color:color-mix(in_oklab,var(--dc-ink)_2.5%,var(--card))] p-3 md:block">
           <Logo className="px-2 pt-1 pb-4 text-[15px]" />
           <ul className="space-y-0.5">
@@ -99,7 +99,7 @@ function ProductShot({ className }: { className?: string }) {
               </div>
             ))}
           </div>
-          <div className="mt-3 grid gap-2.5 lg:grid-cols-[1.15fr_1fr]">
+          <div className="mt-3 grid grid-cols-1 gap-2.5 lg:grid-cols-[1.15fr_1fr]">
             <div className="rounded-[calc(var(--radius)+2px)] border border-border p-3">
               <div className="flex items-center justify-between">
                 <p className="font-semibold">Cash in</p>

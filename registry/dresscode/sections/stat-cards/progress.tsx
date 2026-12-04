@@ -74,7 +74,7 @@ export default function StatCardsProgress() {
         </Button>
       </div>
 
-      <div className="mt-6 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="mt-6 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <article className="dc-card flex flex-col p-5 sm:p-6" aria-labelledby="stat-cards-progress-revenue">
           <div className="flex items-center justify-between gap-3">
             <h3 id="stat-cards-progress-revenue" className="text-[15px] font-semibold">

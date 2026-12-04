@@ -88,7 +88,7 @@ export default function SettingsBilling() {
         {announce}
       </p>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <article aria-labelledby={`${id}-plan`} className="dc-card flex flex-col p-5 sm:p-6">
           <p className="text-[13px] text-muted-foreground">Current plan</p>
           <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -111,7 +111,7 @@ export default function SettingsBilling() {
               </>
             )}
           </p>
-          <ul className="mt-5 grid gap-x-4 gap-y-2 text-[14px] sm:grid-cols-2">
+          <ul className="mt-5 grid grid-cols-1 gap-x-4 gap-y-2 text-[14px] sm:grid-cols-2">
             {FEATURES[plan].map((f) => (
               <li key={f} className="flex items-start gap-2">
                 <Check className="mt-0.5 size-4 shrink-0 text-[color:var(--dc-accent)]" aria-hidden="true" />
@@ -192,7 +192,7 @@ export default function SettingsBilling() {
         </article>
       </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <article aria-labelledby={`${id}-card`} className="dc-card flex flex-col p-5 sm:p-6">
           <h3 id={`${id}-card`} className="text-[15px] font-semibold">
             Payment method

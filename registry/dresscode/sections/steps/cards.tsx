@@ -37,7 +37,7 @@ export default function StepsCards() {
           </div>
         </div>
 
-        <ol className="mx-auto mt-12 grid max-w-[560px] gap-6 sm:mt-14 lg:max-w-none lg:grid-cols-4">
+        <ol className="mx-auto mt-12 grid grid-cols-1 max-w-[560px] gap-6 sm:mt-14 lg:max-w-none lg:grid-cols-4">
           {STEPS.map(({ icon: Icon, title, body, time }, i) => (
             <li key={title} className="relative flex">
               <div className="dc-card flex w-full flex-col p-6">

@@ -62,7 +62,7 @@ export default function BlogFeatured() {
           </a>
         </div>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
           <article className="min-w-0">
             <a href="#post" className="dc-card group flex h-full flex-col overflow-hidden outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
               <div

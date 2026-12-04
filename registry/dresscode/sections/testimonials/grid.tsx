@@ -43,7 +43,7 @@ export default function TestimonialsGrid() {
             Fewer awkward emails, more paid invoices
           </h2>
         </div>
-        <div className="mt-14 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mt-14 grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
           <figure className="dc-card flex flex-col justify-between p-6 sm:p-8">
             <div>
               <Quote className="size-8 text-[color:var(--dc-accent)]" aria-hidden="true" />

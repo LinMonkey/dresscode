@@ -250,7 +250,7 @@ export default function BentoGridProduct() {
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">The parts of Acme nobody asks about until the day they need them.</p>
         </div>
-        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           <Cell
             className="md:col-span-2"
             title="A portal for every client"

@@ -78,7 +78,7 @@ function Wordmark({ logo }: { logo: Logo }) {
 export default function LogoCloudGrid() {
   return (
     <section aria-labelledby="logo-cloud-grid-title" className="py-16 sm:py-24">
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:gap-16">
+      <div className="mx-auto grid grid-cols-1 w-full max-w-[1200px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:gap-16">
         <div className="max-w-[460px]">
           <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Customers</p>
           <h2 id="logo-cloud-grid-title" className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">

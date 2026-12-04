@@ -46,7 +46,7 @@ export default function FeaturesComparison() {
           </p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-[1000px] gap-5 md:grid-cols-2 md:gap-x-6 md:gap-y-0">
+        <div className="mx-auto mt-12 grid grid-cols-1 max-w-[1000px] gap-5 md:grid-cols-2 md:gap-x-6 md:gap-y-0">
           <div
             aria-labelledby="features-comparison-before"
             role="group"

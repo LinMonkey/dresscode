@@ -10772,6 +10772,645 @@
       "docs": "The block is in components/dresscode/testimonials-carousel.tsx; render it in any page.\nIt wears your DressCode theme (its colors, fonts and corners, and the dc-* classes the theme adds). Pick one at https://dresscodeui.com/themes, e.g. npx shadcn@latest add https://dresscodeui.com/r/dresscode/mono.json"
     },
     {
+      "name": "ai-kit-mono",
+      "type": "registry:item",
+      "title": "AI kit: Mono",
+      "description": "The Mono theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "registryDependencies": [
+        "LinMonkey/dresscode/mono"
+      ],
+      "files": [
+        {
+          "path": "ai-kit/dist/mono/.claude/skills/dresscode/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/SKILL.md"
+        },
+        {
+          "path": "ai-kit/dist/mono/.claude/skills/dresscode/references/blocks.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/blocks.md"
+        },
+        {
+          "path": "ai-kit/dist/mono/.claude/skills/dresscode/references/components.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/components.md"
+        },
+        {
+          "path": "ai-kit/dist/mono/.claude/skills/dresscode/references/photos.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/photos.md"
+        },
+        {
+          "path": "ai-kit/dist/mono/.cursor/rules/dresscode.mdc",
+          "type": "registry:file",
+          "target": "~/.cursor/rules/dresscode.mdc"
+        },
+        {
+          "path": "ai-kit/dist/mono/components/dresscode/dresscode-motion.css",
+          "type": "registry:file",
+          "target": "components/dresscode/dresscode-motion.css"
+        },
+        {
+          "path": "ai-kit/dist/mono/components/dresscode/motion.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/motion.tsx"
+        },
+        {
+          "path": "ai-kit/dist/mono/components/dresscode/photo.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/photo.tsx"
+        },
+        {
+          "path": "ai-kit/dist/mono/lib/dresscode-photos.ts",
+          "type": "registry:file",
+          "target": "lib/dresscode-photos.ts"
+        },
+        {
+          "path": "ai-kit/dist/mono/scripts/dresscode-agents.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-agents.mjs"
+        },
+        {
+          "path": "ai-kit/dist/mono/scripts/dresscode-check.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-check.mjs"
+        }
+      ],
+      "css": {
+        "@import \"../components/dresscode/dresscode-motion.css\"": {}
+      },
+      "docs": "The DressCode AI kit for Mono is in: .claude/skills/dresscode (Claude Code), .cursor/rules/dresscode.mdc (Cursor), components/dresscode (motion and photos) and scripts/dresscode-check.mjs (the self-check).\nFor Codex and other tools that read AGENTS.md, add the kit's section to it: node scripts/dresscode-agents.mjs\nThen ask your AI for a page, e.g. a landing page for your product: it installs the blocks it needs from @dresscode."
+    },
+    {
+      "name": "ai-kit-cobalt",
+      "type": "registry:item",
+      "title": "AI kit: Cobalt",
+      "description": "The Cobalt theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "registryDependencies": [
+        "LinMonkey/dresscode/cobalt"
+      ],
+      "files": [
+        {
+          "path": "ai-kit/dist/cobalt/.claude/skills/dresscode/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/SKILL.md"
+        },
+        {
+          "path": "ai-kit/dist/cobalt/.claude/skills/dresscode/references/blocks.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/blocks.md"
+        },
+        {
+          "path": "ai-kit/dist/cobalt/.claude/skills/dresscode/references/components.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/components.md"
+        },
+        {
+          "path": "ai-kit/dist/cobalt/.claude/skills/dresscode/references/photos.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/photos.md"
+        },
+        {
+          "path": "ai-kit/dist/cobalt/.cursor/rules/dresscode.mdc",
+          "type": "registry:file",
+          "target": "~/.cursor/rules/dresscode.mdc"
+        },
+        {
+          "path": "ai-kit/dist/cobalt/components/dresscode/dresscode-motion.css",
+          "type": "registry:file",
+          "target": "components/dresscode/dresscode-motion.css"
+        },
+        {
+          "path": "ai-kit/dist/cobalt/components/dresscode/motion.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/motion.tsx"
+        },
+        {
+          "path": "ai-kit/dist/cobalt/components/dresscode/photo.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/photo.tsx"
+        },
+        {
+          "path": "ai-kit/dist/cobalt/lib/dresscode-photos.ts",
+          "type": "registry:file",
+          "target": "lib/dresscode-photos.ts"
+        },
+        {
+          "path": "ai-kit/dist/cobalt/scripts/dresscode-agents.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-agents.mjs"
+        },
+        {
+          "path": "ai-kit/dist/cobalt/scripts/dresscode-check.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-check.mjs"
+        }
+      ],
+      "css": {
+        "@import \"../components/dresscode/dresscode-motion.css\"": {}
+      },
+      "docs": "The DressCode AI kit for Cobalt is in: .claude/skills/dresscode (Claude Code), .cursor/rules/dresscode.mdc (Cursor), components/dresscode (motion and photos) and scripts/dresscode-check.mjs (the self-check).\nFor Codex and other tools that read AGENTS.md, add the kit's section to it: node scripts/dresscode-agents.mjs\nThen ask your AI for a page, e.g. a landing page for your product: it installs the blocks it needs from @dresscode."
+    },
+    {
+      "name": "ai-kit-matcha",
+      "type": "registry:item",
+      "title": "AI kit: Matcha",
+      "description": "The Matcha theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "registryDependencies": [
+        "LinMonkey/dresscode/matcha"
+      ],
+      "files": [
+        {
+          "path": "ai-kit/dist/matcha/.claude/skills/dresscode/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/SKILL.md"
+        },
+        {
+          "path": "ai-kit/dist/matcha/.claude/skills/dresscode/references/blocks.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/blocks.md"
+        },
+        {
+          "path": "ai-kit/dist/matcha/.claude/skills/dresscode/references/components.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/components.md"
+        },
+        {
+          "path": "ai-kit/dist/matcha/.claude/skills/dresscode/references/photos.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/photos.md"
+        },
+        {
+          "path": "ai-kit/dist/matcha/.cursor/rules/dresscode.mdc",
+          "type": "registry:file",
+          "target": "~/.cursor/rules/dresscode.mdc"
+        },
+        {
+          "path": "ai-kit/dist/matcha/components/dresscode/dresscode-motion.css",
+          "type": "registry:file",
+          "target": "components/dresscode/dresscode-motion.css"
+        },
+        {
+          "path": "ai-kit/dist/matcha/components/dresscode/motion.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/motion.tsx"
+        },
+        {
+          "path": "ai-kit/dist/matcha/components/dresscode/photo.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/photo.tsx"
+        },
+        {
+          "path": "ai-kit/dist/matcha/lib/dresscode-photos.ts",
+          "type": "registry:file",
+          "target": "lib/dresscode-photos.ts"
+        },
+        {
+          "path": "ai-kit/dist/matcha/scripts/dresscode-agents.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-agents.mjs"
+        },
+        {
+          "path": "ai-kit/dist/matcha/scripts/dresscode-check.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-check.mjs"
+        }
+      ],
+      "css": {
+        "@import \"../components/dresscode/dresscode-motion.css\"": {}
+      },
+      "docs": "The DressCode AI kit for Matcha is in: .claude/skills/dresscode (Claude Code), .cursor/rules/dresscode.mdc (Cursor), components/dresscode (motion and photos) and scripts/dresscode-check.mjs (the self-check).\nFor Codex and other tools that read AGENTS.md, add the kit's section to it: node scripts/dresscode-agents.mjs\nThen ask your AI for a page, e.g. a landing page for your product: it installs the blocks it needs from @dresscode."
+    },
+    {
+      "name": "ai-kit-harbor",
+      "type": "registry:item",
+      "title": "AI kit: Harbor",
+      "description": "The Harbor theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "registryDependencies": [
+        "LinMonkey/dresscode/harbor"
+      ],
+      "files": [
+        {
+          "path": "ai-kit/dist/harbor/.claude/skills/dresscode/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/SKILL.md"
+        },
+        {
+          "path": "ai-kit/dist/harbor/.claude/skills/dresscode/references/blocks.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/blocks.md"
+        },
+        {
+          "path": "ai-kit/dist/harbor/.claude/skills/dresscode/references/components.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/components.md"
+        },
+        {
+          "path": "ai-kit/dist/harbor/.claude/skills/dresscode/references/photos.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/photos.md"
+        },
+        {
+          "path": "ai-kit/dist/harbor/.cursor/rules/dresscode.mdc",
+          "type": "registry:file",
+          "target": "~/.cursor/rules/dresscode.mdc"
+        },
+        {
+          "path": "ai-kit/dist/harbor/components/dresscode/dresscode-motion.css",
+          "type": "registry:file",
+          "target": "components/dresscode/dresscode-motion.css"
+        },
+        {
+          "path": "ai-kit/dist/harbor/components/dresscode/motion.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/motion.tsx"
+        },
+        {
+          "path": "ai-kit/dist/harbor/components/dresscode/photo.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/photo.tsx"
+        },
+        {
+          "path": "ai-kit/dist/harbor/lib/dresscode-photos.ts",
+          "type": "registry:file",
+          "target": "lib/dresscode-photos.ts"
+        },
+        {
+          "path": "ai-kit/dist/harbor/scripts/dresscode-agents.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-agents.mjs"
+        },
+        {
+          "path": "ai-kit/dist/harbor/scripts/dresscode-check.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-check.mjs"
+        }
+      ],
+      "css": {
+        "@import \"../components/dresscode/dresscode-motion.css\"": {}
+      },
+      "docs": "The DressCode AI kit for Harbor is in: .claude/skills/dresscode (Claude Code), .cursor/rules/dresscode.mdc (Cursor), components/dresscode (motion and photos) and scripts/dresscode-check.mjs (the self-check).\nFor Codex and other tools that read AGENTS.md, add the kit's section to it: node scripts/dresscode-agents.mjs\nThen ask your AI for a page, e.g. a landing page for your product: it installs the blocks it needs from @dresscode."
+    },
+    {
+      "name": "ai-kit-pop",
+      "type": "registry:item",
+      "title": "AI kit: Pop",
+      "description": "The Pop theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "registryDependencies": [
+        "LinMonkey/dresscode/pop"
+      ],
+      "files": [
+        {
+          "path": "ai-kit/dist/pop/.claude/skills/dresscode/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/SKILL.md"
+        },
+        {
+          "path": "ai-kit/dist/pop/.claude/skills/dresscode/references/blocks.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/blocks.md"
+        },
+        {
+          "path": "ai-kit/dist/pop/.claude/skills/dresscode/references/components.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/components.md"
+        },
+        {
+          "path": "ai-kit/dist/pop/.claude/skills/dresscode/references/photos.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/photos.md"
+        },
+        {
+          "path": "ai-kit/dist/pop/.cursor/rules/dresscode.mdc",
+          "type": "registry:file",
+          "target": "~/.cursor/rules/dresscode.mdc"
+        },
+        {
+          "path": "ai-kit/dist/pop/components/dresscode/dresscode-motion.css",
+          "type": "registry:file",
+          "target": "components/dresscode/dresscode-motion.css"
+        },
+        {
+          "path": "ai-kit/dist/pop/components/dresscode/motion.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/motion.tsx"
+        },
+        {
+          "path": "ai-kit/dist/pop/components/dresscode/photo.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/photo.tsx"
+        },
+        {
+          "path": "ai-kit/dist/pop/lib/dresscode-photos.ts",
+          "type": "registry:file",
+          "target": "lib/dresscode-photos.ts"
+        },
+        {
+          "path": "ai-kit/dist/pop/scripts/dresscode-agents.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-agents.mjs"
+        },
+        {
+          "path": "ai-kit/dist/pop/scripts/dresscode-check.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-check.mjs"
+        }
+      ],
+      "css": {
+        "@import \"../components/dresscode/dresscode-motion.css\"": {}
+      },
+      "docs": "The DressCode AI kit for Pop is in: .claude/skills/dresscode (Claude Code), .cursor/rules/dresscode.mdc (Cursor), components/dresscode (motion and photos) and scripts/dresscode-check.mjs (the self-check).\nFor Codex and other tools that read AGENTS.md, add the kit's section to it: node scripts/dresscode-agents.mjs\nThen ask your AI for a page, e.g. a landing page for your product: it installs the blocks it needs from @dresscode."
+    },
+    {
+      "name": "ai-kit-midnight",
+      "type": "registry:item",
+      "title": "AI kit: Midnight",
+      "description": "The Midnight theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "registryDependencies": [
+        "LinMonkey/dresscode/midnight"
+      ],
+      "files": [
+        {
+          "path": "ai-kit/dist/midnight/.claude/skills/dresscode/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/SKILL.md"
+        },
+        {
+          "path": "ai-kit/dist/midnight/.claude/skills/dresscode/references/blocks.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/blocks.md"
+        },
+        {
+          "path": "ai-kit/dist/midnight/.claude/skills/dresscode/references/components.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/components.md"
+        },
+        {
+          "path": "ai-kit/dist/midnight/.claude/skills/dresscode/references/photos.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/photos.md"
+        },
+        {
+          "path": "ai-kit/dist/midnight/.cursor/rules/dresscode.mdc",
+          "type": "registry:file",
+          "target": "~/.cursor/rules/dresscode.mdc"
+        },
+        {
+          "path": "ai-kit/dist/midnight/components/dresscode/dresscode-motion.css",
+          "type": "registry:file",
+          "target": "components/dresscode/dresscode-motion.css"
+        },
+        {
+          "path": "ai-kit/dist/midnight/components/dresscode/motion.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/motion.tsx"
+        },
+        {
+          "path": "ai-kit/dist/midnight/components/dresscode/photo.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/photo.tsx"
+        },
+        {
+          "path": "ai-kit/dist/midnight/lib/dresscode-photos.ts",
+          "type": "registry:file",
+          "target": "lib/dresscode-photos.ts"
+        },
+        {
+          "path": "ai-kit/dist/midnight/scripts/dresscode-agents.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-agents.mjs"
+        },
+        {
+          "path": "ai-kit/dist/midnight/scripts/dresscode-check.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-check.mjs"
+        }
+      ],
+      "css": {
+        "@import \"../components/dresscode/dresscode-motion.css\"": {}
+      },
+      "docs": "The DressCode AI kit for Midnight is in: .claude/skills/dresscode (Claude Code), .cursor/rules/dresscode.mdc (Cursor), components/dresscode (motion and photos) and scripts/dresscode-check.mjs (the self-check).\nFor Codex and other tools that read AGENTS.md, add the kit's section to it: node scripts/dresscode-agents.mjs\nThen ask your AI for a page, e.g. a landing page for your product: it installs the blocks it needs from @dresscode."
+    },
+    {
+      "name": "ai-kit-klein",
+      "type": "registry:item",
+      "title": "AI kit: Klein",
+      "description": "The Klein theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "registryDependencies": [
+        "LinMonkey/dresscode/klein"
+      ],
+      "files": [
+        {
+          "path": "ai-kit/dist/klein/.claude/skills/dresscode/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/SKILL.md"
+        },
+        {
+          "path": "ai-kit/dist/klein/.claude/skills/dresscode/references/blocks.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/blocks.md"
+        },
+        {
+          "path": "ai-kit/dist/klein/.claude/skills/dresscode/references/components.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/components.md"
+        },
+        {
+          "path": "ai-kit/dist/klein/.claude/skills/dresscode/references/photos.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/photos.md"
+        },
+        {
+          "path": "ai-kit/dist/klein/.cursor/rules/dresscode.mdc",
+          "type": "registry:file",
+          "target": "~/.cursor/rules/dresscode.mdc"
+        },
+        {
+          "path": "ai-kit/dist/klein/components/dresscode/dresscode-motion.css",
+          "type": "registry:file",
+          "target": "components/dresscode/dresscode-motion.css"
+        },
+        {
+          "path": "ai-kit/dist/klein/components/dresscode/motion.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/motion.tsx"
+        },
+        {
+          "path": "ai-kit/dist/klein/components/dresscode/photo.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/photo.tsx"
+        },
+        {
+          "path": "ai-kit/dist/klein/lib/dresscode-photos.ts",
+          "type": "registry:file",
+          "target": "lib/dresscode-photos.ts"
+        },
+        {
+          "path": "ai-kit/dist/klein/scripts/dresscode-agents.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-agents.mjs"
+        },
+        {
+          "path": "ai-kit/dist/klein/scripts/dresscode-check.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-check.mjs"
+        }
+      ],
+      "css": {
+        "@import \"../components/dresscode/dresscode-motion.css\"": {}
+      },
+      "docs": "The DressCode AI kit for Klein is in: .claude/skills/dresscode (Claude Code), .cursor/rules/dresscode.mdc (Cursor), components/dresscode (motion and photos) and scripts/dresscode-check.mjs (the self-check).\nFor Codex and other tools that read AGENTS.md, add the kit's section to it: node scripts/dresscode-agents.mjs\nThen ask your AI for a page, e.g. a landing page for your product: it installs the blocks it needs from @dresscode."
+    },
+    {
+      "name": "ai-kit-sorbet",
+      "type": "registry:item",
+      "title": "AI kit: Sorbet",
+      "description": "The Sorbet theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "registryDependencies": [
+        "LinMonkey/dresscode/sorbet"
+      ],
+      "files": [
+        {
+          "path": "ai-kit/dist/sorbet/.claude/skills/dresscode/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/SKILL.md"
+        },
+        {
+          "path": "ai-kit/dist/sorbet/.claude/skills/dresscode/references/blocks.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/blocks.md"
+        },
+        {
+          "path": "ai-kit/dist/sorbet/.claude/skills/dresscode/references/components.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/components.md"
+        },
+        {
+          "path": "ai-kit/dist/sorbet/.claude/skills/dresscode/references/photos.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/photos.md"
+        },
+        {
+          "path": "ai-kit/dist/sorbet/.cursor/rules/dresscode.mdc",
+          "type": "registry:file",
+          "target": "~/.cursor/rules/dresscode.mdc"
+        },
+        {
+          "path": "ai-kit/dist/sorbet/components/dresscode/dresscode-motion.css",
+          "type": "registry:file",
+          "target": "components/dresscode/dresscode-motion.css"
+        },
+        {
+          "path": "ai-kit/dist/sorbet/components/dresscode/motion.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/motion.tsx"
+        },
+        {
+          "path": "ai-kit/dist/sorbet/components/dresscode/photo.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/photo.tsx"
+        },
+        {
+          "path": "ai-kit/dist/sorbet/lib/dresscode-photos.ts",
+          "type": "registry:file",
+          "target": "lib/dresscode-photos.ts"
+        },
+        {
+          "path": "ai-kit/dist/sorbet/scripts/dresscode-agents.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-agents.mjs"
+        },
+        {
+          "path": "ai-kit/dist/sorbet/scripts/dresscode-check.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-check.mjs"
+        }
+      ],
+      "css": {
+        "@import \"../components/dresscode/dresscode-motion.css\"": {}
+      },
+      "docs": "The DressCode AI kit for Sorbet is in: .claude/skills/dresscode (Claude Code), .cursor/rules/dresscode.mdc (Cursor), components/dresscode (motion and photos) and scripts/dresscode-check.mjs (the self-check).\nFor Codex and other tools that read AGENTS.md, add the kit's section to it: node scripts/dresscode-agents.mjs\nThen ask your AI for a page, e.g. a landing page for your product: it installs the blocks it needs from @dresscode."
+    },
+    {
+      "name": "ai-kit-hivis",
+      "type": "registry:item",
+      "title": "AI kit: Hi-Vis",
+      "description": "The Hi-Vis theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "registryDependencies": [
+        "LinMonkey/dresscode/hivis"
+      ],
+      "files": [
+        {
+          "path": "ai-kit/dist/hivis/.claude/skills/dresscode/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/SKILL.md"
+        },
+        {
+          "path": "ai-kit/dist/hivis/.claude/skills/dresscode/references/blocks.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/blocks.md"
+        },
+        {
+          "path": "ai-kit/dist/hivis/.claude/skills/dresscode/references/components.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/components.md"
+        },
+        {
+          "path": "ai-kit/dist/hivis/.claude/skills/dresscode/references/photos.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/dresscode/references/photos.md"
+        },
+        {
+          "path": "ai-kit/dist/hivis/.cursor/rules/dresscode.mdc",
+          "type": "registry:file",
+          "target": "~/.cursor/rules/dresscode.mdc"
+        },
+        {
+          "path": "ai-kit/dist/hivis/components/dresscode/dresscode-motion.css",
+          "type": "registry:file",
+          "target": "components/dresscode/dresscode-motion.css"
+        },
+        {
+          "path": "ai-kit/dist/hivis/components/dresscode/motion.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/motion.tsx"
+        },
+        {
+          "path": "ai-kit/dist/hivis/components/dresscode/photo.tsx",
+          "type": "registry:file",
+          "target": "components/dresscode/photo.tsx"
+        },
+        {
+          "path": "ai-kit/dist/hivis/lib/dresscode-photos.ts",
+          "type": "registry:file",
+          "target": "lib/dresscode-photos.ts"
+        },
+        {
+          "path": "ai-kit/dist/hivis/scripts/dresscode-agents.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-agents.mjs"
+        },
+        {
+          "path": "ai-kit/dist/hivis/scripts/dresscode-check.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/dresscode-check.mjs"
+        }
+      ],
+      "css": {
+        "@import \"../components/dresscode/dresscode-motion.css\"": {}
+      },
+      "docs": "The DressCode AI kit for Hi-Vis is in: .claude/skills/dresscode (Claude Code), .cursor/rules/dresscode.mdc (Cursor), components/dresscode (motion and photos) and scripts/dresscode-check.mjs (the self-check).\nFor Codex and other tools that read AGENTS.md, add the kit's section to it: node scripts/dresscode-agents.mjs\nThen ask your AI for a page, e.g. a landing page for your product: it installs the blocks it needs from @dresscode."
+    },
+    {
       "name": "font-sans-geist",
       "type": "registry:font",
       "title": "Geist (sans)",

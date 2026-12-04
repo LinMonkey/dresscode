@@ -66,7 +66,7 @@ export default function FooterNewsletter() {
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <section
           aria-labelledby={`${id}-title`}
-          className="grid gap-6 rounded-[calc(var(--dc-radius-card)*1.25)] bg-[color:color-mix(in_oklab,var(--dc-ink)_4%,var(--background))] p-6 sm:p-8 lg:grid-cols-[1fr_minmax(0,480px)] lg:items-center lg:gap-12 lg:px-10"
+          className="grid grid-cols-1 gap-6 rounded-[calc(var(--dc-radius-card)*1.25)] bg-[color:color-mix(in_oklab,var(--dc-ink)_4%,var(--background))] p-6 sm:p-8 lg:grid-cols-[1fr_minmax(0,480px)] lg:items-center lg:gap-12 lg:px-10"
         >
           <div>
             <h2 id={`${id}-title`} className="dc-h text-[24px] leading-tight sm:text-[28px]">

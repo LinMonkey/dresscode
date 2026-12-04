@@ -18,7 +18,7 @@ const box = "rounded-[calc(var(--radius)+2px)] border border-border"
 
 function SendPicture() {
   return (
-    <div aria-hidden="true" className="grid gap-3 text-[13px] sm:grid-cols-[1.25fr_1fr]">
+    <div aria-hidden="true" className="grid grid-cols-1 gap-3 text-[13px] sm:grid-cols-[1.25fr_1fr]">
       <div className="dc-card p-5">
         <div className="flex items-center justify-between">
           <p className="dc-h text-[17px]">New invoice</p>
@@ -93,7 +93,7 @@ function RemindPicture() {
         </div>
         <span className="dc-pill dc-pill-danger">7 days late</span>
       </div>
-      <div className="grid sm:grid-cols-[1fr_1.15fr]">
+      <div className="grid grid-cols-1 sm:grid-cols-[1fr_1.15fr]">
         <div className="p-4 sm:p-5">
           <p className="text-[12px] font-semibold">Tone</p>
           <div className="mt-2 grid grid-cols-3 rounded-[var(--radius)] bg-muted p-[3px]">
@@ -147,7 +147,7 @@ function RemindPicture() {
 
 function PaidPicture() {
   return (
-    <div aria-hidden="true" className="grid gap-3 text-[13px] sm:grid-cols-[1.1fr_1fr]">
+    <div aria-hidden="true" className="grid grid-cols-1 gap-3 text-[13px] sm:grid-cols-[1.1fr_1fr]">
       <div className="dc-card flex flex-col p-5">
         <p className="text-muted-foreground">Pay Fernwood Studio</p>
         <p className="dc-num mt-1 text-[28px] font-semibold tracking-tight">$4,200.00</p>
@@ -306,7 +306,7 @@ export default function FeaturesTabs() {
   return (
     <section aria-labelledby="features-tabs-title" className="py-16 sm:py-24">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <Tabs defaultValue="send" orientation="vertical" className="grid gap-8 lg:grid-cols-[minmax(0,370px)_minmax(0,1fr)] lg:gap-12">
+        <Tabs defaultValue="send" orientation="vertical" className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,370px)_minmax(0,1fr)] lg:gap-12">
           <div>
             <p className="text-sm font-semibold text-[color:var(--dc-accent)]">How it works</p>
             <h2 id="features-tabs-title" className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">

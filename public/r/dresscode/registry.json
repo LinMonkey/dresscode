@@ -2065,6 +2065,60 @@
       ]
     },
     {
+      "name": "ai-kit-mono",
+      "type": "registry:item",
+      "title": "AI kit: Mono",
+      "description": "The Mono theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion."
+    },
+    {
+      "name": "ai-kit-cobalt",
+      "type": "registry:item",
+      "title": "AI kit: Cobalt",
+      "description": "The Cobalt theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion."
+    },
+    {
+      "name": "ai-kit-matcha",
+      "type": "registry:item",
+      "title": "AI kit: Matcha",
+      "description": "The Matcha theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion."
+    },
+    {
+      "name": "ai-kit-harbor",
+      "type": "registry:item",
+      "title": "AI kit: Harbor",
+      "description": "The Harbor theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion."
+    },
+    {
+      "name": "ai-kit-pop",
+      "type": "registry:item",
+      "title": "AI kit: Pop",
+      "description": "The Pop theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion."
+    },
+    {
+      "name": "ai-kit-midnight",
+      "type": "registry:item",
+      "title": "AI kit: Midnight",
+      "description": "The Midnight theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion."
+    },
+    {
+      "name": "ai-kit-klein",
+      "type": "registry:item",
+      "title": "AI kit: Klein",
+      "description": "The Klein theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion."
+    },
+    {
+      "name": "ai-kit-sorbet",
+      "type": "registry:item",
+      "title": "AI kit: Sorbet",
+      "description": "The Sorbet theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion."
+    },
+    {
+      "name": "ai-kit-hivis",
+      "type": "registry:item",
+      "title": "AI kit: Hi-Vis",
+      "description": "The Hi-Vis theme with its AI kit: a Claude Code skill, a Cursor rule and an AGENTS.md section that teach your AI to build pages from the DressCode blocks, with free photos and motion."
+    },
+    {
       "name": "font-sans-geist",
       "type": "registry:font",
       "title": "Geist (sans)",

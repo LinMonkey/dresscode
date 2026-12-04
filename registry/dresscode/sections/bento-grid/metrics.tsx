@@ -154,7 +154,7 @@ export default function BentoGridMetrics() {
   return (
     <section aria-labelledby="bento-grid-metrics-title" className="py-16 sm:py-24">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <div>
             <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Acme in numbers</p>
             <h2 id="bento-grid-metrics-title" className="dc-h mt-3 max-w-[620px] text-[32px] leading-[1.1] sm:text-[42px]">
@@ -174,7 +174,7 @@ export default function BentoGridMetrics() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           <Cell
             className="md:col-span-2"
             label="Collected this year"

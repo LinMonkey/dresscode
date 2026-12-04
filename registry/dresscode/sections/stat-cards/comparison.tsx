@@ -90,7 +90,7 @@ export default function StatCardsComparison() {
         </ToggleGroup>
       </div>
 
-      <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {METRICS.map((m) => {
           const [now, before] = p.values[m.id]
           const d = now - before

@@ -168,7 +168,7 @@ export default function SignupSplit() {
   })
 
   return (
-    <section aria-labelledby={`${id}-title`} className="grid min-h-[820px] bg-background lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <section aria-labelledby={`${id}-title`} className="grid grid-cols-1 min-h-[820px] bg-background lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <PlanPanel />
       <div className="order-1 flex min-w-0 flex-col px-5 py-6 sm:px-10 lg:order-2">
         <Logo className="lg:hidden" />

@@ -56,7 +56,7 @@ export default function PricingCalculator() {
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">The first ten each month are free, and every invoice costs less as you send more. Drafts and reminders never count.</p>
         </div>
 
-        <div className="dc-card mx-auto mt-12 grid max-w-[1040px] overflow-hidden lg:grid-cols-[1.4fr_1fr]">
+        <div className="dc-card mx-auto mt-12 grid grid-cols-1 max-w-[1040px] overflow-hidden lg:grid-cols-[1.4fr_1fr]">
           <div className="p-6 sm:p-9">
             <div className="flex items-end justify-between gap-4">
               <p id={`${id}-label`} className="font-semibold">

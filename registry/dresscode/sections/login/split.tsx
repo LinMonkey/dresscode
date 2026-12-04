@@ -146,7 +146,7 @@ export default function LoginSplit() {
   }
 
   return (
-    <section aria-labelledby={`${id}-title`} className="grid min-h-[680px] bg-background lg:min-h-[760px] lg:grid-cols-2">
+    <section aria-labelledby={`${id}-title`} className="grid grid-cols-1 min-h-[680px] bg-background lg:min-h-[760px] lg:grid-cols-2">
       <div className="flex min-w-0 flex-col px-5 py-6 sm:px-10">
         <a href="#home" className={`w-fit ${focus}`} aria-label="Acme home">
           <Logo />
