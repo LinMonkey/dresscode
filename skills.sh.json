@@ -1,0 +1,10 @@
+{
+  "paths": ["./skills"],
+  "groupings": [
+    {
+      "title": "Design system",
+      "description": "Free shadcn/ui themes with an AI kit: rules, page recipes, photos and motion.",
+      "skills": ["dresscode-ui"]
+    }
+  ]
+}

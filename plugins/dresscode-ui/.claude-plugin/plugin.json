@@ -1,0 +1,16 @@
+{
+  "name": "dresscode-ui",
+  "displayName": "DressCode UI",
+  "version": "1.0.0",
+  "description": "Free shadcn/ui themes with an AI kit. Claude picks one of 9 themes, installs it with one shadcn command, then builds landing, pricing, dashboard and settings pages from 75 ready sections, with free photos, quiet motion and a style self-check.",
+  "author": { "name": "DressCode UI", "url": "https://dresscodeui.com" },
+  "homepage": "https://dresscodeui.com/docs/ai",
+  "repository": "https://github.com/LinMonkey/dresscode",
+  "license": "MIT",
+  "keywords": ["shadcn", "design-system", "theme", "tailwind", "ui", "landing-page", "nextjs"],
+  "icon": "./logo.png",
+  "documentationUrl": "https://dresscodeui.com/docs/ai",
+  "supportUrl": "https://github.com/LinMonkey/dresscode/issues",
+  "privacyPolicyUrl": "https://dresscodeui.com/privacy",
+  "termsOfServiceUrl": "https://dresscodeui.com/terms"
+}
