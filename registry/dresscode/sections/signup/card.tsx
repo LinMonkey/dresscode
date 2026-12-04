@@ -48,7 +48,7 @@ function Logo() {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h">Orbit</span>
+      <span className="dc-h">Acme</span>
     </span>
   )
 }
@@ -117,7 +117,7 @@ export default function SignupCard() {
 
   return (
     <section aria-labelledby={`${id}-title`} className="flex min-h-[860px] flex-col items-center justify-center bg-muted px-5 py-16 sm:px-8">
-      <a href="#home" className={focus} aria-label="Orbit home">
+      <a href="#home" className={focus} aria-label="Acme home">
         <Logo />
       </a>
       <div className="dc-card mt-8 w-full max-w-[440px] p-6 sm:p-8">
@@ -275,7 +275,7 @@ export default function SignupCard() {
         )}
       </div>
       <p className="mt-6 text-[14px] text-muted-foreground">
-        Already on Orbit?{" "}
+        Already on Acme?{" "}
         <a href="#sign-in" className={`font-semibold text-foreground hover:underline ${focus}`}>
           Sign in
         </a>

@@ -2,7 +2,7 @@
 // year (a pill that says whether the change is good) and a strip of twelve bars for the months behind
 // it, the latest in full color. The bars are a picture, hidden from screen readers; the caption and the
 // change say what they show. The numbers are sample content; replace them with your own.
-import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -20,7 +20,7 @@ type Stat = {
 
 const STATS: Stat[] = [
   {
-    label: "Paid through Orbit",
+    label: "Paid through Acme",
     value: "$412M",
     caption: "to 4,000 studios and freelancers",
     change: "+34% on 2024",
@@ -81,16 +81,16 @@ export default function StatsCards() {
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[600px]">
-            <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Orbit in 2025</p>
+            <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Acme in 2025</p>
             <h2 id="stats-cards-title" className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">
               What changes in the first year
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
-              Medians across every studio and freelancer that sent at least ten invoices with Orbit last year.
+              Medians across every studio and freelancer that sent at least ten invoices with Acme last year.
             </p>
           </div>
           <Button variant="link" className="dc-flat h-auto self-start px-0 text-[15px] font-semibold text-foreground md:self-auto" nativeButton={false} render={<a href="#report" />}>
-            Read the full report <ArrowRight className="size-4" aria-hidden="true" />
+            Read the full report
           </Button>
         </div>
 

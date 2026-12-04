@@ -4,7 +4,7 @@
 // links across the full width, then the logo, the copyright and a few small links. The address is
 // checked when the field loses focus and on submit; the error is tied to the field, and a sent form is
 // replaced by a thank-you that is announced and takes focus. Wire onSubmit to your mailing list.
-import { ArrowRight, MailCheck } from "lucide-react"
+import { MailCheck } from "lucide-react"
 import { type FormEvent, useEffect, useId, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -33,7 +33,7 @@ function Logo({ className }: { className?: string }) {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h">Orbit</span>
+      <span className="dc-h">Acme</span>
     </span>
   )
 }
@@ -72,7 +72,7 @@ export default function FooterNewsletter() {
             <h2 id={`${id}-title`} className="dc-h text-[24px] leading-tight sm:text-[28px]">
               A short email each month on getting paid
             </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">One tip, one template and what is new in Orbit. Unsubscribe in one click.</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">One tip, one template and what is new in Acme. Unsubscribe in one click.</p>
           </div>
           <div aria-live="polite">
             {sent ? (
@@ -109,7 +109,7 @@ export default function FooterNewsletter() {
                     className="h-11 bg-card px-3.5 text-[15px] sm:flex-1"
                   />
                   <Button type="submit" size="lg" className="h-11 px-5 text-[15px] font-semibold">
-                    Subscribe <ArrowRight className="size-4" aria-hidden="true" />
+                    Subscribe
                   </Button>
                 </div>
                 {error ? (
@@ -143,10 +143,10 @@ export default function FooterNewsletter() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <a href="#top" aria-label="Orbit home" className={cn(link, "inline-flex text-foreground")}>
+            <a href="#top" aria-label="Acme home" className={cn(link, "inline-flex text-foreground")}>
               <Logo />
             </a>
-            <p>© 2026 Orbit Labs. All rights reserved.</p>
+            <p>© 2026 Acme Inc.. All rights reserved.</p>
           </div>
           <ul aria-label="More links" className="flex flex-wrap gap-x-5 gap-y-2">
             {SMALL.map((s) => (

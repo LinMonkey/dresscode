@@ -4,7 +4,7 @@
 // is in (or on Verify); a wrong one shows an error on the slots and clears them. Resend counts down
 // before it can be used again, and a backup code can stand in for the phone. In this demo 123456 is the
 // right code and any backup code shaped like 4f7k-29xq works; replace verify() with your own check.
-import { ArrowRight, Check, KeyRound, LoaderCircle, ShieldCheck, Smartphone } from "lucide-react"
+import { Check, KeyRound, LoaderCircle, ShieldCheck, Smartphone } from "lucide-react"
 import { type FocusEvent, type FormEvent, useEffect, useId, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -57,7 +57,7 @@ export default function LoginTwoFactor() {
       const ok = mode === "backup" ? BACKUP.test(value.trim()) : value === "123456"
       if (ok) return setDone(true)
       if (mode === "code") {
-        setError("That code didn't work. Check the newest text from Orbit and try again.")
+        setError("That code didn't work. Check the newest text from Acme and try again.")
         setCode("")
         requestAnimationFrame(() => otp.current?.focus())
       } else {
@@ -107,7 +107,7 @@ export default function LoginTwoFactor() {
               {mode === "backup" ? " That backup code is used up now; you have 9 left." : ""}
             </p>
             <Button className="mt-7 h-10 px-5 text-[15px] font-semibold" nativeButton={false} render={<a href="#overview" />}>
-              Continue to Orbit <ArrowRight className="size-4" aria-hidden="true" />
+              Continue to Acme
             </Button>
           </div>
         ) : (

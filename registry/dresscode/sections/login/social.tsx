@@ -4,7 +4,7 @@
 // single sign-on) and, after an "or", email on the right; on phones the two stack. Single sign-on turns
 // the email side into "find my company's sign-in". A provider button shows a spinner while it would
 // redirect, then a signed-in state. Wire each provider to your own OAuth or SAML route.
-import { Apple, ArrowLeft, ArrowRight, Check, KeyRound, LoaderCircle, MailCheck } from "lucide-react"
+import { Apple, ArrowLeft, Check, KeyRound, LoaderCircle, MailCheck } from "lucide-react"
 import { type FocusEvent, type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -26,7 +26,7 @@ function Logo() {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h">Orbit</span>
+      <span className="dc-h">Acme</span>
     </span>
   )
 }
@@ -100,11 +100,11 @@ export default function LoginSocial() {
 
   return (
     <section aria-labelledby={`${id}-title`} className="flex min-h-[720px] flex-col items-center justify-center bg-background px-5 py-16 sm:px-8">
-      <a href="#home" className={focus} aria-label="Orbit home">
+      <a href="#home" className={focus} aria-label="Acme home">
         <Logo />
       </a>
       <h1 id={`${id}-title`} className="dc-h mt-7 text-center text-[30px] leading-[1.1] sm:text-[36px]">
-        Sign in to Orbit
+        Sign in to Acme
       </h1>
       <p className="mt-3 max-w-[460px] text-center text-[15px] leading-relaxed text-balance text-muted-foreground sm:text-[16px]">
         Use the account you already have. You can link more ways to sign in later, in Settings.
@@ -141,7 +141,7 @@ export default function LoginSocial() {
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               {done === "email" || done === "sso" ? null : (
                 <Button className="h-10 px-5 font-semibold" nativeButton={false} render={<a href="#invoices" />}>
-                  Go to your invoices <ArrowRight className="size-4" aria-hidden="true" />
+                  Go to your invoices
                 </Button>
               )}
               <Button variant="outline" className="h-10 px-4" onClick={() => setDone("")}>
@@ -237,7 +237,7 @@ export default function LoginSocial() {
       </div>
 
       <p className="mt-6 max-w-[560px] text-center text-[13px] leading-relaxed text-balance text-muted-foreground">
-        New to Orbit?{" "}
+        New to Acme?{" "}
         <a href="#sign-up" className={`font-semibold text-foreground hover:underline ${focus}`}>
           Create an account
         </a>

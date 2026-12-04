@@ -1,7 +1,7 @@
 // Pricing, single plan: one card with everything the plan includes as a two-column checklist on the left
 // and the price, the one action and a line of reassurance on a tinted panel on the right. On phones the
 // price panel comes first, so the price and the action are on the first screen.
-import { ArrowRight, Check, ShieldCheck } from "lucide-react"
+import { Check, ShieldCheck } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
@@ -29,12 +29,12 @@ export default function PricingSingle() {
           <h2 id="pricing-single-title" className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">
             One plan, with everything in it
           </h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">No tiers to compare and no features held back. One price for all of Orbit, however many clients you bill.</p>
+          <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">No tiers to compare and no features held back. One price for all of Acme, however many clients you bill.</p>
         </div>
 
         <div className="dc-card mx-auto mt-12 grid max-w-[1040px] overflow-hidden lg:grid-cols-[1.55fr_1fr]">
           <div className="order-2 p-7 sm:p-10 lg:order-1">
-            <h3 className="dc-h text-[24px] leading-tight">Orbit Studio</h3>
+            <h3 className="dc-h text-[24px] leading-tight">Acme Studio</h3>
             <p className="mt-2 max-w-[460px] text-muted-foreground">For freelancers and small studios who want invoices out the door and money in, without the follow-up emails.</p>
             <div className="mt-8 flex items-center gap-4">
               <p className="shrink-0 text-[14px] font-semibold text-[color:var(--dc-accent)]">Everything included</p>
@@ -59,7 +59,7 @@ export default function PricingSingle() {
               </p>
               <p className="mt-3 text-[14px] text-muted-foreground">Or $120 a year, two months free</p>
               <Button size="lg" className="mt-8 h-12 w-full max-w-[300px] text-[16px] font-semibold" nativeButton={false} render={<a href="#trial" />}>
-                Start a 14-day trial <ArrowRight className="size-4" aria-hidden="true" />
+                Start a 14-day trial
               </Button>
               <p className="mt-4 flex items-center justify-center gap-1.5 text-[13px] text-muted-foreground">
                 <ShieldCheck className="size-4 shrink-0 text-[color:var(--dc-accent)]" aria-hidden="true" />

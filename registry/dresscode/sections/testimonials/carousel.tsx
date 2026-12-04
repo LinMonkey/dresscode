@@ -16,7 +16,7 @@ type Item = { quote: string; name: string; role: string; initials: string; compa
 
 const QUOTES: Item[] = [
   {
-    quote: "I used to spend Friday afternoons chasing invoices. Now Orbit does it in a tone I would actually use, and clients pay faster.",
+    quote: "I used to spend Friday afternoons chasing invoices. Now Acme does it in a tone I would actually use, and clients pay faster.",
     name: "Maya Lindqvist",
     role: "Founder, Fernwood Studio",
     initials: "ML",
@@ -24,7 +24,7 @@ const QUOTES: Item[] = [
     mark: "font-serif italic",
   },
   {
-    quote: "We bill in four currencies. Orbit is the first tool that does not leave me doing sums at the end of the month.",
+    quote: "We bill in four currencies. Acme is the first tool that does not leave me doing sums at the end of the month.",
     name: "Jonas Weber",
     role: "Studio manager, Northlight",
     initials: "JW",

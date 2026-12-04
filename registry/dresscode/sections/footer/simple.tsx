@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 const LINKS = ["Pricing", "Help center", "Privacy", "Terms"]
 
 const SOCIAL = [
-  { icon: AtSign, label: "Orbit on social media", href: "#social" },
+  { icon: AtSign, label: "Acme on social media", href: "#social" },
   { icon: MessagesSquare, label: "Community forum", href: "#community" },
   { icon: PlayCircle, label: "Video tutorials", href: "#videos" },
   { icon: Rss, label: "Blog feed", href: "#rss" },
@@ -24,7 +24,7 @@ function Logo({ className }: { className?: string }) {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h">Orbit</span>
+      <span className="dc-h">Acme</span>
     </span>
   )
 }
@@ -34,7 +34,7 @@ export default function FooterSimple() {
     <footer className="border-t border-border py-8">
       <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-6 px-5 sm:px-8 md:flex-row md:justify-between">
         <div className="flex flex-col items-center gap-5 md:flex-row md:gap-10">
-          <a href="#top" aria-label="Orbit home" className={cn("inline-flex rounded-sm", focus)}>
+          <a href="#top" aria-label="Acme home" className={cn("inline-flex rounded-sm", focus)}>
             <Logo />
           </a>
           <nav aria-label="Footer">
@@ -50,7 +50,7 @@ export default function FooterSimple() {
           </nav>
         </div>
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
-          <ul aria-label="Follow Orbit" className="flex items-center gap-1">
+          <ul aria-label="Follow Acme" className="flex items-center gap-1">
             {SOCIAL.map(({ icon: Icon, label, href }) => (
               <li key={label}>
                 <a
@@ -63,7 +63,7 @@ export default function FooterSimple() {
               </li>
             ))}
           </ul>
-          <p className="text-[13px] text-muted-foreground">© 2026 Orbit Labs</p>
+          <p className="text-[13px] text-muted-foreground">© 2026 Acme Inc.</p>
         </div>
       </div>
     </footer>

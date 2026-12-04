@@ -312,11 +312,11 @@ export default function FeaturesTabs() {
             <h2 id="features-tabs-title" className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">
               Four jobs, one calm app
             </h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">Pick a job to see how Orbit does it for you.</p>
+            <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">Pick a job to see how Acme does it for you.</p>
             <TabsList
               activateOnFocus
               onKeyDown={moveWithUpDown}
-              aria-label="Jobs Orbit does"
+              aria-label="Jobs Acme does"
               className="mt-8 grid h-auto w-full grid-cols-2 items-stretch gap-2 bg-transparent p-0 lg:grid-cols-1"
             >
               {JOBS.map(({ id, icon: Icon, label, body }) => (

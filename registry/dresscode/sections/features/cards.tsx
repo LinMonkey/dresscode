@@ -2,7 +2,7 @@
 // of the feature on top (drawn in markup so it wears the theme, hidden from screen readers), then a
 // title, a line of copy and a link. The cards share one height and their links line up along the bottom.
 // They stack on phones.
-import { ArrowRight, Check, Landmark, Repeat } from "lucide-react"
+import { Check, Landmark, Repeat } from "lucide-react"
 import type { ComponentType } from "react"
 
 import { cn } from "@/lib/utils"
@@ -80,14 +80,14 @@ function PayoutVignette() {
 const CARDS: { title: string; body: string; link: string; href: string; Vignette: ComponentType }[] = [
   {
     title: "Retainers that bill themselves",
-    body: "Set the amount and the day once. Orbit sends the invoice every month and stops when the contract ends.",
+    body: "Set the amount and the day once. Acme sends the invoice every month and stops when the contract ends.",
     link: "How retainers work",
     href: "#retainers",
     Vignette: RetainerVignette,
   },
   {
     title: "Reminders in your own words",
-    body: "Pick a tone and Orbit writes the follow-ups. Edit any of them before they go, or let them run.",
+    body: "Pick a tone and Acme writes the follow-ups. Edit any of them before they go, or let them run.",
     link: "See the reminder plans",
     href: "#reminders",
     Vignette: ToneVignette,
@@ -133,7 +133,7 @@ export default function FeaturesCards() {
                     href={href}
                     className="inline-flex items-center gap-1.5 rounded-[var(--radius)] text-[15px] font-semibold outline-none hover:underline hover:underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
-                    {link} <ArrowRight className="size-4" aria-hidden="true" />
+                    {link}
                   </a>
                 </div>
               </div>

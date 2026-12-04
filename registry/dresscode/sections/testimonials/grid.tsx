@@ -5,7 +5,7 @@ import { Quote, Star } from "lucide-react"
 
 const QUOTES = [
   {
-    quote: "I used to spend Friday afternoons chasing invoices. Now Orbit does it in a tone I would actually use, and clients pay faster.",
+    quote: "I used to spend Friday afternoons chasing invoices. Now Acme does it in a tone I would actually use, and clients pay faster.",
     name: "Maya Lindqvist",
     role: "Founder, Fernwood Studio",
     initials: "ML",

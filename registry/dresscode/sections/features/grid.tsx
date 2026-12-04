@@ -3,7 +3,7 @@
 import { BellRing, ChartColumn, CreditCard, FileSpreadsheet, Repeat, Send } from "lucide-react"
 
 const FEATURES = [
-  { icon: Send, title: "Send in a minute", body: "Pick a client, add the lines, press send. Orbit fills in your details, terms and payment link." },
+  { icon: Send, title: "Send in a minute", body: "Pick a client, add the lines, press send. Acme fills in your details, terms and payment link." },
   { icon: BellRing, title: "Reminders that sound like you", body: "Friendly follow-ups go out before and after the due date, written in your tone." },
   { icon: ChartColumn, title: "Know what is coming in", body: "See what is paid, what is due and what is at risk this month, at a glance." },
   { icon: CreditCard, title: "Get paid your way", body: "Cards, bank transfer and payment links, with the fees shown up front." },
@@ -21,7 +21,7 @@ export default function FeaturesGrid() {
             Everything between the job and the payment
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
-            Orbit covers the boring middle: the invoice, the chasing and the bookkeeping that follows.
+            Acme covers the boring middle: the invoice, the chasing and the bookkeeping that follows.
           </p>
         </div>
         <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">

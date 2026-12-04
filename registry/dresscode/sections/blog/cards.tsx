@@ -1,7 +1,7 @@
 // Blog, post cards: three recent posts under a heading with a link to every article. Each card is one
 // link. The covers are typographic panels in the theme's colors (an icon, a word, a big number), a
 // different one per post, and hidden from screen readers since the title says what the post is.
-import { ArrowRight, BellRing, FileText } from "lucide-react"
+import { BellRing, FileText } from "lucide-react"
 import type { ReactNode } from "react"
 
 const POSTS: { tag: string; title: string; excerpt: string; date: string; iso: string; time: string; cover: ReactNode }[] = [
@@ -67,7 +67,7 @@ export default function BlogCards() {
             href="#blog"
             className="inline-flex items-center gap-1.5 rounded-sm text-[15px] font-semibold outline-none hover:text-[color:var(--dc-accent)] focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            All articles <ArrowRight className="size-4" aria-hidden="true" />
+            All articles
           </a>
         </div>
 

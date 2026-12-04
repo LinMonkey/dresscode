@@ -4,7 +4,7 @@
 // on the right the form (Google, or name, email and password). On phones the form comes first and the
 // plan follows it. Fields are checked when they lose focus and on submit, and a finished sign-up says
 // what to do next. Wire onSubmit and the Google button to your own sign-up.
-import { ArrowRight, Check, Eye, EyeOff, LoaderCircle, Sparkles } from "lucide-react"
+import { Check, Eye, EyeOff, LoaderCircle, Sparkles } from "lucide-react"
 import { type ChangeEvent, type FocusEvent, type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -35,13 +35,13 @@ const check = (f: Field, v: string) => {
 
 function Logo({ className }: { className?: string }) {
   return (
-    <a href="#home" className={cn("w-fit", focus, className)} aria-label="Orbit home">
+    <a href="#home" className={cn("w-fit", focus, className)} aria-label="Acme home">
       <span className="inline-flex items-center gap-2 text-[18px] font-bold tracking-[-0.02em]">
         <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
           <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
           <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
         </svg>
-        <span className="dc-h">Orbit</span>
+        <span className="dc-h">Acme</span>
       </span>
     </a>
   )
@@ -185,7 +185,7 @@ export default function SignupSplit() {
                 {done === "google" ? "You signed up with Google." : `Welcome, ${values.name.trim().split(/\s+/)[0]}.`} Add your first client and send an invoice; it takes about a minute.
               </p>
               <Button className="mt-7 h-10 px-5 text-[15px] font-semibold" nativeButton={false} render={<a href="#new-invoice" />}>
-                Send your first invoice <ArrowRight className="size-4" aria-hidden="true" />
+                Send your first invoice
               </Button>
             </div>
           ) : (

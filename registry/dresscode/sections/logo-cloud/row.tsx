@@ -81,7 +81,7 @@ export default function LogoCloudRow() {
     <section aria-labelledby="logo-cloud-row-title" className="py-12 sm:py-16">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <p id="logo-cloud-row-title" className="text-center text-[15px] text-muted-foreground">
-          Studios and freelancers who get paid with Orbit
+          Studios and freelancers who get paid with Acme
         </p>
         <ul className="mt-8 grid grid-cols-2 items-center gap-x-6 gap-y-8 text-muted-foreground sm:grid-cols-3 lg:grid-cols-6">
           {LOGOS.map((logo) => (

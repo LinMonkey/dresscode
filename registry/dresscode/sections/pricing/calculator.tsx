@@ -3,7 +3,6 @@
 // Pricing, usage calculator: graduated pricing per invoice, worked out live from a slider. The price, the
 // plan the volume falls in and the cost per invoice follow the slider, and the rate card shows how the
 // total is made up. A polite live region reads the result once the slider settles, not on every step.
-import { ArrowRight } from "lucide-react"
 import { useEffect, useId, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -148,7 +147,7 @@ export default function PricingCalculator() {
               </p>
               <div className="mt-auto pt-8">
                 <Button size="lg" className="h-12 w-full text-[16px] font-semibold" nativeButton={false} render={<a href="#start" />}>
-                  {q.total ? `Start on ${q.plan}` : "Start free"} <ArrowRight className="size-4" aria-hidden="true" />
+                  {q.total ? `Start on ${q.plan}` : "Start free"}
                 </Button>
                 <p className="mt-3 text-center text-[13px] text-muted-foreground">Billed monthly on what you send.</p>
               </div>

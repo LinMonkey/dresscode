@@ -1,7 +1,6 @@
 // Call to action on the colored band: the closing promise of a landing page and its two actions on the
 // theme's band color (dc-band switches the text and the primary button to the band's own pair; the
 // outline button takes the band's colors too). Ported from the Orbit template's closing section.
-import { ArrowRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
@@ -17,7 +16,7 @@ export default function CtaBand() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button size="lg" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#start" />}>
-            Start free <ArrowRight className="size-4" aria-hidden="true" />
+            Start free
           </Button>
           <Button
             size="lg"

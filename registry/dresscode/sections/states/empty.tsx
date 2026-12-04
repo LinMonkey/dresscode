@@ -38,7 +38,7 @@ export default function StatesEmpty() {
             </span>
             <h2 className="dc-h mt-5 text-[22px] leading-tight sm:text-[24px]">No invoices yet</h2>
             <p className="mt-2 max-w-[440px] text-[15px] leading-relaxed text-pretty text-muted-foreground">
-              Send your first one and it shows up here, with who has paid, who is late and what Orbit has already reminded them about.
+              Send your first one and it shows up here, with who has paid, who is late and what Acme has already reminded them about.
             </p>
             <Button className="mt-6 h-10 px-5 text-[15px] font-semibold" nativeButton={false} render={<a href="#new-invoice" />}>
               <Plus className="size-4" aria-hidden="true" /> Create your first invoice

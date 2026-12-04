@@ -1,13 +1,12 @@
 // Steps, numbered cards: how it works in three steps, each in a card with its number, a short title and
 // one line of help, then the action that starts step one. From the Orbit landing template.
-import { ArrowRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
 const STEPS = [
-  { title: "Add your clients", body: "Import a CSV or type them in. Orbit remembers addresses, currencies and tax." },
+  { title: "Add your clients", body: "Import a CSV or type them in. Acme remembers addresses, currencies and tax." },
   { title: "Send the first invoice", body: "Use your logo and terms once; every invoice after that takes a minute." },
-  { title: "Let Orbit follow up", body: "Pick a reminder plan. Orbit chases, records the payment and sends the receipt." },
+  { title: "Let Acme follow up", body: "Pick a reminder plan. Acme chases, records the payment and sends the receipt." },
 ]
 
 export default function StepsNumbered() {
@@ -37,7 +36,7 @@ export default function StepsNumbered() {
         </ol>
         <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <Button size="lg" className="h-11 px-5 text-[15px] font-semibold" nativeButton={false} render={<a href="#start" />}>
-            Start free <ArrowRight className="size-4" aria-hidden="true" />
+            Start free
           </Button>
           <p className="text-[14px] text-muted-foreground">Free for your first three clients. No card needed.</p>
         </div>

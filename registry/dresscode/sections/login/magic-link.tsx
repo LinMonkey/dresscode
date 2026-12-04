@@ -26,7 +26,7 @@ function Logo() {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h">Orbit</span>
+      <span className="dc-h">Acme</span>
     </span>
   )
 }
@@ -83,7 +83,7 @@ export default function LoginMagicLink() {
   return (
     <section aria-labelledby={`${id}-title`} className="flex min-h-[680px] flex-col bg-background">
       <header className="flex h-16 items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#home" className={focus} aria-label="Orbit home">
+        <a href="#home" className={focus} aria-label="Acme home">
           <Logo />
         </a>
         <a href="#help" className={`text-[14px] font-medium text-muted-foreground hover:text-foreground ${focus}`}>
@@ -106,7 +106,7 @@ export default function LoginMagicLink() {
               </p>
               <div className="dc-card mt-8 grid gap-3 p-4 text-left sm:p-5">
                 <p className="text-[14px] leading-relaxed text-muted-foreground">
-                  Can&rsquo;t find it? Look in spam, or search your mail for &ldquo;Orbit sign-in&rdquo;.
+                  Can&rsquo;t find it? Look in spam, or search your mail for &ldquo;Acme sign-in&rdquo;.
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   <Button variant="outline" className="h-10 px-4" disabled={left > 0 || busy} onClick={() => send(sent, true)}>
@@ -183,7 +183,7 @@ export default function LoginMagicLink() {
       </div>
 
       <footer className="flex flex-wrap justify-center gap-x-5 gap-y-1 px-5 pb-6 text-[13px] text-muted-foreground">
-        <span>© 2026 Orbit Labs</span>
+        <span>© 2026 Acme Inc.</span>
         {["Privacy", "Terms", "Status"].map((l) => (
           <a key={l} href={`#${l.toLowerCase()}`} className={`hover:text-foreground ${focus}`}>
             {l}

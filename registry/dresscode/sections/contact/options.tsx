@@ -1,7 +1,7 @@
 // Support channels: chat, email, the help center and sales in four cards of equal height, each with what
 // it is for, how fast it answers, when it is open and an action; the parts line up from card to card. A line under the cards gives the
 // service's status.
-import { ArrowRight, BookOpen, Briefcase, Clock, Mail, MessageCircle } from "lucide-react"
+import { BookOpen, Briefcase, Clock, Mail, MessageCircle } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
@@ -21,7 +21,7 @@ const CHANNELS = [
     body: "Anything that needs a screenshot, a file or a longer answer.",
     speed: "Replies within 4 hours",
     hours: "Every day, weekends a little slower",
-    action: { label: "Write to us", href: "mailto:help@orbit.app" },
+    action: { label: "Write to us", href: "mailto:help@example.com" },
   },
   {
     icon: BookOpen,
@@ -84,7 +84,7 @@ export default function ContactOptions() {
                 nativeButton={false}
                 render={<a href={action.href} />}
               >
-                {action.label} <ArrowRight className="size-4" aria-hidden="true" />
+                {action.label}
               </Button>
             </li>
           ))}

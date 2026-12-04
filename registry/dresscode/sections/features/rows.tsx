@@ -2,7 +2,7 @@
 // side and a small picture of the product on the other, alternating sides down the page. The pictures
 // are drawn in markup so they wear the theme; they are hidden from screen readers and the copy beside
 // them says what they show. On phones the picture follows its copy.
-import { ArrowRight, Check, Mail, Send } from "lucide-react"
+import { Check, Mail, Send } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -166,7 +166,7 @@ function Row({
             ))}
           </ul>
           <Button variant="link" className="dc-flat mt-5 h-auto px-0 text-[15px] font-semibold text-foreground" nativeButton={false} render={<a href={`#${more}`} />}>
-            Learn more<span className="sr-only"> about {more.replace("-", " ")}</span> <ArrowRight className="size-4" aria-hidden="true" />
+            Learn more<span className="sr-only"> about {more.replace("-", " ")}</span>
           </Button>
         </div>
         <div className={cn("min-w-0", flip && "lg:order-1")}>{visual}</div>
@@ -192,7 +192,7 @@ export default function FeaturesRows() {
         more="reminders"
         kicker="Reminders"
         title="Reminders that sound like you"
-        body="Orbit follows up on unpaid invoices on a plan you set, in your tone, so you never have to write the awkward email."
+        body="Acme follows up on unpaid invoices on a plan you set, in your tone, so you never have to write the awkward email."
         points={["Before, on and after the due date", "Stops the moment the client pays", "Optional late fees, applied politely"]}
         visual={<ReminderPreview />}
         flip
@@ -202,7 +202,7 @@ export default function FeaturesRows() {
         more="cash-flow"
         kicker="Cash flow"
         title="See the month before it happens"
-        body="Every invoice has a due date, so Orbit knows what should land and when. Plan the month on real numbers."
+        body="Every invoice has a due date, so Acme knows what should land and when. Plan the month on real numbers."
         points={["Expected, received and at risk", "Compare with the same month last year", "A weekly summary in your inbox"]}
         visual={<ForecastCard />}
       />

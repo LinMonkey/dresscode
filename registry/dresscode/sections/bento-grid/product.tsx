@@ -248,7 +248,7 @@ export default function BentoGridProduct() {
           <h2 id="bento-grid-product-title" className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">
             Small things that save whole afternoons
           </h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">The parts of Orbit nobody asks about until the day they need them.</p>
+          <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">The parts of Acme nobody asks about until the day they need them.</p>
         </div>
         <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <Cell

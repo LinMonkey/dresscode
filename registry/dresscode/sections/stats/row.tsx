@@ -13,7 +13,7 @@ export default function StatsRow() {
     <section aria-labelledby="stats-row-title" className="py-16 sm:py-24">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <h2 id="stats-row-title" className="sr-only">
-          Orbit in numbers
+          Acme in numbers
         </h2>
         <dl className="grid gap-px overflow-hidden rounded-[var(--dc-radius-card)] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {STATS.map((s) => (

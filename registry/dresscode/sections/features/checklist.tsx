@@ -86,7 +86,7 @@ export default function FeaturesChecklist() {
             Everything a client needs to pay you
           </h2>
           <p className="mt-4 max-w-[520px] text-[17px] leading-relaxed text-muted-foreground">
-            A clear invoice, a way to pay that suits them and a receipt afterwards. Orbit handles the details you would forget.
+            A clear invoice, a way to pay that suits them and a receipt afterwards. Acme handles the details you would forget.
           </p>
           <ul className="mt-9 grid gap-x-8 gap-y-6 sm:grid-cols-2">
             {POINTS.map((p) => (

@@ -14,7 +14,7 @@ const PAGES = [
   { title: "New invoice", body: "Bill a client in a minute", href: "#new-invoice" },
   { title: "Clients", body: "Who you bill, with their history", href: "#clients" },
   { title: "Payments", body: "Money in and payouts to your bank", href: "#payments" },
-  { title: "Reminder plans", body: "When and how Orbit nudges late payers", href: "#reminders" },
+  { title: "Reminder plans", body: "When and how Acme nudges late payers", href: "#reminders" },
   { title: "Reports", body: "Revenue, tax and what is still out", href: "#reports" },
   { title: "Settings", body: "Your business details, logo and bank", href: "#settings" },
   { title: "Export for your accountant", body: "Help article", href: "#help-export" },
@@ -37,7 +37,7 @@ function Logo() {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h">Orbit</span>
+      <span className="dc-h">Acme</span>
     </span>
   )
 }
@@ -51,7 +51,7 @@ export default function StatesNotFound() {
   return (
     <section aria-labelledby={`${id}-title`} className="flex min-h-[780px] flex-col bg-background">
       <header className="flex h-16 items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#home" className={`rounded-[2px] ${focus}`} aria-label="Orbit home">
+        <a href="#home" className={`rounded-[2px] ${focus}`} aria-label="Acme home">
           <Logo />
         </a>
         <a href="#support" className={`inline-flex items-center gap-1.5 rounded-[2px] text-[14px] font-medium text-muted-foreground hover:text-foreground ${focus}`}>
@@ -77,7 +77,7 @@ export default function StatesNotFound() {
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            aria-label="Search Orbit"
+            aria-label="Search Acme"
             aria-controls={`${id}-results`}
             placeholder="Search pages and help, like “payments”"
             className="h-11 pl-9 [&::-webkit-search-cancel-button]:hidden"

@@ -216,7 +216,7 @@ export default function SettingsBilling() {
           </div>
           <p className="mt-auto flex items-start gap-1.5 pt-4 text-[12px] text-muted-foreground">
             <ShieldCheck className="mt-px size-3.5 shrink-0" aria-hidden="true" />
-            Card details are kept by our payment provider, never on Orbit.
+            Card details are kept by our payment provider, never on Acme.
           </p>
         </article>
 

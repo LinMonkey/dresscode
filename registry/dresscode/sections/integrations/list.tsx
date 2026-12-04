@@ -5,29 +5,7 @@
 // descriptions and the group's name; groups with nothing left are hidden, the count is announced
 // politely, and when nothing matches an empty state offers to clear the search. The integrations are
 // kinds of tool, not real brands; put your partners' names and logos in their place.
-import {
-  ArrowRight,
-  Banknote,
-  Bell,
-  Braces,
-  Calculator,
-  CalendarDays,
-  CreditCard,
-  FileInput,
-  Landmark,
-  Link2,
-  Mail,
-  MessageSquare,
-  Receipt,
-  Search,
-  SearchX,
-  ScanLine,
-  Sheet,
-  Webhook,
-  Workflow,
-  X,
-  type LucideIcon,
-} from "lucide-react"
+import { Banknote, Bell, Braces, Calculator, CalendarDays, CreditCard, FileInput, Landmark, Link2, Mail, MessageSquare, Receipt, Search, SearchX, ScanLine, Sheet, Webhook, Workflow, X, type LucideIcon } from "lucide-react"
 import { useId, useMemo, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -74,7 +52,7 @@ const GROUPS: { name: string; blurb: string; items: Integration[] }[] = [
     items: [
       { icon: Webhook, name: "Webhooks", body: "An event for every invoice, payment, reminder and refund." },
       { icon: Braces, name: "REST API", body: "Create, send and chase invoices from your own code." },
-      { icon: Workflow, name: "Automation tools", body: "Connect Orbit to thousands of apps without writing code." },
+      { icon: Workflow, name: "Automation tools", body: "Connect Acme to thousands of apps without writing code." },
       { icon: FileInput, name: "CSV import", body: "Bring clients and old invoices from any tool, numbering intact.", status: "Built in" },
     ],
   },
@@ -109,7 +87,7 @@ export default function IntegrationsList() {
           <div className="max-w-[600px]">
             <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Integrations</p>
             <h2 id={`${id}-title`} className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">
-              Connect Orbit to the rest of your studio
+              Connect Acme to the rest of your studio
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
               Grouped by what they do. Each one connects in a couple of clicks.
@@ -194,7 +172,7 @@ export default function IntegrationsList() {
               </Button>
               {/* Point this at your own request form. */}
               <Button variant="link" className="dc-flat h-10 px-2 font-semibold text-foreground" nativeButton={false} render={<a href="#request-integration" />}>
-                Ask for an integration <ArrowRight className="size-4" aria-hidden="true" />
+                Ask for an integration
               </Button>
             </div>
           </div>

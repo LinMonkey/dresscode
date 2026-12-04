@@ -1,7 +1,7 @@
 // Blog, featured post: one large post with a big-number cover on the left, three more as a list on the
 // right whose top and bottom lines meet the card's edges. Every post is one link. The covers are
 // typographic panels in the theme's colors, hidden from screen readers; the titles say what they are.
-import { ArrowRight, Globe, Mail } from "lucide-react"
+import { Globe, Mail } from "lucide-react"
 import type { ReactNode } from "react"
 
 const MORE: { tag: string; title: string; date: string; iso: string; time: string; tile: ReactNode }[] = [
@@ -49,7 +49,7 @@ export default function BlogFeatured() {
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
           <div className="max-w-[560px]">
-            <p className="text-sm font-semibold text-[color:var(--dc-accent)]">The Orbit journal</p>
+            <p className="text-sm font-semibold text-[color:var(--dc-accent)]">The Acme journal</p>
             <h2 id="blog-featured-title" className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">
               Notes on getting paid
             </h2>
@@ -58,7 +58,7 @@ export default function BlogFeatured() {
             href="#blog"
             className="inline-flex items-center gap-1.5 rounded-sm text-[15px] font-semibold outline-none hover:text-[color:var(--dc-accent)] focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            All articles <ArrowRight className="size-4" aria-hidden="true" />
+            All articles
           </a>
         </div>
 
@@ -69,7 +69,7 @@ export default function BlogFeatured() {
                 aria-hidden="true"
                 className="flex h-64 flex-col justify-between border-b border-border bg-[color:var(--dc-highlight)] p-6 text-[color:var(--dc-highlight-fg)] sm:h-72 sm:p-8"
               >
-                <span className="text-[14px] font-semibold opacity-80">The Orbit payment report, 2026</span>
+                <span className="text-[14px] font-semibold opacity-80">The Acme payment report, 2026</span>
                 <div className="flex items-end gap-x-4">
                   <span className="dc-h dc-num shrink-0 text-[88px] leading-[0.8] sm:text-[128px]">11</span>
                   <span className="pb-1">

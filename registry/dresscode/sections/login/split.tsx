@@ -1,10 +1,10 @@
 "use client"
 
 // Login, split: the form on the left, open on the page; on the right the theme's band (dc-band switches
-// the text to the band's own pair) with what Orbit does, two figures and a customer's words. On phones
+// the text to the band's own pair) with what the product does, two figures and a customer's words. On phones
 // the band steps aside and the form is the page. Fields are checked when they lose focus and on
 // submit. Wire onSubmit and the Google button to your own auth.
-import { ArrowRight, Check, Eye, EyeOff, LoaderCircle } from "lucide-react"
+import { Check, Eye, EyeOff, LoaderCircle } from "lucide-react"
 import { type FocusEvent, type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -36,7 +36,7 @@ function Logo() {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h">Orbit</span>
+      <span className="dc-h">Acme</span>
     </span>
   )
 }
@@ -73,10 +73,10 @@ function FieldRow({ id, label, error, aside, children }: { id: string; label: st
 
 function BandPanel() {
   return (
-    <aside aria-label="Why studios use Orbit" className="dc-band m-3 hidden flex-col justify-between gap-10 overflow-hidden rounded-[var(--dc-radius-card)] p-10 lg:flex xl:p-12">
+    <aside aria-label="Why studios use Acme" className="dc-band m-3 hidden flex-col justify-between gap-10 overflow-hidden rounded-[var(--dc-radius-card)] p-10 lg:flex xl:p-12">
       <div className="max-w-[480px]">
         <p className="text-sm font-semibold opacity-80">Invoicing for freelancers and small studios</p>
-        <p className="dc-h mt-4 text-[34px] leading-[1.1] xl:text-[40px]">Send the invoice. Orbit chases it, politely, until it is paid.</p>
+        <p className="dc-h mt-4 text-[34px] leading-[1.1] xl:text-[40px]">Send the invoice. Acme chases it, politely, until it is paid.</p>
         <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-border pt-6">
           <div>
             <dt className="text-[14px] text-muted-foreground">Average time to get paid</dt>
@@ -90,7 +90,7 @@ function BandPanel() {
       </div>
       <figure className="max-w-[480px] rounded-[calc(var(--radius)+4px)] border border-border bg-[color:color-mix(in_oklab,var(--dc-band-fg)_6%,transparent)] p-6">
         <blockquote className="text-[17px] leading-relaxed">
-          &ldquo;We stopped writing awkward follow-up emails. Orbit sends them in our tone, and clients just pay.&rdquo;
+          &ldquo;We stopped writing awkward follow-up emails. Acme sends them in our tone, and clients just pay.&rdquo;
         </blockquote>
         <figcaption className="mt-5 flex items-center gap-3 text-[14px]">
           <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-[color:color-mix(in_oklab,var(--dc-band-fg)_14%,transparent)] text-[12px] font-bold">
@@ -148,7 +148,7 @@ export default function LoginSplit() {
   return (
     <section aria-labelledby={`${id}-title`} className="grid min-h-[680px] bg-background lg:min-h-[760px] lg:grid-cols-2">
       <div className="flex min-w-0 flex-col px-5 py-6 sm:px-10">
-        <a href="#home" className={`w-fit ${focus}`} aria-label="Orbit home">
+        <a href="#home" className={`w-fit ${focus}`} aria-label="Acme home">
           <Logo />
         </a>
         <div className="mx-auto my-auto w-full max-w-[380px] py-14">
@@ -164,7 +164,7 @@ export default function LoginSplit() {
                 {done === "google" ? "You signed in with Google." : "You're signed in."} Northlight paid INV-1040 while you were away.
               </p>
               <Button className="mt-7 h-10 px-5 text-[15px] font-semibold" nativeButton={false} render={<a href="#overview" />}>
-                Open your overview <ArrowRight className="size-4" aria-hidden="true" />
+                Open your overview
               </Button>
             </div>
           ) : (
@@ -243,7 +243,7 @@ export default function LoginSplit() {
           )}
         </div>
         <footer className="flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-muted-foreground">
-          <span>© 2026 Orbit Labs</span>
+          <span>© 2026 Acme Inc.</span>
           {["Privacy", "Terms", "Help"].map((l) => (
             <a key={l} href={`#${l.toLowerCase()}`} className={`hover:text-foreground ${focus}`}>
               {l}

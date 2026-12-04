@@ -2,7 +2,7 @@
 // slowly behind a large headline and fade into the page (in dark mode they add light, mix-blend-mode
 // screen, instead of muddying the page). The motion is CSS only and stops for people who ask for reduced
 // motion. The keyframes ship with the block (React hoists the <style> once).
-import { ArrowRight, Sparkles } from "lucide-react"
+import { Sparkles } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
@@ -43,8 +43,7 @@ export default function HeroAurora() {
           className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-[13px] font-medium backdrop-blur outline-none transition-colors hover:border-input focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <Sparkles className="size-3.5 text-[color:var(--dc-accent)]" aria-hidden="true" />
-          Orbit 3.0: reports your accountant will like
-          <ArrowRight className="size-3.5" aria-hidden="true" />
+          Acme 3.0: reports your accountant will like
         </a>
         <h1 id="hero-aurora-title" className="dc-h mt-7 max-w-[960px] text-[44px] leading-[1.02] sm:text-[68px] lg:text-[84px]">
           The calm way to run the money side of your studio.
@@ -54,7 +53,7 @@ export default function HeroAurora() {
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Button size="lg" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#start" />}>
-            Start free <ArrowRight className="size-4" aria-hidden="true" />
+            Start free
           </Button>
           <Button size="lg" variant="outline" className="h-12 bg-background/70 px-6 text-[16px] font-semibold backdrop-blur" nativeButton={false} render={<a href="#pricing" />}>
             See pricing

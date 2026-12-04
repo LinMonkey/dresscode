@@ -1,7 +1,7 @@
 // Hero, split: the promise and the actions on the left; on the right, what the product does for you in
 // three cards (the invoice it sends, the reminder it writes, the payment that comes in). The cards are a
 // picture, hidden from screen readers; the copy says what they show. On phones they stack under the copy.
-import { ArrowRight, BellRing, CircleCheck, Star } from "lucide-react"
+import { BellRing, CircleCheck, Star } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -90,11 +90,11 @@ export default function HeroSplit() {
             Invoices that chase themselves.
           </h1>
           <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground sm:text-[19px]">
-            Send a clear invoice in a minute. Orbit reminds the client before and after the due date, in your words, and tells you the moment the money lands.
+            Send a clear invoice in a minute. Acme reminds the client before and after the due date, in your words, and tells you the moment the money lands.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button size="lg" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#start" />}>
-              Start free <ArrowRight className="size-4" aria-hidden="true" />
+              Start free
             </Button>
             <Button size="lg" variant="outline" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#tour" />}>
               Take the tour

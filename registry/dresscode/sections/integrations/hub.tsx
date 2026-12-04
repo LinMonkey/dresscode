@@ -1,9 +1,9 @@
-// Integrations, hub: the Orbit mark in the middle with eight integration tiles around it, four a side,
+// Integrations, hub: the Acme mark in the middle with eight integration tiles around it, four a side,
 // joined to it by dashed lines (an SVG stretched over the hub; the tiles sit at fixed heights so the
 // lines meet them). The lines and the ring are decoration; the tiles are a real list. On phones the hub
 // becomes a plain two-column grid. The tiles are kinds of tool, not real brands; put your partners' names
 // and logos in their place. The dashes drift slowly, and stand still for people who turn motion off.
-import { ArrowRight, Calculator, CalendarDays, CreditCard, Landmark, Mail, MessageSquare, Sheet, Webhook } from "lucide-react"
+import { Calculator, CalendarDays, CreditCard, Landmark, Mail, MessageSquare, Sheet, Webhook } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -18,7 +18,7 @@ const RIGHT = [
   { icon: Mail, name: "Email", body: "Send from your own address" },
   { icon: MessageSquare, name: "Team chat", body: "A ping when an invoice is paid" },
   { icon: CalendarDays, name: "Calendar", body: "Due dates on your calendar" },
-  { icon: Webhook, name: "Webhooks and API", body: "Build on top of Orbit" },
+  { icon: Webhook, name: "Webhooks and API", body: "Build on top of Acme" },
 ]
 
 // The hub is 440px tall and the tiles 64px, spaced evenly: their centers, in % of the height.
@@ -54,7 +54,7 @@ function Mark({ className }: { className?: string }) {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="2.6" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h text-[17px] font-bold tracking-[-0.02em]">Orbit</span>
+      <span className="dc-h text-[17px] font-bold tracking-[-0.02em]">Acme</span>
     </span>
   )
 }
@@ -69,7 +69,7 @@ export default function IntegrationsHub() {
         <div className="mx-auto max-w-[640px] text-center">
           <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Integrations</p>
           <h2 id="integrations-hub-title" className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">
-            Orbit in the middle of your money
+            Acme in the middle of your money
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
             Payments come in, invoices go out to your books and your team hears about it. Each one connects in a couple of clicks.
@@ -132,7 +132,7 @@ export default function IntegrationsHub() {
         <div className="mt-12 flex flex-col items-center gap-2 text-center sm:mt-16">
           <p className="text-[15px] text-muted-foreground">And 40 more, with webhooks and an API for the rest.</p>
           <Button variant="link" className="dc-flat h-auto px-0 text-[15px] font-semibold text-foreground" nativeButton={false} render={<a href="#integrations" />}>
-            Browse every integration <ArrowRight className="size-4" aria-hidden="true" />
+            Browse every integration
           </Button>
         </div>
       </div>

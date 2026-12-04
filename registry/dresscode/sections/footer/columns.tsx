@@ -21,7 +21,7 @@ function Logo({ className }: { className?: string }) {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h">Orbit</span>
+      <span className="dc-h">Acme</span>
     </span>
   )
 }
@@ -34,7 +34,7 @@ export default function FooterColumns() {
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
-            <a href="#top" aria-label="Orbit home" className={cn(link, "inline-flex")}>
+            <a href="#top" aria-label="Acme home" className={cn(link, "inline-flex")}>
               <Logo />
             </a>
             <p className="mt-3 max-w-[320px] text-[15px] leading-relaxed text-muted-foreground">
@@ -61,7 +61,7 @@ export default function FooterColumns() {
           </nav>
         </div>
         <div className="mt-14 flex flex-col justify-between gap-3 border-t border-border pt-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center">
-          <p>© 2026 Orbit Labs. All rights reserved.</p>
+          <p>© 2026 Acme Inc.. All rights reserved.</p>
           <ul aria-label="Social and status" className="flex flex-wrap gap-x-5 gap-y-2">
             {SOCIAL.map((s) => (
               <li key={s}>

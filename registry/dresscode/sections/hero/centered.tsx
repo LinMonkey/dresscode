@@ -1,7 +1,7 @@
 // Hero, centered: a link to what is new, one promise, two actions and three reassurances, then the
 // product itself. The product is drawn in markup, so it wears the theme; it is a picture, hidden from
 // screen readers, and the copy around it says what it shows.
-import { ArrowRight, Bell, ChartColumn, Check, FileText, LayoutDashboard, Plus, Search, Settings, Users, Wallet } from "lucide-react"
+import { Bell, ChartColumn, Check, FileText, LayoutDashboard, Plus, Search, Settings, Users, Wallet } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -42,7 +42,7 @@ function Logo({ className }: { className?: string }) {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h">Orbit</span>
+      <span className="dc-h">Acme</span>
     </span>
   )
 }
@@ -143,17 +143,16 @@ export default function HeroCentered() {
         >
           <span className="rounded-full bg-primary px-2 py-0.5 text-[12px] font-semibold text-primary-foreground">New</span>
           Reminders in your own words
-          <ArrowRight className="size-3.5" aria-hidden="true" />
         </a>
         <h1 id="hero-centered-title" className="dc-h mt-6 max-w-[900px] text-[40px] leading-[1.04] sm:text-[60px] lg:text-[72px]">
           Get paid on time, without the awkward emails.
         </h1>
         <p className="mt-6 max-w-[600px] text-[17px] leading-relaxed text-muted-foreground sm:text-[19px]">
-          Orbit sends the invoice, nudges the late ones and tells you what is left for the month.
+          Acme sends the invoice, nudges the late ones and tells you what is left for the month.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button size="lg" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#start" />}>
-            Start free <ArrowRight className="size-4" aria-hidden="true" />
+            Start free
           </Button>
           <Button size="lg" variant="outline" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#demo" />}>
             Book a demo

@@ -13,7 +13,7 @@ const meta: BlockCategoryMeta = {
     { id: "columns", title: "Link columns", description: "The logo and a line beside four columns of links, with the copyright and the social links in a bar underneath.", height: 385 },
     { id: "newsletter", title: "With a newsletter", description: "An email sign-up across the top that checks the address and says thank you, then five link columns and the bottom bar.", height: 580 },
     { id: "simple", title: "One compact row", description: "The logo, a few links, social icons and the copyright in a single row that wraps neatly on phones.", height: 100 },
-    { id: "wordmark", title: "Large wordmark", description: "Links and a call to action above, and the Orbit wordmark set very large across the bottom edge.", height: 600 },
+    { id: "wordmark", title: "Large wordmark", description: "Links and a call to action above, and the product's wordmark set very large across the bottom edge.", height: 600 },
   ],
 }
 

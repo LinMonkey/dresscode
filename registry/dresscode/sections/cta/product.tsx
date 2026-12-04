@@ -2,7 +2,6 @@
 // month's cash-in card from the product, running off the bottom edge of one large rounded panel tinted
 // with the theme's accent. The card is drawn in markup, so it wears the theme; it is a picture, hidden
 // from screen readers, and the copy says what it shows. On phones the picture sits under the copy.
-import { ArrowRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -69,11 +68,11 @@ export default function CtaProduct() {
               Know what is paid and what is still out there.
             </h2>
             <p className="mt-4 max-w-[480px] text-[17px] leading-relaxed text-muted-foreground">
-              Orbit adds up the month as payments land and nudges the clients who are late, so you can stop checking.
+              Acme adds up the month as payments land and nudges the clients who are late, so you can stop checking.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button size="lg" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#start" />}>
-                Start free <ArrowRight className="size-4" aria-hidden="true" />
+                Start free
               </Button>
               <Button size="lg" variant="outline" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#tour" />}>
                 Take the tour

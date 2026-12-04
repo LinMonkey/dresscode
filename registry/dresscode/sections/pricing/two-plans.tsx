@@ -1,7 +1,7 @@
 // Pricing, two plans: Free and Pro as the two halves of one card, each with its price, its action and
 // what you get in plain sentences rather than ticks, and a footer that says switching is safe. Pro sits
 // on a faint tint instead of a loud ring, to keep the section calm.
-import { ArrowRight, RefreshCw } from "lucide-react"
+import { RefreshCw } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -17,7 +17,7 @@ const PLANS = [
       "Up to three clients, with as many invoices as you like.",
       "Clients pay by card or bank transfer from the invoice.",
       "One polite reminder when an invoice is late.",
-      "A small Orbit line at the bottom of each invoice.",
+      "A small Acme line at the bottom of each invoice.",
     ],
     cta: "Start free",
     href: "#start",
@@ -79,7 +79,6 @@ export default function PricingTwoPlans() {
                   render={<a href={p.href} />}
                 >
                   {p.cta}
-                  {p.pro ? <ArrowRight className="size-4" aria-hidden="true" /> : null}
                 </Button>
                 <p className="mt-8 text-[14px] font-semibold">{p.lead}</p>
                 <ul className="mt-3 space-y-3 text-[15px] leading-relaxed text-muted-foreground">

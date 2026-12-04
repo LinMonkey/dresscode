@@ -3,7 +3,6 @@
 // under each are the content; the charts are drawn in divs and SVG in the theme's chart colors and are
 // hidden from screen readers. Two rows on desktop (the first cell spans two columns), two across on
 // tablets, one on phones.
-import { ArrowRight } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
@@ -157,20 +156,20 @@ export default function BentoGridMetrics() {
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <div>
-            <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Orbit in numbers</p>
+            <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Acme in numbers</p>
             <h2 id="bento-grid-metrics-title" className="dc-h mt-3 max-w-[620px] text-[32px] leading-[1.1] sm:text-[42px]">
-              What a year of Orbit looks like for a small studio
+              What a year of Acme looks like for a small studio
             </h2>
           </div>
           <div className="lg:pb-1">
             <p className="text-[17px] leading-relaxed text-muted-foreground">
-              The median studio on Orbit, a year after its first invoice. Your own numbers are on your dashboard from day one.
+              The median studio on Acme, a year after its first invoice. Your own numbers are on your dashboard from day one.
             </p>
             <a
               href="#customer-stories"
               className="mt-4 inline-flex items-center gap-1.5 rounded-[var(--radius)] text-[15px] font-semibold outline-none hover:underline hover:underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
             >
-              Read the customer stories <ArrowRight className="size-4" aria-hidden="true" />
+              Read the customer stories
             </a>
           </div>
         </div>

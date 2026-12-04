@@ -4,7 +4,7 @@
 // shows a spinner while it tries, links to the status page, and gives an error reference to copy for
 // support. In this demo the first retry fails and the second works; wire retry() to router.refresh()
 // or your own reload.
-import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, RotateCw } from "lucide-react"
+import { Check, Copy, ExternalLink, LoaderCircle, RotateCw } from "lucide-react"
 import { useEffect, useId, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -31,7 +31,7 @@ function Logo() {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h">Orbit</span>
+      <span className="dc-h">Acme</span>
     </span>
   )
 }
@@ -73,7 +73,7 @@ export default function StatesError() {
   return (
     <section aria-labelledby={`${id}-title`} className="flex min-h-[660px] flex-col bg-background">
       <header className="mx-auto flex h-16 w-full max-w-[1100px] items-center px-5 sm:px-8">
-        <a href="#home" className={cn("rounded-[2px]", focus)} aria-label="Orbit home">
+        <a href="#home" className={cn("rounded-[2px]", focus)} aria-label="Acme home">
           <Logo />
         </a>
       </header>
@@ -90,7 +90,7 @@ export default function StatesError() {
           <div className="mt-8 flex flex-wrap gap-3">
             {phase === "ok" ? (
               <Button className="h-11 px-5 text-[15px] font-semibold" nativeButton={false} render={<a href="#invoices" />}>
-                Back to your invoices <ArrowRight className="size-4" aria-hidden="true" />
+                Back to your invoices
               </Button>
             ) : (
               <Button className="h-11 px-5 text-[15px] font-semibold" disabled={phase === "trying"} onClick={retry}>

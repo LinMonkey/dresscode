@@ -2,7 +2,7 @@
 // badge shows the change against the same days of last month; its color says whether the move is good
 // for that figure (outstanding going up is bad news), and its arrow says which way it went. Screen
 // readers get the change as a sentence.
-import { ArrowDownRight, ArrowRight, ArrowUpRight, CircleDollarSign, Clock3, FileText, Users } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, CircleDollarSign, Clock3, FileText, Users } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -60,7 +60,7 @@ export default function StatCardsTrend() {
           <p className="mt-1.5 text-[15px] text-muted-foreground">Nov 1 to 24, against the same days of October.</p>
         </div>
         <Button variant="outline" className="self-start sm:self-auto" nativeButton={false} render={<a href="#reports" />}>
-          Full report <ArrowRight aria-hidden="true" />
+          Full report
         </Button>
       </div>
 

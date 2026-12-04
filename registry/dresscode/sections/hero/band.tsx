@@ -1,7 +1,7 @@
 // Hero on the colored band: the copy sits on the theme's band color (dc-band switches the text and the
 // primary button to the band's own pair) and the product overlaps the band's lower edge. The product is
 // drawn in markup and hidden from screen readers; the copy says what it shows.
-import { ArrowRight, Filter, Plus, Search } from "lucide-react"
+import { Filter, Plus, Search } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -84,11 +84,11 @@ export default function HeroBand() {
             Every invoice, every client, one calm list.
           </h1>
           <p className="mt-6 max-w-[580px] text-[17px] leading-relaxed text-muted-foreground sm:text-[19px]">
-            See what is paid, what is due and who needs a nudge, then let Orbit send it.
+            See what is paid, what is due and who needs a nudge, then let Acme send it.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button size="lg" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#start" />}>
-              Start free <ArrowRight className="size-4" aria-hidden="true" />
+              Start free
             </Button>
             <Button
               size="lg"

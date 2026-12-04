@@ -2,7 +2,7 @@
 
 // Hero with a code sample, for an API or a developer tool: the pitch and the actions on the left; on the
 // right, one request in three languages (tabs) with a copy button, and the response it gets back.
-import { ArrowRight, Check, Copy } from "lucide-react"
+import { Check, Copy } from "lucide-react"
 import { Fragment, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -11,12 +11,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 const SAMPLES = {
   node: {
     label: "Node",
-    code: `import Orbit from '@orbit/node'
+    code: `import Acme from '@acme/node'
 
-const orbit = new Orbit(process.env.ORBIT_KEY)
+const acme = new Acme(process.env.ACME_KEY)
 
-// Send an invoice; Orbit chases it for you.
-const invoice = await orbit.invoices.create({
+// Send an invoice; Acme chases it for you.
+const invoice = await acme.invoices.create({
   client: 'cli_fernwood',
   lines: [{ item: 'Brand identity', amount: 3200 }],
   due: '2026-11-28',
@@ -26,12 +26,12 @@ const invoice = await orbit.invoices.create({
   python: {
     label: "Python",
     code: `import os
-from orbit import Orbit
+from acme import Acme
 
-orbit = Orbit(os.environ["ORBIT_KEY"])
+acme = Acme(os.environ["ACME_KEY"])
 
-# Send an invoice; Orbit chases it for you.
-invoice = orbit.invoices.create(
+# Send an invoice; Acme chases it for you.
+invoice = acme.invoices.create(
     client="cli_fernwood",
     lines=[{"item": "Brand identity", "amount": 3200}],
     due="2026-11-28",
@@ -40,9 +40,9 @@ invoice = orbit.invoices.create(
   },
   curl: {
     label: "cURL",
-    code: `# Send an invoice; Orbit chases it for you.
-curl https://api.orbit.dev/v1/invoices \\
-  -H "Authorization: Bearer $ORBIT_KEY" \\
+    code: `# Send an invoice; Acme chases it for you.
+curl https://api.example.com/v1/invoices \\
+  -H "Authorization: Bearer $ACME_KEY" \\
   -d client="cli_fernwood" \\
   -d "lines[0][item]"="Brand identity" \\
   -d "lines[0][amount]"=3200 \\
@@ -105,16 +105,16 @@ export default function HeroDeveloper() {
     <section aria-labelledby="hero-developer-title" className="py-16 sm:py-24">
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
         <div className="max-w-[540px]">
-          <span className="dc-pill dc-pill-line">Orbit API · v1</span>
+          <span className="dc-pill dc-pill-line">Acme API · v1</span>
           <h1 id="hero-developer-title" className="dc-h mt-5 text-[40px] leading-[1.05] sm:text-[54px]">
             Invoices from your own code.
           </h1>
           <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground sm:text-[19px]">
-            Create, send and chase invoices with one request. Orbit handles the reminders, the payment page and the receipts.
+            Create, send and chase invoices with one request. Acme handles the reminders, the payment page and the receipts.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button size="lg" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#keys" />}>
-              Get an API key <ArrowRight className="size-4" aria-hidden="true" />
+              Get an API key
             </Button>
             <Button size="lg" variant="outline" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#docs" />}>
               Read the docs

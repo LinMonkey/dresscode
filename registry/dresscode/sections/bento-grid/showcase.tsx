@@ -3,7 +3,7 @@
 // line. Desktop: the large cell takes two columns and two rows, the small ones sit two by two. Tablets:
 // the large cell runs across the top. Phones: one column. The pictures are drawn in markup so they wear
 // the theme; they are hidden from screen readers and each cell's copy says what its picture shows.
-import { ArrowRight, Check, Landmark, Plus, Receipt } from "lucide-react"
+import { Check, Landmark, Plus, Receipt } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
@@ -119,12 +119,12 @@ export default function BentoGridShowcase() {
     <section aria-labelledby="bento-grid-showcase-title" className="py-16 sm:py-24">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <div className="mx-auto max-w-[640px] text-center">
-          <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Orbit at a glance</p>
+          <p className="text-sm font-semibold text-[color:var(--dc-accent)]">Acme at a glance</p>
           <h2 id="bento-grid-showcase-title" className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">
             The money side of your studio, on one screen
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-balance text-muted-foreground">
-            Open Orbit on a Monday and know what came in, what is due and who needs a nudge.
+            Open Acme on a Monday and know what came in, what is due and who needs a nudge.
           </p>
         </div>
 
@@ -139,7 +139,7 @@ export default function BentoGridShowcase() {
                 href="#dashboard"
                 className="mt-4 inline-flex items-center gap-1.5 rounded-[var(--radius)] text-[15px] font-semibold outline-none hover:underline hover:underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
               >
-                Take the tour <ArrowRight className="size-4" aria-hidden="true" />
+                Take the tour
               </a>
             </div>
             <div aria-hidden="true" className="relative min-h-[300px] flex-1 sm:min-h-[330px]">

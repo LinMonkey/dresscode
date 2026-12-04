@@ -1,7 +1,6 @@
 // Logo cloud, grid: a short heading and line of copy beside a bordered grid of equal cells, one made-up
 // wordmark in each (three across on desktop, two on phones). The hairlines between the cells are the
 // grid's own gap showing the border color through. Screen readers get each studio's plain name.
-import { ArrowRight } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
@@ -86,13 +85,13 @@ export default function LogoCloudGrid() {
             Trusted by studios that bill for their time
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
-            From one-person studios to agencies with sixty clients, 4,000 teams send their invoices with Orbit.
+            From one-person studios to agencies with sixty clients, 4,000 teams send their invoices with Acme.
           </p>
           <a
             href="#customer-stories"
             className="mt-6 inline-flex items-center gap-1.5 rounded-[var(--radius)] text-[15px] font-semibold outline-none hover:underline hover:underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            Read their stories <ArrowRight className="size-4" aria-hidden="true" />
+            Read their stories
           </a>
         </div>
         <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--dc-radius-card)] border border-border bg-border text-muted-foreground sm:grid-cols-3">

@@ -3,7 +3,7 @@
 // Hero, email sign-up: the promise and the form in one place. The address is checked when the field
 // loses focus and on submit; the error is tied to the field, and a sent form says what happens next.
 // Wire onSubmit to your own sign-up endpoint.
-import { ArrowRight, Check, MailCheck } from "lucide-react"
+import { Check, MailCheck } from "lucide-react"
 import { type FormEvent, useId, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -37,7 +37,7 @@ export default function HeroSignup() {
           Spend Friday on the work, not on chasing payments.
         </h1>
         <p className="mt-5 max-w-[560px] text-[17px] leading-relaxed text-muted-foreground sm:text-[19px]">
-          Send your first invoice in a minute. Orbit follows up on the late ones for you.
+          Send your first invoice in a minute. Acme follows up on the late ones for you.
         </p>
 
         <div className="mt-9 w-full max-w-[480px]">
@@ -75,7 +75,7 @@ export default function HeroSignup() {
                   className="h-12 px-4 text-[16px] sm:flex-1"
                 />
                 <Button type="submit" size="lg" className="h-12 px-6 text-[16px] font-semibold">
-                  Start free <ArrowRight className="size-4" aria-hidden="true" />
+                  Start free
                 </Button>
               </div>
               {error ? (
@@ -100,7 +100,7 @@ export default function HeroSignup() {
             ))}
           </div>
           <p className="text-[14px] text-muted-foreground">
-            <span className="font-semibold text-foreground">4,000 freelancers</span> sent an invoice with Orbit last month
+            <span className="font-semibold text-foreground">4,000 freelancers</span> sent an invoice with Acme last month
           </p>
         </div>
         <ul className="mt-8 grid gap-x-8 gap-y-2 text-[14px] text-muted-foreground sm:grid-cols-3">

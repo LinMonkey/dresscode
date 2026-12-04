@@ -1,7 +1,7 @@
 // Integrations, grid beside the pitch: the heading and a line of copy on the left, eight integration
 // tiles on the right. The tiles are kinds of tool (card payments, accounting, team chat) with an icon,
 // not real brands; put your partners' names and logos in their place. From the Orbit landing template.
-import { ArrowRight, Calculator, CalendarDays, CreditCard, Landmark, Mail, MessageSquare, Sheet, Webhook } from "lucide-react"
+import { Calculator, CalendarDays, CreditCard, Landmark, Mail, MessageSquare, Sheet, Webhook } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
@@ -13,7 +13,7 @@ const INTEGRATIONS = [
   { icon: Mail, name: "Email", body: "Send from your own address" },
   { icon: MessageSquare, name: "Team chat", body: "A ping when an invoice is paid" },
   { icon: CalendarDays, name: "Calendar", body: "Due dates on your calendar" },
-  { icon: Webhook, name: "Webhooks and API", body: "Build anything on top of Orbit" },
+  { icon: Webhook, name: "Webhooks and API", body: "Build anything on top of Acme" },
 ]
 
 export default function IntegrationsGrid() {
@@ -26,10 +26,10 @@ export default function IntegrationsGrid() {
             Works with the tools you already pay for
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
-            Connect payments, accounting and your inbox in a couple of clicks. Everything else talks to Orbit through webhooks and a tidy API.
+            Connect payments, accounting and your inbox in a couple of clicks. Everything else talks to Acme through webhooks and a tidy API.
           </p>
           <Button variant="link" className="dc-flat mt-5 h-auto px-0 text-[15px] font-semibold text-foreground" nativeButton={false} render={<a href="#integrations" />}>
-            See every integration <ArrowRight className="size-4" aria-hidden="true" />
+            See every integration
           </Button>
         </div>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">

@@ -4,7 +4,7 @@
 // faintly tinted strip. The address is checked when the field loses focus and on submit; the error is
 // tied to the field. A sent form says what happens next and takes focus, so a screen reader hears it.
 // Wire onSubmit to your own sign-up endpoint.
-import { ArrowRight, MailCheck } from "lucide-react"
+import { MailCheck } from "lucide-react"
 import { type FormEvent, useEffect, useId, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -101,7 +101,7 @@ export default function CtaSignup() {
                   className="h-12 bg-card px-4 text-[16px] sm:flex-1"
                 />
                 <Button type="submit" size="lg" className="h-12 px-6 text-[16px] font-semibold">
-                  Get started <ArrowRight className="size-4" aria-hidden="true" />
+                  Get started
                 </Button>
               </div>
               {error ? (

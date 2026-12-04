@@ -115,7 +115,7 @@ export default function LogoCloudMarquee() {
       </style>
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-6 px-5 sm:px-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
         <p id="logo-cloud-marquee-title" className="text-center text-[15px] leading-snug text-balance text-muted-foreground lg:text-left">
-          <span className="font-semibold text-foreground">4,000 studios and freelancers</span> get paid with Orbit
+          <span className="font-semibold text-foreground">4,000 studios and freelancers</span> get paid with Acme
         </p>
         <div className="group overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] has-[a:focus-visible]:[mask-image:none] motion-reduce:[mask-image:none]">
           <div className="flex w-max animate-[dc-logo-marquee_40s_linear_infinite] group-hover:[animation-play-state:paused] group-has-[a:focus-visible]:block group-has-[a:focus-visible]:w-auto group-has-[a:focus-visible]:animate-none motion-reduce:block motion-reduce:w-auto motion-reduce:animate-none">

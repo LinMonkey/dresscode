@@ -2,7 +2,7 @@
 // text and a small picture of the product at that step, drawn in markup so it wears the theme (the
 // pictures are hidden from screen readers; the copy says what they show). On wide screens the line runs
 // down the middle and the steps alternate sides; on narrower ones it runs down the left.
-import { ArrowRight, Check, CircleCheck, Mail, Send, Upload } from "lucide-react"
+import { Check, CircleCheck, Mail, Send, Upload } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -121,10 +121,10 @@ function PaidPicture() {
 }
 
 const STEPS: { title: string; body: string; picture: ReactNode }[] = [
-  { title: "Add your clients", body: "Import a CSV from your old tool or type them in. Orbit keeps their addresses, currencies and tax.", picture: <ClientsPicture /> },
+  { title: "Add your clients", body: "Import a CSV from your old tool or type them in. Acme keeps their addresses, currencies and tax.", picture: <ClientsPicture /> },
   { title: "Send the first invoice", body: "Your logo, terms and payment link are filled in. Add the lines, check the total, send.", picture: <InvoicePicture /> },
-  { title: "Let Orbit follow up", body: "Pick a reminder plan once. Orbit nudges before and after the due date, in your words.", picture: <RemindersPicture /> },
-  { title: "Get paid", body: "The client pays from the email. Orbit records it, sends the receipt and stops the reminders.", picture: <PaidPicture /> },
+  { title: "Let Acme follow up", body: "Pick a reminder plan once. Acme nudges before and after the due date, in your words.", picture: <RemindersPicture /> },
+  { title: "Get paid", body: "The client pays from the email. Acme records it, sends the receipt and stops the reminders.", picture: <PaidPicture /> },
 ]
 
 export default function StepsTimeline() {
@@ -137,7 +137,7 @@ export default function StepsTimeline() {
             From a list of clients to money in the bank
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
-            Four steps, and you only do the first two once. Here is each one, as it looks in Orbit.
+            Four steps, and you only do the first two once. Here is each one, as it looks in Acme.
           </p>
         </div>
 
@@ -175,7 +175,7 @@ export default function StepsTimeline() {
 
         <div className="mt-14 flex justify-center">
           <Button size="lg" className="h-11 px-5 text-[15px] font-semibold" nativeButton={false} render={<a href="#start" />}>
-            Start with step one <ArrowRight className="size-4" aria-hidden="true" />
+            Start with step one
           </Button>
         </div>
       </div>

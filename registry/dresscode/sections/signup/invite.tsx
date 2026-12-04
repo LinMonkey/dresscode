@@ -4,7 +4,7 @@
 // have and who is already there, then your name and a password and one button to join. "Not you?" is
 // for the wrong person opening the link. Fields are checked when they lose focus and on submit. Wire
 // onSubmit to your own accept-invite endpoint (the token usually comes from the link).
-import { ArrowRight, Eye, EyeOff, LoaderCircle } from "lucide-react"
+import { Eye, EyeOff, LoaderCircle } from "lucide-react"
 import { type FocusEvent, type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -55,7 +55,7 @@ function Logo() {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h">Orbit</span>
+      <span className="dc-h">Acme</span>
     </span>
   )
 }
@@ -111,7 +111,7 @@ export default function SignupInvite() {
 
   return (
     <section aria-labelledby={`${id}-title`} className="flex min-h-[880px] flex-col items-center justify-center bg-muted px-5 py-16 sm:px-8">
-      <a href="#home" className={focus} aria-label="Orbit home">
+      <a href="#home" className={focus} aria-label="Acme home">
         <Logo />
       </a>
       <div className="dc-card mt-8 w-full max-w-[460px] overflow-hidden">
@@ -165,7 +165,7 @@ export default function SignupInvite() {
               ))}
             </ul>
             <Button className="mt-2 h-10 w-full text-[15px] font-semibold" nativeButton={false} render={<a href="#workspace" />}>
-              Open the workspace <ArrowRight className="size-4" aria-hidden="true" />
+              Open the workspace
             </Button>
           </div>
         ) : (
@@ -235,7 +235,7 @@ export default function SignupInvite() {
       </div>
       {done ? null : (
         <p className="mt-6 text-center text-[14px] text-muted-foreground">
-          Already use Orbit?{" "}
+          Already use Acme?{" "}
           <a href="#sign-in" className={`font-semibold text-foreground hover:underline ${focus}`}>
             Sign in to accept
           </a>

@@ -16,14 +16,14 @@ import { cn } from "@/lib/utils"
 
 const TOPICS = [
   { value: "billing", label: "Billing and plans" },
-  { value: "setup", label: "Setting up Orbit" },
+  { value: "setup", label: "Setting up Acme" },
   { value: "payments", label: "Payments and payouts" },
   { value: "bug", label: "Something is not working" },
   { value: "other", label: "Something else" },
 ]
 
 const WAYS = [
-  { icon: Mail, title: "Email", link: { label: "help@orbit.app", href: "mailto:help@orbit.app" }, note: "Replies within 4 hours on weekdays" },
+  { icon: Mail, title: "Email", link: { label: "help@example.com", href: "mailto:help@example.com" }, note: "Replies within 4 hours on weekdays" },
   { icon: MessageCircle, title: "Live chat", link: { label: "Start a chat", href: "#chat" }, note: "Weekdays, 8:00 to 20:00 CET" },
   { icon: Phone, title: "Phone", link: { label: "+1 (555) 014-2290", href: "tel:+15550142290" }, note: "For Studio plans, weekdays 9:00 to 17:00 ET" },
 ]
@@ -107,7 +107,7 @@ export default function ContactForm() {
             We read every message.
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
-            Questions about billing, a bug or how to set Orbit up for your studio. Someone on the team replies, not a bot.
+            Questions about billing, a bug or how to set Acme up for your studio. Someone on the team replies, not a bot.
           </p>
           <ul className="mt-10 grid gap-6">
             {WAYS.map(({ icon: Icon, title, link, note }) => (

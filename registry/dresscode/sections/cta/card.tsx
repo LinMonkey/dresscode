@@ -1,7 +1,7 @@
 // Call to action in a centered card: a raised card on the page background with a kicker, a heading, a
 // line, two actions and three small reassurances. A faint glow in the theme's accent sits behind the top
 // of the card; it is decoration only.
-import { ArrowRight, Check } from "lucide-react"
+import { Check } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
@@ -22,11 +22,11 @@ export default function CtaCard() {
             Let your next invoice chase itself.
           </h2>
           <p className="mx-auto mt-4 max-w-[540px] text-[17px] leading-relaxed text-muted-foreground">
-            Send it in a minute. Orbit writes the reminders in your tone and tells you the moment the money lands.
+            Send it in a minute. Acme writes the reminders in your tone and tells you the moment the money lands.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button size="lg" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#start" />}>
-              Start free <ArrowRight className="size-4" aria-hidden="true" />
+              Start free
             </Button>
             <Button size="lg" variant="outline" className="h-12 px-6 text-[16px] font-semibold" nativeButton={false} render={<a href="#pricing" />}>
               See pricing

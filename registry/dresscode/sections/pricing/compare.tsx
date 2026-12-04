@@ -97,7 +97,7 @@ export default function PricingCompare() {
           className="dc-card mt-3 overflow-x-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:mt-12"
         >
           <table className="w-full min-w-[560px] border-separate border-spacing-0 text-[15px]">
-            <caption className="sr-only">Orbit plans compared feature by feature</caption>
+            <caption className="sr-only">Acme plans compared feature by feature</caption>
             <thead>
               <tr>
                 <th scope="col" className={cn(PIN, "bg-card py-6 align-bottom text-[14px] font-medium text-muted-foreground")}>

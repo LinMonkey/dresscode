@@ -28,7 +28,7 @@ const TOPICS: { id: string; label: string; icon: LucideIcon; body: string; faqs:
       ["Which payment methods can my clients use?", "Card, Apple Pay, Google Pay and bank transfer. Turn each one on or off for every invoice."],
       ["What are the fees?", "Cards cost 2.9% + 30¢ and bank transfers 0.8%, capped at $5. There is no monthly fee for taking payments."],
       ["When does the money reach my bank?", "Card payments land in two working days. Bank transfers arrive as soon as your client's bank sends them."],
-      ["Can a client pay in parts?", "Yes. Turn on payment plans and a client can split an invoice into up to four payments. Orbit chases each one."],
+      ["Can a client pay in parts?", "Yes. Turn on payment plans and a client can split an invoice into up to four payments. Acme chases each one."],
     ],
   },
   {
@@ -51,7 +51,7 @@ const TOPICS: { id: string; label: string; icon: LucideIcon; body: string; faqs:
     faqs: [
       ["Where is my data stored?", "In data centers in the EU or the US, encrypted in transit and at rest. You pick the region when you sign up."],
       ["Do you support two-step sign-in?", "Yes, with an authenticator app or a passkey. Agency owners can make it required for everyone."],
-      ["Who at Orbit can see my invoices?", "Nobody, unless you ask support to look at something. Every access is logged, and you can read the log in Settings."],
+      ["Who at Acme can see my invoices?", "Nobody, unless you ask support to look at something. Every access is logged, and you can read the log in Settings."],
       ["What if someone signs in from a new device?", "We email you straight away with the device and where it is, and one click signs it out."],
     ],
   },

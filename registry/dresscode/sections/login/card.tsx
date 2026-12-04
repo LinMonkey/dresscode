@@ -4,7 +4,7 @@
 // remember me, a forgot-password link, Google and GitHub, and a way to sign up. Each field is checked
 // when it loses focus and again on submit; errors are tied to their field. Submitting shows a spinner,
 // then a signed-in state. Wire onSubmit and the two provider buttons to your own auth.
-import { ArrowRight, Check, Eye, EyeOff, LoaderCircle } from "lucide-react"
+import { Check, Eye, EyeOff, LoaderCircle } from "lucide-react"
 import { type FocusEvent, type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -29,7 +29,7 @@ function Logo() {
         <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
       </svg>
-      <span className="dc-h">Orbit</span>
+      <span className="dc-h">Acme</span>
     </span>
   )
 }
@@ -114,7 +114,7 @@ export default function LoginCard() {
 
   return (
     <section aria-labelledby={`${id}-title`} className="flex min-h-[760px] flex-col items-center justify-center bg-muted px-5 py-16 sm:px-8">
-      <a href="#home" className="rounded-[2px] outline-none focus-visible:ring-3 focus-visible:ring-ring/50" aria-label="Orbit home">
+      <a href="#home" className="rounded-[2px] outline-none focus-visible:ring-3 focus-visible:ring-ring/50" aria-label="Acme home">
         <Logo />
       </a>
       <div className="dc-card mt-8 w-full max-w-[420px] p-6 sm:p-8">
@@ -137,13 +137,13 @@ export default function LoginCard() {
               {remember || done !== "email" ? "This device stays signed in for 30 days." : "We'll sign you out when you close the browser."}
             </p>
             <Button className="mt-6 h-10 px-5 text-[15px] font-semibold" nativeButton={false} render={<a href="#invoices" />}>
-              Go to your invoices <ArrowRight className="size-4" aria-hidden="true" />
+              Go to your invoices
             </Button>
           </div>
         ) : (
           <>
             <h1 id={`${id}-title`} className="dc-h text-[26px] leading-tight">
-              Sign in to Orbit
+              Sign in to Acme
             </h1>
             <p className="mt-1.5 text-[15px] text-pretty text-muted-foreground">Welcome back. See who has paid this week.</p>
 
@@ -225,7 +225,7 @@ export default function LoginCard() {
         )}
       </div>
       <p className="mt-6 text-[14px] text-muted-foreground">
-        New to Orbit?{" "}
+        New to Acme?{" "}
         <a href="#sign-up" className="rounded-[2px] font-semibold text-foreground outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
           Create an account
         </a>

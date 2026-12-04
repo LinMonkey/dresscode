@@ -1,6 +1,6 @@
 "use client"
 
-// Settings, notifications: what Orbit tells you about and where, as email and push switches per event,
+// Settings, notifications: what the product tells you about and where, as email and push switches per event,
 // in four groups (each a fieldset with its legend). Pause everything for an hour, until the morning or a
 // week; failed payments still reach you by email. Changes save as you go (the status line says so) and
 // "Reset to defaults" puts the starting choices back. Wire `save` to your own endpoint.
@@ -32,7 +32,7 @@ const GROUPS: { id: string; title: string; body: string; events: Event[] }[] = [
     events: [
       { id: "viewed", label: "Invoice viewed", body: "The first time a client opens an invoice.", email: false, push: true },
       { id: "overdue", label: "Invoice overdue", body: "The morning after the due date passes.", email: true, push: true },
-      { id: "reminder", label: "Reminder sent", body: "Each time Orbit sends a reminder for you.", email: false, push: false },
+      { id: "reminder", label: "Reminder sent", body: "Each time Acme sends a reminder for you.", email: false, push: false },
     ],
   },
   {
@@ -58,7 +58,7 @@ const GROUPS: { id: string; title: string; body: string; events: Event[] }[] = [
   {
     id: "news",
     title: "Product news",
-    body: "From the Orbit team, by email only.",
+    body: "From the Acme team, by email only.",
     events: [
       { id: "features", label: "New features", body: "A short note when something ships, about once a month.", email: true, push: null },
       { id: "tips", label: "Tips for getting paid faster", body: "A few ideas a quarter, from studios like yours.", email: false, push: null },
@@ -101,7 +101,7 @@ export default function SettingsNotifications() {
           <h2 id={`${id}-title`} className="dc-h text-[24px] leading-tight sm:text-[28px]">
             Notifications
           </h2>
-          <p className="mt-1.5 text-[15px] text-muted-foreground">Choose what Orbit tells you about, and where.</p>
+          <p className="mt-1.5 text-[15px] text-muted-foreground">Choose what the product tells you about, and where.</p>
         </div>
         <p role="status" className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
           {status.startsWith("Changes") ? null : <Check className="size-3.5 text-[color:var(--dc-accent)]" aria-hidden="true" />}
@@ -233,7 +233,7 @@ export default function SettingsNotifications() {
         ))}
         <div className="flex flex-col gap-3 border-t border-border bg-[color:color-mix(in_oklab,var(--foreground)_3%,transparent)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p className="text-[13px] text-muted-foreground">
-            Email goes to <span className="font-medium text-foreground">ada@ruizstudio.co</span>. Push goes to the Orbit app on your phone.
+            Email goes to <span className="font-medium text-foreground">ada@ruizstudio.co</span>. Push goes to the Acme app on your phone.
           </p>
           <Button
             variant="ghost"

@@ -5,7 +5,7 @@
 // preferred time. A field you have typed in is checked when it loses focus (the time when its menu
 // closes) and every field on send, which moves focus to the first one that needs fixing. A sent form
 // says what happens next and takes focus. Wire onSubmit to your CRM or scheduling tool.
-import { ArrowRight, CalendarCheck, FileUp, Gift, Video } from "lucide-react"
+import { CalendarCheck, FileUp, Gift, Video } from "lucide-react"
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils"
 
 const BENEFITS = [
   { icon: Video, title: "Thirty minutes, on your schedule", body: "We walk through your own setup, not a script." },
-  { icon: FileUp, title: "Your clients, imported on the call", body: "Bring a spreadsheet and leave with Orbit ready to send." },
+  { icon: FileUp, title: "Your clients, imported on the call", body: "Bring a spreadsheet and leave with Acme ready to send." },
   { icon: Gift, title: "The Studio plan free for 30 days", body: "Try team seats and reminders with real invoices." },
 ]
 
@@ -103,7 +103,7 @@ export default function ContactSales() {
           <div className="dc-band flex flex-col p-6 sm:p-10 lg:p-12">
             <p className="text-sm font-semibold opacity-80">Book a demo</p>
             <h2 id={`${id}-title`} className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[40px]">
-              See Orbit with your own invoices.
+              See Acme with your own invoices.
             </h2>
             <p className="mt-4 max-w-[460px] text-[17px] leading-relaxed text-muted-foreground">
               A short call with someone who has set up hundreds of studios. Ask anything, see everything.
@@ -275,7 +275,7 @@ export default function ContactSales() {
                 </div>
 
                 <Button type="submit" size="lg" className="mt-9 h-12 w-full text-[16px] font-semibold">
-                  Book my demo <ArrowRight className="size-4" aria-hidden="true" />
+                  Book my demo
                 </Button>
                 <p className="mt-3 text-center text-[13px] text-muted-foreground">No sales emails after the call unless you ask for them.</p>
               </form>

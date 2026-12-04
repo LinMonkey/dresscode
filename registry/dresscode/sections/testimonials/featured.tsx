@@ -2,7 +2,6 @@
 // (initials, name, role) below, and beside it a card with what changed for them in big figures and a
 // link to the full story. The wordmark is drawn in type, so swap it for your customer's logo. The names,
 // quote and figures are sample content; replace them with your own.
-import { ArrowRight } from "lucide-react"
 
 const RESULTS = [
   { value: "58", unit: "%", label: "fewer invoices paid late in the first six months" },
@@ -13,7 +12,7 @@ export default function TestimonialsFeatured() {
   return (
     <section aria-labelledby="testimonials-featured-title" className="py-16 sm:py-24">
       <h2 id="testimonials-featured-title" className="sr-only">
-        What Fernwood Studio says about Orbit
+        What Fernwood Studio says about Acme
       </h2>
       <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
         <figure>
@@ -35,7 +34,7 @@ export default function TestimonialsFeatured() {
         </figure>
 
         <div className="dc-card flex flex-col p-7 sm:p-8">
-          <p className="text-sm font-semibold text-[color:var(--dc-accent)]">With Orbit</p>
+          <p className="text-sm font-semibold text-[color:var(--dc-accent)]">With Acme</p>
           <dl className="mt-2 divide-y divide-border">
             {RESULTS.map((r) => (
               <div key={r.label} className="flex flex-col-reverse justify-end py-6">
@@ -51,7 +50,7 @@ export default function TestimonialsFeatured() {
             href="#fernwood-story"
             className="mt-2 inline-flex items-center gap-1.5 self-start rounded-[var(--radius)] text-[15px] font-semibold underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            Read Fernwood&apos;s story <ArrowRight className="size-4" aria-hidden="true" />
+            Read Fernwood&apos;s story
           </a>
         </div>
       </div>

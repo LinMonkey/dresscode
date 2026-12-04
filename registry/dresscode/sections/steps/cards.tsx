@@ -10,7 +10,7 @@ const STEPS = [
   { icon: FileUp, title: "Import your clients", body: "Bring a CSV from your old tool or spreadsheet. Addresses, currencies and tax come with it.", time: "About 2 minutes" },
   { icon: Palette, title: "Make it yours", body: "Add your logo, payment terms and bank details once. Every invoice uses them.", time: "About 3 minutes" },
   { icon: Send, title: "Send an invoice", body: "Pick a client, add the lines and press send. A payment link goes with it.", time: "About a minute" },
-  { icon: BellRing, title: "Let Orbit follow up", body: "Reminders go out on your plan until the client pays, then the receipt does.", time: "Runs on its own" },
+  { icon: BellRing, title: "Let Acme follow up", body: "Reminders go out on your plan until the client pays, then the receipt does.", time: "Runs on its own" },
 ]
 
 export default function StepsCards() {
@@ -29,7 +29,7 @@ export default function StepsCards() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Button size="lg" className="h-11 px-5 text-[15px] font-semibold" nativeButton={false} render={<a href="#start" />}>
-              Start free <ArrowRight className="size-4" aria-hidden="true" />
+              Start free
             </Button>
             <Button size="lg" variant="outline" className="h-11 px-5 text-[15px] font-semibold" nativeButton={false} render={<a href="#tour" />}>
               Take the tour

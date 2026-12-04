@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 const QUOTES = [
   { quote: "Clients pay faster. That is the whole review.", name: "Ana Duarte", role: "Illustrator", initials: "AD" },
   {
-    quote: "I used to spend Friday afternoons chasing invoices. Now Orbit does it in a tone I would actually use, and most clients pay before the second reminder.",
+    quote: "I used to spend Friday afternoons chasing invoices. Now Acme does it in a tone I would actually use, and most clients pay before the second reminder.",
     name: "Maya Lindqvist",
     role: "Founder, Fernwood Studio",
     initials: "ML",
@@ -17,7 +17,7 @@ const QUOTES = [
   },
   { quote: "The forecast tells me in the first week whether the month is fine. I did not know how much I needed that.", name: "Tom Okafor", role: "Partner, Kato & Lee", initials: "TO" },
   { quote: "Setting it up took one coffee.", name: "Priya Raman", role: "Freelance product designer", initials: "PR" },
-  { quote: "We bill in four currencies. Orbit is the first tool that does not leave me doing sums at the end of the month.", name: "Jonas Weber", role: "Studio manager, Northlight", initials: "JW" },
+  { quote: "We bill in four currencies. Acme is the first tool that does not leave me doing sums at the end of the month.", name: "Jonas Weber", role: "Studio manager, Northlight", initials: "JW" },
   { quote: "My accountant asked what I had changed. The export, that is what.", name: "Lea Moreau", role: "Copywriter", initials: "LM" },
   {
     quote: "Retainers used to slip through the cracks every quarter. Recurring invoices start and stop on their own now, and the client portal means nobody emails me for a receipt any more.",
@@ -31,7 +31,7 @@ const QUOTES = [
   { quote: "We went from 26 days to get paid to 11. I checked the number twice.", name: "Hana Kim", role: "Finance, Halcyon", initials: "HK" },
   { quote: "The reminders sound like me on a good day.", name: "Dev Patel", role: "Motion designer", initials: "DP" },
   {
-    quote: "Switching took an afternoon. Orbit kept our invoice numbers going from where the old tool left off, which our accountant cared about more than anything.",
+    quote: "Switching took an afternoon. Acme kept our invoice numbers going from where the old tool left off, which our accountant cared about more than anything.",
     name: "Claire Dubois",
     role: "Operations, Brightedge",
     initials: "CD",
@@ -49,7 +49,7 @@ export default function TestimonialsWall() {
             Studios that stopped chasing invoices
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
-            4,000 freelancers and small studios send their invoices with Orbit.
+            4,000 freelancers and small studios send their invoices with Acme.
           </p>
           <p className="mt-6 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[15px]">
             <span className="flex gap-0.5 text-[color:var(--dc-accent)]" aria-hidden="true">

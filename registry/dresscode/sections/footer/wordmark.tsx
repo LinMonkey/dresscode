@@ -1,11 +1,10 @@
 "use client"
 
 // Footer with a large wordmark: a line and a call to action beside three columns of links, a bar with the
-// copyright and the legal links, then the Orbit mark and name set very large, running off the bottom edge. The
+// copyright and the legal links, then the product's mark and name set very large, running off the bottom edge. The
 // wordmark is sized to the exact width of the content above it (measured once the theme's font has
 // loaded, and again when the width changes), so its edges line up with the columns in every theme. It is
 // decoration, hidden from screen readers; the copyright names the company.
-import { ArrowRight } from "lucide-react"
 import { useEffect, useRef } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -51,7 +50,7 @@ function Wordmark() {
           <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" strokeWidth="3" />
           <circle cx="16.5" cy="5.5" r="3" fill="var(--dc-accent)" />
         </svg>
-        Orbit
+        Acme
       </span>
     </div>
   )
@@ -65,7 +64,7 @@ export default function FooterWordmark() {
           <div className="max-w-[400px]">
             <p className="dc-h text-[26px] leading-[1.15] sm:text-[30px]">Get paid on time, without the awkward emails.</p>
             <Button size="lg" className="mt-6 h-11 px-5 text-[15px] font-semibold" nativeButton={false} render={<a href="#start" />}>
-              Start free <ArrowRight className="size-4" aria-hidden="true" />
+              Start free
             </Button>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
@@ -88,7 +87,7 @@ export default function FooterWordmark() {
           </nav>
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Orbit Labs. All rights reserved.</p>
+          <p>© 2026 Acme Inc.. All rights reserved.</p>
           <ul aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
             {LEGAL.map((l) => (
               <li key={l}>

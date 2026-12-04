@@ -20,7 +20,7 @@ const FILTERS: { value: Topic | "All"; label: string }[] = [
 
 const POSTS: { topic: Topic; title: string; iso: string; time: number; by: string }[] = [
   { topic: "Guide", title: "How to write a reminder that gets paid, not ignored", iso: "2026-11-18", time: 6, by: "Maya Okafor" },
-  { topic: "Product", title: "Orbit 3.0: reports your accountant will like", iso: "2026-11-12", time: 3, by: "Jun Sato" },
+  { topic: "Product", title: "Acme 3.0: reports your accountant will like", iso: "2026-11-12", time: 3, by: "Jun Sato" },
   { topic: "Template", title: "A freelance invoice template your accountant will like", iso: "2026-11-06", time: 4, by: "Ada Lindqvist" },
   { topic: "Story", title: "How Fernwood Studio cut late payments in half", iso: "2026-10-28", time: 5, by: "Kofi Mensah" },
   { topic: "Guide", title: "Deposits, milestones or monthly: how to bill a long project", iso: "2026-10-21", time: 8, by: "Maya Okafor" },
@@ -58,7 +58,7 @@ export default function BlogList() {
           <h2 id={`${id}-title`} className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">
             Everything we have written
           </h2>
-          <p className="mt-4 max-w-[560px] text-[17px] leading-relaxed text-muted-foreground">Guides, templates and stories from people who bill for a living, plus what is new in Orbit.</p>
+          <p className="mt-4 max-w-[560px] text-[17px] leading-relaxed text-muted-foreground">Guides, templates and stories from people who bill for a living, plus what is new in Acme.</p>
 
           <div role="group" aria-label="Filter by topic" className="mt-8 flex flex-wrap gap-2">
             {FILTERS.map((f) => {
@@ -131,7 +131,7 @@ export default function BlogList() {
               href="#archive"
               className="inline-flex items-center gap-1.5 rounded-sm text-[15px] font-semibold outline-none hover:text-[color:var(--dc-accent)] focus-visible:ring-3 focus-visible:ring-ring/50"
             >
-              Older posts <ArrowRight className="size-4" aria-hidden="true" />
+              Older posts
             </a>
           </div>
         </div>

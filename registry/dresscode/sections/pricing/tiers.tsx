@@ -105,7 +105,7 @@ export default function PricingTiers() {
           <h2 id={`${id}-title`} className="dc-h mt-3 text-[32px] leading-[1.1] sm:text-[42px]">
             Simple pricing that grows with you
           </h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">Start free. Upgrade when Orbit is saving you more than it costs.</p>
+          <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">Start free. Upgrade when Acme is saving you more than it costs.</p>
         </div>
 
         <div className="mt-10 flex justify-center">

@@ -1636,7 +1636,7 @@
       "name": "footer-wordmark",
       "type": "registry:block",
       "title": "Footer: Large wordmark",
-      "description": "Links and a call to action above, and the Orbit wordmark set very large across the bottom edge.",
+      "description": "Links and a call to action above, and the product's wordmark set very large across the bottom edge.",
       "categories": [
         "footer"
       ]
@@ -1708,7 +1708,7 @@
       "name": "integrations-hub",
       "type": "registry:block",
       "title": "Integrations: Hub",
-      "description": "The Orbit mark in the middle with eight integration tiles around it, joined by lines; on phones it becomes a plain grid.",
+      "description": "The product's mark in the middle with eight integration tiles around it, joined by lines; on phones it becomes a plain grid.",
       "categories": [
         "integrations"
       ]
@@ -1735,7 +1735,7 @@
       "name": "login-split",
       "type": "registry:block",
       "title": "Login: Split with the band",
-      "description": "The form open on the page and, beside it on the theme's band, what Orbit does, two figures and a customer's words. The band steps aside on phones.",
+      "description": "The form open on the page and, beside it on the theme's band, what the product does, two figures and a customer's words. The band steps aside on phones.",
       "categories": [
         "login"
       ]
