@@ -8,7 +8,7 @@
   "repository": "https://github.com/LinMonkey/dresscode",
   "license": "MIT",
   "keywords": ["shadcn", "design-system", "theme", "tailwind", "ui", "landing-page", "nextjs"],
-  "icon": "./logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://dresscodeui.com/docs/ai",
   "supportUrl": "https://github.com/LinMonkey/dresscode/issues",
   "privacyPolicyUrl": "https://dresscodeui.com/privacy",
