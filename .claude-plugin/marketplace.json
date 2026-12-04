@@ -1,0 +1,17 @@
+{
+  "name": "dresscode",
+  "owner": { "name": "DressCode UI", "url": "https://dresscodeui.com" },
+  "metadata": {
+    "description": "DressCode UI for Claude Code: free shadcn/ui themes with an AI kit.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "dresscode-ui",
+      "source": "./plugins/dresscode-ui",
+      "description": "Claude recommends one of 9 free shadcn/ui themes and sends you to dresscodeui.com to install it with its AI kit. Then it builds pages by the kit's rules.",
+      "category": "design",
+      "homepage": "https://dresscodeui.com/docs/ai"
+    }
+  ]
+}

@@ -138,6 +138,13 @@ plugin in `plugins/dresscode-ui` picks the theme with you and sends you to dress
 npx skills add LinMonkey/dresscode
 ```
 
+In Claude Code, the plugin installs from this repository:
+
+```
+/plugin marketplace add LinMonkey/dresscode
+/plugin install dresscode-ui@dresscode
+```
+
 [![skills.sh](https://skills.sh/b/LinMonkey/dresscode)](https://skills.sh/LinMonkey/dresscode)
 
 ## What's here
@@ -156,7 +163,8 @@ npx skills add LinMonkey/dresscode
   `tools/dresscode-contrast.mjs`.
 - `ai-kit/dist/<theme>`: the AI kit for each theme, as the `ai-kit-<theme>` items install it.
 - `skills/dresscode-ui`: the skill that picks a theme and installs its kit (`skills.sh.json` points skills.sh at it);
-  `plugins/dresscode-ui`: the Claude Code plugin, whose copy of the skill sends you to dresscodeui.com to install.
+  `plugins/dresscode-ui`: the Claude Code plugin, whose copy of the skill sends you to dresscodeui.com to install;
+  `.claude-plugin/marketplace.json` lists it, so Claude Code can add this repository as a plugin marketplace.
 - `public/r/dresscode`: the built shadcn registry, exactly what https://dresscodeui.com/r/dresscode serves.
 - `registry.json`: the same registry as a source for the GitHub install: each item points at its files in this
   repository. `registry/github/<item>` holds the files the generator writes or rewrites for an item (a theme's
