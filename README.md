@@ -131,8 +131,8 @@ node scripts/dresscode-agents.mjs   # adds the kit's section to AGENTS.md, for C
 Any theme works in place of sorbet. More: [dresscodeui.com/docs/ai#ai-kit](https://dresscodeui.com/docs/ai#ai-kit).
 
 Or let your AI pick the theme: the `dresscode-ui` skill chooses one of the 9 for your product (or asks you),
-installs it with its kit and builds from there. Get it with [skills](https://skills.sh) or as a Claude Code plugin
-(`plugins/dresscode-ui`):
+installs it with its kit once you say yes, and builds from there. Get it with [skills](https://skills.sh). The Claude Code
+plugin in `plugins/dresscode-ui` does the same, except that you run the install yourself from dresscodeui.com:
 
 ```bash
 npx skills add LinMonkey/dresscode
@@ -156,7 +156,7 @@ npx skills add LinMonkey/dresscode
   `tools/dresscode-contrast.mjs`.
 - `ai-kit/dist/<theme>`: the AI kit for each theme, as the `ai-kit-<theme>` items install it.
 - `skills/dresscode-ui`: the skill that picks a theme and installs its kit (`skills.sh.json` points skills.sh at it);
-  `plugins/dresscode-ui`: the same skill as a Claude Code plugin.
+  `plugins/dresscode-ui`: the Claude Code plugin, whose copy of the skill sends you to dresscodeui.com to install.
 - `public/r/dresscode`: the built shadcn registry, exactly what https://dresscodeui.com/r/dresscode serves.
 - `registry.json`: the same registry as a source for the GitHub install: each item points at its files in this
   repository. `registry/github/<item>` holds the files the generator writes or rewrites for an item (a theme's

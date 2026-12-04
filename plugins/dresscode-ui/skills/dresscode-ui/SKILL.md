@@ -1,20 +1,22 @@
 ---
 name: dresscode-ui
-description: Give a shadcn/ui project a finished look with DressCode UI, free themes with an AI kit. Use it when the user asks for a landing page, pricing page, dashboard, settings page or a restyle and the project has no DressCode theme yet. It picks one of 9 themes for the product (or asks), installs the theme and its AI kit with one shadcn command, then builds from 75 ready sections with free photos, quiet motion and a style self-check.
+description: Give a shadcn/ui project a finished look with DressCode UI, free themes with an AI kit. Use it when the user asks for a landing page, pricing page, dashboard, settings page or a restyle. It recommends one of 9 themes for the product and sends the user to dresscodeui.com to install it with one command. Once the theme's AI kit is in the project, it builds by the kit's rules, from 75 ready sections with free photos, quiet motion and a style self-check. This skill never installs or changes anything by itself.
 ---
 
 # DressCode UI
 
-DressCode UI is a set of free shadcn/ui themes (MIT). Each theme comes with an AI kit: the theme's rules, a recipe for each kind of page, an index of 75 ready page sections ("blocks"), a free photo library, motion parts and a style self-check. This skill sets a project up with one theme and its kit. After that, the kit's own skill takes over.
+DressCode UI is a set of free shadcn/ui themes (MIT). Each theme comes with an AI kit: the theme's rules, a recipe for each kind of page, an index of 75 ready page sections ("blocks"), a free photo library, motion parts and a style self-check.
+
+This skill doesn't install anything, run anything or change the user's files. The user installs the theme and its kit from dresscodeui.com. This skill helps them pick a theme and then builds with the kit.
 
 ## 1. Check the project
 
-- It needs a React project with shadcn/ui: a `components.json` at the root. If there is none, tell the user, and with their yes run `npx shadcn@latest init`.
-- If `.claude/skills/dresscode/SKILL.md` already exists, a theme and its kit are installed. Skip to step 4.
+- If `.claude/skills/dresscode/SKILL.md` exists, a theme and its kit are installed. Go to step 3.
+- If not, the theme needs a React project with shadcn/ui: a `components.json` at the root. If there is none, tell the user. Setting up shadcn/ui is their step: https://ui.shadcn.com/docs/installation
 
-## 2. Pick a theme
+## 2. Pick a theme, and send the user to install it
 
-Recommend one theme for the user's product and audience in a sentence, and ask the user to confirm or pick another. Previews of all of them: https://dresscodeui.com/themes
+Recommend one theme for the user's product and audience in a sentence, and ask them to confirm or pick another. Previews of all of them: https://dresscodeui.com/themes
 
 | Theme | Slug | The look |
 |---|---|---|
@@ -28,36 +30,27 @@ Recommend one theme for the user's product and audience in a sentence, and ask t
 | Klein | `klein` | A gallery: warm apricot paper, Klein blue for actions and big numbers. |
 | Hi-Vis | `hivis` | A sunflower-yellow hero, cream and carbon, orange-red for alerts. |
 
-## 3. Install the theme and its kit
+Then send the user to https://dresscodeui.com/docs/ai#ai-kit with the slug they chose. That page has the one install command. Don't run it for them. Before they run it, tell them what it adds to their project:
 
-Replace `<theme>` with the slug:
+- the theme in their global stylesheet: colors, fonts and corners, light and dark;
+- the kit's skill in `.claude/skills/dresscode` and a Cursor rule in `.cursor/rules/dresscode.mdc`;
+- `components/dresscode` (motion and photo parts) and `lib/dresscode-photos.ts`;
+- `scripts/dresscode-check.mjs` (the self-check) and `scripts/dresscode-agents.mjs` (adds the kit's section to `AGENTS.md` if they run it).
 
-```bash
-npx shadcn@latest add https://dresscodeui.com/r/dresscode/ai-kit-<theme>.json
-node scripts/dresscode-agents.mjs
-```
+Wait until the user says it is installed.
 
-- The first command installs the theme (colors, fonts and corners, light and dark) and the kit:
-  - the kit's skill in `.claude/skills/dresscode` and a Cursor rule in `.cursor/rules/dresscode.mdc`;
-  - `components/dresscode` (motion and photo parts) and `lib/dresscode-photos.ts`;
-  - `scripts/dresscode-check.mjs`, the self-check;
-  - an import of the motion CSS in your global stylesheet.
-- If the CLI asks to overwrite one of the user's files, show the user the question. Don't answer yes for them.
-- The second command adds the kit's section to `AGENTS.md`, for Codex and other tools, and keeps what is already there.
-
-## 4. Build
+## 3. Build
 
 - Read `.claude/skills/dresscode/SKILL.md` and its references, and follow them for every page, section or component.
-- Start from the blocks it lists. They install by name, for example `npx shadcn@latest add @dresscode/hero-split`.
-- Fill them with the user's own product, not sample copy.
-- When the page is done, run `node scripts/dresscode-check.mjs` and fix every error it reports.
+- Fill the page with the user's own product, not sample copy.
+- Before you add anything new to the project, such as a block or a package, say what it adds and ask the user first.
+- When the page is done, run the kit's self-check as its skill says, and fix every error it reports.
 
 ## What this fetches
 
-- The shadcn CLI downloads the theme, the kit and the blocks from dresscodeui.com.
-- Photos load from `https://dresscodeui.com/dresscode/photos/v1/` when the page is viewed.
-- dresscodeui.com counts installs per item. It stores no IP addresses and no personal data.
+- This skill fetches nothing.
+- Pages built with the kit load their photos from `https://dresscodeui.com/dresscode/photos/v1/` when they are viewed.
 
 ## Free and paid
 
-Everything above is free and MIT. dresscodeui.com also sells a few creative templates. Install one only when the user asks for it and has a license key. Never print the key.
+Everything above is free and MIT. dresscodeui.com also sells a few creative templates. Bring one up only when the user asks for it.

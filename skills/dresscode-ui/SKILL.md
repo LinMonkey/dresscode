@@ -42,13 +42,14 @@ node scripts/dresscode-agents.mjs
   - `components/dresscode` (motion and photo parts) and `lib/dresscode-photos.ts`;
   - `scripts/dresscode-check.mjs`, the self-check;
   - an import of the motion CSS in your global stylesheet.
-- If the CLI asks to overwrite one of the user's files, show the user the question. Don't answer yes for them.
 - The second command adds the kit's section to `AGENTS.md`, for Codex and other tools, and keeps what is already there.
+- These files stay in the user's project. Before you run either command, tell the user what it adds, and run it only after they say yes.
+- If the CLI asks to overwrite one of the user's files, show the user the question. Don't answer yes for them.
 
 ## 4. Build
 
 - Read `.claude/skills/dresscode/SKILL.md` and its references, and follow them for every page, section or component.
-- Start from the blocks it lists. They install by name, for example `npx shadcn@latest add @dresscode/hero-split`.
+- Start from the blocks it lists. They install by name, for example `npx shadcn@latest add @dresscode/hero-split`. Say which blocks you are adding before you add them.
 - Fill them with the user's own product, not sample copy.
 - When the page is done, run `node scripts/dresscode-check.mjs` and fix every error it reports.
 
