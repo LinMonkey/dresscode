@@ -132,7 +132,7 @@ Any theme works in place of sorbet. More: [dresscodeui.com/docs/ai#ai-kit](https
 
 Or let your AI pick the theme: the `dresscode-ui` skill chooses one of the 9 for your product (or asks you),
 installs it with its kit once you say yes, and builds from there. Get it with [skills](https://skills.sh). The Claude Code
-plugin in `plugins/dresscode-ui` does the same, except that you run the install yourself from dresscodeui.com:
+plugin in `plugins/dresscode-ui` picks the theme with you and sends you to dresscodeui.com to install it:
 
 ```bash
 npx skills add LinMonkey/dresscode

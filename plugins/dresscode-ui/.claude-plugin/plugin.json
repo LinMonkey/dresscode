@@ -1,8 +1,8 @@
 {
   "name": "dresscode-ui",
   "displayName": "DressCode UI",
-  "version": "1.1.0",
-  "description": "Free shadcn/ui themes with an AI kit. Claude recommends one of 9 themes and sends you to dresscodeui.com to install it with one command. Then it builds landing, pricing, dashboard and settings pages from 75 ready sections, with free photos, quiet motion and a style self-check.",
+  "version": "1.1.1",
+  "description": "Free shadcn/ui themes with an AI kit. Claude recommends one of 9 themes and sends you to dresscodeui.com to install it. Then it builds landing, pricing, dashboard and settings pages by the kit's rules, with ready sections, free photos and quiet motion.",
   "author": { "name": "DressCode UI", "url": "https://dresscodeui.com" },
   "homepage": "https://dresscodeui.com/docs/ai",
   "repository": "https://github.com/LinMonkey/dresscode",
