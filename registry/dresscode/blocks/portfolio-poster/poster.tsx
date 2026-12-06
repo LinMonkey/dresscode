@@ -20,7 +20,7 @@ import { WorkPage } from "../portfolio/project"
 import { ContactPage, ServicesPage } from "../portfolio/services"
 import { PortfolioRoot, registerFrame } from "../portfolio/shell"
 import { nextProject, pageMeta, resolve, to, type PageId, type Route } from "../portfolio/site"
-import { LocalTime, ModeToggle, StatusDot } from "../portfolio/ui"
+import { LocalTime, ModeToggle, StatusDot, ThisYear } from "../portfolio/ui"
 import { PostPage, WritingPage } from "../portfolio/writing"
 
 import { POSTER_PORTRAIT } from "./assets"
@@ -127,7 +127,7 @@ export function PosterFooter({ base }: { base: string }) {
       </div>
       <div className="flex flex-wrap justify-between gap-3 py-5 text-[13px] text-muted-foreground">
         <span>
-          © {new Date().getFullYear()} {PERSON.name}
+          © <ThisYear /> {PERSON.name}
         </span>
         <span>
           {PERSON.city} <LocalTime />

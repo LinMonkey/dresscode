@@ -115,7 +115,7 @@ export function MenuPage({ base, variant }: { base: string; variant: Variant }) 
               <div className="border-y border-border py-16 text-center">
                 <p className="dc-h text-[26px]">No dishes match every filter</p>
                 <p className="mt-2 text-[14px] text-muted-foreground">
-                  Our kitchen adapts many dishes on request—try clearing one filter or let us know your allergies when booking.
+                  Our kitchen adapts many dishes on request. Try clearing one filter or let us know your allergies when booking.
                 </p>
                 <Button
                   type="button"
@@ -150,7 +150,7 @@ export function MenuPage({ base, variant }: { base: string; variant: Variant }) 
                         {item.allergens.length > 0 || item.dietary.length > 0 ? (
                           <p className="mt-2 text-[12px] text-muted-foreground">
                             {item.dietary.slice(0, 3).join(" · ")}
-                            {item.allergens.length ? ` — Contains: ${item.allergens.join(", ")}` : " — No major allergens"}
+                            {item.allergens.length ? ` · Contains: ${item.allergens.join(", ")}` : " · No major allergens"}
                           </p>
                         ) : null}
                       </div>
@@ -267,7 +267,7 @@ export function DishDetailPage({ base, variant, slug }: { base: string; variant:
             {item.brand === "cafe" ? "Coffee & bakery pairing" : "Sommelier pairing"}
           </dt>
           <dd className="mt-1 text-foreground">
-            <strong className="font-medium">{item.pairing.title}</strong> — {item.pairing.note}
+            <strong className="font-medium">{item.pairing.title}</strong> · {item.pairing.note}
           </dd>
         </div>
       </dl>

@@ -186,7 +186,7 @@ export type MenuItem = {
   dietary: DietaryTag[]
   allergens: string[]
   pairing: { title: string; note: string }
-  /** Featured in the Halden hover list or Morrow bread shelf. */
+  /** A house favorite, for your own lists; the pages do not use it. */
   featured?: boolean
   orderable?: boolean
 }
@@ -487,7 +487,7 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: "single-origin batch brew, washed Ethiopian",
     price: 3.75,
     photo: "morrow-filter-coffee",
-    description: "Freshly brewed every thirty minutes from lightly roasted single-origin beans—floral bergamot, peach and clean cocoa finish.",
+    description: "Freshly brewed every thirty minutes from lightly roasted single-origin beans: floral bergamot, peach and clean cocoa finish.",
     dietary: ["Vegetarian", "Vegan", "Gluten-free", "No nuts", "No dairy"],
     allergens: [],
     pairing: { title: "Cardamom bun", note: "Clean black coffee lets the freshly crushed spice sing." },
@@ -524,54 +524,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
 ]
 
-/* Morrow Bake Schedule (Hero Signature 1) ------------------------------------------------------- */
-
-export type BakeScheduleItem = {
-  time: string
-  item: string
-  slug: string
-  photo: string
-  note: string
-}
-
-export const BAKE_SCHEDULE: BakeScheduleItem[] = [
-  {
-    time: "7:40",
-    item: "Croissants",
-    slug: "butter-croissant",
-    photo: "morrow-croissants",
-    note: "First warm trays out of the deck oven at Old Mill.",
-  },
-  {
-    time: "8:15",
-    item: "Cardamom buns",
-    slug: "cardamom-bun",
-    photo: "morrow-cardamom",
-    note: "Brushed with syrup and freshly ground green cardamom.",
-  },
-  {
-    time: "9:00",
-    item: "Sourdough",
-    slug: "country-sourdough-loaf",
-    photo: "morrow-sourdough",
-    note: "Country loaves and seeded rye cooling on the cedar racks.",
-  },
-]
-
-/* Morrow Bread Shelf (Home Signature 2 — 6 real photographed menu items) ------------------------ */
-
-export const BREAD_SHELF = [
-  { slug: "butter-croissant", name: "Butter croissant", price: 4.5, photo: "morrow-croissants" },
-  { slug: "pain-au-chocolat", name: "Pain au chocolat", price: 5, photo: "morrow-painchoc" },
-  { slug: "cardamom-bun", name: "Cardamom bun", price: 5.5, photo: "morrow-cardamom" },
-  { slug: "country-sourdough-loaf", name: "Country sourdough loaf", price: 11, photo: "morrow-sourdough" },
-  { slug: "seeded-rye", name: "Seeded rye", price: 10, photo: "morrow-rye" },
-  { slug: "focaccia-slice", name: "Focaccia slice", price: 6, photo: "morrow-focaccia" },
-]
-
 /* Reservations (Halden) ------------------------------------------------------------------------- */
-
-export const TONIGHT_SLOTS = ["6:15", "7:30", "8:45"]
 
 export const ALL_RESERVATION_SLOTS = ["5:30", "6:00", "6:15", "6:45", "7:00", "7:30", "8:00", "8:15", "8:45", "9:15"]
 
@@ -849,7 +802,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
     photo: "halden-fire",
     quote: "Good wood-fire cooking is rarely about flame; it is about the quiet heat of white oak coals at six-thirty.",
     body: [
-      "Every afternoon at two o'clock, before a single leek is trimmed or a mussel scrubbed, we stack split white oak at the back of the hearth and set it alight. For the first hour the fire is loud and bright—useful for nothing except turning logs into deep, even coals.",
+      "Every afternoon at two o'clock, before a single leek is trimmed or a mussel scrubbed, we stack split white oak at the back of the hearth and set it alight. For the first hour the fire is loud and bright, useful for nothing except turning logs into deep, even coals.",
       "By four-thirty we rake a bed of glowing embers forward under the grill grates. That is when the carrots go into the cooler side to take on gentle applewood smoke, and the cast-iron pans start warming on the hearth ledge.",
       "Cooking exclusively with wood removes the certainty of a dial, which is the point. Humidity off the harbor changes how fast the oak burns; a gusty night pulls harder up the flue. The kitchen has to stay awake to the weather outside.",
     ],
@@ -866,7 +819,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
     quote: "When scallops come off the boat cold and sweet at eleven, the best thing a cook can do is stay out of their way.",
     body: [
       "Most mornings around ten-thirty, a short text arrives from Ben on the Sarah K: twenty pounds of hand-dived scallops, or a single forty-pound halibut, or nothing at all because the swell outside the breakwater kept everyone tied to the pier.",
-      "That uncertainty is why our printed menu stays short—twelve dishes total—and why we print it fresh every afternoon at four. If the water was rough, we lean harder into the dry-aged duck resting in our cellar and the winter roots from inland farms.",
+      "That uncertainty is why our printed menu stays short, twelve dishes in all, and why we print it fresh every afternoon at four. If the water was rough, we lean harder into the dry-aged duck resting in our cellar and the winter roots from inland farms.",
       "Dining by the water should taste like that specific Tuesday in late November, not like a menu written in a boardroom six months earlier.",
     ],
   },
@@ -883,7 +836,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
     body: [
       "People often assume a bakery's hardest work happens in the dark hours right before dawn. In truth, the croissants you buy at 7:40 on Friday began on Tuesday afternoon, when we mixed the preferment and folded local cultured butter into chilled dough.",
       "Cold fermentation gives wheat enzymes time to break complex starches into subtle sugars, which is why our crusts blister mahogany-dark without tasting bitter and why a country loaf keeps its tender crumb for four days on your counter.",
-      "When you see the schedule flip on our wall—7:40 Croissants, 8:15 Cardamom buns, 9:00 Sourdough—it is simply the last quiet hour of a three-day rhythm.",
+      "When you see the bake times chalked on our wall (7:40 croissants, 8:15 cardamom buns, 9:00 sourdough), it is simply the last quiet hour of a three-day rhythm.",
     ],
   },
   {
@@ -895,9 +848,9 @@ export const JOURNAL_POSTS: JournalPost[] = [
     title: "Three neighborhoods, one bakehouse",
     summary: "How Old Mill, The Flats and Westshore each grew their own morning regulars while sharing a single stone mill.",
     photo: "morrow-oldmill",
-    quote: "A neighborhood bakery should belong to the rhythm of its block—early commuters at the mill, ocean swimmers at the boardwalk.",
+    quote: "A neighborhood bakery should belong to the rhythm of its block: early commuters at the mill, ocean swimmers at the boardwalk.",
     body: [
-      "When we opened our second room in The Flats and then the walk-up window on Westshore, we never wanted three copies of the same shop. Old Mill stays the engine room—warm with deck ovens and sacks of rye.",
+      "When we opened our second room in The Flats and then the walk-up window on Westshore, we never wanted three copies of the same shop. Old Mill stays the engine room, warm with deck ovens and sacks of rye.",
       "The Flats became our daylight dining room, where people linger over a flat white and smoked trout on seeded rye. Westshore is salt air and wet dogs: a cedar window handing hot filter coffee over the sill at eight o'clock sharp.",
       "All of it still rolls out of the Old Mill ovens in wooden crates every morning before the streetlights switch off.",
     ],
@@ -1013,7 +966,7 @@ export const PRESS_QUOTES = [
     publication: "North Coast Table",
     date: "September 2026",
     title: "The quiet discipline of Morrow Bakehouse",
-    quote: "Stand outside Old Mill at 7:40 AM and you understand why a bakery needs no signage at all—the smell of cultured butter and dark crust does the talking.",
+    quote: "Stand outside Old Mill at 7:40 AM and you understand why a bakery needs no signage at all: the smell of cultured butter and dark crust does the talking.",
     brand: "cafe" as Variant,
   },
   {
@@ -1078,7 +1031,7 @@ export const FAQS: { brand: Variant; q: string; a: string }[] = [
   {
     brand: "cafe",
     q: "Do you cater office mornings or private gatherings?",
-    a: "Yes—with 48 hours notice we prepare warm pastry boxes, focaccia slabs and thermal coffee carafes for 15 to 120 guests through our Catering page.",
+    a: "Yes. With 48 hours notice we prepare warm pastry boxes, focaccia slabs and thermal coffee carafes for 15 to 120 guests through our Catering page.",
   },
   {
     brand: "cafe",

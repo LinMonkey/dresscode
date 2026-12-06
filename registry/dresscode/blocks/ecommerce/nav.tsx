@@ -25,12 +25,12 @@ export function CartButton({ look }: { look: Variant }) {
   const count = lines.reduce((n, l) => n + l.qty, 0)
   if (look === "brand")
     return (
-      <Button type="button" variant="link" onClick={() => drawer.open()} className={cn(BARE, "h-9 cursor-pointer rounded-[var(--radius)] px-2 text-[15px] hover:bg-muted")} aria-label={`Cart, ${count} items`}>
+      <Button type="button" variant="link" onClick={() => drawer.open()} className={cn(BARE, "h-9 cursor-pointer rounded-[var(--radius)] px-2 text-[15px] hover:bg-foreground/[0.08]")} aria-label={`Cart, ${count} items`} data-ec-cart="">
         Cart ({count})
       </Button>
     )
   return (
-    <Button type="button" variant="link" onClick={() => drawer.open()} className={cn(BARE, "relative flex cursor-pointer flex-col items-center gap-0.5 rounded-[var(--radius)] px-2 py-1 text-[12px] hover:bg-muted")} aria-label={`Cart, ${count} items`}>
+    <Button type="button" variant="link" onClick={() => drawer.open()} className={cn(BARE, "relative flex cursor-pointer flex-col items-center gap-0.5 rounded-[var(--radius)] px-2 py-1 text-[12px] hover:bg-foreground/[0.08]")} aria-label={`Cart, ${count} items`} data-ec-cart="">
       <ShoppingBag className="size-[22px]" strokeWidth={1.6} aria-hidden="true" />
       <span className="max-sm:sr-only">Cart</span>
       {count ? (
@@ -142,7 +142,7 @@ export function SearchBox({ base, className }: { base: string; className?: strin
   return (
     <div
       ref={box}
-      className={cn("relative", className)}
+      className={cn("ec-unband relative", className)}
       onBlur={(e) => {
         if (!box.current?.contains(e.relatedTarget as Node)) setOpen(false)
       }}
@@ -203,7 +203,7 @@ export function SearchButton({ base, className }: { base: string; className?: st
   const [q, setQ] = useState("")
   return (
     <>
-      <Button type="button" variant="link" onClick={() => setOpen(true)} aria-label="Search" className={cn(BARE, "grid size-9 cursor-pointer place-items-center rounded-[var(--radius)] hover:bg-muted", className)}>
+      <Button type="button" variant="link" onClick={() => setOpen(true)} aria-label="Search" className={cn(BARE, "grid size-9 cursor-pointer place-items-center rounded-[var(--radius)] hover:bg-foreground/[0.08]", className)}>
         <Search className="size-[19px]" aria-hidden="true" />
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
@@ -239,7 +239,7 @@ export function DepartmentsMenu({ base }: { base: string }) {
   const [open, setOpen] = useState(false)
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-[var(--radius)] border border-[color:var(--dc-accent)] px-3 text-[14px] font-semibold text-[color:var(--dc-accent)] hover:bg-muted data-popup-open:bg-muted">
+      <PopoverTrigger className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-[var(--radius)] border border-[color:var(--dc-accent)] px-3 text-[14px] font-semibold text-[color:var(--dc-accent)] hover:bg-foreground/[0.08] data-popup-open:bg-foreground/[0.08] in-[.dc-band]:border-[color:var(--input)] in-[.dc-band]:text-foreground">
         <LayoutGrid className="size-4" aria-hidden="true" />
         All departments
         <ChevronDown className="size-4 transition-transform in-data-popup-open:rotate-180" aria-hidden="true" />
@@ -313,7 +313,7 @@ export function PhoneMenu({ base, className }: { base: string; className?: strin
   const close = () => setOpen(false)
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger className={cn("grid size-10 cursor-pointer place-items-center rounded-[var(--radius)] hover:bg-muted lg:hidden", className)} aria-label="Menu">
+      <SheetTrigger className={cn("grid size-10 cursor-pointer place-items-center rounded-[var(--radius)] hover:bg-foreground/[0.08] lg:hidden", className)} aria-label="Menu">
         <Menu className="size-5" aria-hidden="true" />
       </SheetTrigger>
       <SheetContent side="left" className="w-[88%] gap-0 overflow-y-auto p-0 sm:max-w-sm">

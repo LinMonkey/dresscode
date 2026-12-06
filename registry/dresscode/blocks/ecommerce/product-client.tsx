@@ -1,6 +1,7 @@
 "use client"
 
-// The product page's moving parts: the photos (a two-column wall, a swipe row on phones, a viewer),
+// The product page's moving parts: the photos (the thing on its own length of shelf when its photo has a
+// cut-out, then a two-column wall, a swipe row on phones, a viewer),
 // the buy box (color, size, sold-out sizes, notify me, size guide, quantity, add to cart, delivery
 // date), "Pairs well with" and the reviews (fit, size filter, sort, write one).
 import { ChevronDown, ChevronLeft, ChevronRight, Expand, Package, Ruler, Truck } from "lucide-react"
@@ -19,10 +20,12 @@ import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
+import { cutOf } from "./assets"
 import { Dot, Photo, Price, ProductBadge } from "./cards"
 import { REVIEWS, STORE, type Product, type Review } from "./data"
 import { Field } from "./forms"
-import { arrives, firstAvailable, formatDate, linePrice, money, photosOf, priceOf, productOf, stockOf, to } from "./site"
+import { CutThumb, ShelfStage } from "./shelf"
+import { arrives, firstAvailable, formatDate, fromPrice, linePrice, money, photosOf, priceOf, productOf, stockOf, to } from "./site"
 import { cart, markViewed, useToday } from "./store"
 import { BARE, FIELD, OUTLINE, PRIMARY, SELECT, TEXTAREA, TOGGLE } from "./styles"
 import { SaveButton, Stepper } from "./ui"
@@ -31,10 +34,13 @@ const noop = () => () => {}
 
 /* Photos -------------------------------------------------------------------------------------------- */
 
-function Gallery({ photos, name, model }: { photos: string[]; name: string; model?: string }) {
+function Gallery({ photos, name, model, price }: { photos: string[]; name: string; model?: string; price: string }) {
   const [view, setView] = useState<number | null>(null)
   const [at, setAt] = useState(0)
-  const odd = photos.length % 2 === 1
+  // The first photo has a cut-out: the thing stands on the shelf, as wide as the wall.
+  const stage = !!cutOf(photos[0])
+  const rest = photos.length - (stage ? 1 : 0)
+  const wide = (i: number) => (stage ? i === 0 || (rest % 2 === 1 && i === photos.length - 1) : photos.length % 2 === 1 && i === 0)
   return (
     <div>
       {/* Phones: a row to swipe. */}
@@ -47,7 +53,7 @@ function Gallery({ photos, name, model }: { photos: string[]; name: string; mode
           {photos.map((src, i) => (
             <li key={src + i} className="w-full shrink-0 snap-center px-4">
               <Button type="button" variant="link" onClick={() => setView(i)} className={cn(BARE, "block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[var(--dc-radius-card)]")} aria-label={`Open photo ${i + 1} of ${photos.length}`}>
-                <Photo src={src} alt={i ? "" : name} priority={i === 0} />
+                {stage && i === 0 ? <ShelfStage src={src} price={price} /> : <Photo src={src} alt={i ? "" : name} priority={i === 0} />}
               </Button>
             </li>
           ))}
@@ -59,14 +65,14 @@ function Gallery({ photos, name, model }: { photos: string[]; name: string; mode
       {/* Wider: a wall of two columns. */}
       <ul className="hidden grid-cols-2 gap-3 md:grid">
         {photos.map((src, i) => (
-          <li key={src + i} className={cn("relative", odd && i === 0 && "col-span-2")}>
-            <Button type="button" variant="link" onClick={() => setView(i)} className={cn(BARE, "group block w-full cursor-zoom-in overflow-hidden rounded-[var(--dc-radius-card)]", odd && i === 0 ? "aspect-[5/4]" : "aspect-[4/5]")} aria-label={`Open photo ${i + 1} of ${photos.length}`}>
-              <Photo src={src} alt={i ? "" : name} priority={i < 2} imgClassName="transition-transform duration-500 group-hover:scale-[1.03]" />
+          <li key={src + i} className={cn("relative", wide(i) && "col-span-2")}>
+            <Button type="button" variant="link" onClick={() => setView(i)} className={cn(BARE, "group block w-full cursor-zoom-in overflow-hidden rounded-[var(--dc-radius-card)]", stage && i === 0 ? "aspect-[4/3]" : wide(i) ? "aspect-[5/4]" : "aspect-[4/5]")} aria-label={`Open photo ${i + 1} of ${photos.length}`}>
+              {stage && i === 0 ? <ShelfStage src={src} price={price} /> : <Photo src={src} alt={i ? "" : name} priority={i < 2} imgClassName="transition-transform duration-500 group-hover:scale-[1.03]" />}
               <span className="absolute top-3 right-3 grid size-8 place-items-center rounded-full bg-white/90 text-[#141414] opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
                 <Expand className="size-4" />
               </span>
             </Button>
-            {i === 0 && model ? <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[12px] text-[#141414]">{model}</span> : null}
+            {i === 0 && model && !stage ? <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[12px] text-[#141414]">{model}</span> : null}
           </li>
         ))}
       </ul>
@@ -78,7 +84,13 @@ function Gallery({ photos, name, model }: { photos: string[]; name: string; mode
           {view !== null ? (
             <div className="relative">
               <div className="aspect-[4/3] overflow-hidden rounded-[calc(var(--dc-radius-card)-4px)]">
-                <Photo src={photos[view]} alt={view ? "" : name} contain />
+                {stage && view === 0 ? (
+                  // The thing on the shelf, larger: its cut-out, so it matches what stood there.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={cutOf(photos[0])!.src} alt={name} className="size-full object-contain p-[6%]" />
+                ) : (
+                  <Photo src={photos[view]} alt={view ? "" : name} contain />
+                )}
               </div>
               {photos.length > 1 ? (
                 <>
@@ -273,7 +285,7 @@ export function ProductView({ p }: { p: Product }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-12">
-      <Gallery key={color} photos={photos} name={`${p.name}${color ? ` in ${color}` : ""}`} model={color === p.colors[0]?.name ? p.model : undefined} />
+      <Gallery key={color} photos={photos} name={`${p.name}${color ? ` in ${color}` : ""}`} model={p.model} price={size || !p.sizes?.length ? money(price) : fromPrice(p)} />
       <div className="lg:sticky lg:top-6 lg:self-start">
         <ProductBadge p={p} />
         <h1 className="dc-h mt-2 text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.05]">{p.name}</h1>
@@ -438,7 +450,7 @@ function PairCard({ base, p }: { base: string; p: Product }) {
   return (
     <li className="dc-card flex items-center gap-4 p-3">
       <Link href={to(base, "products", p.slug)} className="size-24 shrink-0 overflow-hidden rounded-[calc(var(--dc-radius-card)-4px)]" tabIndex={-1} aria-hidden="true">
-        <Photo src={p.photos[0]} alt="" />
+        <CutThumb src={p.photos[0]} />
       </Link>
       <div className="min-w-0 flex-1">
         <Link href={to(base, "products", p.slug)} className="block text-[15px] leading-snug font-semibold hover:underline">

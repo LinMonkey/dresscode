@@ -1,6 +1,7 @@
 // Proof without made-up proof: who Orbit is for, the product's terms in four numbers, and what
 // customers say. No logo wall, no results nobody measured, no star ratings. The quotes are sample
-// content for the template; replace them with real ones from your customers, or leave the section out.
+// content for the template (the first two from Ruiz Studio, the sample studio of the hero and the dashboard);
+// replace them with real ones from your customers, or leave the section out.
 import { Quote } from "lucide-react"
 import type { CSSProperties } from "react"
 
@@ -68,15 +69,15 @@ export function Facts() {
 const QUOTES = [
   {
     quote: "I used to spend Friday afternoons chasing invoices. Now Orbit does it in a tone I would actually use, and clients pay faster.",
-    name: "Maya Lindqvist",
-    role: "Founder, Fernwood Studio",
-    initials: "ML",
+    name: "Ada Ruiz",
+    role: "Owner, Ruiz Studio",
+    initials: "AR",
   },
   {
     quote: "The forecast alone is worth it. I know in the first week whether the month is fine.",
-    name: "Tom Okafor",
-    role: "Partner, Kato & Lee",
-    initials: "TO",
+    name: "Marco Bell",
+    role: "Partner, Ruiz Studio",
+    initials: "MB",
   },
   {
     quote: "Setting it up took one coffee. Every invoice since has taken about a minute.",

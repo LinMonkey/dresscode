@@ -42,3 +42,32 @@ export const PHOTOS: Record<string, string> = {
 }
 
 export const photo = (key: string) => PHOTOS[key] ?? key
+
+/** Where the plate or loaf sits in each photo (a CSS object-position), so a tight crop, as on the home pages' wall of
+ *  photos, keeps it in the middle. A photo without an entry is cropped around its center. */
+export const PHOTO_FOCUS: Record<string, string> = {
+  "dish-flatbread": "50% 58%",
+  "dish-olives": "52% 58%",
+  "dish-leeks": "50% 56%",
+  "dish-scallops": "42% 58%",
+  "dish-carrots": "44% 56%",
+  "dish-halibut": "50% 56%",
+  "dish-duck": "50% 56%",
+  "dish-squash": "46% 56%",
+  "dish-tart": "56% 62%",
+  "dish-chocolate": "44% 62%",
+  "halden-drinks": "34% 62%",
+  "drink-quince-spritz": "52% 52%",
+  "morrow-croissants": "50% 62%",
+  "morrow-painchoc": "52% 55%",
+  "morrow-cardamom": "50% 55%",
+  "morrow-sourdough": "48% 52%",
+  "morrow-rye": "64% 52%",
+  "morrow-focaccia": "50% 58%",
+  "morrow-coffee": "50% 55%",
+  "morrow-filter-coffee": "58% 58%",
+  "morrow-carrot-focaccia": "46% 54%",
+  "morrow-trout-rye": "50% 56%",
+}
+
+export const focusOf = (key: string) => PHOTO_FOCUS[key] ?? "50% 50%"

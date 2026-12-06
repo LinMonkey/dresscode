@@ -5,7 +5,7 @@
 // About, Contact (hours + live open/closed + contact form), Gallery (keyboard-accessible Lightbox),
 // Journal & Post, Private Dining / Catering, Team, Drinks, Gift Cards, Locations, Events (with RSVP),
 // Press (fictional only), FAQ, Careers, Privacy, Terms, and 404.
-import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, X } from "lucide-react"
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, X } from "lucide-react"
 import Link from "next/link"
 import { useState, type FormEvent } from "react"
 
@@ -96,13 +96,13 @@ export function AboutPage({ base, variant }: { base: string; variant: Variant })
                   Morrow Bakehouse started in 2019 in a brick corner of the Old Mill building with a single second-hand stone deck oven and two sacks of organic red fife wheat. We still mill grain every morning before sunrise and ferment every loaf for thirty-six hours.
                 </p>
                 <p>
-                  Today we bake out of Old Mill for three neighborhood rooms across Port Avery—Old Mill on Millrace Lane, The Flats on Foundry Street, and our cedar walk-up window on Westshore. Everything is baked the morning you buy it and served alongside washed single-origin coffee.
+                  Today we bake out of Old Mill for three neighborhood rooms across Port Avery: Old Mill on Millrace Lane, The Flats on Foundry Street, and our cedar walk-up window on Westshore. Everything is baked the morning you buy it and served alongside washed single-origin coffee.
                 </p>
               </>
             ) : (
               <>
                 <p>
-                  Halden opened on Harbor Point in 2022 around a twelve-foot white oak hearth and sixty-four seats overlooking the working pier. There are no gas burners on the line—every fish, root vegetable and flatbread is cooked directly over wood embers or cast iron heated on the hearth ledge.
+                  Halden opened on Harbor Point in 2022 around a twelve-foot white oak hearth and sixty-four seats overlooking the working pier. There are no gas burners on the line: every fish, root vegetable and flatbread is cooked directly over wood embers or cast iron heated on the hearth ledge.
                 </p>
                 <p>
                   Chef Mara Quist writes our twelve-dish dinner menu every afternoon based on what comes off three small Harbor Point day-boats and what farmers bring in from inland valleys. Ten seats at the stone bar stay open for walk-ins every night we serve.
@@ -111,7 +111,7 @@ export function AboutPage({ base, variant }: { base: string; variant: Variant })
             )}
             <div className="mt-4 flex flex-wrap gap-6 border-t border-border pt-6 text-[13px]">
               <Link href={to(base, "team")} className="underline underline-offset-4 hover:opacity-75">
-                Meet the team →
+                Meet the team
               </Link>
               <Link href={to(base, "journal")} className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
                 Read the journal
@@ -384,7 +384,6 @@ export function JournalPage({ base, variant }: { base: string; variant: Variant 
                   className="mt-4 inline-flex items-center gap-1.5 text-[13px] text-foreground underline underline-offset-4 hover:opacity-75"
                 >
                   Read article
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </li>
@@ -434,7 +433,7 @@ export function JournalPostPage({ base, variant, slug }: { base: string; variant
             <div className="mt-14 border-t border-border pt-8">
               <p className="text-[12px] text-muted-foreground">Next in the journal</p>
               <Link href={to(base, "journal", next.slug)} className="dc-h mt-2 inline-block text-[26px] underline-offset-4 hover:underline">
-                {next.title} →
+                {next.title}
               </Link>
             </div>
           ) : null}
@@ -489,7 +488,7 @@ export function PrivateDiningPage({ base, variant }: { base: string; variant: Va
                 <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">{s.description}</p>
                 <ul className="mt-5 grid gap-2 border-t border-border pt-4 text-[13px] text-foreground">
                   {s.includes.map((inc) => (
-                    <li key={inc}>— {inc}</li>
+                    <li key={inc}>· {inc}</li>
                   ))}
                 </ul>
               </div>
@@ -608,7 +607,7 @@ export function TeamPage({ base, variant }: { base: string; variant: Variant }) 
         <p className="mt-10 text-[14px] text-muted-foreground">
           Interested in joining the {variant === "cafe" ? "bakehouse" : "kitchen or dining room"}?{" "}
           <Link href={to(base, "careers")} className="text-foreground underline underline-offset-4">
-            See open roles →
+            See open roles
           </Link>
         </p>
       </section>
@@ -849,11 +848,11 @@ export function LocationsPage({ base, variant }: { base: string; variant: Varian
                 <div className="mt-6 flex flex-wrap gap-6 text-[13px]">
                   {variant === "cafe" ? (
                     <Link href={to(base, "order")} className="font-medium text-foreground underline underline-offset-4">
-                      Order from {loc.name} →
+                      Order from {loc.name}
                     </Link>
                   ) : (
                     <Link href={to(base, "reserve")} className="font-medium text-foreground underline underline-offset-4">
-                      Reserve a table →
+                      Reserve a table
                     </Link>
                   )}
                   <Link href={to(base, "contact")} className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
@@ -926,7 +925,7 @@ export function EventsPage({ base, variant }: { base: string; variant: Variant }
                           aria-expanded={isOpen}
                           className={cn(BARE, "cursor-pointer font-medium text-foreground underline underline-offset-4 hover:underline hover:opacity-75")}
                         >
-                          {isOpen ? "Close form" : "Reserve a seat →"}
+                          {isOpen ? "Close form" : "Reserve a seat"}
                         </Button>
                       )}
                     </div>
@@ -1073,7 +1072,7 @@ export function CareersPage({ base, variant }: { base: string; variant: Variant 
                     onClick={() => setRole(r.title)}
                     className={cn(BARE, "cursor-pointer underline underline-offset-4 hover:underline hover:opacity-75")}
                   >
-                    Apply for this role →
+                    Apply for this role
                   </Button>
                 </div>
               </li>
@@ -1083,7 +1082,7 @@ export function CareersPage({ base, variant }: { base: string; variant: Variant 
           <div className="border-t border-border pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
             <h2 className="dc-h text-[26px]">Introduce yourself</h2>
             <p className="mt-2 text-[13px] text-muted-foreground">
-              No cover letter needed—just tell us what you like to cook, bake or pour.
+              No cover letter needed. Just tell us what you like to cook, bake or pour.
             </p>
             {sent ? (
               <div className="mt-6 border-y border-border py-8" aria-live="polite">
@@ -1182,7 +1181,7 @@ export function NotFoundPage({ base, variant }: { base: string; variant: Variant
         </p>
         <div className="mt-8 flex flex-wrap gap-6 text-[14px]">
           <Link href={to(base)} className="font-medium text-foreground underline underline-offset-4">
-            Return home →
+            Return home
           </Link>
           <Link href={to(base, "menu")} className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
             View the menu

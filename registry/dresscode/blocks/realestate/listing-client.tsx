@@ -28,11 +28,17 @@ const SLOT = cn(BOX_LABEL, "cursor-pointer rounded-[var(--radius)] border border
 export function PhotoMosaic({ photos, alt, floorPlanHref }: { photos: string[]; alt: string; floorPlanHref: string }) {
   const [open, setOpen] = useState<number | null>(null)
   const count = photos.length
+  // The first photo large, up to four beside it; fewer than five fill the space without a gap.
   const shown = photos.slice(0, 5)
   const go = (d: number) => setOpen((i) => (i === null ? i : (i + d + count) % count))
   return (
     <>
-      <div className="grid h-[clamp(260px,42vw,540px)] grid-cols-1 gap-1.5 overflow-hidden rounded-[var(--dc-radius-card)] sm:grid-cols-[2fr_1fr_1fr] sm:grid-rows-2">
+      <div
+        className={cn(
+          "grid h-[clamp(260px,42vw,540px)] grid-cols-1 gap-1.5 overflow-hidden rounded-[var(--dc-radius-card)]",
+          count >= 4 ? "sm:grid-cols-[2fr_1fr_1fr] sm:grid-rows-2" : count > 1 ? "sm:grid-cols-[2fr_1fr] sm:grid-rows-2" : "",
+        )}
+      >
         {shown.map((p, i) => (
           <Button
             key={i}
@@ -40,7 +46,13 @@ export function PhotoMosaic({ photos, alt, floorPlanHref }: { photos: string[]; 
             variant="link"
             onClick={() => setOpen(i)}
             aria-label={`Open photo ${i + 1} of ${count}`}
-            className={cn(BARE, "group relative cursor-zoom-in overflow-hidden bg-muted", i === 0 ? "sm:row-span-2" : "max-sm:hidden")}
+            className={cn(
+              BARE,
+              "group relative cursor-zoom-in overflow-hidden bg-muted",
+              i === 0 ? "sm:row-span-2" : "max-sm:hidden",
+              count === 4 && i === 3 && "sm:col-span-2",
+              count === 2 && i === 1 && "sm:row-span-2",
+            )}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photo(p)} alt={i === 0 ? alt : ""} loading={i === 0 ? "eager" : "lazy"} className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
@@ -60,7 +72,7 @@ export function PhotoMosaic({ photos, alt, floorPlanHref }: { photos: string[]; 
             onClick={() => setOpen(0)}
             className={cn(BARE, "inline-flex h-9 cursor-pointer items-center rounded-full bg-white/95 px-3.5 text-[13px] font-semibold text-[#0f1a2e] shadow-sm hover:bg-white")}
           >
-            View all {count} photos
+            {count > 1 ? `View all ${count} photos` : "View photo"}
           </Button>
         </div>
       </div>
@@ -313,7 +325,7 @@ export function PaymentCalculator({ price, editablePrice = false }: { price: num
   const C = 2 * Math.PI * 52
   let offset = 0
   return (
-    <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+    <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
       <div className="grid gap-5">
         {editablePrice ? (
           <Label className={cn(BOX_LABEL, "grid gap-1.5 text-[14px] font-medium")}>
@@ -337,7 +349,7 @@ export function PaymentCalculator({ price, editablePrice = false }: { price: num
           </div>
         ))}
       </div>
-      <div className="flex items-center gap-6">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-5">
         <div className="relative size-36 shrink-0">
           <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
             <circle cx="60" cy="60" r="52" fill="none" stroke="var(--muted)" strokeWidth="14" />

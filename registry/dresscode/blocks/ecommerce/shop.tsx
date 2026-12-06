@@ -2,7 +2,7 @@
 
 // A shop page (all products, a department or a collection): department chips with counts, filters on
 // the left (department, price, color, material, availability), sort, 3 or 4 columns and "Load more".
-// Every filter goes into the address bar, so a filtered page can be shared. On a phone the filters
+// The products stand on shelves, a board under every row (shelf.tsx). Every filter goes into the address bar, so a filtered page can be shared. On a phone the filters
 // open in a sheet.
 import { ChevronDown, LayoutGrid, Grid3x3, SlidersHorizontal, X } from "lucide-react"
 import Link from "next/link"
@@ -21,8 +21,9 @@ import { Switch } from "@/components/ui/switch"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
-import { Photo, ProductCard } from "./cards"
+import { Photo } from "./cards"
 import { CATEGORIES, FAMILIES, MATERIALS, PRODUCTS, type CategoryId, type Material, type Product, type Variant } from "./data"
+import { ShelfGrid } from "./shelf"
 import { bestSelling, categoryOf, familyOf, inCollection, inStock, productOf, shopPath, to, type ShopId } from "./site"
 import { useRecent } from "./store"
 import { BARE, CHOICE_LABEL, OUTLINE, TOGGLE } from "./styles"
@@ -404,13 +405,7 @@ export function ShopView({ base, id, look, title, lead }: { base: string; id: Sh
         ) : null}
         <div>
           {visible.length ? (
-            <ul className={cn("grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3", f.cols === 4 && "lg:grid-cols-4", hidden && f.cols === 3 && "xl:grid-cols-3")}>
-              {visible.map((p, i) => (
-                <li key={p.slug}>
-                  <ProductCard base={base} p={p} look={look} priority={i < 6} />
-                </li>
-              ))}
-            </ul>
+            <ShelfGrid base={base} products={visible} look={look} cols={f.cols} eager={6} />
           ) : (
             <div className="rounded-[var(--dc-radius-card)] border border-dashed border-border px-6 py-16 text-center">
               <p className="dc-h text-[22px]">Nothing matches all of that</p>

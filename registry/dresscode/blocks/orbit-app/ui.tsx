@@ -1,8 +1,6 @@
-// Small pieces every Orbit app screen uses: page header, panels, stat cards, client marks, a chart
-// tooltip and an empty state. They read the theme's CSS variables only, so one template wears every
-// theme. Panels are the outer cards (they get Pop's hard shadow); what sits inside them stays flat.
+// Small pieces every Orbit app screen uses: the body under the field, its sections, client marks, a chart
+// tooltip and an empty state. They read the theme's CSS variables only, so one template wears every theme.
 import type { LucideIcon } from "lucide-react"
-import { ArrowDownRight, ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
@@ -23,11 +21,6 @@ export const flat = "dc-flat"
 export const bare =
   "dc-flat inline-block h-auto shrink justify-normal gap-0 rounded-none border-0 p-0 text-[1em] font-[number:inherit] text-current whitespace-normal transition-none hover:no-underline active:not-aria-[haspopup]:translate-y-0"
 
-/** <Toggle> as a card (a summary card that filters the list): the card's surface, radius and type kept, the
- *  toggle's own size, fill and focus edge cleared. The card's classes (dc-card, padding) follow it. */
-export const cardToggle =
-  "block h-auto min-w-0 gap-0 rounded-[var(--dc-radius-card)] bg-card text-[1em] font-[number:inherit] whitespace-normal hover:bg-card aria-pressed:bg-card focus-visible:border-[color:var(--dc-card-border)]"
-
 /** <RadioGroupItem> the size of the native radio it replaced, in the accent the native one wore. */
 export const accentRadio =
   "size-[13px] data-checked:border-[color:var(--dc-accent)] data-checked:bg-transparent dark:data-checked:bg-transparent [&_[data-slot=radio-group-indicator]_span]:size-[7px] [&_[data-slot=radio-group-indicator]_span]:bg-[color:var(--dc-accent)]"
@@ -35,34 +28,12 @@ export const accentRadio =
 /** <Label> around a radio card: the label's own type and layout cleared, so its children set them. */
 export const choiceLabel = "gap-0 text-[1em] leading-[inherit] font-[number:inherit] select-auto"
 
-/** An inner card: a hairline box inside a panel, never a shadow. */
-export const inner = "rounded-[calc(var(--radius)+2px)] border border-border"
-
-export function PageHeader({
-  title,
-  description,
-  actions,
-  eyebrow,
-  className,
-}: {
-  title: ReactNode
-  description?: ReactNode
-  actions?: ReactNode
-  eyebrow?: ReactNode
-  className?: string
-}) {
-  return (
-    <div className={cn("flex flex-col gap-4 md:flex-row md:items-end md:justify-between", className)}>
-      <div className="min-w-0">
-        {eyebrow ? <div className="mb-2">{eyebrow}</div> : null}
-        <h1 className="dc-h text-[26px] leading-tight sm:text-[30px]">{title}</h1>
-        {description ? <p className="mt-1.5 text-[15px] text-muted-foreground">{description}</p> : null}
-      </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
-    </div>
-  )
+/** The work under a screen's field. */
+export function Body({ className, children }: { className?: string; children: ReactNode }) {
+  return <div className={cn("oa-body", className)}>{children}</div>
 }
 
+/** A section under the field: a heading on a hairline, no card. Without a title the hairline alone opens it. */
 export function Panel({
   title,
   description,
@@ -78,67 +49,24 @@ export function Panel({
   action?: ReactNode
   className?: string
   bodyClassName?: string
-  /** No body padding: for tables and lists that run edge to edge. */
+  /** No room over the body: for tables and lists that start right under the hairline. */
   flush?: boolean
   children: ReactNode
   id?: string
 }) {
   return (
-    <section id={id} aria-labelledby={id && title ? `${id}-title` : undefined} className={cn("dc-card min-w-0 overflow-hidden", className)}>
+    <section id={id} aria-labelledby={id && title ? `${id}-title` : undefined} className={cn("oa-panel", className)} data-bare={!title}>
       {title ? (
-        <header className="flex items-start justify-between gap-3 px-5 pt-4 pb-3">
-          <div className="min-w-0">
-            <h2 id={id ? `${id}-title` : undefined} className="text-[15px] leading-snug font-semibold">
-              {title}
-            </h2>
-            {description ? <p className="mt-0.5 text-[13px] text-muted-foreground">{description}</p> : null}
-          </div>
-          {action ? <div className="flex shrink-0 items-center gap-2">{action}</div> : null}
+        <header>
+          <h2 id={id ? `${id}-title` : undefined} className="dc-h">
+            {title}
+          </h2>
+          {description ? <p>{description}</p> : null}
+          {action ? <div className="oa-panel-act">{action}</div> : null}
         </header>
       ) : null}
-      <div className={cn(!flush && "px-5 pb-5", !flush && !title && "pt-5", bodyClassName)}>{children}</div>
+      <div className={cn(!flush && "pt-5", bodyClassName)}>{children}</div>
     </section>
-  )
-}
-
-export function StatCard({
-  label,
-  value,
-  note,
-  trend,
-  highlight = false,
-  icon: Icon,
-  className,
-}: {
-  label: string
-  value: string
-  note?: string
-  trend?: "up" | "down"
-  highlight?: boolean
-  icon?: LucideIcon
-  className?: string
-}) {
-  return (
-    <div
-      className={cn(
-        "dc-card p-4",
-        highlight && "bg-[color:var(--dc-highlight)] text-[color:var(--dc-highlight-fg)] border-transparent in-[.dc-brutal]:border-[color:var(--dc-ink)]",
-        className,
-      )}
-    >
-      <div className="flex items-center justify-between gap-2">
-        <p className={cn("text-[13px]", highlight ? "opacity-80" : "text-muted-foreground")}>{label}</p>
-        {Icon ? <Icon className={cn("size-4", highlight ? "opacity-70" : "text-muted-foreground")} aria-hidden="true" /> : null}
-      </div>
-      <p className="dc-num mt-1.5 text-[24px] leading-tight font-semibold tracking-tight">{value}</p>
-      {note ? (
-        <p className={cn("mt-1 flex items-center gap-1 text-[12px]", highlight ? "opacity-80" : "text-muted-foreground")}>
-          {trend === "up" ? <ArrowUpRight className="size-3.5" aria-hidden="true" /> : null}
-          {trend === "down" ? <ArrowDownRight className="size-3.5" aria-hidden="true" /> : null}
-          {note}
-        </p>
-      ) : null}
-    </div>
   )
 }
 

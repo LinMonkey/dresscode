@@ -1,11 +1,14 @@
-// A product page: photos and the buy box, the colored band (why this material), pairs well with,
-// reviews and more like it. It carries schema.org Product data for search engines.
+// A product page: photos and the buy box (the first picture stands on the shelf, on the colored band),
+// why this material, pairs well with, reviews and a shelf of more like it. It carries schema.org Product data for search engines.
+import Link from "next/link"
+
 import { cn } from "@/lib/utils"
 
 import { photo } from "./assets"
-import { CompactCard, Section } from "./cards"
+import { Section } from "./cards"
 import { BRAND, type Variant } from "./data"
 import { PairsWellWith, ProductView, Reviews } from "./product-client"
+import { Shelf } from "./shelf"
 import { Crumbs, PageFrame } from "./shell"
 import { categoryOf, inStock, priceOf, productOf, shopPath, to } from "./site"
 import { WRAP } from "./styles"
@@ -41,14 +44,14 @@ export function ProductPage({ base, variant, slug }: { base: string; variant: Va
       </div>
 
       <section aria-labelledby="ec-why" className={cn(WRAP, "mt-14")}>
-        <div className="dc-band grid gap-6 rounded-[var(--dc-radius-card)] px-6 py-7 sm:px-10 lg:grid-cols-[auto_repeat(3,minmax(0,1fr))] lg:items-center lg:gap-0">
+        <div className="dc-card grid gap-6 px-6 py-7 sm:px-10 lg:grid-cols-[auto_repeat(3,minmax(0,1fr))] lg:items-center lg:gap-0">
           <h2 id="ec-why" className="dc-h text-[clamp(1.8rem,3vw,2.5rem)] leading-none lg:pr-10">
             {why.title}
           </h2>
           {why.facts.map(([k, v]) => (
-            <div key={k} className="lg:border-l lg:border-[color:var(--dc-band-line)] lg:px-8">
+            <div key={k} className="lg:border-l lg:border-border lg:px-8">
               <p className="dc-h text-[clamp(1.3rem,2vw,1.6rem)] leading-tight">{k}</p>
-              <p className="mt-1 text-[14px] opacity-90">{v}</p>
+              <p className="mt-1 text-[14px] text-muted-foreground">{v}</p>
             </div>
           ))}
         </div>
@@ -62,15 +65,24 @@ export function ProductPage({ base, variant, slug }: { base: string; variant: Va
         <Reviews p={p} />
       </Section>
 
-      <Section id="ec-also" title="You may also like" link={{ href: to(base, shopPath(cat.id)), label: `More ${cat.name}` }} className={cn(WRAP, "mt-14")}>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {also.map((x) => (
-            <li key={x.slug}>
-              <CompactCard base={base} p={x} className="h-full" />
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <section aria-labelledby="ec-also" className="mt-14">
+        <Shelf
+          base={base}
+          products={also}
+          look={variant}
+          label="You may also like"
+          head={
+            <h2 id="ec-also" className="dc-h text-[clamp(1.5rem,2.4vw,1.9rem)] leading-tight">
+              You may also like
+            </h2>
+          }
+          aside={
+            <Link href={to(base, shopPath(cat.id))} className="text-[15px] font-medium whitespace-nowrap underline underline-offset-4 hover:no-underline">
+              More {cat.name}
+            </Link>
+          }
+        />
+      </section>
     </PageFrame>
   )
 }

@@ -7,17 +7,19 @@ import Link from "next/link"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 
-import { Photo, ProductCard, Section } from "./cards"
+import { Photo, Section } from "./cards"
 import { CartPageView } from "./cart"
 import { CheckoutHeader, CheckoutView, ConfirmationView, OrderDetail } from "./checkout"
 import { ABOUT, BRAND, CUSTOMER, FAQ, GIFT_CARD, ORDERS, POSTS, type Variant } from "./data"
 import { ContactForm, GiftCardForm, SignInForm, TrackForm } from "./forms"
 import { JournalCard } from "./homes"
 import { AccountView, SavedView, SearchView } from "./pages-client"
+import { ShelfGrid } from "./shelf"
 import { Crumbs, PageFrame, PageIntro } from "./shell"
 import { ShopView } from "./shop"
 import { bestSelling, formatDate, formatLong, productOf, shopTitle, to, type ShopId } from "./site"
 import { LINK, OUTLINE, PRIMARY, WRAP } from "./styles"
+import { ThisYear } from "./ui"
 
 type P = { base: string; variant: Variant }
 
@@ -64,7 +66,7 @@ export function CheckoutPage({ base }: P) {
         <CheckoutView base={base} />
       </main>
       <footer className="border-t border-border py-5 text-center text-[13px] text-muted-foreground">
-        © {new Date().getFullYear()} {BRAND.legal} ·{" "}
+        © <ThisYear /> {BRAND.legal} ·{" "}
         <Link href={to(base, "help")} className="hover:text-foreground">
           Help
         </Link>{" "}
@@ -235,13 +237,7 @@ export function PostPage({ base, variant, slug }: P & { slug: string }) {
         </div>
       </article>
       <Section id="ec-in-post" title="In this story" className={cn(WRAP, "mt-16 max-w-[1100px]")}>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3">
-          {products.map((p) => (
-            <li key={p.slug}>
-              <ProductCard base={base} p={p} look={variant} />
-            </li>
-          ))}
-        </ul>
+        <ShelfGrid base={base} products={products} look={variant} cols={3} />
       </Section>
       <Section id="ec-more-posts" title="More from the journal" className={cn(WRAP, "mt-16 max-w-[1100px]")}>
         <ul className="grid gap-8 sm:grid-cols-2">
@@ -431,13 +427,7 @@ export function NotFoundPage({ base, variant }: P) {
             Search
           </Link>
         </div>
-        <ul className="mx-auto mt-12 grid max-w-[1000px] grid-cols-2 gap-x-4 gap-y-8 text-left lg:grid-cols-4">
-          {bestSelling().slice(0, 4).map((p) => (
-            <li key={p.slug}>
-              <ProductCard base={base} p={p} look={variant} />
-            </li>
-          ))}
-        </ul>
+        <ShelfGrid base={base} products={bestSelling().slice(0, 4)} look={variant} className="mx-auto mt-12 max-w-[1000px] text-left" />
       </div>
     </PageFrame>
   )

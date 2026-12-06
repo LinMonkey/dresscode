@@ -1,15 +1,14 @@
 "use client"
 
-// Invoices: the data table. Status tabs with counts, search, filters (client, date issued), sortable
-// columns, pages, bulk select with actions (remind, download, mark paid, delete) and a row menu.
-// On phones the table becomes a list.
+// Invoices: what is owed to you, big, with one part per open invoice (point at one and the figure follows it;
+// mark one paid and it drops). Under it the data table: status tabs with counts, search, filters (client, date
+// issued), sortable columns, pages, bulk select with actions and a row menu. On phones the table becomes a list.
 import {
   BellRing,
   Copy,
   Download,
   Eye,
   FileText,
-  FilePlus2,
   ListFilter,
   MoreHorizontal,
   Pencil,
@@ -50,13 +49,13 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Table, TableBody, TableCell, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Toggle } from "@/components/ui/toggle"
 import { cn } from "@/lib/utils"
 
 import { useOrbit, useParam } from "./context"
 import { Head, Pager, SearchBox, SortHead, type Sort } from "./controls"
-import { CLIENTS, INVOICES, TODAY_DAY, clientById, money, type Invoice, type InvoiceStatus } from "./data"
-import { ClientMark, EmptyState, PageHeader, Panel, StatusPill, bare, cardToggle, flat } from "./ui"
+import { CLIENTS, INVOICES, TODAY_DAY, clientById, listOf, money, moneyBig, type Invoice, type InvoiceStatus } from "./data"
+import { Headline, InlineAction, Parts, usePick } from "./headline"
+import { Body, ClientMark, EmptyState, Panel, StatusPill, bare, flat } from "./ui"
 
 type Tab = "All" | InvoiceStatus
 const TABS: { id: Tab; label: string }[] = [
@@ -109,6 +108,8 @@ function Invoices({ initial, initialClients = [] }: { initial: Tab; initialClien
   const [pageSize, setPageSize] = useState(10)
   const [selected, setSelected] = useState<string[]>([])
   const [confirm, setConfirm] = useState<string[] | null>(null)
+  const [reminded, setReminded] = useState(false)
+  const pick = usePick()
 
   const counts = useMemo(() => {
     const c: Record<Tab, number> = { All: rows.length, Draft: 0, Due: 0, Overdue: 0, Paid: 0 }
@@ -170,70 +171,96 @@ function Invoices({ initial, initialClients = [] }: { initial: Tab; initialClien
     toast(ids.length === 1 ? `${ids[0]} deleted` : `${ids.length} invoices deleted`, { action: { label: "Undo", onClick: () => setRows(before) } })
   }
 
+  // The field: what is owed, one part per open invoice (late ones striped), then the drafts not sent yet.
+  const open = rows.filter((r) => r.status === "Due" || r.status === "Overdue").sort((x, y) => Number(y.status === "Overdue") - Number(x.status === "Overdue") || x.dueDay - y.dueDay)
+  const drafts = rows.filter((r) => r.status === "Draft")
+  const late = open.filter((r) => r.status === "Overdue")
+  const owed = open.reduce((t, r) => t + r.amount, 0)
+  const strip = [...open, ...drafts]
+  const pointed = pick.at != null ? strip[pick.at] : undefined
+  const parts = strip.map((r) => {
+    const name = clientById(r.clientId).name
+    return {
+      key: r.id,
+      value: r.amount,
+      name,
+      sum: moneyBig(r.amount),
+      label: `${name}, ${r.id}, ${money(r.amount)}, ${r.status === "Draft" ? "a draft" : r.note}`,
+      tone: r.status === "Overdue" ? ("late" as const) : r.status === "Draft" ? ("draft" as const) : undefined,
+    }
+  })
+
   return (
-    <div className="grid gap-6">
-      <PageHeader
+    <>
+      <Headline
         title="Invoices"
-        description={`${counts.All} invoices · ${money(rows.filter((r) => r.status === "Due" || r.status === "Overdue").reduce((s, r) => s + r.amount, 0))} outstanding`}
-        actions={
-          <>
-            <DropdownMenu>
-              <DropdownMenuTrigger render={<Button variant="outline" />}>
-                <Download /> Export
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuItem onClick={() => toast(`Exporting ${filtered.length} invoices to CSV…`)}>CSV for spreadsheets</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => toast(`Bundling ${filtered.length} PDFs into a zip…`)}>PDFs in a zip</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => toast("Exporting in QuickBooks format…")}>QuickBooks or Xero file</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Button className="font-semibold" nativeButton={false} render={<Link href={href("invoice-new")} />}>
-              <FilePlus2 /> New invoice
-            </Button>
-          </>
-        }
-      />
-
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {(
-          [
-            { tab: "Overdue", label: "Overdue", tone: "danger" },
-            { tab: "Due", label: "Due soon" },
-            { tab: "Draft", label: "Drafts" },
-            { tab: "Paid", label: "Paid" },
-          ] as { tab: InvoiceStatus; label: string; tone?: "danger" }[]
-        ).map((s) => {
-          const list = rows.filter((r) => r.status === s.tab)
-          const active = tab === s.tab
-          return (
-            <Toggle
-              key={s.tab}
-              pressed={active}
-              onPressedChange={(on) => {
-                setTab(on ? s.tab : "All")
-                reset()
-              }}
-              className={cn(
-                cardToggle,
-                "dc-card p-4 text-left transition-[box-shadow,transform] outline-none hover:-translate-y-px focus-visible:ring-3 focus-visible:ring-ring/40",
-                active && "ring-2 ring-[color:var(--dc-accent)]",
-              )}
-            >
-              <span className="flex items-center justify-between text-[13px] text-muted-foreground">
-                {s.label}
-                <span className={cn("dc-pill", s.tone ? "dc-pill-danger" : "dc-pill-muted")}>{list.length}</span>
-              </span>
-              <span className={cn("dc-num mt-1.5 block text-[22px] font-semibold tracking-tight", s.tone && list.length && "text-[color:var(--dc-danger)]")}>
-                {money(list.reduce((t, r) => t + r.amount, 0))}
-              </span>
-            </Toggle>
+        label={
+          pointed ? (
+            <>
+              {clientById(pointed.clientId).name}
+              {pointed.status === "Draft" ? ", a draft" : " owes you"} · {pointed.id}
+            </>
+          ) : (
+            "Owed to you right now"
           )
-        })}
-      </div>
+        }
+        aside={
+          pointed
+            ? pointed.status === "Draft"
+              ? "Not sent yet"
+              : pointed.status === "Overdue"
+                ? pointed.note
+                : `Due ${pointed.due}`
+            : `${open.length} open, ${late.length} late${drafts.length ? `, ${drafts.length} ${drafts.length === 1 ? "draft" : "drafts"} not sent` : ""}`
+        }
+        figure={moneyBig(pointed ? pointed.amount : owed)}
+        strip={parts.length ? <Parts items={parts} pick={pick} label="Open invoices and drafts, by amount" onOpen={(i) => router.push(href("invoice", { id: strip[i].id }))} /> : undefined}
+        actions={
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="outline" />}>
+              <Download /> Export
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-56">
+              <DropdownMenuItem onClick={() => toast(`Exporting ${filtered.length} invoices to CSV…`)}>CSV for spreadsheets</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => toast(`Bundling ${filtered.length} PDFs into a zip…`)}>PDFs in a zip</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => toast("Exporting in QuickBooks format…")}>QuickBooks or Xero file</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        }
+      >
+        {!open.length ? (
+          <>
+            <b>Nothing is owed.</b> Every invoice you sent is paid.
+          </>
+        ) : late.length ? (
+          reminded ? (
+            <>
+              <b>{late.length === 1 ? "A reminder" : `${late.length} reminders`}</b> went out just now, each with a payment link.
+            </>
+          ) : (
+            <>
+              <b>{late.length === 1 ? "1 is late" : `${late.length} are late`}</b>: {listOf(late.map((r) => `${clientById(r.clientId).name} by ${TODAY_DAY - r.dueDay} days`))}.{" "}
+              <InlineAction
+                onClick={() => {
+                  remind(late.map((r) => r.id))
+                  setReminded(true)
+                }}
+              >
+                {late.length === 1 ? "Remind them" : late.length === 2 ? "Remind both" : "Remind them all"}
+              </InlineAction>
+            </>
+          )
+        ) : (
+          <>
+            <b>Nothing is late.</b> The next one is due {open[0].due}.
+          </>
+        )}
+      </Headline>
 
+      <Body>
       <Panel flush>
-        <div className="flex flex-col gap-3 border-b border-border p-3 sm:p-4 xl:flex-row xl:flex-wrap xl:items-center">
-          <div className="-mx-1 shrink-0 overflow-x-auto px-1">
+        <div className="flex flex-col gap-3 border-b border-border py-3 xl:flex-row xl:flex-wrap xl:items-center">
+          <div className="-mx-1 shrink-0 overflow-x-auto overflow-y-hidden px-1">
             <Tabs
               value={tab}
               onValueChange={(v) => {
@@ -458,7 +485,7 @@ function Invoices({ initial, initialClients = [] }: { initial: Tab; initialClien
                 const c = clientById(inv.clientId)
                 return (
                   <li key={inv.id}>
-                    <Link href={href("invoice", { id: inv.id })} className="flex items-center gap-3 px-4 py-3 active:bg-muted">
+                    <Link href={href("invoice", { id: inv.id })} className="flex items-center gap-3 py-3 active:bg-muted">
                       <ClientMark name={c.name} />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[15px] font-medium">{c.name}</span>
@@ -489,6 +516,7 @@ function Invoices({ initial, initialClients = [] }: { initial: Tab; initialClien
           </>
         )}
       </Panel>
+      </Body>
 
       <AlertDialog open={!!confirm} onOpenChange={(o) => !o && setConfirm(null)}>
         <AlertDialogContent className="dc-card ring-0">
@@ -516,7 +544,7 @@ function Invoices({ initial, initialClients = [] }: { initial: Tab; initialClien
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </>
   )
 }
 

@@ -2424,7 +2424,7 @@
       "name": "orbit-landing",
       "type": "registry:block",
       "title": "Orbit landing page",
-      "description": "A SaaS landing page in 18 modules (navbar, hero with product shot, who it is for, features, use cases, bento, steps, product facts, testimonials, integrations, pricing, plan comparison, FAQ, blog, closing call, footer) for a made-up invoicing product, with sample photographs (loaded from dresscodeui.com until you use your own) and a few scroll motions. Wears whichever DressCode theme is installed.",
+      "description": "A SaaS landing page in 18 modules (navbar, a hero on the theme's band where one invoice gets paid, who it is for, features, use cases, bento, steps, product facts, testimonials, integrations, pricing, plan comparison, FAQ, blog, closing call, footer) for a made-up invoicing product, with sample photographs (loaded from dresscodeui.com until you use your own) and a few scroll motions. Wears whichever DressCode theme is installed.",
       "author": "DressCode UI <https://dresscodeui.com>",
       "dependencies": [
         "lucide-react@^1.73.0"
@@ -2470,6 +2470,16 @@
           "target": "components/orbit/navbar.tsx"
         },
         {
+          "path": "registry/dresscode/blocks/orbit/paid-css.ts",
+          "type": "registry:component",
+          "target": "components/orbit/paid-css.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/orbit/paid.tsx",
+          "type": "registry:component",
+          "target": "components/orbit/paid.tsx"
+        },
+        {
           "path": "registry/github/orbit-landing/blocks/orbit/photos.tsx",
           "type": "registry:component",
           "target": "components/orbit/photos.tsx"
@@ -2511,7 +2521,7 @@
       "name": "orbit-app",
       "type": "registry:block",
       "title": "Orbit app dashboard",
-      "description": "The app behind the Orbit landing page: a shell with sidebar, command palette, notifications and user menu, and 13 screens (overview, invoices, invoice detail and editor, recurring, clients and client detail, payments, reports, settings, sign in, sign up, not found). Wears whichever DressCode theme is installed, in light and dark.",
+      "description": "The app behind the Orbit landing page. Every screen opens with one big figure on the theme's color, a sentence about it and bars to point at. A top bar with command palette, notifications and user menu, and 13 screens (overview, invoices, invoice detail and editor, recurring, clients and client detail, payments, reports, settings, sign in, sign up, not found). Wears whichever DressCode theme is installed, in light and dark.",
       "author": "DressCode UI <https://dresscodeui.com>",
       "dependencies": [
         "lucide-react@^1.73.0",
@@ -2520,7 +2530,6 @@
       ],
       "registryDependencies": [
         "alert-dialog",
-        "breadcrumb",
         "button",
         "chart",
         "checkbox",
@@ -2532,14 +2541,12 @@
         "popover",
         "radio-group",
         "select",
-        "separator",
-        "sidebar",
+        "sheet",
         "sonner",
         "switch",
         "table",
         "tabs",
-        "textarea",
-        "toggle"
+        "textarea"
       ],
       "files": [
         {
@@ -2576,6 +2583,11 @@
           "path": "registry/dresscode/blocks/orbit-app/dialogs.tsx",
           "type": "registry:component",
           "target": "components/orbit-app/dialogs.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/orbit-app/headline.tsx",
+          "type": "registry:component",
+          "target": "components/orbit-app/headline.tsx"
         },
         {
           "path": "registry/dresscode/blocks/orbit-app/invoice-detail.tsx",
@@ -2636,6 +2648,11 @@
           "path": "registry/dresscode/blocks/orbit-app/states.tsx",
           "type": "registry:component",
           "target": "components/orbit-app/states.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/orbit-app/styles.ts",
+          "type": "registry:component",
+          "target": "components/orbit-app/styles.ts"
         },
         {
           "path": "registry/github/orbit-app/blocks/orbit-app/ui.tsx",
@@ -2797,7 +2814,7 @@
       "name": "realestate",
       "type": "registry:block",
       "title": "Real estate site",
-      "description": "A real estate site for a brokerage or a private office: two home pages (search first, or a full-bleed photograph), search with a list and a drawn map (filters, a drawn area, saved searches), listing pages with a photo viewer, tour booking, floor plan, schools and a payment calculator, agents, neighborhoods, a three-step valuation, a mortgage calculator, compare, saved homes, a journal, about and contact. Wears the installed DressCode theme in light and dark.",
+      "description": "A real estate site for a brokerage or a private office: two home pages that open on a drawn map of the city (a brokerage's every listing, or a private office's residences and sales), search with a list and a drawn map (filters, a drawn area, saved searches), listing pages with a photo viewer, tour booking, floor plan, schools and a payment calculator, agents, neighborhoods, a three-step valuation, a mortgage calculator, compare, saved homes, a journal, about and contact. Wears the installed DressCode theme in light and dark.",
       "author": "DressCode UI <https://dresscodeui.com>",
       "dependencies": [
         "lucide-react@^1.73.0"
@@ -2833,6 +2850,21 @@
           "path": "registry/dresscode/blocks/realestate/cards.tsx",
           "type": "registry:component",
           "target": "components/realestate/cards.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/realestate/city-art.tsx",
+          "type": "registry:component",
+          "target": "components/realestate/city-art.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/realestate/city-css.ts",
+          "type": "registry:component",
+          "target": "components/realestate/city-css.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/realestate/city-hero.tsx",
+          "type": "registry:component",
+          "target": "components/realestate/city-hero.tsx"
         },
         {
           "path": "registry/dresscode/blocks/realestate/data.ts",
@@ -2936,7 +2968,7 @@
       "name": "ecommerce",
       "type": "registry:block",
       "title": "E-commerce store",
-      "description": "An online store for a brand or a shop with many departments: two home pages (a department store with a big search, or a brand with a full-bleed photograph), shop pages with filters in the address bar, product pages with colors, sizes, sold-out sizes, a size guide, reviews and pairs-well-with, a cart drawer with free-shipping progress, one-page checkout with discount codes, taxes and gift cards, order confirmation, account and orders, track an order, gift cards, saved items, search with suggestions, a journal, about, help and contact. Runs on local data with hooks for your payment provider. Wears the installed DressCode theme in light and dark.",
+      "description": "An online store for a brand or a shop with many departments: two home pages, both opening on a shelf of the store's things (a long one for a department store, a short one under a headline for a brand), shop pages with filters in the address bar, product pages with colors, sizes, sold-out sizes, a size guide, reviews and pairs-well-with, a cart drawer with free-shipping progress, one-page checkout with discount codes, taxes and gift cards, order confirmation, account and orders, track an order, gift cards, saved items, search with suggestions, a journal, about, help and contact. Runs on local data with hooks for your payment provider. Wears the installed DressCode theme in light and dark.",
       "author": "DressCode UI <https://dresscodeui.com>",
       "dependencies": [
         "lucide-react@^1.73.0"
@@ -3030,6 +3062,16 @@
           "target": "components/ecommerce/product.tsx"
         },
         {
+          "path": "registry/dresscode/blocks/ecommerce/shelf-css.ts",
+          "type": "registry:component",
+          "target": "components/ecommerce/shelf-css.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/ecommerce/shelf.tsx",
+          "type": "registry:component",
+          "target": "components/ecommerce/shelf.tsx"
+        },
+        {
           "path": "registry/dresscode/blocks/ecommerce/shell.tsx",
           "type": "registry:component",
           "target": "components/ecommerce/shell.tsx"
@@ -3086,7 +3128,7 @@
       "name": "restaurant",
       "type": "registry:block",
       "title": "Restaurant & cafe site",
-      "description": "A restaurant, bakery and cafe site with two home pages (Halden, reservation-first with split-flap times and cursor-hover menu; Morrow Bakehouse, bake-schedule hero, sticky horizontal bread shelf and expandable storefronts), filterable menu with allergens and printable A4/Letter view, table reservations with calendar and .ics download, online ordering with cart drawer and status tracker, private dining, drinks, locations, events, gallery lightbox, journal, team, gift cards, press, FAQ and careers. Wears the installed DressCode theme in light and dark.",
+      "description": "A restaurant, bakery and cafe site with two home pages (Halden: a candlelit wall of tonight's dishes lit by the pointer, and a one-sentence table booking with the free times; Morrow Bakehouse: the same wall in morning light with add to order, a pastry box you fill for pickup and expandable storefronts), filterable menu with allergens and printable A4/Letter view, table reservations with calendar and .ics download, online ordering with cart drawer and status tracker, private dining, drinks, locations, events, gallery lightbox, journal, team, gift cards, press, FAQ and careers. Wears the installed DressCode theme in light and dark.",
       "author": "DressCode UI <https://dresscodeui.com>",
       "dependencies": [
         "date-fns@^4.4.0",
@@ -3099,7 +3141,7 @@
         "dialog",
         "input",
         "label",
-        "radio-group",
+        "popover",
         "select",
         "sheet",
         "tabs",
@@ -3111,6 +3153,16 @@
           "path": "registry/github/restaurant/blocks/restaurant/assets.ts",
           "type": "registry:component",
           "target": "components/restaurant/assets.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/restaurant/box.tsx",
+          "type": "registry:component",
+          "target": "components/restaurant/box.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/restaurant/candle.tsx",
+          "type": "registry:component",
+          "target": "components/restaurant/candle.tsx"
         },
         {
           "path": "registry/dresscode/blocks/restaurant/data.ts",
@@ -3153,9 +3205,19 @@
           "target": "components/restaurant/restaurant.tsx"
         },
         {
+          "path": "registry/dresscode/blocks/restaurant/sentence.tsx",
+          "type": "registry:component",
+          "target": "components/restaurant/sentence.tsx"
+        },
+        {
           "path": "registry/dresscode/blocks/restaurant/shell.tsx",
           "type": "registry:component",
           "target": "components/restaurant/shell.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/restaurant/signature.ts",
+          "type": "registry:component",
+          "target": "components/restaurant/signature.ts"
         },
         {
           "path": "registry/dresscode/blocks/restaurant/site.ts",
@@ -3940,6 +4002,170 @@
         }
       ],
       "docs": "Garden portfolio: the style is in components/portfolio-garden/ and the pages it shares with the Portfolio template are in components/portfolio/; the routes are /portfolio, /portfolio/work, /portfolio/about and so on.\nMake it yours in components/portfolio/data.ts: your name, photo (PERSON.portrait), projects, posts and prices.\nGive each project an image (and its plates a src) to replace the drawn sample covers.\nIt reads lib/dresscode-theme.ts, so install a DressCode theme first (any of the nine), e.g. npx shadcn@latest add https://dresscodeui.com/r/dresscode/mono.json\nBuilt on shadcn/ui with Base UI (components.json style base-*): every button, field, select, checkbox, switch, slider, tab and menu is your own shadcn/ui component (the CLI adds the ones you don't have), wearing the template's look through its className, and the menus and sheet use Base UI's render prop."
+    },
+    {
+      "name": "portfolio-shutter",
+      "type": "registry:block",
+      "title": "Shutter portfolio",
+      "description": "A personal site whose first screen is a shutter of six tall strips, one photograph per project. A closed strip shows a narrow cut of its photograph in the theme's two colors; point at it (or tab to it, or tap it) and it opens wide in full color with the project's title, while the others fold back. The work page is the same shutter lying down, and a project page is its strip opened all the way with the other five waiting at the side. Visitors who ask for less motion get the same pages standing still. Every page of the Portfolio template, in the same frame. Ships its own sample photographs, served from dresscodeui.com.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "collapsible",
+        "input",
+        "label",
+        "radio-group",
+        "sheet",
+        "textarea",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/github/portfolio-shutter/blocks/portfolio-shutter/assets.ts",
+          "type": "registry:component",
+          "target": "components/portfolio-shutter/assets.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio-shutter/shutter-css.ts",
+          "type": "registry:component",
+          "target": "components/portfolio-shutter/shutter-css.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio-shutter/shutter-frame.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio-shutter/shutter-frame.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio-shutter/shutter-more.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio-shutter/shutter-more.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio-shutter/shutter-motion.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio-shutter/shutter-motion.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio-shutter/shutter-pages.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio-shutter/shutter-pages.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio-shutter/shutter-photo.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio-shutter/shutter-photo.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio-shutter/shutter.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio-shutter/shutter.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/about.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/about.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/contact-form.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/contact-form.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/covers.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/covers.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/data.ts",
+          "type": "registry:component",
+          "target": "components/portfolio/data.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/extras.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/extras.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/gallery.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/gallery.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/header.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/header.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/home.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/home.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/portfolio.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/portfolio.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/project.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/project.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/services.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/services.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/shell.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/shell.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/site.ts",
+          "type": "registry:component",
+          "target": "components/portfolio/site.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/ui.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/ui.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/work.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/work.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/portfolio/writing.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio/writing.tsx"
+        },
+        {
+          "path": "registry/github/portfolio-shutter/blocks/portfolio-shutter/pages/layout.tsx",
+          "type": "registry:page",
+          "target": "app/portfolio/layout.tsx"
+        },
+        {
+          "path": "registry/github/portfolio-shutter/blocks/portfolio-shutter/pages/page.tsx",
+          "type": "registry:page",
+          "target": "app/portfolio/page.tsx"
+        },
+        {
+          "path": "registry/github/portfolio-shutter/blocks/portfolio-shutter/pages/path-page.tsx",
+          "type": "registry:page",
+          "target": "app/portfolio/[...path]/page.tsx"
+        },
+        {
+          "path": "registry/github/portfolio-shutter/blocks/portfolio-shutter/pages/not-found.tsx",
+          "type": "registry:page",
+          "target": "app/portfolio/not-found.tsx"
+        }
+      ],
+      "docs": "Shutter portfolio: the style is in components/portfolio-shutter/ and the pages it shares with the Portfolio template are in components/portfolio/; the routes are /portfolio, /portfolio/work, /portfolio/about and so on.\nMake it yours in components/portfolio/data.ts: your name, projects, posts and prices. A project with an image there shows that image in its strip; PERSON.portrait is the photo on the About page.\nThe sample photographs are listed in components/portfolio-shutter/assets.ts and are served from dresscodeui.com, so put your own in their place before you go live. Each one has a focus (where its subject is, as \"x% y%\") and may have a slit (where a closed strip cuts it, in percent from the left).\nThe two colors a resting photograph is printed in come from the theme. The shutter looks best with six projects and wide photographs, 1264 px or more.\nIt reads lib/dresscode-theme.ts, so install a DressCode theme first (any of the nine), e.g. npx shadcn@latest add https://dresscodeui.com/r/dresscode/mono.json\nBuilt on shadcn/ui with Base UI (components.json style base-*): every button, field, select, checkbox, switch, slider, tab and menu is your own shadcn/ui component (the CLI adds the ones you don't have), wearing the template's look through its className, and the menus and sheet use Base UI's render prop."
     },
     {
       "name": "accordion-faq",

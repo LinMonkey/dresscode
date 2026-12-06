@@ -1,10 +1,11 @@
 "use client"
 
-// Two screens for when there is nothing to show: Recurring invoices before the first retainer (an
-// empty state that suggests where to start, from the clients you already bill the same each month),
-// and the 404 page, with a search that finds the invoice or client you were after.
-import { ArrowLeft, ArrowRight, CalendarSync, FileText, LifeBuoy, Repeat, Search, Upload, Users, Wallet } from "lucide-react"
+// Two screens for when there is nothing to show yet. Recurring invoices before the first retainer: the money
+// you still bill by hand every month, over the three clients it comes from. Set one up and the figure drops.
+// And the 404 page: the figure is 404 until you point at a place to go, then it is how much is waiting there.
+import { ArrowLeft, FileText, Repeat, Search, Upload } from "lucide-react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -18,8 +19,9 @@ import { cn } from "@/lib/utils"
 import { useOrbit } from "./context"
 import { FormField, SimpleSelect, opts } from "./controls"
 import { dialogCard, dialogFooter } from "./dialogs"
-import { CLIENTS, INVOICES, clientById, money } from "./data"
-import { ClientMark, EmptyState, LogoMark, PageHeader, Panel, StatusPill, accentRadio, choiceLabel, inner } from "./ui"
+import { CLIENTS, INVOICES, PAYMENTS, clientById, listOf, money, moneyBig } from "./data"
+import { Headline, Parts, usePick } from "./headline"
+import { Body, ClientMark, LogoMark, Panel, Pill, StatusPill, accentRadio, choiceLabel } from "./ui"
 
 const SUGGESTED = [
   { id: "fernwood-studio", amount: 4200, pattern: "8 of the last 9 months" },
@@ -30,88 +32,153 @@ const SUGGESTED = [
 export function RecurringScreen() {
   const [open, setOpen] = useState(false)
   const [preset, setPreset] = useState(SUGGESTED[0])
-  const start = (s = SUGGESTED[0]) => {
+  // The clients whose retainer is set up in this visit.
+  const [running, setRunning] = useState<string[]>([])
+  const pick = usePick()
+  const start = (s = SUGGESTED.find((x) => !running.includes(x.id)) ?? SUGGESTED[0]) => {
     setPreset(s)
     setOpen(true)
   }
+  const left = SUGGESTED.filter((s) => !running.includes(s.id))
+  const done = SUGGESTED.filter((s) => running.includes(s.id))
+  const pointed = pick.at === null ? null : SUGGESTED[pick.at]
+  const names = (list: typeof SUGGESTED) => listOf(list.map((s) => clientById(s.id).name))
+  const sum = (list: typeof SUGGESTED) => list.reduce((t, s) => t + s.amount, 0)
+
   return (
-    <div className="grid gap-6">
-      <PageHeader
+    <>
+      <Headline
         title="Recurring invoices"
-        description="Retainers that bill themselves, on the day you choose."
-        actions={
-          <Button className="font-semibold" onClick={() => start()}>
-            <Repeat /> New retainer
-          </Button>
+        label={
+          pointed
+            ? `${clientById(pointed.id).name}, ${pointed.pattern.toLowerCase()}`
+            : left.length
+              ? "You still bill this by hand every month"
+              : "Left to bill by hand every month"
         }
-      />
-      <Panel>
-        <EmptyState
-          icon={CalendarSync}
-          title="No retainers yet"
-          body="Bill a client the same amount on a schedule. Orbit creates the invoice, sends it, reminds them and records the payment, every time."
-          actions={
-            <>
-              <Button className="font-semibold" onClick={() => start()}>
-                Set up a retainer
-              </Button>
-              <Button variant="outline" onClick={() => toast("Upload a CSV from your old tool.", { description: "We match clients, amounts and schedules." })}>
-                <Upload /> Import from another tool
-              </Button>
-            </>
-          }
-        />
-      </Panel>
+        aside={
+          pointed
+            ? running.includes(pointed.id)
+              ? "Bills itself from Dec 1"
+              : "Not set up"
+            : done.length
+              ? `${done.length} of ${SUGGESTED.length} bill themselves`
+              : "No retainers yet"
+        }
+        figure={moneyBig(pointed ? pointed.amount : sum(left))}
+        strip={
+          <Parts
+            items={SUGGESTED.map((s) => {
+              const on = running.includes(s.id)
+              const name = clientById(s.id).name
+              return {
+                key: s.id,
+                value: s.amount,
+                name,
+                sum: `${moneyBig(s.amount)} a month`,
+                label: `${name}, ${moneyBig(s.amount)} a month, ${on ? "bills itself" : "not set up"}`,
+                tone: on ? undefined : ("draft" as const),
+              }
+            })}
+            pick={pick}
+            label="The clients you bill the same amount every month"
+            onOpen={(i) => start(SUGGESTED[i])}
+          />
+        }
+        actions={
+          <>
+            <Button className="font-semibold" onClick={() => start()}>
+              <Repeat /> New retainer
+            </Button>
+            <Button variant="outline" onClick={() => toast("Upload a CSV from your old tool.", { description: "We match clients, amounts and schedules." })}>
+              <Upload /> Import from another tool
+            </Button>
+          </>
+        }
+      >
+        {done.length === 0 ? (
+          <>
+            <b>{names(left)}</b> get the same invoice from you each month. Make them retainers and Orbit writes, sends and chases them for you.
+          </>
+        ) : left.length ? (
+          <>
+            <b>{moneyBig(sum(done))}</b> a month bills itself from Dec 1. <b>{names(left)}</b> still {left.length === 1 ? "waits" : "wait"} for you.
+          </>
+        ) : (
+          <>
+            <b>All three</b> bill themselves from Dec 1: {moneyBig(sum(done))} a month you no longer write by hand.
+          </>
+        )}
+      </Headline>
 
-      <Panel title="You already bill these clients every month" description="Turn them into retainers and stop writing the same invoice by hand." flush>
-        <ul className="divide-y divide-border border-t border-border">
-          {SUGGESTED.map((s) => {
-            const c = clientById(s.id)
-            return (
-              <li key={s.id} className="flex flex-wrap items-center gap-3 px-5 py-3.5">
-                <ClientMark name={c.name} />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[14px] font-medium">{c.name}</span>
-                  <span className="block text-[12px] text-muted-foreground">{s.pattern}</span>
-                </span>
-                <span className="dc-num text-[14px] font-semibold">
-                  {money(s.amount)}
-                  <span className="font-sans text-[12px] font-normal text-muted-foreground"> /month</span>
-                </span>
-                <Button variant="outline" size="sm" onClick={() => start(s)}>
-                  Set up
-                </Button>
+      <Body>
+        <Panel title="The same invoice, every month" description="Orbit found these in what you already send." flush>
+          <ul>
+            {SUGGESTED.map((s) => {
+              const c = clientById(s.id)
+              return (
+                <li key={s.id} className="flex flex-wrap items-center gap-3 border-b border-border py-3.5">
+                  <ClientMark name={c.name} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-semibold">{c.name}</span>
+                    <span className="block text-[13px] text-muted-foreground">{s.pattern}</span>
+                  </span>
+                  <span className="dc-num text-[15px] font-semibold">
+                    {money(s.amount)}
+                    <span className="font-sans text-[13px] font-normal text-muted-foreground"> a month</span>
+                  </span>
+                  {running.includes(s.id) ? (
+                    <Pill tone="hl">Bills itself from Dec 1</Pill>
+                  ) : (
+                    <Button variant="outline" size="sm" onClick={() => start(s)}>
+                      Set up
+                    </Button>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </Panel>
+
+        <Panel title="How a retainer works">
+          <ol className="oa-steps">
+            {[
+              { t: "Pick a client and an amount", b: "Line items, tax and notes, like any invoice. Change them later and the next one follows." },
+              { t: "Choose when it goes out", b: "Monthly on the 1st, every two weeks, or each quarter. Pause it any time." },
+              { t: "Orbit does the rest", b: "Sends it, runs your reminder plan, and charges the card on file if the client allowed it." },
+            ].map((s, i) => (
+              <li key={s.t}>
+                <b className="dc-h">{i + 1}</b>
+                <p className="mt-3 text-[15px] font-semibold">{s.t}</p>
+                <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{s.b}</p>
               </li>
-            )
-          })}
-        </ul>
-      </Panel>
+            ))}
+          </ol>
+        </Panel>
+      </Body>
 
-      <section aria-labelledby="how-recurring" className="grid gap-3">
-        <h2 id="how-recurring" className="text-[15px] font-semibold">
-          How it works
-        </h2>
-        <ol className="grid gap-3 md:grid-cols-3">
-          {[
-            { t: "Pick a client and an amount", b: "Line items, tax and notes, like any invoice. Change them later and the next one follows." },
-            { t: "Choose when it goes out", b: "Monthly on the 1st, every two weeks, or each quarter. Pause it any time." },
-            { t: "Orbit does the rest", b: "Sends it, runs your reminder plan, and charges the card on file if the client allowed it." },
-          ].map((s, i) => (
-            <li key={s.t} className={cn(inner, "bg-[color:var(--card)] p-4")}>
-              <span className="dc-num grid size-7 place-items-center rounded-full bg-[color:color-mix(in_oklab,var(--dc-accent)_12%,transparent)] text-[13px] font-semibold text-[color:var(--dc-accent)]">{i + 1}</span>
-              <p className="mt-3 text-[14px] font-semibold">{s.t}</p>
-              <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{s.b}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <RetainerDialog key={preset.id + String(open)} open={open} onOpenChange={setOpen} preset={preset} />
-    </div>
+      <RetainerDialog
+        key={preset.id + String(open)}
+        open={open}
+        onOpenChange={setOpen}
+        preset={preset}
+        onStart={(id) => setRunning((all) => (SUGGESTED.some((s) => s.id === id) && !all.includes(id) ? [...all, id] : all))}
+      />
+    </>
   )
 }
 
-function RetainerDialog({ open, onOpenChange, preset }: { open: boolean; onOpenChange: (o: boolean) => void; preset: (typeof SUGGESTED)[number] }) {
+function RetainerDialog({
+  open,
+  onOpenChange,
+  preset,
+  onStart,
+}: {
+  open: boolean
+  onOpenChange: (o: boolean) => void
+  preset: (typeof SUGGESTED)[number]
+  onStart: (clientId: string) => void
+}) {
   const [clientId, setClientId] = useState(preset.id)
   const [amount, setAmount] = useState(preset.amount.toFixed(2))
   const [every, setEvery] = useState("Month")
@@ -180,6 +247,7 @@ function RetainerDialog({ open, onOpenChange, preset }: { open: boolean; onOpenC
             disabled={!valid}
             onClick={() => {
               onOpenChange(false)
+              onStart(clientId)
               toast.success(`Retainer for ${clientById(clientId).name} set up`, {
                 description: `${money(Number(amount))} every ${every.toLowerCase()} on the ${day}, starting ${first}.`,
               })
@@ -195,87 +263,100 @@ function RetainerDialog({ open, onOpenChange, preset }: { open: boolean; onOpenC
 
 export function NotFoundScreen() {
   const { href } = useOrbit()
+  const router = useRouter()
+  const pick = usePick()
   const [q, setQ] = useState("")
   const query = q.trim().toLowerCase()
   const invoices = query ? INVOICES.filter((i) => `${i.id} ${clientById(i.clientId).name}`.toLowerCase().includes(query)).slice(0, 4) : []
   const clients = query ? CLIENTS.filter((c) => `${c.name} ${c.contact}`.toLowerCase().includes(query)).slice(0, 3) : []
+  // Where to go instead. Point at one and the figure is how much is waiting there.
+  const places = [
+    { key: "invoices", name: "Invoices", count: INVOICES.length, to: href("invoices") },
+    { key: "clients", name: "Clients", count: CLIENTS.length, to: href("clients") },
+    { key: "payments", name: "Payments", count: PAYMENTS.length, to: href("payments") },
+  ]
+  const place = pick.at === null ? null : places[pick.at]
   return (
-    <div className="flex min-h-svh flex-col">
-      <header className="flex h-16 items-center justify-between px-5 sm:px-8">
-        <Link href={href("overview")} className="flex items-center gap-2 text-[18px] font-bold tracking-[-0.02em]">
+    <>
+      <header className="oa-top oa-band dc-band">
+        <Link href={href("overview")} className="oa-brand">
           <LogoMark /> <span className="dc-h">Orbit</span>
         </Link>
-        <Button variant="outline" nativeButton={false} render={<Link href={href("overview")} />}>
-          <ArrowLeft /> Back to Orbit
-        </Button>
-      </header>
-      <main className="mx-auto grid w-full max-w-[560px] flex-1 content-center px-5 py-14 text-center">
-        <p className="dc-num text-[14px] font-semibold text-[color:var(--dc-accent)]">404</p>
-        <h1 className="dc-h mt-3 text-[38px] leading-[1.1] sm:text-[46px]">We couldn’t find that page</h1>
-        <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">The link may be old, or the invoice it pointed to was deleted. Search for it, or start from your overview.</p>
-        <div className="relative mx-auto mt-7 w-full max-w-[420px] text-left">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <Input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search invoices and clients" placeholder="Invoice number or client name" className="h-10 bg-[color:var(--card)] pl-9 text-[15px]" />
+        <div className="oa-tools">
+          <Button variant="outline" nativeButton={false} render={<Link href={href("overview")} />}>
+            <ArrowLeft /> Back to Orbit
+          </Button>
         </div>
-        {query ? (
-          <div className="dc-card mx-auto mt-2 w-full max-w-[420px] p-1.5 text-left">
-            {invoices.length + clients.length === 0 ? (
-              <p className="px-3 py-3 text-[14px] text-muted-foreground">Nothing for “{q}”.</p>
+      </header>
+      <Headline
+        title="Page not found"
+        size="full"
+        label={place ? `${place.name} you can open instead` : "This page is not here"}
+        aside={place ? "It may be one of them" : "Error 404"}
+        figure={place ? String(place.count) : "404"}
+        strip={
+          <Parts
+            items={places.map((p) => ({ key: p.key, value: 1, name: p.name, sum: `${p.count} to look through`, label: `${p.name}: ${p.count} to look through` }))}
+            pick={pick}
+            label="Places to go instead"
+            onOpen={(i) => router.push(places[i].to)}
+          />
+        }
+        actions={
+          <>
+            <Button className="font-semibold" nativeButton={false} render={<Link href={href("overview")} />}>
+              Go to overview
+            </Button>
+            <Button variant="outline" nativeButton={false} render={<Link href={href("invoices")} />}>
+              See all invoices
+            </Button>
+          </>
+        }
+      >
+        The link may be old, or the invoice it pointed to was deleted. <b>Search for it</b> below, or point at a place to start from.
+      </Headline>
+
+      <Body>
+        <Panel title="Search for it" description="By invoice number or client name">
+          <div className="relative w-full max-w-[520px]">
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              aria-label="Search invoices and clients"
+              placeholder="INV-1041, or Kato"
+              className="h-11 bg-[color:var(--card)] pl-9 text-[16px]"
+            />
+          </div>
+          {query ? (
+            invoices.length + clients.length === 0 ? (
+              <p className="pt-4 text-[15px] text-muted-foreground">Nothing for “{q}”.</p>
             ) : (
-              <ul>
+              <ul className="max-w-[520px] pt-2">
                 {invoices.map((i) => (
-                  <li key={i.id}>
-                    <Link href={href("invoice", { id: i.id })} className="flex items-center gap-3 rounded-[var(--radius)] px-3 py-2 text-[14px] hover:bg-muted">
+                  <li key={i.id} className="border-b border-border">
+                    <Link href={href("invoice", { id: i.id })} className="flex items-center gap-3 py-3 text-[15px] hover:bg-muted">
                       <FileText className="size-4 text-muted-foreground" aria-hidden="true" />
-                      <span className="dc-num font-medium">{i.id}</span>
+                      <span className="dc-num font-semibold">{i.id}</span>
                       <span className="min-w-0 flex-1 truncate text-muted-foreground">{clientById(i.clientId).name}</span>
                       <StatusPill status={i.status} />
                     </Link>
                   </li>
                 ))}
                 {clients.map((c) => (
-                  <li key={c.id}>
-                    <Link href={href("client", { id: c.id })} className="flex items-center gap-3 rounded-[var(--radius)] px-3 py-2 text-[14px] hover:bg-muted">
+                  <li key={c.id} className="border-b border-border">
+                    <Link href={href("client", { id: c.id })} className="flex items-center gap-3 py-3 text-[15px] hover:bg-muted">
                       <ClientMark name={c.name} className="size-6 text-[9px]" />
-                      <span className="font-medium">{c.name}</span>
+                      <span className="font-semibold">{c.name}</span>
                       <span className="truncate text-muted-foreground">{c.contact}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
-            )}
-          </div>
-        ) : null}
-        <div className="mt-7 flex flex-wrap justify-center gap-2">
-          <Button className="h-10 px-4 font-semibold" nativeButton={false} render={<Link href={href("overview")} />}>
-            Go to overview
-          </Button>
-          <Button variant="outline" className="h-10 px-4" nativeButton={false} render={<Link href={href("invoices")} />}>
-            See all invoices
-          </Button>
-        </div>
-        <ul className="mx-auto mt-12 grid w-full max-w-[460px] gap-2 text-left sm:grid-cols-2">
-          {[
-            { icon: FileText, label: "Invoices", body: "Every invoice, by status", to: href("invoices") },
-            { icon: Users, label: "Clients", body: "Who you bill", to: href("clients") },
-            { icon: Wallet, label: "Payments", body: "Money in and payouts", to: href("payments") },
-            { icon: LifeBuoy, label: "Help center", body: "Guides and answers", to: href("overview") },
-          ].map((l) => (
-            <li key={l.label}>
-              <Link href={l.to} className={cn(inner, "group flex items-center gap-3 bg-[color:var(--card)] p-3 transition-colors hover:bg-muted")}>
-                <span className="dc-icon size-8">
-                  <l.icon className="size-4" aria-hidden="true" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[14px] font-semibold">{l.label}</span>
-                  <span className="block text-[12px] text-muted-foreground">{l.body}</span>
-                </span>
-                <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </main>
-    </div>
+            )
+          ) : null}
+        </Panel>
+      </Body>
+    </>
   )
 }

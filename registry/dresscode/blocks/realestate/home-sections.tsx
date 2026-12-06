@@ -1,7 +1,7 @@
 // The home pages' further sections, as real estate home pages have them.
 // Platform: services (buy, rent, sell, finance), reviews, questions and popular searches.
 // Boutique: press, collections, how the office sells, clients' words and the journal.
-import { ArrowRight, ArrowUpRight, KeyRound, Landmark, Search, Star, Tag } from "lucide-react"
+import { KeyRound, Landmark, Search, Star, Tag } from "lucide-react"
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
@@ -33,7 +33,7 @@ export function Services({ base }: { base: string }) {
               <h3 className="dc-h mt-5 text-[22px] leading-tight">{s.title}</h3>
               <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted-foreground">{s.text}</p>
               <Link href={to(base, s.path)} className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[color:var(--dc-accent)] after:absolute after:inset-0">
-                {s.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                {s.cta}
               </Link>
             </article>
           </li>
@@ -65,7 +65,7 @@ export function Reviews({ base }: { base: string }) {
           </p>
         </div>
         <Link href={to(base, "agents")} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[color:var(--dc-accent)] hover:underline">
-          Find your agent <ArrowRight className="size-4" aria-hidden="true" />
+          Find your agent
         </Link>
       </div>
       <ul className="grid gap-3 md:grid-cols-3">
@@ -270,7 +270,6 @@ export function Collections({ base }: { base: string }) {
                     <span className="dc-h block text-[clamp(1.5rem,2.4vw,2rem)] leading-none">{c.title}</span>
                     <span className="mt-1.5 block text-[14px] text-white/85">{homes.length === 1 ? "1 residence" : `${homes.length} residences`}</span>
                   </span>
-                  <ArrowUpRight className="size-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </span>
               </Link>
             </li>
@@ -290,7 +289,7 @@ export function HowWeSell({ base }: { base: string }) {
         </h2>
         <p className="mt-4 max-w-[24em] text-[16px] text-muted-foreground">A small office, on purpose: one director, a handful of homes at a time and no listing we would not buy ourselves.</p>
         <Link href={to(base, "about")} className="mt-6 inline-flex items-center gap-1.5 text-[15px] text-[color:var(--dc-accent)] hover:underline">
-          About the office <ArrowRight className="size-4" aria-hidden="true" />
+          About the office
         </Link>
       </div>
       <ol className="grid gap-x-10 sm:grid-cols-2">
@@ -339,7 +338,7 @@ export function BoutiqueJournal({ base }: { base: string }) {
           Journal
         </h2>
         <Link href={to(base, "journal")} className="inline-flex items-center gap-1.5 text-[15px] text-[color:var(--dc-accent)] hover:underline">
-          All stories <ArrowRight className="size-4" aria-hidden="true" />
+          All stories
         </Link>
       </div>
       <ul className="grid gap-8 md:grid-cols-3">

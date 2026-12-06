@@ -1,6 +1,5 @@
 // Integrations, FAQ, resources from the blog, the closing call to action and the footer.
 import {
-  ArrowRight,
   BookOpen,
   Calculator,
   CalendarDays,
@@ -104,8 +103,8 @@ export function Resources() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading id="blog-title" align="left" kicker="From the blog" title="Get paid, and get paid sooner" />
-          <Button variant="link" className="dc-flat h-auto px-0 text-[15px] font-semibold text-foreground">
-            All articles <ArrowRight className="size-4" aria-hidden="true" />
+          <Button variant="link" className="dc-flat h-auto px-0 text-[15px] font-semibold text-foreground underline underline-offset-4">
+            All articles
           </Button>
         </div>
         <ul className="mt-10 grid gap-4 md:grid-cols-3">
@@ -137,9 +136,9 @@ export function Resources() {
   )
 }
 
-export function ClosingCTA({ band = false }: { band?: boolean }) {
+export function ClosingCTA() {
   return (
-    <section aria-labelledby="cta-title" className={cn(band ? "dc-band py-24 sm:py-28" : "py-20 sm:py-28")}>
+    <section aria-labelledby="cta-title" className="py-20 sm:py-28">
       <Container className="flex flex-col items-center text-center">
         <h2 id="cta-title" className="dc-h max-w-[720px] text-[36px] leading-[1.06] sm:text-[56px]">
           Start sending invoices today.
@@ -147,11 +146,10 @@ export function ClosingCTA({ band = false }: { band?: boolean }) {
         <p className="mt-5 max-w-[520px] text-[17px] text-muted-foreground">Set up in ten minutes. Free for your first three clients, no card needed.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button size="lg" className="h-12 px-6 text-[16px] font-semibold">
-            Start free <ArrowRight className="size-4" aria-hidden="true" />
+            Start free
           </Button>
-          <a href="#faq" className="group inline-flex h-12 items-center gap-1.5 px-2 text-[16px] font-semibold underline-offset-4 hover:underline">
+          <a href="#faq" className="inline-flex h-12 items-center px-2 text-[16px] font-semibold underline decoration-[color:color-mix(in_oklab,currentColor_38%,transparent)] decoration-[1.5px] underline-offset-[0.3em] hover:decoration-current">
             Book a demo
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
         </div>
       </Container>

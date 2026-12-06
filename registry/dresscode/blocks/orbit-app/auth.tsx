@@ -1,9 +1,9 @@
 "use client"
 
-// Sign in and sign up: the form on one side and the theme's band on the other, carrying a quote and
-// a few pieces of the product (a paid invoice, the revenue card) so the first screen already looks
-// like Orbit. On phones the band steps aside and the form is the page.
-import { Check, CircleDollarSign, Eye, EyeOff, LoaderCircle } from "lucide-react"
+// Sign in and sign up: the form on one side and the field on the other. Signing in, the figure is this month's
+// money with its digits hidden; send the form and they roll into place while the bars rise. Signing up, it is
+// $0, the number the first invoice changes. On phones the field is a short band over the form.
+import { Check, Eye, EyeOff, LoaderCircle } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState, type FormEvent, type ReactNode } from "react"
@@ -15,19 +15,28 @@ import { cn } from "@/lib/utils"
 
 import { useOrbit } from "./context"
 import { CheckRow, FormField, SimpleSelect, opts } from "./controls"
-import { LogoMark, StatusPill, bare } from "./ui"
+import { PAID_MONTHS, moneyBig } from "./data"
+import { Headline, StillBars } from "./headline"
+import { LogoMark, bare } from "./ui"
 
 const EMAIL = /^\S+@\S+\.\S+$/
 
 function AuthFrame({ children, side }: { children: ReactNode; side: ReactNode }) {
   const { href } = useOrbit()
+  const brand = (
+    <Link href={href("overview")} className="oa-brand">
+      <LogoMark /> <span className="dc-h">Orbit</span>
+    </Link>
+  )
   return (
-    <div className="grid min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      <div className="flex min-w-0 flex-col px-5 py-6 sm:px-10">
-        <Link href={href("overview")} className="flex w-fit items-center gap-2 text-[18px] font-bold tracking-[-0.02em]">
-          <LogoMark /> <span className="dc-h">Orbit</span>
-        </Link>
-        <main className="mx-auto my-auto w-full max-w-[380px] py-12">{children}</main>
+    <div className="oa-auth">
+      <aside className="oa-auth-side" aria-label="Orbit">
+        <div className="oa-top oa-band dc-band">{brand}</div>
+        {side}
+      </aside>
+      <div className="oa-auth-form">
+        {brand}
+        <main className="mx-auto my-auto w-full max-w-[380px] py-10">{children}</main>
         <footer className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-muted-foreground">
           <span>© 2026 Orbit Labs</span>
           <a href="#privacy" className="hover:text-foreground">
@@ -41,7 +50,6 @@ function AuthFrame({ children, side }: { children: ReactNode; side: ReactNode })
           </a>
         </footer>
       </div>
-      <aside className="dc-band m-3 hidden flex-col justify-between overflow-hidden rounded-[var(--dc-radius-card)] p-10 lg:flex xl:p-14">{side}</aside>
     </div>
   )
 }
@@ -72,7 +80,15 @@ function PasswordInput({ id, value, onChange, invalid, autoComplete }: { id: str
   const [show, setShow] = useState(false)
   return (
     <div className="relative">
-      <Input id={id} type={show ? "text" : "password"} value={value} onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} aria-invalid={invalid} className="h-10 pr-10" />
+      <Input
+        id={id}
+        type={show ? "text" : "password"}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        autoComplete={autoComplete}
+        aria-invalid={invalid}
+        className="h-10 pr-10"
+      />
       <Button
         type="button"
         variant="link"
@@ -97,7 +113,8 @@ function useSubmit() {
     busy,
     go: () => {
       setBusy(true)
-      window.setTimeout(() => router.push(href("overview")), 700)
+      // Long enough to watch the figure roll into place before the overview opens.
+      window.setTimeout(() => router.push(href("overview")), 1500)
     },
   }
 }
@@ -117,7 +134,7 @@ export function SignInScreen() {
     if (EMAIL.test(email) && password) go()
   }
   return (
-    <AuthFrame side={<SignInSide />}>
+    <AuthFrame side={<SignInSide shown={busy} />}>
       <h1 className="dc-h text-[30px] leading-tight">Welcome back</h1>
       <p className="mt-2 text-[15px] text-muted-foreground">Sign in to see who has paid and who needs a nudge.</p>
       <div className="mt-7">
@@ -160,43 +177,28 @@ export function SignInScreen() {
   )
 }
 
-function SignInSide() {
+const NOW = PAID_MONTHS[PAID_MONTHS.length - 1]
+
+function SignInSide({ shown }: { shown: boolean }) {
+  const figure = moneyBig(NOW.amount)
   return (
-    <>
-      <figure className="max-w-[460px]">
-        <blockquote className="dc-h text-[26px] leading-snug xl:text-[30px]">“Orbit sends the reminders I used to put off, in words I would actually use.”</blockquote>
-        <figcaption className="mt-5 text-[14px] text-[color:var(--dc-band-muted)]">Ada Ruiz, founder of Ruiz Studio</figcaption>
-      </figure>
-      <div className="relative my-10 grid w-full max-w-[420px] gap-3 self-center">
-        <div className="dc-card flex items-center gap-3 p-4 text-[14px]">
-          <span className="grid size-9 place-items-center rounded-full bg-[color:var(--dc-highlight)] text-[color:var(--dc-highlight-fg)]">
-            <CircleDollarSign className="size-4" aria-hidden="true" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold">Northlight paid INV-1040</span>
-            <span className="block text-[12px] text-muted-foreground">By card, 2 hours ago</span>
-          </span>
-          <span className="dc-num font-semibold">$7,450.00</span>
-        </div>
-        <div className="dc-card ml-10 p-4">
-          <p className="text-[12px] text-muted-foreground">Revenue this month</p>
-          <p className="dc-num mt-1 text-[24px] font-semibold tracking-tight">$48,210</p>
-          <div className="mt-3 flex h-12 items-end gap-1.5" aria-hidden="true">
-            {[18, 22, 19, 26, 24, 30, 28, 33, 31, 38, 42].map((v, i) => (
-              <span key={i} className="flex-1 rounded-t-[2px] bg-[color:var(--chart-1)]" style={{ height: `${(v / 42) * 100}%`, opacity: i === 10 ? 1 : 0.45 }} />
-            ))}
-          </div>
-        </div>
-        <div className="dc-card flex items-center justify-between gap-3 p-4 text-[14px]">
-          <span>
-            <span className="block font-semibold">Kato &amp; Lee</span>
-            <span className="block text-[12px] text-muted-foreground">Reminder 2 of 3 sent</span>
-          </span>
-          <StatusPill status="Overdue" />
-        </div>
-      </div>
-      <p className="text-[13px] text-[color:var(--dc-band-muted)]">Used by 12,000 freelancers and studios in 40 countries.</p>
-    </>
+    <Headline
+      size="full"
+      live={shown}
+      label={shown ? `Paid to you in ${NOW.long}, so far` : "Paid to you this month"}
+      figure={shown ? figure : figure.replace(/\d/g, "•")}
+      strip={<StillBars values={PAID_MONTHS.map((m) => m.amount)} shown={shown} />}
+    >
+      {shown ? (
+        <>
+          Welcome back. <b>Your overview</b> is opening.
+        </>
+      ) : (
+        <>
+          Sign in to see <b>who has paid</b> and <b>who needs a nudge</b>.
+        </>
+      )}
+    </Headline>
   )
 }
 
@@ -244,7 +246,16 @@ export function SignUpScreen() {
           <Input id="su-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!errs.name} className="h-10" placeholder="Ada Ruiz" />
         </FormField>
         <FormField label="Work email" htmlFor="su-email" error={errs.email}>
-          <Input id="su-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!errs.email} className="h-10" placeholder="you@studio.com" />
+          <Input
+            id="su-email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={!!errs.email}
+            className="h-10"
+            placeholder="you@studio.com"
+          />
         </FormField>
         <FormField label="Password" htmlFor="su-password" error={errs.password}>
           <PasswordInput id="su-password" value={password} onChange={setPassword} invalid={!!errs.password} autoComplete="new-password" />
@@ -264,7 +275,13 @@ export function SignUpScreen() {
           </div>
         </FormField>
         <FormField label="What do you bill for?" htmlFor="su-work">
-          <SimpleSelect id="su-work" value={work} onChange={setWork} options={opts("Freelance work", "A studio or agency", "A small business", "Something else")} className="h-10 w-full" />
+          <SimpleSelect
+            id="su-work"
+            value={work}
+            onChange={setWork}
+            options={opts("Freelance work", "A studio or agency", "A small business", "Something else")}
+            className="h-10 w-full"
+          />
         </FormField>
         <div className="grid gap-1">
           <CheckRow>
@@ -303,24 +320,28 @@ export function SignUpScreen() {
 
 function SignUpSide() {
   return (
-    <>
-      <div className="max-w-[460px]">
-        <h2 className="dc-h text-[30px] leading-tight xl:text-[34px]">Everything in Pro, free for 14 days</h2>
-        <ul className="mt-7 grid gap-3.5 text-[15px]">
-          {["Unlimited invoices with your logo and colors", "Reminder plans that chase late payers for you", "Card, Apple Pay and bank transfer, paid out daily", "Recurring invoices for every retainer"].map((f) => (
-            <li key={f} className="flex items-start gap-3">
-              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[color:color-mix(in_oklab,var(--dc-band-fg)_16%,transparent)]">
-                <Check className="size-3" aria-hidden="true" />
-              </span>
+    <Headline
+      size="full"
+      label="Paid to you through Orbit, so far"
+      aside="14 days of Pro, free"
+      figure="$0"
+      more={
+        <ul className="oa-list">
+          {[
+            "Unlimited invoices with your logo and colors",
+            "Reminder plans that chase late payers for you",
+            "Card, Apple Pay and bank transfer, paid out daily",
+            "Recurring invoices for every retainer",
+          ].map((f) => (
+            <li key={f}>
+              <Check aria-hidden="true" />
               {f}
             </li>
           ))}
         </ul>
-      </div>
-      <div className="dc-card mt-10 max-w-[420px] self-end p-5">
-        <p className="text-[14px] leading-relaxed">“We moved 40 clients over in an afternoon. The first reminders went out that night.”</p>
-        <p className="mt-3 text-[12px] text-muted-foreground">Jonas Weber, Weber &amp; Field</p>
-      </div>
-    </>
+      }
+    >
+      <b>Your first invoice changes this number.</b> Here is what comes with the trial:
+    </Headline>
   )
 }

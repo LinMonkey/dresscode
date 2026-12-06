@@ -190,7 +190,7 @@ export function Pager({
   const to = Math.min(total, (page + 1) * pageSize)
   const numbers = Array.from({ length: pages }, (_, i) => i).filter((i) => pages <= 5 || Math.abs(i - page) <= 1 || i === 0 || i === pages - 1)
   return (
-    <div className="flex flex-col gap-3 border-t border-border px-4 py-3 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 border-t border-border py-3 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
       <p>
         Showing <span className="dc-num font-medium text-foreground">{from}</span>–<span className="dc-num font-medium text-foreground">{to}</span> of{" "}
         <span className="dc-num font-medium text-foreground">{total}</span> {noun}

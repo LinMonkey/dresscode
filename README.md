@@ -36,7 +36,7 @@ npx shadcn@latest add https://dresscodeui.com/r/dresscode/ecommerce.json       #
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/restaurant.json      # restaurant and cafe, two homes, at /restaurant
 ```
 
-The portfolio also comes in five more styles, each its own home page and frame around the same pages and the same
+The portfolio also comes in six more styles, each its own home page and frame around the same pages and the same
 `data.ts` (install one of them instead of portfolio.json):
 
 ```bash
@@ -45,6 +45,7 @@ npx shadcn@latest add https://dresscodeui.com/r/dresscode/portfolio-poster.json 
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/portfolio-bento.json # Bento portfolio
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/portfolio-desktop.json # Desktop portfolio
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/portfolio-garden.json # Garden portfolio
+npx shadcn@latest add https://dresscodeui.com/r/dresscode/portfolio-shutter.json # Shutter portfolio
 ```
 
 Orbit is a made-up invoicing product; the portfolio belongs to a made-up designer, the real estate site to a
@@ -154,7 +155,7 @@ In Claude Code, the plugin installs from this repository:
 - `registry/dresscode/blocks/orbit` and `blocks/orbit-app`: the Orbit landing page and dashboard;
   `blocks/portfolio`, `blocks/realestate`, `blocks/ecommerce` and `blocks/restaurant`: the Portfolio site, the
   Real estate site, the E-commerce store and the Restaurant site (each one's content is all in its `data.ts`); `blocks/portfolio-<style>`: the free
-  portfolio styles (sidebar, poster, bento, desktop, garden).
+  portfolio styles (sidebar, poster, bento, desktop, garden, shutter).
 - `registry/dresscode/components/<name>`: each component (`ui/`, installs to `components/ui`) and its examples
   (`examples/`, install to `components/dresscode/<name>-<example>.tsx`).
 - `registry/dresscode/sections/<category>`: the blocks, one file each (install to

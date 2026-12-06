@@ -1,124 +1,20 @@
 "use client"
 
-// The forms: the home page's search, the valuation box, the private office's note, the contact form
-// and the three-step valuation. Wire each submit to your CRM or inbox where marked.
-import { ArrowRight, Check, MapPin, Search } from "lucide-react"
+// The forms: the valuation box, the private office's note, the contact form and the three-step valuation.
+// Wire each submit to your CRM or inbox where marked.
+import { Check, MapPin } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
-import { HOODS, type HomeType, type Status } from "./data"
-import { searchPath, short, to } from "./site"
-import { BARE_INPUT, BOX_LABEL, FIELD_LABEL, SELECT, TAB, TAB_LIST, TOGGLE } from "./styles"
-
-const field = "h-12 rounded-[var(--radius)] border border-[color:var(--input)] bg-background px-3 text-[15px] text-foreground"
-// The hero's two selects: the field's look, the native arrow's place, no fill change in dark mode.
-const fieldSelect = cn(field, SELECT, "data-[size=default]:h-12 data-placeholder:text-foreground dark:bg-background dark:hover:bg-background")
-const TYPE_ITEMS: { value: HomeType | null; label: string }[] = [
-  { value: null, label: "Home type" },
-  ...(["House", "Condo", "Townhouse", "Loft"] as HomeType[]).map((t) => ({ value: t, label: t })),
-]
-
-export function HeroSearch({ base }: { base: string }) {
-  const router = useRouter()
-  const [status, setStatus] = useState<Status>("sale")
-  const [where, setWhere] = useState("")
-  const [type, setType] = useState<"" | HomeType>("")
-  const [max, setMax] = useState(0)
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
-    const q = new URLSearchParams()
-    const hood = HOODS.find((h) => h.name.toLowerCase() === where.trim().toLowerCase())
-    if (hood) q.set("hood", hood.slug)
-    else if (where.trim()) q.set("q", where.trim())
-    if (type) q.set("type", type)
-    if (max) q.set("max", String(max))
-    const s = q.toString()
-    router.push(to(base, searchPath(status)) + (s ? `?${s}` : ""))
-  }
-  const prices = status === "rent" ? [2_000, 3_000, 4_000, 5_000] : [600_000, 800_000, 1_000_000, 1_500_000, 2_000_000, 3_000_000]
-  const priceItems = [{ value: null, label: "Price" }, ...prices.map((p) => ({ value: p, label: `Up to ${short(p, status === "rent" ? "rent" : undefined)}` }))]
-  return (
-    <form onSubmit={submit} className="dc-card w-full p-4 shadow-[0_24px_50px_-24px_rgb(0_0_0/0.45)] sm:p-5" role="search" aria-label="Find a home">
-      <Tabs
-        value={status}
-        onValueChange={(s) => {
-          setStatus(s as Status)
-          setMax(0)
-        }}
-        className="block"
-      >
-        <TabsList variant="line" aria-label="What you want" className={cn(TAB_LIST, "mb-4 flex gap-6 border-b border-border")}>
-          {(["sale", "rent", "sold"] as Status[]).map((s) => (
-            <TabsTrigger
-              key={s}
-              value={s}
-              className={cn(
-                TAB,
-                "-mb-px cursor-pointer border-b-[3px] border-transparent pb-2.5 text-[15px] font-medium data-active:border-[color:var(--dc-primary)] data-active:font-bold data-active:text-foreground dark:data-active:text-foreground dark:group-data-[variant=line]/tabs-list:data-active:border-[color:var(--dc-primary)]",
-              )}
-            >
-              {{ sale: "Buy", rent: "Rent", sold: "Sold" }[s]}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
-      <div className="grid gap-2.5 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
-        <Label className={cn(BOX_LABEL, field, "flex items-center gap-2")}>
-          <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <span className="sr-only">City, neighborhood or address</span>
-          <Input list="re-hoods" value={where} onChange={(e) => setWhere(e.target.value)} placeholder="City, neighborhood or address" className={cn(BARE_INPUT, "min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground")} />
-          <datalist id="re-hoods">
-            {HOODS.map((h) => (
-              <option key={h.slug} value={h.name} />
-            ))}
-          </datalist>
-        </Label>
-        <Label className="sr-only" htmlFor="re-type">
-          Home type
-        </Label>
-        <Select value={type || null} onValueChange={(v) => setType((v ?? "") as HomeType | "")} items={TYPE_ITEMS}>
-          <SelectTrigger id="re-type" className={fieldSelect}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {TYPE_ITEMS.map((t) => (
-              <SelectItem key={t.label} value={t.value}>
-                {t.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Label className="sr-only" htmlFor="re-price">
-          Maximum price
-        </Label>
-        <Select value={max || null} onValueChange={(v) => setMax(Number(v) || 0)} items={priceItems}>
-          <SelectTrigger id="re-price" className={fieldSelect}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {priceItems.map((p) => (
-              <SelectItem key={p.label} value={p.value}>
-                {p.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Button type="submit" size="lg" className="h-12 px-7 text-[16px] font-bold">
-          Search
-        </Button>
-      </div>
-    </form>
-  )
-}
+import { to } from "./site"
+import { BARE_INPUT, BOX_LABEL, FIELD_LABEL, TOGGLE } from "./styles"
 
 /** The address box in the valuation band; it carries the address on to the valuation page. */
 export function ValuationStart({ base }: { base: string }) {
@@ -314,7 +210,7 @@ export function ValuationSteps() {
           <span />
         )}
         <Button type="submit" size="lg" className="h-11 px-6 text-[15px] font-semibold">
-          {step === 2 ? "Get my valuation" : "Continue"} <ArrowRight className="size-4" aria-hidden="true" />
+          {step === 2 ? "Get my valuation" : "Continue"}
         </Button>
       </div>
     </form>

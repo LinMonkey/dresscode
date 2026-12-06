@@ -13,7 +13,8 @@ import { NewsletterForm } from "./forms"
 import { CartButton, DepartmentsMenu, PhoneMenu, SearchBox, SearchButton } from "./nav"
 import { BRAND_NAV, DEPARTMENT_NAV, FOOTER_LINKS, to, type PageId } from "./site"
 import { WRAP } from "./styles"
-import { ModeToggle } from "./ui"
+import { SHELF_CSS } from "./shelf-css"
+import { ModeToggle, ThisYear } from "./ui"
 
 const CSS = `
 .ec-well { background: color-mix(in oklab, var(--foreground) 3.5%, var(--card)); }
@@ -34,7 +35,7 @@ const CSS = `
 export function EcommerceRoot({ theme, brutal, children }: { theme?: string; brutal?: boolean; children: ReactNode }) {
   return (
     <div data-ec-theme={theme} className={cn("ec-root dc-theme flex min-h-svh flex-col bg-background text-foreground", brutal && "dc-brutal")}>
-      <style>{CSS}</style>
+      <style>{CSS + SHELF_CSS}</style>
       {children}
     </div>
   )
@@ -50,7 +51,7 @@ function SkipLink() {
 
 function Notice({ base, look }: { base: string; look: Variant }) {
   return (
-    <div className="bg-foreground text-background print:hidden">
+    <div className="ec-notice print:hidden">
       <div className={cn(WRAP, "grid h-9 items-center text-[13px] font-medium sm:grid-cols-[1fr_auto_1fr]")}>
         <span className="max-sm:hidden" />
         <p className="truncate text-center">{NOTICE[look]}</p>
@@ -78,9 +79,9 @@ function Wordmark({ base, className }: { base: string; className?: string }) {
 }
 
 export function DepartmentHeader({ base }: { base: string }) {
-  const icon = "flex flex-col items-center gap-0.5 rounded-[var(--radius)] px-2 py-1 text-[12px] hover:bg-muted"
+  const icon = "flex flex-col items-center gap-0.5 rounded-[var(--radius)] px-2 py-1 text-[12px] hover:bg-foreground/[0.08]"
   return (
-    <header className="border-b border-border bg-background print:hidden">
+    <header className="border-b border-border bg-background print:hidden in-[.dc-band]:border-b-0 in-[.dc-band]:bg-transparent">
       <SkipLink />
       <Notice base={base} look="department" />
       <div className={cn(WRAP, "flex h-[72px] items-center gap-4 lg:gap-10")}>
@@ -102,17 +103,17 @@ export function DepartmentHeader({ base }: { base: string }) {
       <div className={cn(WRAP, "pb-3 md:hidden")}>
         <SearchBox base={base} />
       </div>
-      <div className="hidden border-t border-border lg:block">
+      <div className="hidden border-t border-border lg:block in-[.dc-band]:border-[color:color-mix(in_oklab,var(--foreground)_18%,transparent)]">
         <nav aria-label="Departments" className={cn(WRAP, "flex h-12 items-center gap-1 text-[15px]")}>
           <DepartmentsMenu base={base} />
           <div className="ml-4 flex items-center gap-1 xl:ml-8 xl:gap-4">
             {DEPARTMENT_NAV.map((n) => (
-              <Link key={n.path} href={to(base, n.path)} className={cn("rounded-[var(--radius)] px-2.5 py-1.5 hover:bg-muted", n.sale && "font-semibold text-[color:var(--dc-danger)]")}>
+              <Link key={n.path} href={to(base, n.path)} className={cn("rounded-[var(--radius)] px-2.5 py-1.5 hover:bg-foreground/[0.08]", n.sale && "font-semibold text-[color:var(--dc-danger)] in-[.dc-band]:text-foreground in-[.dc-band]:underline in-[.dc-band]:decoration-[color:var(--dc-danger)] in-[.dc-band]:decoration-2 in-[.dc-band]:underline-offset-[6px]")}>
                 {n.label}
               </Link>
             ))}
           </div>
-          <Link href={to(base, "shop/new")} className="ml-auto rounded-[var(--radius)] px-2.5 py-1.5 font-semibold text-[color:var(--dc-accent)] hover:bg-muted">
+          <Link href={to(base, "shop/new")} className="ml-auto rounded-[var(--radius)] px-2.5 py-1.5 font-semibold text-[color:var(--dc-accent)] hover:bg-foreground/[0.08] in-[.dc-band]:text-foreground">
             New arrivals
           </Link>
         </nav>
@@ -123,14 +124,14 @@ export function DepartmentHeader({ base }: { base: string }) {
 
 export function BrandHeader({ base }: { base: string }) {
   return (
-    <header className="border-b border-border bg-background print:hidden">
+    <header className="border-b border-border bg-background print:hidden in-[.dc-band]:border-b-0 in-[.dc-band]:bg-transparent">
       <SkipLink />
       <Notice base={base} look="brand" />
       <div className={cn(WRAP, "grid h-[68px] grid-cols-[1fr_auto_1fr] items-center gap-4")}>
         <nav aria-label="Main" className="flex items-center gap-1 text-[15px]">
           <PhoneMenu base={base} className="-ml-2" />
           {BRAND_NAV.map((n) => (
-            <Link key={n.path} href={to(base, n.path)} className="hidden rounded-[var(--radius)] px-2.5 py-1.5 hover:bg-muted lg:block">
+            <Link key={n.path} href={to(base, n.path)} className="hidden rounded-[var(--radius)] px-2.5 py-1.5 hover:bg-foreground/[0.08] lg:block">
               {n.label}
             </Link>
           ))}
@@ -138,7 +139,7 @@ export function BrandHeader({ base }: { base: string }) {
         <Wordmark base={base} className="text-[32px] sm:text-[36px]" />
         <div className="flex items-center justify-end gap-1 text-[15px] sm:gap-2">
           <SearchButton base={base} />
-          <Link href={to(base, "account")} className="hidden rounded-[var(--radius)] px-2 py-1.5 hover:bg-muted sm:block">
+          <Link href={to(base, "account")} className="hidden rounded-[var(--radius)] px-2 py-1.5 hover:bg-foreground/[0.08] sm:block">
             Account
           </Link>
           <CartButton look="brand" />
@@ -177,7 +178,7 @@ export function Footer({ base, look }: { base: string; look: Variant }) {
       </div>
       <div className={cn(WRAP, "flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border py-5 text-[13px] text-muted-foreground")}>
         <span>
-          © {new Date().getFullYear()} {BRAND.legal}
+          © <ThisYear /> {BRAND.legal}
         </span>
         <span className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:ml-auto">
           <span>United States (USD $)</span>
@@ -231,11 +232,13 @@ export function Newsletter({ look, className }: { look: Variant; className?: str
   )
 }
 
-/** Header, page, footer and the cart drawer, in the look's style. */
-export function PageFrame({ base, look, children, newsletter = true }: { base: string; look: Variant; current?: PageId; children: ReactNode; newsletter?: boolean }) {
+/** Header, page, footer and the cart drawer, in the look's style. With `band` the header stands on the
+ *  theme's colored band, so a page that opens on the band (the home pages' shelf) runs on under it. */
+export function PageFrame({ base, look, children, newsletter = true, band }: { base: string; look: Variant; current?: PageId; children: ReactNode; newsletter?: boolean; band?: boolean }) {
+  const header = look === "brand" ? <BrandHeader base={base} /> : <DepartmentHeader base={base} />
   return (
     <>
-      {look === "brand" ? <BrandHeader base={base} /> : <DepartmentHeader base={base} />}
+      {band ? <div className="dc-band">{header}</div> : header}
       <main id="main" className="flex-1">
         {children}
       </main>

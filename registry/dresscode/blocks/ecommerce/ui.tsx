@@ -1,16 +1,14 @@
 "use client"
 
-// Small interactive pieces the pages share: the light/dark switch, the heart that saves a product,
-// the quantity stepper and the add-to-cart buttons on cards.
+// Small interactive pieces the pages share: the light/dark switch, the footer's year, the heart that
+// saves a product and the quantity stepper.
 import { Heart, Minus, Moon, Plus, Sun } from "lucide-react"
-import { useState, useSyncExternalStore } from "react"
+import { useSyncExternalStore } from "react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-import type { Product } from "./data"
-import { cart, toggleSaved, useSaved } from "./store"
-import { firstAvailable, stockOf } from "./site"
+import { toggleSaved, useSaved } from "./store"
 import { BARE } from "./styles"
 
 // Light or dark lives on <html class="dark">, like shadcn/ui and next-themes. The switch flips it and
@@ -51,7 +49,23 @@ export function ModeToggle({ className }: { className?: string }) {
   )
 }
 
-export function SaveButton({ slug, label, className, variant = "float" }: { slug: string; label: string; className?: string; variant?: "float" | "square" }) {
+const never = () => () => {}
+
+/**
+ * The year it is now ("2026"), read in the browser. Empty on the server: a page built ahead of time never
+ * shows the year it was built in, and a project with Cache Components on (the default in a new Next.js
+ * project) still builds, since nothing reads the clock while the page is prerendered.
+ */
+export function ThisYear() {
+  const year = useSyncExternalStore(
+    never,
+    () => String(new Date().getFullYear()),
+    () => "",
+  )
+  return <>{year}</>
+}
+
+export function SaveButton({ slug, label, className, variant = "float" }: { slug: string; label: string; className?: string; variant?: "float" | "square" | "inline" }) {
   const saved = useSaved()
   const on = saved.includes(slug)
   return (
@@ -70,7 +84,9 @@ export function SaveButton({ slug, label, className, variant = "float" }: { slug
         "grid shrink-0 cursor-pointer place-items-center transition-transform active:scale-95",
         variant === "float"
           ? "size-8 rounded-full bg-white text-[#1a1a1a] shadow-[0_1px_3px_rgb(0_0_0/0.12)] hover:scale-105"
-          : "size-12 rounded-[var(--radius)] border border-[color:var(--input)] bg-card hover:bg-muted",
+          : variant === "inline"
+            ? "size-8 rounded-full text-current hover:bg-foreground/[0.08]"
+            : "size-12 rounded-[var(--radius)] border border-[color:var(--input)] bg-card hover:bg-muted",
         className,
       )}
     >
@@ -93,68 +109,6 @@ export function Stepper({ value, onChange, label, size = "md", max = 99, classNa
       <Button type="button" variant="link" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label="One more" className={cn(BARE, "grid h-full cursor-pointer place-items-center rounded-r-[var(--radius)] hover:bg-muted disabled:pointer-events-auto disabled:cursor-not-allowed disabled:opacity-40", w)}>
         <Plus className="size-3.5" aria-hidden="true" />
       </Button>
-    </div>
-  )
-}
-
-/** The panel that rises over a card's photo on hover: sizes to pick, or one button. */
-export function QuickAdd({ p, look }: { p: Product; look: "department" | "brand" }) {
-  const [done, setDone] = useState(false)
-  const { color } = firstAvailable(p)
-  const add = (size?: string) => {
-    cart.add({ slug: p.slug, color, size })
-    setDone(true)
-    setTimeout(() => setDone(false), 1400)
-  }
-  const shell =
-    "pointer-events-none absolute inset-x-2 bottom-2 z-10 translate-y-2 opacity-0 transition-[opacity,translate] duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 max-md:hidden"
-  if (!p.sizes?.length) {
-    return (
-      <div className={shell}>
-        <Button
-          type="button"
-          variant="link"
-          onClick={(e) => {
-            e.preventDefault()
-            add()
-          }}
-          className={cn(
-            BARE,
-            "block h-9 w-full cursor-pointer rounded-[var(--radius)] text-[14px] font-semibold shadow-sm",
-            look === "department" ? "bg-primary text-primary-foreground hover:opacity-90" : "bg-white text-[#141414] hover:bg-white/90",
-          )}
-        >
-          {done ? "Added" : "Quick add"}
-        </Button>
-      </div>
-    )
-  }
-  return (
-    <div className={shell}>
-      <div className={cn("rounded-[calc(var(--radius)+2px)] bg-white p-2 text-[#141414] shadow-[0_6px_20px_-8px_rgb(0_0_0/0.35)]", look === "brand" && "flex items-center gap-2")}>
-        <p className={cn("text-[13px] font-semibold", look === "department" ? "mb-1.5 text-center" : "mr-auto pl-1")}>{done ? "Added" : "Quick add"}</p>
-        <div className={cn("flex flex-wrap gap-1", look === "department" && "justify-center")}>
-          {p.sizes.map((s) => {
-            const out = stockOf(p, color, s.name) <= 0
-            return (
-              <Button
-                key={s.name}
-                type="button"
-                variant="link"
-                disabled={out}
-                onClick={(e) => {
-                  e.preventDefault()
-                  add(s.name)
-                }}
-                aria-label={out ? `${s.name}, sold out` : `Add ${s.name}`}
-                className={cn(BARE, "h-7 min-w-9 cursor-pointer rounded-[calc(var(--radius)-2px)] border border-black/20 px-2 text-[12px] font-medium hover:border-black disabled:pointer-events-auto disabled:cursor-not-allowed disabled:text-black/35 disabled:line-through disabled:opacity-100")}
-              >
-                {s.name}
-              </Button>
-            )
-          })}
-        </div>
-      </div>
     </div>
   )
 }

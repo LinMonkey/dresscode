@@ -14,8 +14,8 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
-import { Photo } from "./cards"
 import { DISCOUNTS, STORE, type Product } from "./data"
+import { CutThumb } from "./shelf"
 import { bestSelling, firstAvailable, isGiftCard, lineCover, lineName, linePrice, lineVariant, money, productOf, stockOf, to, totals, type Line } from "./site"
 import { cart, drawer, useCart, useDrawer } from "./store"
 import { BARE, CHECK, CHOICE_LABEL, FIELD, LINK, OUTLINE, PRIMARY, TEXTAREA } from "./styles"
@@ -48,7 +48,7 @@ function GiftCardThumb({ className }: { className?: string }) {
 }
 
 export function LineThumb({ line, className }: { line: Line; className?: string }) {
-  return <span className={cn("block shrink-0 overflow-hidden rounded-[calc(var(--dc-radius-card)-4px)]", className)}>{isGiftCard(line) ? <GiftCardThumb /> : <Photo src={lineCover(line)} alt="" />}</span>
+  return <span className={cn("block shrink-0 overflow-hidden rounded-[calc(var(--dc-radius-card)-4px)]", className)}>{isGiftCard(line) ? <GiftCardThumb /> : <CutThumb src={lineCover(line)} />}</span>
 }
 
 /** One line of the cart: photo, name, variant, quantity, remove, price. */
@@ -97,7 +97,7 @@ function Upsell({ base, p, onNavigate }: { base: string; p: Product; onNavigate?
       <p className="text-[15px] font-semibold">Pairs well with</p>
       <div className="mt-3 flex items-center gap-3">
         <Link href={to(base, "products", p.slug)} onClick={onNavigate} className="size-16 shrink-0 overflow-hidden rounded-[calc(var(--radius))]" tabIndex={-1} aria-hidden="true">
-          <Photo src={p.photos[0]} alt="" />
+          <CutThumb src={p.photos[0]} tone="card" />
         </Link>
         <div className="min-w-0 flex-1">
           <Link href={to(base, "products", p.slug)} onClick={onNavigate} className="block truncate text-[15px] font-medium hover:underline">

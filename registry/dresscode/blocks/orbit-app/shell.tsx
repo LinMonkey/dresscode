@@ -1,45 +1,32 @@
 "use client"
 
-// The Orbit app shell: a grouped sidebar (workspace switcher, nav with counts, the Pro trial box) that
-// folds to icons on desktop and becomes a sheet on phones; a top bar with the breadcrumb, search
-// (Ctrl K / ⌘K opens the command palette), notifications and the user menu.
+// The Orbit app shell: one bar in the theme's color (the sections, search with Ctrl K / ⌘K for the command
+// palette, notifications, New invoice and the user menu) that stays on top while you scroll. Under it each
+// screen opens with its own field in the same color (headline.tsx), so bar and field read as one. On phones
+// the sections move into a sheet.
 import {
   Bell,
   BellRing,
-  ChartColumn,
   Check,
-  ChevronsUpDown,
   CircleDollarSign,
   CreditCard,
   Eye,
-  FileText,
-  LayoutDashboard,
   LifeBuoy,
   LogOut,
+  Menu,
   Moon,
   Plus,
-  Repeat,
   Search,
   Settings,
   Sun,
   TriangleAlert,
   UserRound,
-  Users,
-  Wallet,
 } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Suspense, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react"
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react"
 import { toast } from "sonner"
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -57,61 +44,41 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Separator } from "@/components/ui/separator"
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuBadge,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-  SidebarRail,
-  SidebarTrigger,
-  useSidebar,
-} from "@/components/ui/sidebar"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Toaster } from "@/components/ui/sonner"
 import { cn } from "@/lib/utils"
 
 import { CommandPalette } from "./command-palette"
-import { OrbitProvider, useOrbit, useParam, type SharedDialog } from "./context"
-import { CLIENTS, ME, NOTIFICATIONS, STATUS_COUNTS, WORKSPACES, clientById, type Notice } from "./data"
+import { OrbitProvider, useOrbit, type SharedDialog } from "./context"
+import { ME, NOTIFICATIONS, WORKSPACES, type Notice } from "./data"
 import { SharedDialogs } from "./dialogs"
 import { setMode, useMode, type Mode } from "./mode"
 import type { Screen } from "./screens"
+import { ORBIT_APP_CSS } from "./styles"
 import { Kbd, LogoMark, bare, flat } from "./ui"
 
-type NavItem = { screen: Screen; label: string; icon: typeof FileText; count?: number; also?: Screen[] }
-const NAV: { label: string; items: NavItem[] }[] = [
-  {
-    label: "Billing",
-    items: [
-      { screen: "overview", label: "Overview", icon: LayoutDashboard },
-      { screen: "invoices", label: "Invoices", icon: FileText, count: STATUS_COUNTS.Draft + STATUS_COUNTS.Due + STATUS_COUNTS.Overdue, also: ["invoice", "invoice-new"] },
-      { screen: "recurring", label: "Recurring", icon: Repeat },
-      { screen: "payments", label: "Payments", icon: Wallet },
-    ],
-  },
-  {
-    label: "Business",
-    items: [
-      { screen: "clients", label: "Clients", icon: Users, count: CLIENTS.length, also: ["client"] },
-      { screen: "reports", label: "Reports", icon: ChartColumn },
-    ],
-  },
-  { label: "Workspace", items: [{ screen: "settings", label: "Settings", icon: Settings }] },
+type NavItem = { screen: Screen; label: string; also?: Screen[] }
+const NAV: NavItem[] = [
+  { screen: "overview", label: "Overview" },
+  { screen: "invoices", label: "Invoices", also: ["invoice", "invoice-new"] },
+  { screen: "recurring", label: "Recurring" },
+  { screen: "clients", label: "Clients", also: ["client"] },
+  { screen: "payments", label: "Payments" },
+  { screen: "reports", label: "Reports" },
+  { screen: "settings", label: "Settings" },
 ]
-
-const activeItem =
-  "data-active:bg-[color:color-mix(in_oklab,var(--dc-accent)_12%,transparent)] data-active:font-semibold data-active:text-[color:var(--dc-accent)] data-active:hover:text-[color:var(--dc-accent)]"
 
 const noop = () => () => {}
 const useIsMac = () => useSyncExternalStore(noop, () => /Mac|iPhone|iPad/.test(navigator.platform), () => false)
+
+/** The app's styles, once per page however many shells render. */
+function OrbitStyles() {
+  return (
+    <style href="dc-orbit-app" precedence="default">
+      {ORBIT_APP_CSS}
+    </style>
+  )
+}
 
 export function AppShell({ base, screen, defaultMode = "light", children }: { base: string; screen: Screen; defaultMode?: Mode; children: ReactNode }) {
   const [palette, setPalette] = useState(false)
@@ -133,13 +100,11 @@ export function AppShell({ base, screen, defaultMode = "light", children }: { ba
 
   return (
     <OrbitProvider value={value}>
-      <SidebarProvider>
-        <AppSidebar />
-        <SidebarInset className="min-w-0">
-          <TopBar />
-          <div className="mx-auto w-full max-w-[1280px] flex-1 px-4 pt-6 pb-24 sm:px-6 lg:px-8 lg:pt-8">{children}</div>
-        </SidebarInset>
-      </SidebarProvider>
+      <OrbitStyles />
+      <div className="oa">
+        <TopBar />
+        {children}
+      </div>
       <CommandPalette open={palette} onOpenChange={setPalette} />
       <SharedDialogs open={dialog} onOpenChange={(o) => !o && setDialog(null)} />
       <Toaster theme={mode} position="bottom-right" />
@@ -147,223 +112,116 @@ export function AppShell({ base, screen, defaultMode = "light", children }: { ba
   )
 }
 
-/** For the screens outside the app frame (sign in, sign up, 404): links and toasts, no sidebar. */
+/** For the screens outside the app frame (sign in, sign up, 404): links and toasts, no bar. */
 export function StandaloneShell({ base, screen, defaultMode = "light", children }: { base: string; screen: Screen; defaultMode?: Mode; children: ReactNode }) {
   const mode = useMode(defaultMode)
   const value = useMemo(() => ({ base, screen, openPalette: () => {}, openDialog: () => {} }), [base, screen])
   return (
     <OrbitProvider value={value}>
-      {children}
+      <OrbitStyles />
+      <div className="oa">{children}</div>
       <Toaster theme={mode} position="bottom-right" />
     </OrbitProvider>
   )
 }
 
-function AppSidebar() {
-  const { screen, href } = useOrbit()
-  const { setOpenMobile } = useSidebar()
-  return (
-    <Sidebar collapsible="icon">
-      <SidebarHeader className="gap-3 px-3 pt-4">
-        <Link href={href("overview")} aria-label="Orbit overview" className="flex h-8 items-center gap-2 px-1.5 text-[17px] font-bold tracking-[-0.02em] group-data-[collapsible=icon]:px-1">
-          <LogoMark />
-          <span className="dc-h group-data-[collapsible=icon]:hidden">Orbit</span>
-        </Link>
-        <WorkspaceSwitcher />
-      </SidebarHeader>
-      <SidebarContent>
-        {NAV.map((group) => (
-          <SidebarGroup key={group.label} className="px-3 py-1.5">
-            <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
-            <SidebarMenu className="gap-0.5">
-              {group.items.map((item) => {
-                const active = item.screen === screen || !!item.also?.includes(screen)
-                return (
-                  <SidebarMenuItem key={item.screen}>
-                    <SidebarMenuButton
-                      isActive={active}
-                      tooltip={item.label}
-                      className={cn("h-9 text-[14px] text-muted-foreground hover:text-foreground", activeItem)}
-                      render={<Link href={href(item.screen)} onClick={() => setOpenMobile(false)} />}
-                    >
-                      <item.icon />
-                      <span>{item.label}</span>
-                    </SidebarMenuButton>
-                    {item.count ? <SidebarMenuBadge className="top-2 text-[12px] text-muted-foreground">{item.count}</SidebarMenuBadge> : null}
-                  </SidebarMenuItem>
-                )
-              })}
-            </SidebarMenu>
-          </SidebarGroup>
-        ))}
-      </SidebarContent>
-      <SidebarFooter className="p-3">
-        <PlanBox />
-      </SidebarFooter>
-      <SidebarRail />
-    </Sidebar>
-  )
-}
-
-function WorkspaceSwitcher() {
-  const [current, setCurrent] = useState(WORKSPACES[0].id)
-  const ws = WORKSPACES.find((w) => w.id === current) ?? WORKSPACES[0]
-  return (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <SidebarMenuButton
-                size="lg"
-                className="h-11 border border-sidebar-border bg-[color:var(--card)] data-popup-open:bg-sidebar-accent group-data-[collapsible=icon]:border-transparent group-data-[collapsible=icon]:bg-transparent"
-              />
-            }
-          >
-            <span className="grid size-7 shrink-0 place-items-center rounded-[calc(var(--radius)-2px)] bg-primary text-[11px] font-bold text-primary-foreground">
-              {ws.initials}
-            </span>
-            <span className="grid min-w-0 flex-1 leading-tight">
-              <span className="truncate text-[13px] font-semibold">{ws.name}</span>
-              <span className="truncate text-[12px] text-muted-foreground">{ws.plan}</span>
-            </span>
-            <ChevronsUpDown className="ml-auto text-muted-foreground" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-60">
-            <DropdownMenuGroup>
-              <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
-              <DropdownMenuRadioGroup value={current} onValueChange={(v) => setCurrent(String(v))}>
-                {WORKSPACES.map((w) => (
-                  <DropdownMenuRadioItem key={w.id} value={w.id} className="py-1.5">
-                    <span className="grid size-6 place-items-center rounded-[calc(var(--radius)-3px)] bg-muted text-[10px] font-bold">{w.initials}</span>
-                    <span className="grid leading-tight">
-                      <span className="font-medium">{w.name}</span>
-                      <span className="text-[12px] text-muted-foreground">{w.plan}</span>
-                    </span>
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => toast("New workspaces start on the Free plan.", { description: "Name it on the next screen." })}>
-              <Plus /> Create a workspace
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </SidebarMenuItem>
-    </SidebarMenu>
-  )
-}
-
-function PlanBox() {
-  const { href } = useOrbit()
-  return (
-    <div className="rounded-[calc(var(--radius)+2px)] border border-sidebar-border bg-[color:var(--card)] p-3 text-[13px] group-data-[collapsible=icon]:hidden">
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="font-semibold">Pro trial</p>
-        <p className="text-[12px] text-muted-foreground">3 days left</p>
-      </div>
-      <p className="mt-1 text-[12px] leading-snug text-muted-foreground">Keep reminders and payment links after Nov 27.</p>
-      <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Trial used" aria-valuenow={78} aria-valuemin={0} aria-valuemax={100}>
-        <div className="h-full w-[78%] rounded-full bg-primary" />
-      </div>
-      <Button size="sm" className="mt-3 h-8 w-full font-semibold" nativeButton={false} render={<Link href={href("settings", { tab: "billing" })} />}>
-        Upgrade to Pro
-      </Button>
-    </div>
-  )
-}
-
 function TopBar() {
-  const { href, openPalette } = useOrbit()
+  const { screen, href, openPalette } = useOrbit()
   const isMac = useIsMac()
+  const bar = useRef<HTMLElement>(null)
+
+  // Over its own field the bar has no edge. Once the field has scrolled away it gets one, so it stands off the page.
+  useEffect(() => {
+    const el = bar.current
+    if (!el) return
+    let frame = 0
+    const read = () => {
+      const field = document.querySelector(".oa-field")
+      el.dataset.stuck = String(!field || field.getBoundingClientRect().bottom < el.offsetHeight + 1)
+    }
+    const later = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(read)
+    }
+    read()
+    window.addEventListener("scroll", later, { passive: true })
+    window.addEventListener("resize", later)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", later)
+      window.removeEventListener("resize", later)
+    }
+  }, [screen])
+
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-[color:color-mix(in_oklab,var(--background)_88%,transparent)] px-3 backdrop-blur-md sm:px-4 lg:px-6">
-      <SidebarTrigger className={cn(flat, "-ml-1 text-muted-foreground")} />
-      <Separator orientation="vertical" className="mr-1 h-5 data-vertical:self-center" />
-      <Suspense fallback={<Crumbs />}>
-        <CrumbsWithParams />
-      </Suspense>
-      <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-        <Button
-          type="button"
-          variant="link"
-          onClick={openPalette}
-          className={cn(
-            bare,
-            "hidden h-8 w-60 items-center gap-2 rounded-[var(--radius)] border border-input bg-[color:var(--card)] pr-1.5 pl-2.5 text-[13px] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40 md:flex",
-          )}
-        >
-          <Search className="size-3.5" aria-hidden="true" />
-          Search or jump to…
-          <span className="ml-auto flex gap-0.5">
-            <Kbd>{isMac ? "⌘" : "Ctrl"}</Kbd>
-            <Kbd>K</Kbd>
+    <header ref={bar} className="oa-top oa-band dc-band">
+      <PhoneMenu />
+      <Link href={href("overview")} aria-label="Orbit overview" className="oa-brand">
+        <LogoMark />
+        <span className="dc-h">Orbit</span>
+      </Link>
+      <nav className="oa-nav" aria-label="Main">
+        {NAV.map((n) => (
+          <Link key={n.screen} href={href(n.screen)} aria-current={n.screen === screen || n.also?.includes(screen) ? "page" : undefined}>
+            {n.label}
+          </Link>
+        ))}
+      </nav>
+      <div className="oa-tools">
+        <Button variant="ghost" onClick={openPalette} aria-label="Search" className={cn(flat, "h-9 gap-2 px-2.5 font-medium text-[color:var(--dc-band-muted)]")}>
+          <Search />
+          <span className="oa-search-label flex items-center gap-2">
+            Search
+            <Kbd className="border-transparent bg-[color:color-mix(in_oklab,var(--dc-band-fg)_14%,transparent)] px-1.5 text-[color:var(--dc-band-fg)]">{isMac ? "⌘K" : "Ctrl K"}</Kbd>
           </span>
         </Button>
-        <Button variant="ghost" size="icon" className={cn(flat, "text-muted-foreground md:hidden")} onClick={openPalette} aria-label="Search">
-          <Search />
-        </Button>
         <Notifications />
-        <Button className="hidden h-8 px-3 font-semibold sm:inline-flex" nativeButton={false} render={<Link href={href("invoice-new")} />}>
-          <Plus /> New invoice
-        </Button>
-        <Button size="icon" className="sm:hidden" nativeButton={false} render={<Link href={href("invoice-new")} aria-label="New invoice" />}>
-          <Plus />
-        </Button>
+        {screen === "invoice-new" ? null : (
+          <Button className="h-9 px-3.5 font-semibold max-sm:w-9 max-sm:px-0" nativeButton={false} render={<Link href={href("invoice-new")} aria-label="New invoice" />}>
+            <Plus /> <span className="max-sm:hidden">New invoice</span>
+          </Button>
+        )}
         <UserMenu />
       </div>
     </header>
   )
 }
 
-function CrumbsWithParams() {
-  const { screen } = useOrbit()
-  const id = useParam("id")
-  const tab = useParam("tab")
-  let last: string | undefined
-  if (screen === "invoice") last = id ?? "INV-1042"
-  if (screen === "client") last = clientById(id ?? "fernwood-studio").name
-  if (screen === "settings" && tab) last = SETTINGS_TABS[tab]
-  return <Crumbs last={last} />
-}
-
-const SETTINGS_TABS: Record<string, string> = { profile: "Profile", business: "Business and branding", reminders: "Reminders", team: "Team", billing: "Plan and billing" }
-
-function Crumbs({ last }: { last?: string }) {
+function PhoneMenu() {
   const { screen, href } = useOrbit()
-  const trail: { label: string; to?: Screen }[] = []
-  if (screen === "invoice" || screen === "invoice-new") trail.push({ label: "Invoices", to: "invoices" }, { label: screen === "invoice" ? (last ?? "INV-1042") : "New invoice" })
-  else if (screen === "client") trail.push({ label: "Clients", to: "clients" }, { label: last ?? "Fernwood Studio" })
-  else if (screen === "settings" && last) trail.push({ label: "Settings", to: "settings" }, { label: last })
-  else trail.push({ label: { overview: "Overview", invoices: "Invoices", recurring: "Recurring", clients: "Clients", payments: "Payments", reports: "Reports", settings: "Settings" }[screen as string] ?? "Overview" })
+  const [open, setOpen] = useState(false)
   return (
-    <Breadcrumb className="min-w-0">
-      <BreadcrumbList className="flex-nowrap text-[14px]">
-        <BreadcrumbItem className="hidden lg:inline-flex">
-          <BreadcrumbLink render={<Link href={href("overview")} />}>Ruiz Studio</BreadcrumbLink>
-        </BreadcrumbItem>
-        {trail.map((c, i) => (
-          <CrumbPart key={c.label} first={i === 0} last={i === trail.length - 1}>
-            {c.to && i < trail.length - 1 ? (
-              <BreadcrumbLink render={<Link href={href(c.to)} />}>{c.label}</BreadcrumbLink>
-            ) : (
-              <BreadcrumbPage className="truncate font-medium">{c.label}</BreadcrumbPage>
-            )}
-          </CrumbPart>
-        ))}
-      </BreadcrumbList>
-    </Breadcrumb>
-  )
-}
-
-function CrumbPart({ first, last, children }: { first: boolean; last: boolean; children: ReactNode }) {
-  // On phones only the current page shows; the trail comes back from md up.
-  return (
-    <>
-      <BreadcrumbSeparator className={first ? "hidden lg:list-item" : "hidden md:list-item"} />
-      <BreadcrumbItem className={cn("min-w-0", !last && "hidden md:inline-flex")}>{children}</BreadcrumbItem>
-    </>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger
+        render={
+          <Button variant="ghost" size="icon" className={cn(flat, "oa-menu -ml-2")} aria-label="Menu">
+            <Menu />
+          </Button>
+        }
+      />
+      <SheetContent side="left" className="dc-theme w-[min(320px,86vw)]">
+        <SheetHeader>
+          <SheetTitle className="dc-h text-[20px]">Orbit</SheetTitle>
+          <SheetDescription>{WORKSPACES[0].name}</SheetDescription>
+        </SheetHeader>
+        <nav aria-label="Main" className="grid px-4">
+          {NAV.map((n) => {
+            const on = n.screen === screen || !!n.also?.includes(screen)
+            return (
+              <Link
+                key={n.screen}
+                href={href(n.screen)}
+                aria-current={on ? "page" : undefined}
+                onClick={() => setOpen(false)}
+                className={cn("border-b border-border px-1 py-3.5 text-[16px]", on ? "font-bold" : "font-medium")}
+              >
+                {n.label}
+              </Link>
+            )
+          })}
+        </nav>
+      </SheetContent>
+    </Sheet>
   )
 }
 
@@ -382,24 +240,16 @@ function Notifications() {
   const unread = items.filter((n) => n.unread).length
   return (
     <Popover>
-      <PopoverTrigger
-        render={<Button variant="ghost" size="icon" className={cn(flat, "relative text-muted-foreground")} aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"} />}
-      >
+      <PopoverTrigger render={<Button variant="ghost" size="icon" className={cn(flat, "relative size-9 text-[color:var(--dc-band-muted)]")} aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"} />}>
         <Bell />
-        {unread ? <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-[color:var(--dc-accent)] ring-2 ring-[color:var(--background)]" /> : null}
+        {unread ? <span className="absolute top-2 right-2 size-2 rounded-full bg-[color:var(--dc-band-primary)] ring-2 ring-[color:var(--dc-band)]" /> : null}
       </PopoverTrigger>
       <PopoverContent align="end" sideOffset={8} className="dc-card w-[min(380px,calc(100vw-1.5rem))] gap-0 p-0 ring-0">
         <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
           <p className="text-[14px] font-semibold">
             Notifications {unread ? <span className="ml-1 text-muted-foreground">{unread} new</span> : null}
           </p>
-          <Button
-            variant="ghost"
-            size="sm"
-            className={cn(flat, "h-7 text-[13px] text-[color:var(--dc-accent)]")}
-            disabled={!unread}
-            onClick={() => setItems((all) => all.map((n) => ({ ...n, unread: false })))}
-          >
+          <Button variant="ghost" size="sm" className={cn(flat, "h-7 text-[13px]")} disabled={!unread} onClick={() => setItems((all) => all.map((n) => ({ ...n, unread: false })))}>
             <Check /> Mark all read
           </Button>
         </div>
@@ -449,15 +299,16 @@ function UserMenu() {
   const router = useRouter()
   const isMac = useIsMac()
   const mode = useMode()
+  const [workspace, setWorkspace] = useState(WORKSPACES[0].id)
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Account menu"
-        className="grid size-8 shrink-0 place-items-center rounded-full bg-[color:var(--dc-highlight)] text-[12px] font-bold text-[color:var(--dc-highlight-fg)] outline-none focus-visible:ring-3 focus-visible:ring-ring/40 in-[.dc-brutal]:ring-[1.5px] in-[.dc-brutal]:ring-[color:var(--dc-ink)]"
+        className="ml-1 grid size-9 shrink-0 place-items-center rounded-full bg-[color:var(--dc-band-fg)] text-[12px] font-bold text-[color:var(--dc-band)] outline-none"
       >
         {ME.initials}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} className="w-60">
+      <DropdownMenuContent align="end" sideOffset={8} className="w-64">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="px-2 py-1.5">
             <span className="block text-[14px] font-semibold text-foreground">{ME.name}</span>
@@ -465,11 +316,32 @@ function UserMenu() {
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Workspace</DropdownMenuLabel>
+          <DropdownMenuRadioGroup value={workspace} onValueChange={(v) => setWorkspace(String(v))}>
+            {WORKSPACES.map((w) => (
+              <DropdownMenuRadioItem key={w.id} value={w.id} className="py-1.5">
+                <span className="grid size-6 place-items-center rounded-[calc(var(--radius)-3px)] bg-muted text-[10px] font-bold">{w.initials}</span>
+                <span className="grid leading-tight">
+                  <span className="font-medium">{w.name}</span>
+                  <span className="text-[12px] text-muted-foreground">{w.plan}</span>
+                </span>
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+          <DropdownMenuItem onClick={() => toast("New workspaces start on the Free plan.", { description: "Name it on the next screen." })}>
+            <Plus /> Create a workspace
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => router.push(href("settings", { tab: "profile" }))}>
           <UserRound /> Profile
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => router.push(href("settings", { tab: "billing" }))}>
           <CreditCard /> Plan and billing
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => router.push(href("settings"))}>
+          <Settings /> Settings
         </DropdownMenuItem>
         <DropdownMenuItem onClick={openPalette}>
           <Search /> Command menu

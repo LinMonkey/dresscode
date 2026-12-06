@@ -1,13 +1,13 @@
 "use client"
 
 // Announcement bar and the top navigation: a Product menu with features and a highlight card,
-// plain links, sign in and the main call to action; a sheet menu on phones.
-import { ArrowRight, BellRing, ChevronDown, FileText, Globe, Menu, Receipt, Repeat, Sparkles, Wallet } from "lucide-react"
+// plain links, sign in and the main call to action; a sheet menu on phones. Both stand on the theme's
+// band, like the hero under them.
+import { BellRing, ChevronDown, FileText, Globe, Menu, Receipt, Repeat, Sparkles, Wallet } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { cn } from "@/lib/utils"
 
 import { Container, Logo } from "./shared"
 
@@ -21,16 +21,16 @@ const PRODUCT = [
 ]
 const LINKS = ["Pricing", "Customers", "Docs"]
 
-export function AnnouncementBar({ onBand = false }: { onBand?: boolean }) {
+export function AnnouncementBar() {
   return (
-    <div className={cn("border-b border-border text-sm", onBand ? "dc-band" : "bg-[color:color-mix(in_oklab,var(--dc-ink)_3%,var(--background))]")}>
+    <div className="dc-band border-b border-border text-sm">
       <Container className="flex h-10 items-center justify-center gap-2">
         <Sparkles className="size-3.5 shrink-0 text-[color:var(--dc-accent)] in-[.dc-band]:text-current" aria-hidden="true" />
         <span className="truncate">
           <span className="font-semibold">New:</span> reminders now write in your own tone.
         </span>
-        <a href="#features" className="hidden shrink-0 items-center gap-1 font-semibold underline-offset-4 hover:underline sm:inline-flex">
-          Read the update <ArrowRight className="size-3.5" aria-hidden="true" />
+        <a href="#reminders" className="hidden shrink-0 font-semibold underline underline-offset-4 sm:inline">
+          Read the update
         </a>
       </Container>
     </div>
@@ -64,9 +64,7 @@ function ProductMenu() {
             <span className="dc-pill w-fit bg-[color:var(--background)] text-[color:var(--dc-ink)]">New</span>
             <span>
               <span className="dc-h block text-[17px] leading-snug">Reminders in your own words</span>
-              <span className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold">
-                See how it works <ArrowRight className="size-3.5" aria-hidden="true" />
-              </span>
+              <span className="mt-1 block text-[13px] font-semibold underline underline-offset-4">See how it works</span>
             </span>
           </a>
         </div>
@@ -75,9 +73,9 @@ function ProductMenu() {
   )
 }
 
-export function Navbar({ onBand = false }: { onBand?: boolean }) {
+export function Navbar() {
   return (
-    <header className={cn("sticky top-0 z-40 border-b border-border backdrop-blur-md", onBand ? "dc-band bg-[color:color-mix(in_oklab,var(--dc-band)_92%,transparent)]" : "bg-[color:color-mix(in_oklab,var(--background)_88%,transparent)]")}>
+    <header className="dc-band sticky top-0 z-40">
       <Container className="flex h-16 items-center justify-between gap-4">
         <div className="flex items-center gap-6">
           <a href="#top" aria-label="Orbit home">

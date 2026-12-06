@@ -3,7 +3,6 @@
 // What can you afford? Income, monthly debts and the down payment give a price, using the common
 // 28% / 36% rule (housing at most 28% of gross income, all debts at most 36%) and the rate, tax and
 // insurance in MORTGAGE (data.ts). It links to the homes for sale under that price.
-import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
 
@@ -62,7 +61,7 @@ export function Affordability({ base }: { base: string }) {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button size="lg" className="h-11 px-5 text-[15px]" nativeButton={false} render={<Link href={`${to(base, searchPath("sale"))}${price ? `?max=${price}` : ""}`} />}>
-            {within === 1 ? "See 1 home" : `See ${within} homes`} in budget <ArrowRight className="size-4" aria-hidden="true" />
+            {within === 1 ? "See 1 home" : `See ${within} homes`} in budget
           </Button>
           <Button variant="outline" size="lg" className="h-11 px-5 text-[15px]" nativeButton={false} render={<Link href={to(base, "mortgage")} />}>
             Full calculator

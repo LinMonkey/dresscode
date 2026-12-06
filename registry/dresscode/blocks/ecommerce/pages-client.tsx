@@ -11,8 +11,9 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 
-import { Photo, ProductCard } from "./cards"
+import { Photo } from "./cards"
 import { CATEGORIES, CUSTOMER, ORDERS, type Product, type Variant } from "./data"
+import { ShelfGrid } from "./shelf"
 import { bestSelling, formatDate, money, POPULAR_SEARCHES, productOf, round2, search, shopPath, to } from "./site"
 import { useOrders, useSaved } from "./store"
 import { OUTLINE, PRIMARY } from "./styles"
@@ -57,13 +58,7 @@ export function SearchView({ base, look }: { base: string; look: Variant }) {
         </p>
       ) : null}
       {results.length ? (
-        <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
-          {results.map((p) => (
-            <li key={p.slug}>
-              <ProductCard base={base} p={p} look={look} />
-            </li>
-          ))}
-        </ul>
+        <ShelfGrid base={base} products={results} look={look} eager={4} className="mt-5" />
       ) : (
         <div className="mt-10">
           <h2 className="dc-h text-[22px]">{q ? "Try a department instead" : "Shop by department"}</h2>
@@ -80,13 +75,7 @@ export function SearchView({ base, look }: { base: string; look: Variant }) {
             ))}
           </ul>
           <h2 className="dc-h mt-12 text-[22px]">Best sellers</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
-            {bestSelling().slice(0, 4).map((p) => (
-              <li key={p.slug}>
-                <ProductCard base={base} p={p} look={look} />
-              </li>
-            ))}
-          </ul>
+          <ShelfGrid base={base} products={bestSelling().slice(0, 4)} look={look} className="mt-4" />
         </div>
       )}
     </>
@@ -112,13 +101,7 @@ export function SavedView({ base, look }: { base: string; look: Variant }) {
       </div>
     )
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
-      {list.map((p) => (
-        <li key={p.slug}>
-          <ProductCard base={base} p={p} look={look} />
-        </li>
-      ))}
-    </ul>
+    <ShelfGrid base={base} products={list} look={look} eager={4} />
   )
 }
 

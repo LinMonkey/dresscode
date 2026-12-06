@@ -1,8 +1,9 @@
 "use client"
 
-// New invoice: client, dates and terms, line items, discount, tax, live totals, notes, how the client
-// can pay, then a preview of exactly what the client gets (payment page and email) and a send dialog.
-import { ArrowLeft, BookmarkPlus, Eye, Pencil, Plus, Send, Trash2, UserPlus } from "lucide-react"
+// New invoice: the total, big and live, over one part per line (type a quantity and both move). Under it the
+// client, dates and terms, line items, discount, tax, notes and how the client can pay, then a preview of
+// exactly what the client gets (payment page and email) and a send dialog.
+import { BookmarkPlus, Eye, Pencil, Plus, Send, Trash2, UserPlus } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useMemo, useState, type ReactNode } from "react"
@@ -21,9 +22,10 @@ import { cn } from "@/lib/utils"
 import { useOrbit } from "./context"
 import { CheckRow, FormField, SimpleSelect, opts } from "./controls"
 import { dialogCard, dialogFooter } from "./dialogs"
-import { CLIENTS, clientById, money } from "./data"
+import { CLIENTS, clientById, money, moneyBig } from "./data"
 import { InvoiceDocument, InvoiceEmail, STUDIO, totals, type Discount } from "./invoice-doc"
-import { PageHeader, Panel, StatusPill, flat } from "./ui"
+import { Headline, Parts, usePick } from "./headline"
+import { Body, Panel, flat } from "./ui"
 
 type Item = { key: number; description: string; qty: string; rate: string }
 
@@ -75,6 +77,7 @@ export function InvoiceEditorScreen() {
   const [reminders, setReminders] = useState(true)
   const [tried, setTried] = useState(false)
   const [sending, setSending] = useState(false)
+  const pick = usePick()
 
   const client = clientById(clientId)
   const lineItems = useMemo(() => items.map((i) => ({ description: i.description, qty: Number(i.qty) || 0, rate: Number(i.rate) || 0 })), [items])
@@ -114,43 +117,63 @@ export function InvoiceEditorScreen() {
     />
   )
 
+  // The field: the total, live, over one part per line (and one for the tax). Type a quantity and both move.
+  const sign = currency === "EUR" ? "€" : currency === "GBP" ? "£" : "$"
+  const lines = [
+    ...items.map((it, n) => {
+      const amount = (Number(it.qty) || 0) * (Number(it.rate) || 0)
+      const name = it.description.trim() || `Item ${n + 1}`
+      return { key: `line-${it.key}`, value: amount, name, sum: moneyBig(amount, currency), label: `${name}, ${m(amount)}`, note: `${it.qty || 0} × ${sign}${it.rate || 0}`, tone: undefined as "open" | undefined }
+    }),
+    ...(t.tax > 0 ? [{ key: "tax", value: t.tax, name: taxInfo.label, sum: m(t.tax), label: `${taxInfo.label}, ${m(t.tax)}`, note: `${taxInfo.rate}% of ${m(t.subtotal - t.discount)}`, tone: "open" as const }] : []),
+  ].filter((l) => l.value > 0)
+  const pointed = pick.at != null ? lines[pick.at] : undefined
+
   return (
-    <div className="grid gap-6">
-      <PageHeader
-        eyebrow={
-          <Link href={href("invoices")} className="inline-flex items-center gap-1 text-[13px] font-medium text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-3.5" aria-hidden="true" /> Invoices
-          </Link>
+    <>
+      <Headline
+        title="New invoice"
+        back={{ label: "Invoices", href: href("invoices") }}
+        label={
+          pointed ? (
+            pointed.name
+          ) : (
+            <>
+              <span className="dc-num">{NUMBER}</span> for {client.name}, a draft
+            </>
+          )
         }
-        title={
-          <span className="flex flex-wrap items-center gap-3">
-            New invoice <StatusPill status="Draft" />
-          </span>
-        }
-        description={`${NUMBER} for ${client.name} · saved a moment ago`}
+        aside={pointed ? pointed.note : "Saved a moment ago"}
+        figure={moneyBig(pointed ? pointed.value : t.total, currency)}
+        strip={lines.length ? <Parts items={lines} pick={pick} label="What the total is made of" /> : undefined}
         actions={
           <>
-            <Tabs value={mode} onValueChange={(v) => setMode(v as "edit" | "preview")}>
-              <TabsList className="h-8">
-                <TabsTrigger value="edit" className="px-3">
-                  <Pencil /> Edit
-                </TabsTrigger>
-                <TabsTrigger value="preview" className="px-3">
-                  <Eye /> Preview
-                </TabsTrigger>
-              </TabsList>
-            </Tabs>
-            <Button variant="outline" onClick={() => toast.success("Draft saved", { description: `${NUMBER} · ${m(t.total)}` })}>
-              Save draft
-            </Button>
             <Button className="font-semibold" onClick={trySend}>
               <Send /> Send invoice
             </Button>
+            <Button variant="outline" onClick={() => toast.success("Draft saved", { description: `${NUMBER} · ${m(t.total)}` })}>
+              Save draft
+            </Button>
+            <Button variant="outline" onClick={() => setMode(mode === "edit" ? "preview" : "edit")}>
+              {mode === "edit" ? <Eye /> : <Pencil />} {mode === "edit" ? "Preview" : "Back to editing"}
+            </Button>
           </>
         }
-      />
+      >
+        <b>{items.length === 1 ? "1 line" : `${items.length} lines`}</b>
+        {t.tax > 0 ? ` and ${taxInfo.rate}% ${taxInfo.label.toLowerCase()}` : ""}. {TERMS[term].days ? (
+          <>
+            Due <b>{due.replace(", 2026", "")}</b>, {TERMS[term].days} days after {client.contact.split(" ")[0]} gets it.
+          </>
+        ) : (
+          <>
+            Due <b>on receipt</b>.
+          </>
+        )}
+      </Headline>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <Body>
+      <div className="grid items-start gap-x-[clamp(28px,4vw,64px)] gap-y-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         {mode === "preview" ? (
           <div className="grid gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -184,7 +207,7 @@ export function InvoiceEditorScreen() {
             </div>
           </div>
         ) : (
-          <div className="grid gap-5">
+          <div className="grid gap-10">
             <Panel title="Bill to" action={<Button variant="ghost" size="sm" className={cn(flat, "-mr-2")} onClick={() => toast("Opens Add client with this name filled in.")}><UserPlus /> New client</Button>}>
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormField label="Client" htmlFor="ie-client">
@@ -219,7 +242,7 @@ export function InvoiceEditorScreen() {
             </Panel>
 
             <Panel title="Line items" description="Amounts and totals update as you type." flush>
-              <div className="hidden grid-cols-[minmax(0,1fr)_72px_120px_110px_32px] gap-3 border-y border-border bg-muted/40 px-5 py-2 text-[12px] font-medium text-muted-foreground md:grid">
+              <div className="hidden grid-cols-[minmax(0,1fr)_72px_120px_110px_32px] gap-3 border-b border-border py-2.5 text-[12px] font-medium text-muted-foreground md:grid">
                 <span>Description</span>
                 <span className="text-right">Qty</span>
                 <span className="text-right">Rate</span>
@@ -230,7 +253,7 @@ export function InvoiceEditorScreen() {
                 {items.map((it, n) => {
                   const bad = tried && invalid.includes(it.key)
                   return (
-                    <li key={it.key} className="grid grid-cols-[minmax(0,1fr)_32px] gap-x-3 gap-y-2 px-5 py-3 md:grid-cols-[minmax(0,1fr)_72px_120px_110px_32px] md:items-center">
+                    <li key={it.key} className="grid grid-cols-[minmax(0,1fr)_32px] gap-x-3 gap-y-2 py-3 md:grid-cols-[minmax(0,1fr)_72px_120px_110px_32px] md:items-center">
                       <Input
                         aria-label={`Item ${n + 1} description`}
                         value={it.description}
@@ -267,7 +290,7 @@ export function InvoiceEditorScreen() {
                   )
                 })}
               </ul>
-              <div className="flex flex-wrap gap-2 border-t border-border px-5 py-3">
+              <div className="flex flex-wrap gap-2 border-t border-border py-3">
                 <Button variant="outline" size="sm" onClick={() => add()}>
                   <Plus /> Add item
                 </Button>
@@ -288,7 +311,7 @@ export function InvoiceEditorScreen() {
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
-              <div className="grid gap-5 border-t border-border px-5 py-4 md:grid-cols-[1fr_300px]">
+              <div className="grid gap-5 border-t border-border py-4 md:grid-cols-[1fr_300px]">
                 <div className="grid content-start gap-4 sm:grid-cols-2">
                   <FormField label="Discount" htmlFor="ie-discount">
                     <div className="flex gap-2">
@@ -325,37 +348,7 @@ export function InvoiceEditorScreen() {
           </div>
         )}
 
-        <aside className="grid gap-4 lg:sticky lg:top-20">
-          <Panel title="Summary">
-            <dl className="grid gap-1 text-[14px]">
-              <div className="flex justify-between gap-3 py-1">
-                <dt className="text-muted-foreground">Client</dt>
-                <dd className="truncate font-medium">{client.name}</dd>
-              </div>
-              <div className="flex justify-between gap-3 py-1">
-                <dt className="text-muted-foreground">Due</dt>
-                <dd className="font-medium">
-                  {due.replace(", 2026", "")} <span className="text-muted-foreground">({term.toLowerCase()})</span>
-                </dd>
-              </div>
-              <div className="flex justify-between gap-3 py-1">
-                <dt className="text-muted-foreground">Items</dt>
-                <dd className="dc-num font-medium">{items.length}</dd>
-              </div>
-            </dl>
-            <div className="mt-3 rounded-[calc(var(--radius)+2px)] bg-[color:var(--dc-highlight)] p-4 text-[color:var(--dc-highlight-fg)]">
-              <p className="text-[13px] opacity-80">Total due</p>
-              <p className="dc-num text-[28px] leading-tight font-semibold tracking-tight">{m(t.total)}</p>
-            </div>
-            <div className="mt-4 grid gap-2">
-              <Button className="h-9 w-full font-semibold" onClick={trySend}>
-                <Send /> Send invoice
-              </Button>
-              <Button variant="outline" className="h-9 w-full" onClick={() => setMode(mode === "edit" ? "preview" : "edit")}>
-                {mode === "edit" ? <Eye /> : <Pencil />} {mode === "edit" ? "Preview as client" : "Back to editing"}
-              </Button>
-            </div>
-          </Panel>
+        <aside className="grid gap-6 lg:sticky lg:top-24">
           <Panel title="Getting paid">
             <div className="grid gap-3 text-[14px]">
               <ToggleRow label="Card, Apple Pay, Google Pay" note="2.9% + 30¢ per payment" checked={card} onChange={setCard} />
@@ -376,8 +369,17 @@ export function InvoiceEditorScreen() {
               />
             </div>
           </Panel>
+          <div className="grid gap-2">
+            <Button className="h-9 w-full font-semibold" onClick={trySend}>
+              <Send /> Send invoice
+            </Button>
+            <Button variant="outline" className="h-9 w-full" onClick={() => setMode(mode === "edit" ? "preview" : "edit")}>
+              {mode === "edit" ? <Eye /> : <Pencil />} {mode === "edit" ? "Preview as client" : "Back to editing"}
+            </Button>
+          </div>
         </aside>
       </div>
+      </Body>
 
       <SendDialog
         open={sending}
@@ -394,7 +396,7 @@ export function InvoiceEditorScreen() {
           })
         }}
       />
-    </div>
+    </>
   )
 }
 

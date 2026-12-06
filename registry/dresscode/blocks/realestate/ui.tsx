@@ -1,7 +1,7 @@
 "use client"
 
-// The small interactive pieces the pages share: the light/dark switch, saved homes (kept on this device)
-// and the heart that saves one.
+// The small interactive pieces the pages share: the light/dark switch, the footer's year, saved homes
+// (kept on this device) and the heart that saves one.
 import { Heart, Moon, Sun } from "lucide-react"
 import { useSyncExternalStore } from "react"
 
@@ -44,6 +44,22 @@ export function ModeToggle({ className }: { className?: string }) {
       <Sun className="hidden size-[18px] dark:block" aria-hidden="true" />
     </Button>
   )
+}
+
+const never = () => () => {}
+
+/**
+ * The year it is now ("2026"), read in the browser. Empty on the server: a page built ahead of time never
+ * shows the year it was built in, and a project with Cache Components on (the default in a new Next.js
+ * project) still builds, since nothing reads the clock while the page is prerendered.
+ */
+export function ThisYear() {
+  const year = useSyncExternalStore(
+    never,
+    () => String(new Date().getFullYear()),
+    () => "",
+  )
+  return <>{year}</>
 }
 
 // Saved homes: a list of listing slugs in localStorage, shared by every heart on the page.

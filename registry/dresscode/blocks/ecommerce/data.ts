@@ -2,9 +2,9 @@
 // shipping, returns, taxes, codes), the departments, 20 products with their colors, sizes, stock and
 // copy, reviews, the journal, the help pages and a sample customer. Swap them for yours; every page
 // reads from this file. Photos are keys into PHOTOS (assets.ts).
-// HOME picks the home page and the look of every page: "department" (a big search, departments and
-// rows of products, for a store with many lines) or "brand" (a full-bleed photograph, a serif masthead
-// and stories, for a brand that makes its own things).
+// HOME picks the home page and the look of every page: "department" (a long shelf of everything and a
+// shelf per department, for a store with many lines) or "brand" (a headline over a short shelf, rooms and
+// stories, for a brand that makes its own things).
 
 export type Variant = "department" | "brand"
 export const HOME: Variant = "department"
@@ -218,7 +218,7 @@ export type Product = {
   fitNote?: string
   /** Where the dots sit on "How it fits" and "Feels": -1 to 1. Apparel only. */
   fit?: { size: number; feel: number }
-  /** Model's height and size, on the first photo. */
+  /** Model's height and size, on a color's first photo when that isn't a cut-out on the shelf. */
   model?: string
   /** The colored band; the department's when missing. */
   why?: Why
@@ -439,9 +439,9 @@ export const PRODUCTS: Product[] = [
     rank: 4,
     added: "2021-04-01",
     material: "Cotton",
-    colors: [c("White", WHITE), c("Stone", STONE, { family: "Grey" }), c("Sage", SAGE)],
+    colors: [c("Sage", SAGE), c("White", WHITE, { photos: ["sheets-white", "room-bedroom"] }), c("Stone", STONE, { family: "Grey" })],
     sizes: [{ name: "Full" }, { name: "Queen", price: 169 }, { name: "King", price: 189 }],
-    photos: ["sheets-white", "room-bedroom"],
+    photos: ["sheets-sage", "room-bedroom"],
     summary: "Crisp, cool long-staple cotton percale: a fitted sheet, a flat sheet and two pillowcases.",
     details: ["Fitted sheet, flat sheet and two pillowcases", "Long-staple cotton percale, 300 thread count", "Fitted sheet fits mattresses up to 16 in deep", "Woven and sewn in Portugal"],
     care: ["Machine wash warm", "Tumble dry low, or line dry for the crispest feel", "Wash before first use"],
@@ -538,13 +538,13 @@ export const PRODUCTS: Product[] = [
     added: "2026-11-05",
     material: "Merino wool",
     colors: [
+      c("Moss", MOSS, { photos: ["sweater-moss", "knit-detail"] }),
       c("Oat", OAT, { photos: ["model-front", "model-back", "knit-detail", "model-kitchen"] }),
       c("Charcoal", CHARCOAL, { photos: ["sweater-charcoal", "knit-detail"] }),
-      c("Moss", MOSS, { photos: ["sweater-moss", "knit-detail"] }),
     ],
     sizes: APPAREL,
-    stock: { "Oat / XL": 0, "Oat / S": 3 },
-    photos: ["sweater-oat", "model-front"],
+    stock: { "Moss / XL": 0, "Moss / S": 3 },
+    photos: ["sweater-moss", "model-front"],
     summary: "A midweight crew in extra-fine merino. Knit in Portugal.",
     details: ["Relaxed fit through the body", "100% extra-fine merino, 18.5 micron", "Ribbed collar, cuffs and hem", "Midweight 12-gauge knit"],
     care: ["Machine wash cold on the wool cycle", "Dry flat; never tumble dry", "A sweater comb takes care of any pilling"],
@@ -584,9 +584,9 @@ export const PRODUCTS: Product[] = [
     rank: 12,
     added: "2025-09-15",
     material: "Cotton",
-    colors: [c("White", WHITE), c("Black", BLACK), c("Oat", OAT)],
+    colors: [c("Oat", OAT), c("White", WHITE, { photos: ["tee-white", "dept-apparel"] }), c("Black", BLACK)],
     sizes: [...APPAREL, { name: "XXL" }],
-    photos: ["tee-white", "dept-apparel"],
+    photos: ["tee-oat", "dept-apparel"],
     summary: "A heavy organic cotton tee with a close neck that keeps its shape.",
     details: ["Regular fit, slightly boxy", "Heavy 220 gsm organic cotton jersey", "Ribbed crew neck", "Sewn in Portugal"],
     care: ["Machine wash cold", "Tumble dry low or line dry", "Iron inside out if you like"],
@@ -756,7 +756,18 @@ export const POSTS: Post[] = [
 /* Home pages ---------------------------------------------------------------------------------- */
 
 export const HOME_DEPARTMENT = {
-  hero: { title: "The table, reset.", text: "Matte stoneware in Sage, Oat and Charcoal, made in Portugal. Plates from $64 a set of four.", cta: "Shop tableware", href: "shop/kitchen-dining", photo: "hero-table" },
+  /** The first screen: one shelf of things on the theme's color. The title is set in two lines. Tall
+   *  things first: on a phone they are the ones in view, and they fill the shelf's height. */
+  hero: {
+    title: ["Good things,", "on one shelf."],
+    text: "For the kitchen, the bed, the bath and the road. Point at a thing to pick it up; press it and it goes in your cart.",
+    cta: "Shop all",
+    href: "shop",
+    shelf: [
+      "insulated-bottle", "gooseneck-kettle", "canvas-weekender", "stoneware-dinner-plates", "cast-iron-skillet", "waffle-bath-towel", "cedar-fig-candle",
+      "washed-linen-duvet-cover", "cedar-fig-hand-soap", "glass-storage-jars", "wool-throw", "stoneware-bowls", "linen-napkins", "ceramic-nonstick-pan",
+    ],
+  },
   promos: [
     { kicker: "", title: "Washed linen bedding", text: "Softer with every wash. Try it for 100 nights.", cta: "Shop bedding", href: "shop/bedding", photo: "duvet-oat" },
     { kicker: "Winter sale", title: "20% off", text: "The Ceramic Nonstick Pan and the Wool Throw, while they last.", cta: "Shop the sale", href: "shop/sale", photo: "nonstick-cream" },
@@ -776,7 +787,8 @@ export const HOME_DEPARTMENT = {
 }
 
 export const HOME_BRAND = {
-  hero: { title: "Linen that gets better every night.", text: "Stonewashed European flax, cut and sewn in Portugal. Duvet covers from $248.", cta: "Shop bedding", href: "shop/bedding", link: "How it's made", linkHref: "about", photo: "room-bedroom", tag: "On the bed: Washed Linen Duvet Cover in Oat", tagHref: "products/washed-linen-duvet-cover" },
+  /** The first screen: a few things on a short shelf, under the headline. */
+  hero: { title: "Linen that gets better every night.", text: "Stonewashed European flax, cut and sewn in Portugal. Duvet covers from $248.", cta: "Shop bedding", href: "shop/bedding", link: "How it's made", linkHref: "about", shelf: ["cedar-fig-candle", "waffle-bath-towel", "washed-linen-duvet-cover", "wool-throw", "cedar-fig-hand-soap"] },
   rooms: [
     { name: "Bedroom", href: "shop/bedding", photo: "dept-bedding" },
     { name: "Bathroom", href: "shop/bath-body", photo: "dept-bath" },
@@ -906,7 +918,7 @@ export const ORDERS: Order[] = [
     status: "Delivered",
     lines: [
       { slug: "washed-linen-duvet-cover", color: "Oat", size: "Full/Queen", qty: 1, price: 248 },
-      { slug: "percale-sheet-set", color: "White", size: "Queen", qty: 1, price: 169 },
+      { slug: "percale-sheet-set", color: "Sage", size: "Queen", qty: 1, price: 169 },
     ],
     discount: 0,
     shipping: 0,
@@ -940,7 +952,7 @@ export const ORDERS: Order[] = [
 
 /** The sample cart (the demo's "Sample cart" and the design's order). */
 export const SAMPLE_CART = [
-  { slug: "merino-crew-sweater", color: "Oat", size: "M", qty: 1 },
+  { slug: "merino-crew-sweater", color: "Moss", size: "M", qty: 1 },
   { slug: "stoneware-dinner-plates", color: "Sage", qty: 1 },
   { slug: "cedar-fig-candle", qty: 1 },
 ]

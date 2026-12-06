@@ -1,32 +1,28 @@
 "use client"
 
-// Table reservation flow (/reserve — matching R-R):
-// 1. Party size (1–8, with 9+ guided to /private-dining) + shadcn Calendar (react-day-picker)
-//    disabling past dates and closed days (Mondays). Dates are computed client-side from today
-//    so static builds never bake a stale date and SSR/CSR never triggers hydration warnings.
-// 2. Available dinner slots from data.ts hours & simulated booked list (booked slots struck through & disabled)
-// 3. Guest contact details + allergy notes -> Confirmation ("See you <Weekday>, <FirstName>") with .ics download
-//    and Change / Cancel actions.
+// Table reservation (/reserve): the page opens on the booking sentence, "A table for two, tonight at 7:30." (sentence.tsx),
+// whose three words pick the party (1 to 12), the night (the next open nights, or any date up to thirty days ahead) and
+// a free time, read in the browser against Halden's hours and booked slots. The home page's sentence arrives here with
+// ?guests=&date=&time=. Under it: the guest's details and allergy notes, then the confirmation ("See you <Weekday>,
+// <FirstName>") with an .ics download and Change / Cancel. Nine or more are sent to the Cedar Room inquiry instead.
 // BACKEND INTEGRATION HOOK: replace `onReserve` below with your Resy / SevenRooms / OpenTable / API call.
 import { format } from "date-fns"
 import { CalendarPlus, Check } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
-import { Suspense, useMemo, useState, type FormEvent } from "react"
+import { Suspense, useState, type FormEvent } from "react"
 
 import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
-import { ALL_RESERVATION_SLOTS, BOOKED_SLOTS_BY_DOW, BRANDS, HALDEN_HOURS, type Variant } from "./data"
-import { PageFrame, PageIntro, WRAP } from "./shell"
-import { buildReservationIcs, nextOpenDaysFromIso, parseLocalIso, to } from "./site"
-import { BARE, FIELD, FIELD_LABEL, TEXTAREA, WRAP_LABEL } from "./styles"
-import { useTodayIso } from "./ui"
+import { BRANDS, type Variant } from "./data"
+import { BookingSentence, useBooking } from "./sentence"
+import { PageFrame, WRAP } from "./shell"
+import { buildReservationIcs, parseLocalIso, to } from "./site"
+import { BARE, FIELD, FIELD_LABEL, TEXTAREA } from "./styles"
 
 export type ReservationPayload = {
   guests: number
@@ -51,29 +47,18 @@ async function onReserve(payload: ReservationPayload): Promise<{ confirmationCod
 }
 
 
-function ReserveFlowInner({ base, variant }: { base: string; variant: Variant }) {
-  const searchParams = useSearchParams()
-  const todayIso = useTodayIso(BRANDS.restaurant.timezone)
+type Asked = { guests: number; date: string | null; time: string | null }
 
-  const initialGuests = Math.min(8, Math.max(1, Number(searchParams.get("guests")) || 2))
-  const paramDateIso = searchParams.get("date")
-  const initialTime = searchParams.get("time") || "7:30"
+function ReserveFromUrl({ base, variant }: { base: string; variant: Variant }) {
+  const q = useSearchParams()
+  return <ReserveFlow base={base} variant={variant} asked={{ guests: Number(q.get("guests")) || 2, date: q.get("date"), time: q.get("time") }} />
+}
 
-  const todayDate = useMemo(() => (todayIso ? parseLocalIso(todayIso) : null), [todayIso])
-
-  const defaultDate = useMemo(() => {
-    if (!todayIso || !todayDate) return null
-    if (paramDateIso && /^\d{4}-\d{2}-\d{2}$/.test(paramDateIso)) {
-      const candidate = parseLocalIso(paramDateIso)
-      if (candidate >= todayDate && candidate.getDay() !== 1) return candidate
-    }
-    const nextOpen = nextOpenDaysFromIso(HALDEN_HOURS, todayIso, 1)[0]
-    return nextOpen ? parseLocalIso(nextOpen.iso) : todayDate
-  }, [todayIso, todayDate, paramDateIso])
-
-  const [guests, setGuests] = useState<number>(initialGuests)
-  const [pickedDate, setPickedDate] = useState<Date | null>(null)
-  const [time, setTime] = useState<string>(initialTime)
+function ReserveFlow({ base, variant, asked }: { base: string; variant: Variant; asked: Asked }) {
+  const booking = useBooking({ guests: asked.guests, iso: asked.date, time: asked.time })
+  const { night, slot, guests, cedar } = booking
+  const activeDate = night ? parseLocalIso(night.iso) : null
+  const effectiveTime = slot ?? ""
 
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
@@ -86,17 +71,9 @@ function ReserveFlowInner({ base, variant }: { base: string; variant: Variant })
   const [confirmed, setConfirmed] = useState<(ReservationPayload & { confirmationCode: string }) | null>(null)
   const [cancelled, setCancelled] = useState(false)
 
-  const activeDate = pickedDate ?? defaultDate
-  const booked = useMemo(
-    () => new Set(activeDate ? (BOOKED_SLOTS_BY_DOW[activeDate.getDay()] ?? []) : []),
-    [activeDate],
-  )
-  const isClosedDay = activeDate ? activeDate.getDay() === 1 : false
-  const effectiveTime = booked.has(time) ? (ALL_RESERVATION_SLOTS.find((s) => !booked.has(s)) ?? "") : time
-
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    if (!activeDate || isClosedDay || !effectiveTime) {
+    if (!activeDate || !effectiveTime) {
       setError("Please choose an open evening and an available time.")
       return
     }
@@ -224,247 +201,137 @@ function ReserveFlowInner({ base, variant }: { base: string; variant: Variant })
     )
   }
 
+  const field = (id: string, label: string, control: React.ReactNode, wide = false) => (
+    <div className={wide ? "sm:col-span-2" : undefined}>
+      <Label htmlFor={id} className={FIELD_LABEL}>
+        {label}
+      </Label>
+      {control}
+    </div>
+  )
+
   return (
-    <form onSubmit={handleSubmit} className={cn(WRAP, "pb-24")}>
-      <div className="grid gap-12 lg:grid-cols-3 lg:gap-10">
-        {/* Panel 1: Party size & Calendar */}
-        <section aria-labelledby="res-step-1" className="border-t border-border pt-6">
-          <h2 id="res-step-1" className="text-[13px] font-medium text-foreground">
-            Party size & date
-          </h2>
-
-          <div className="mt-5">
-            <p className="text-[12px] text-muted-foreground">Guests</p>
-            <RadioGroup
-              value={String(guests)}
-              onValueChange={(v) => setGuests(Number(v))}
-              aria-label="Number of guests"
-              className="mt-2 grid grid-cols-8 gap-1"
-            >
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
-                const selected = guests === n
-                return (
-                  // A tile that is the radio's label; the radio itself is visually hidden.
-                  <Label
-                    key={n}
-                    className={cn(
-                      WRAP_LABEL,
-                      "dc-num relative flex h-10 cursor-pointer items-center justify-center rounded-[var(--radius)] text-[14px] transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[color:var(--ring)]",
-                      selected
-                        ? "bg-foreground text-background font-medium shadow-[inset_0_0_0_2px_var(--foreground)]"
-                        : "text-foreground shadow-[inset_0_0_0_1px_var(--border)] hover:bg-muted",
-                    )}
-                  >
-                    <RadioGroupItem value={String(n)} className="sr-only absolute" />
-                    {n}
-                  </Label>
-                )
-              })}
-            </RadioGroup>
-            <p className="mt-3 text-[12px] text-muted-foreground">
-              Nine or more guests?{" "}
-              <Link href={to(base, "private-dining")} className="text-foreground underline underline-offset-4">
-                Book the Cedar Room →
-              </Link>
-            </p>
+    <>
+      <BookingSentence base={base} booking={booking} page sister={variant === "cafe"} />
+      {cedar ? (
+        <section aria-labelledby="res-cedar" className={cn(WRAP, "pb-24")}>
+          <div className="grid gap-6 border-t border-border pt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div>
+              <h2 id="res-cedar" className="dc-h text-[clamp(1.8rem,3.4vw,2.8rem)] leading-tight">
+                Nine or more dine in the Cedar Room.
+              </h2>
+              <p className="mt-3 max-w-[40em] text-[14px] leading-relaxed text-muted-foreground">
+                Parties of nine to twelve sit around one twelve-foot timber table with a seasonal family-style hearth menu. Send an inquiry through the Private
+                Dining page, or ask about the whole dining room.
+              </p>
+            </div>
+            <Button size="lg" className="h-11 px-6 text-[14px]" nativeButton={false} render={<Link href={to(base, "private-dining")} />}>
+              Ask about the Cedar Room
+            </Button>
           </div>
-
-          <div className="mt-6 overflow-x-auto">
-            {activeDate && todayDate ? (
-              <Calendar
-                mode="single"
-                selected={activeDate}
-                onSelect={(d) => d && setPickedDate(d)}
-                defaultMonth={activeDate}
-                disabled={(d) => d < todayDate || d.getDay() === 1}
-                className="rounded-[var(--dc-radius-card)] border border-border bg-card p-3"
-              />
-            ) : (
-              <div className="flex min-h-[296px] items-center justify-center rounded-[var(--dc-radius-card)] border border-border bg-card p-6 text-[13px] text-muted-foreground">
-                Loading open dates…
+        </section>
+      ) : (
+        <form onSubmit={handleSubmit} className={cn(WRAP, "pb-24")}>
+          <div className="grid gap-10 border-t border-border pt-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
+            <section aria-labelledby="res-details">
+              <h2 id="res-details" className="text-[13px] font-medium text-foreground">
+                Your details
+              </h2>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {field(
+                  "res-name",
+                  "Full name",
+                  <Input id="res-name" type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your full name" className={cn(FIELD, "mt-1.5")} />,
+                )}
+                {field(
+                  "res-email",
+                  "Email address",
+                  <Input
+                    id="res-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className={cn(FIELD, "mt-1.5")}
+                  />,
+                )}
+                {field(
+                  "res-phone",
+                  "Phone number",
+                  <Input
+                    id="res-phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="Phone number (optional)"
+                    className={cn(FIELD, "mt-1.5")}
+                  />,
+                )}
+                {field(
+                  "res-allergies",
+                  "Dietary restrictions or allergies",
+                  <Input
+                    id="res-allergies"
+                    type="text"
+                    value={allergies}
+                    onChange={(e) => setAllergies(e.target.value)}
+                    placeholder="Allergies or dietary notes"
+                    className={cn(FIELD, "mt-1.5")}
+                  />,
+                )}
+                {field(
+                  "res-notes",
+                  "Notes for the dining room (optional)",
+                  <Textarea
+                    id="res-notes"
+                    rows={3}
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="Occasion, seating preference, or high chair"
+                    className={cn(TEXTAREA, "mt-1.5")}
+                  />,
+                  true,
+                )}
               </div>
-            )}
-            <p className="mt-2 text-[12px] text-muted-foreground">Closed Mondays. Dinner service from 5:30 PM.</p>
+            </section>
+
+            <aside aria-label="Your table">
+              <div className="dc-card p-6">
+                <p className="text-[12px] text-muted-foreground">Your table</p>
+                <p className="dc-h mt-2 text-[clamp(1.5rem,2.4vw,2rem)] leading-tight">{activeDate ? format(activeDate, "EEEE, MMM d") : "Finding a free table"}</p>
+                <p className="dc-num mt-1 text-[15px] text-foreground">
+                  {effectiveTime ? `${effectiveTime} PM · ` : ""}
+                  {guests} {guests === 1 ? "guest" : "guests"}
+                </p>
+                {error ? (
+                  <p role="alert" className="mt-4 text-[13px] text-[color:var(--dc-danger)]">
+                    {error}
+                  </p>
+                ) : null}
+                <Button type="submit" size="lg" disabled={busy || !activeDate || !effectiveTime} className="mt-5 h-11 w-full text-[14px]">
+                  {busy ? "Confirming…" : "Reserve table"}
+                </Button>
+                <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
+                  {variant === "cafe"
+                    ? "Reservations are for dinner at our sister room Halden, 22 Pierline Avenue."
+                    : "Free changes or cancellation up to 24 hours ahead. Ten bar seats are held nightly for walk-ins."}
+                </p>
+              </div>
+            </aside>
           </div>
-        </section>
-
-        {/* Panel 2: Time selection */}
-        <section aria-labelledby="res-step-2" className="border-t border-border pt-6">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 id="res-step-2" className="text-[13px] font-medium text-foreground">
-              Select a time
-            </h2>
-            <span className="text-[12px] text-muted-foreground">
-              {activeDate ? format(activeDate, "EEE, MMM d") : "Dinner service"}
-            </span>
-          </div>
-
-          {!activeDate ? (
-            <p className="mt-6 text-[14px] text-muted-foreground">
-              Select a date to view available dinner seating times.
-            </p>
-          ) : isClosedDay ? (
-            <p className="mt-6 text-[14px] text-muted-foreground">
-              Halden is closed on Mondays. Please pick Tuesday through Sunday on the calendar.
-            </p>
-          ) : (
-            <RadioGroup
-              render={<ul />}
-              value={effectiveTime}
-              onValueChange={(v) => setTime(String(v))}
-              aria-label="Available seating times"
-              className="mt-5 block divide-y divide-border border-y border-border"
-            >
-              {ALL_RESERVATION_SLOTS.map((slot) => {
-                const full = booked.has(slot)
-                const selected = !full && effectiveTime === slot
-                return (
-                  <li key={slot}>
-                    <Label
-                      className={cn(
-                        WRAP_LABEL,
-                        "relative flex w-full items-center justify-between px-3 py-3.5 text-left transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-[-2px] has-focus-visible:outline-[color:var(--ring)]",
-                        full
-                          ? "cursor-not-allowed text-muted-foreground/45 line-through"
-                          : selected
-                            ? "cursor-pointer bg-muted font-medium text-foreground shadow-[inset_2px_0_0_0_var(--dc-primary)]"
-                            : "cursor-pointer text-foreground hover:bg-muted/60",
-                      )}
-                    >
-                      <RadioGroupItem value={slot} disabled={full} className="sr-only absolute" />
-                      <span className="dc-num text-[17px]">{slot} PM</span>
-                      <span className="text-[12px] text-muted-foreground">
-                        {full ? "Booked" : selected ? "Selected" : "Dining room"}
-                      </span>
-                    </Label>
-                  </li>
-                )
-              })}
-            </RadioGroup>
-          )}
-        </section>
-
-        {/* Panel 3: Guest details */}
-        <section aria-labelledby="res-step-3" className="border-t border-border pt-6">
-          <h2 id="res-step-3" className="text-[13px] font-medium text-foreground">
-            Your details
-          </h2>
-
-          <div className="mt-5 grid gap-4">
-            <div>
-              <Label htmlFor="res-name" className={FIELD_LABEL}>
-                Full name
-              </Label>
-              <Input
-                id="res-name"
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your full name"
-                className={cn(FIELD, "mt-1.5")}
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="res-email" className={FIELD_LABEL}>
-                Email address
-              </Label>
-              <Input
-                id="res-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className={cn(FIELD, "mt-1.5")}
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="res-phone" className={FIELD_LABEL}>
-                Phone number
-              </Label>
-              <Input
-                id="res-phone"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="Phone number (optional)"
-                className={cn(FIELD, "mt-1.5")}
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="res-allergies" className={FIELD_LABEL}>
-                Dietary restrictions or allergies
-              </Label>
-              <Input
-                id="res-allergies"
-                type="text"
-                value={allergies}
-                onChange={(e) => setAllergies(e.target.value)}
-                placeholder="Allergies or dietary notes"
-                className={cn(FIELD, "mt-1.5")}
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="res-notes" className={FIELD_LABEL}>
-                Notes for the dining room (optional)
-              </Label>
-              <Textarea
-                id="res-notes"
-                rows={3}
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Occasion, seating preference, or high chair"
-                className={cn(TEXTAREA, "mt-1.5")}
-              />
-            </div>
-
-            {error ? (
-              <p role="alert" className="text-[13px] text-[color:var(--dc-danger)]">
-                {error}
-              </p>
-            ) : null}
-
-            <div className="border-t border-border pt-4">
-              <p className="dc-num text-[13px] text-muted-foreground">
-                {guests} {guests === 1 ? "guest" : "guests"}
-                {activeDate ? ` · ${format(activeDate, "EEE, MMM d")}` : ""}
-                {effectiveTime ? ` · ${effectiveTime} PM` : ""}
-              </p>
-              <Button
-                type="submit"
-                size="lg"
-                disabled={busy || isClosedDay || !activeDate}
-                className="mt-4 h-11 w-full text-[14px]"
-              >
-                {busy ? "Confirming…" : "Reserve table"}
-              </Button>
-              <p className="mt-3 text-[12px] text-muted-foreground">
-                {variant === "cafe"
-                  ? "Reservations are for dinner at our sister room Halden, 22 Pierline Avenue."
-                  : "Free changes or cancellation up to 24 hours ahead. Ten bar seats are held nightly for walk-ins."}
-              </p>
-            </div>
-          </div>
-        </section>
-      </div>
-    </form>
+        </form>
+      )}
+    </>
   )
 }
 
 export function ReservePage({ base, variant }: { base: string; variant: Variant }) {
   return (
     <PageFrame base={base} variant={variant} current="reserve">
-      <PageIntro
-        title="Reserve a table"
-        lead="Wood-fire dinner in Harbor Point, Tuesday through Sunday from 5:30 PM."
-      />
-      <Suspense fallback={<div className={cn(WRAP, "py-12 text-[14px] text-muted-foreground")}>Loading reservation calendar…</div>}>
-        <ReserveFlowInner base={base} variant={variant} />
+      {/* Until the URL's choice is read, the page shows the sentence's own first choice (two, the first free night). */}
+      <Suspense fallback={<ReserveFlow base={base} variant={variant} asked={{ guests: 2, date: null, time: null }} />}>
+        <ReserveFromUrl base={base} variant={variant} />
       </Suspense>
     </PageFrame>
   )

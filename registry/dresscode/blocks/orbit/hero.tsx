@@ -1,73 +1,98 @@
-// Hero: one giant promise on the page's left line, the sentence and the one action beside its last
-// line, then the product itself. When the page opens, the two lines of the headline rise into place,
-// the sentence fades in and the product slides up after them (CSS in landing.tsx, so it plays before
-// the page is interactive); visitors who ask for less motion get the finished page.
-// On a band theme (Sorbet, Hi-Vis) the copy sits on the band, and the photo starts where it ends.
-import { ArrowRight } from "lucide-react"
+"use client"
+
+// Hero, "Paid": the promise across the theme's band in one line as wide as the page, the sentence and the one action
+// under it, and what was paid this month on the right. Below the band one real invoice lies on a table: when the page
+// opens it is sent, opened, nudged three days before it is due and paid a day early; the stamp comes down in the
+// theme's button color and the month's figure on the band rolls from $40,760 to $48,210. "Send it again" plays it
+// once more. With reduced motion the invoice is simply paid and the figure already counted; without JavaScript it
+// waits, unpaid, with every part in view. CSS: PAID_CSS (paid-css.ts) and the opening in landing.tsx.
+import { useEffect, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
-
+import { FitHeadline, Figure, INVOICE, InvoicePaper, LIFE, LifeStep, useOnScreen, usePhone, useReady, useReducedMotion } from "./paid"
 import { Photo } from "./photos"
-import { ProductPreview } from "./product-preview"
+import { MonthBars, PAID_MONTHS, moneyShort } from "./product-preview"
 import { Container, Marked, type Mark } from "./shared"
 
-export function Hero({ mark = "none", band = false }: { mark?: Mark; band?: boolean }) {
-  const copy = (
-    <Container className="relative z-10 grid gap-x-12 gap-y-8 pt-12 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:pt-24">
-      <h1 id="top" className="dc-h text-[clamp(56px,12vw,150px)] leading-[0.92]">
-        <span className="orbit-line">
-          <span>Get paid</span>
-        </span>
-        <span className="orbit-line">
-          <span>
-            <Marked mark={mark}>on time</Marked>.
-          </span>
-        </span>
-      </h1>
-      <div className="orbit-fade lg:pb-3">
-        <p className="text-[17px] leading-relaxed text-muted-foreground sm:text-[19px]">
-          Orbit sends the invoice, nudges the late ones in your own words and tells you what is left for the month.
-        </p>
-        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Button size="lg" className="h-12 px-6 text-[16px] font-semibold">
-            Start free <ArrowRight className="size-4" aria-hidden="true" />
-          </Button>
-          <a href="#faq" className="group inline-flex items-center gap-1.5 text-[15px] font-semibold underline-offset-4 hover:underline">
-            Book a demo
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </a>
-        </div>
-        <p className="mt-5 text-[13px] text-muted-foreground">Free for your first three clients. No card needed.</p>
-      </div>
-    </Container>
-  )
+/** When each step of the invoice's life lands, from the moment it is sent (ms). */
+const AT = [0, 1100, 2200, 3400]
+const NOV_AFTER = PAID_MONTHS[PAID_MONTHS.length - 1].amount
+const NOV_BEFORE = NOV_AFTER - INVOICE.total
 
-  // The product sits on the photograph (a photographer packing up on a rooftop at dusk): on wide
-  // screens it floats on the right and leaves the photographer in view; on phones and tablets it
-  // overlaps the photo's lower edge. On wide screens the screen is drawn at desktop size and zoomed down.
-  const shot = (
-    <div className={cn("orbit-shot relative", !band && "mt-12 sm:mt-16 lg:mt-20")}>
-      {/* On wide screens the photo is drawn a little wider than the window and moved left, so the
-          photographer clears the product. */}
-      <div className="relative aspect-[4/5] overflow-hidden md:aspect-[16/9] lg:aspect-auto lg:h-[min(800px,56vw)]">
-        <Photo
-          name="rooftop"
-          narrow="rooftop-tall"
-          priority
-          className="object-[50%_100%] md:object-[30%_60%] lg:w-[115%] lg:max-w-none lg:-translate-x-[12%]"
-        />
-      </div>
-      <Container className="relative -mt-[10%] md:-mt-[20%] lg:absolute lg:inset-x-0 lg:top-0 lg:mt-0 lg:flex lg:h-full lg:items-center lg:justify-end">
-        <ProductPreview className="relative shadow-[0_24px_64px_-24px_rgba(0,0,0,0.5)] lg:-mr-8 lg:w-[1100px] lg:[zoom:0.6] xl:-mr-16 xl:[zoom:0.74]" />
-      </Container>
-    </div>
-  )
+export function Hero({ mark = "none" }: { mark?: Mark }) {
+  const root = useRef<HTMLElement>(null)
+  const ready = useReady()
+  const still = useReducedMotion()
+  const phone = usePhone()
+  const onScreen = useOnScreen(root)
+  // -1: not sent yet; 0 to 3: the steps of LIFE that have happened.
+  const [step, setStep] = useState(-1)
+  const [run, setRun] = useState(0)
+
+  // With reduced motion the invoice starts paid; "Send it again" still steps through it, without the motion.
+  const waiting = still && run === 0
+  useEffect(() => {
+    if (!ready || !onScreen || waiting) return
+    // The first time it waits for the opening; "Send it again" starts at once.
+    const lead = run === 0 ? 1500 : 450
+    const timers = AT.map((ms, i) => setTimeout(() => setStep((s) => Math.max(s, i)), lead + ms))
+    return () => timers.forEach(clearTimeout)
+  }, [ready, onScreen, waiting, run])
+
+  const shown = waiting ? LIFE.length - 1 : step
+  const paid = shown >= LIFE.length - 1
+  const now = paid ? NOV_AFTER : NOV_BEFORE
+  const replay = () => {
+    setStep(-1)
+    setRun((r) => r + 1)
+  }
+
+  const onTime = <Marked mark={mark}>on time</Marked>
+  const lines = phone ? ["Get paid", <>{onTime}.</>] : [<>Get paid {onTime}.</>]
 
   return (
-    <section aria-labelledby="top">
-      {band ? <div className="dc-band pb-14 sm:pb-20">{copy}</div> : copy}
-      {shot}
+    <section ref={root} aria-labelledby="top" className="op">
+      <div className="op-band dc-band">
+        <Container className="op-head">
+          <FitHeadline id="top" lines={lines} min={44} max={phone ? 120 : 172} className="op-title" />
+          <div className="op-row">
+            <p className="orbit-fade op-say">Orbit sends the invoice, nudges the late ones in your own words and tells you what is left for the month.</p>
+            <div className="orbit-fade op-signup">
+              <div className="op-acts">
+                <Button size="lg" className="op-cta">
+                  Start free
+                </Button>
+                <a href="#faq" className="op-demo">
+                  Book a demo
+                </a>
+              </div>
+              <p className="op-fine">Free for your first three clients. No card needed.</p>
+            </div>
+            <div className="op-month" aria-live="polite">
+              <p className="op-dot-label">
+                <span className="op-dot" aria-hidden="true" /> Paid to you in November
+              </p>
+              <Figure value={moneyShort(now)} className="op-month-fig" />
+              <MonthBars now={now} names={false} className="op-month-bars" />
+            </div>
+          </div>
+        </Container>
+      </div>
+      <div className="op-table">
+        <div className="op-photo">
+          <Photo name="receipt" priority sizes="100vw" />
+        </div>
+        <Container className="op-table-in">
+          <ol className="op-life" aria-label={`What happened to ${INVOICE.id}`}>
+            {LIFE.map((l, i) => (
+              <LifeStep key={l.key} what={l.what} when={l.when} done={i <= shown} index={i} />
+            ))}
+          </ol>
+          <div className="op-paper-at">
+            <InvoicePaper sent={shown >= 0} paid={paid} onSend={() => (paid ? replay() : setStep((s) => Math.max(s, 0)))} />
+          </div>
+        </Container>
+      </div>
     </section>
   )
 }

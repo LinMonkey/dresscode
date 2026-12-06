@@ -2,8 +2,9 @@
 
 // Online ordering flow (matching R-O):
 // - CartDrawer: slide-out drawer mounted on every page via PageFrame.
-// - OrderPage (/order): location & pickup time picker, orderable menu with small square photos,
-//   live cart sidebar on desktop.
+// - OrderPage (/order): Morrow Bakehouse's opens on the pastry box (box.tsx), whose sentence picks the bakehouse and
+//   pickup time; Halden's takeaway on a location & pickup time bar. Then the orderable menu with small square photos
+//   and a live cart sidebar on desktop.
 // - CartPage (/cart): full-page bag review.
 // - CheckoutPage (/checkout): contact details, pickup or delivery, tip selector, pay-at-counter
 //   with a clearly documented payment hook (`submitOrder`) for Stripe / Toast / Square.
@@ -33,6 +34,7 @@ import {
   type PlacedOrder,
   type Variant,
 } from "./data"
+import { PastryBox } from "./box"
 import { PageFrame, PageIntro, WRAP } from "./shell"
 import { itemCountLabel, locationOf, locationsFor, money, moneyExact, to } from "./site"
 import {
@@ -194,59 +196,64 @@ export function OrderPage({ base, variant }: { base: string; variant: Variant })
 
   return (
     <PageFrame base={base} variant={variant} current="order">
-      <section className={cn(WRAP, "pt-10 pb-24 sm:pt-14")}>
+      {variant === "cafe" ? <PastryBox base={base} page /> : null}
+      <section className={cn(WRAP, "pt-10 pb-24 sm:pt-14", variant === "cafe" && "border-t border-border")}>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
           {/* Left: Location & time selector + Menu */}
           <div>
-            <h1 className="dc-h text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[0.98]">
-              {variant === "cafe" ? "Order ahead" : "Order takeaway"}
-            </h1>
+            {variant === "cafe" ? (
+              <h2 className="dc-h text-[clamp(1.8rem,3.6vw,3rem)] leading-[0.98]">The full menu, to order</h2>
+            ) : (
+              <h1 className="dc-h text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[0.98]">Order takeaway</h1>
+            )}
 
-            {/* Pickup bar: Pick up at Old Mill · 8:30 */}
-            <div className="mt-6 flex flex-wrap items-center gap-4 border-y border-border py-4 text-[13px]">
-              <Label htmlFor="rc-pickup-place" className={cn(WRAP_LABEL, "inline-flex items-center gap-2")}>
-                <span className="text-muted-foreground">Pick up at</span>
-                <Select
-                  value={activeLoc.slug}
-                  onValueChange={(v) => {
-                    const nextLoc = LOCATIONS.find((l) => l.slug === v)
-                    cart.setLocation(String(v), nextLoc?.pickupTimes[2] ?? nextLoc?.pickupTimes[0])
-                  }}
-                  items={brandLocs.map((l) => ({ value: l.slug, label: l.name }))}
-                >
-                  <SelectTrigger id="rc-pickup-place" aria-label="Pickup location" className={cn(SELECT_BAR, "font-medium")}>
-                    <SizedValue labels={brandLocs.map((l) => l.name)} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {brandLocs.map((l) => (
-                      <SelectItem key={l.slug} value={l.slug}>
-                        {l.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </Label>
+            {/* Pickup bar: Pick up at Harbor Point · 6:45 PM (Morrow's box sentence does this on its page) */}
+            {variant === "cafe" ? null : (
+              <div className="mt-6 flex flex-wrap items-center gap-4 border-y border-border py-4 text-[13px]">
+                <Label htmlFor="rc-pickup-place" className={cn(WRAP_LABEL, "inline-flex items-center gap-2")}>
+                  <span className="text-muted-foreground">Pick up at</span>
+                  <Select
+                    value={activeLoc.slug}
+                    onValueChange={(v) => {
+                      const nextLoc = LOCATIONS.find((l) => l.slug === v)
+                      cart.setLocation(String(v), nextLoc?.pickupTimes[2] ?? nextLoc?.pickupTimes[0])
+                    }}
+                    items={brandLocs.map((l) => ({ value: l.slug, label: l.name }))}
+                  >
+                    <SelectTrigger id="rc-pickup-place" aria-label="Pickup location" className={cn(SELECT_BAR, "font-medium")}>
+                      <SizedValue labels={brandLocs.map((l) => l.name)} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {brandLocs.map((l) => (
+                        <SelectItem key={l.slug} value={l.slug}>
+                          {l.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </Label>
 
-              <Label htmlFor="rc-pickup-time" className={cn(WRAP_LABEL, "inline-flex items-center gap-2")}>
-                <span className="text-muted-foreground">Time</span>
-                <Select
-                  value={pickupTime}
-                  onValueChange={(v) => cart.setPickupTime(String(v))}
-                  items={activeLoc.pickupTimes.map((slot) => ({ value: slot, label: slot }))}
-                >
-                  <SelectTrigger id="rc-pickup-time" aria-label="Pickup time" className={cn(SELECT_BAR, "dc-num font-medium")}>
-                    <SizedValue labels={activeLoc.pickupTimes} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {activeLoc.pickupTimes.map((slot) => (
-                      <SelectItem key={slot} value={slot} className="dc-num">
-                        {slot}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </Label>
-            </div>
+                <Label htmlFor="rc-pickup-time" className={cn(WRAP_LABEL, "inline-flex items-center gap-2")}>
+                  <span className="text-muted-foreground">Time</span>
+                  <Select
+                    value={pickupTime}
+                    onValueChange={(v) => cart.setPickupTime(String(v))}
+                    items={activeLoc.pickupTimes.map((slot) => ({ value: slot, label: slot }))}
+                  >
+                    <SelectTrigger id="rc-pickup-time" aria-label="Pickup time" className={cn(SELECT_BAR, "dc-num font-medium")}>
+                      <SizedValue labels={activeLoc.pickupTimes} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {activeLoc.pickupTimes.map((slot) => (
+                        <SelectItem key={slot} value={slot} className="dc-num">
+                          {slot}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </Label>
+              </div>
+            )}
 
             {/* Category filter */}
             <Tabs value={cat} onValueChange={(v) => setCat(String(v))} className="block">
@@ -403,7 +410,7 @@ export function CartPage({ base, variant }: { base: string; variant: Variant }) 
         lead={`Pick up at ${loc.name} · ${state.pickupTime}`}
         aside={
           <Link href={to(base, "order")} className="text-[13px] underline underline-offset-4">
-            Continue adding items →
+            Continue adding items
           </Link>
         }
       />
@@ -786,7 +793,7 @@ function OrderStatusInner({ base, variant, id }: { base: string; variant: Varian
         <PageIntro title={`Order #${lookupId}`} lead="We couldn't find an order with that number on this device." />
         <div className={cn(WRAP, "pb-24")}>
           <Link href={to(base, "order")} className="text-[14px] underline underline-offset-4">
-            Start a new order →
+            Start a new order
           </Link>
         </div>
       </>
@@ -894,7 +901,7 @@ function OrderStatusInner({ base, variant, id }: { base: string; variant: Varian
 
           <div className="mt-10 flex flex-wrap gap-6 text-[13px]">
             <Link href={to(base, "order")} className="underline underline-offset-4 hover:opacity-75">
-              Place another order →
+              Place another order
             </Link>
             <Link href={to(base)} className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
               Back to home

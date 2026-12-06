@@ -1,6 +1,6 @@
-// The frame every page sits in. The platform site has a white bar with the search links and an orange
-// "List your home"; the boutique site (the private office) has a quiet serif masthead that lies over
-// the photograph on its home page. Server components; the interactive bits come from ui.tsx.
+// The frame every page sits in. The platform site has a bar with the search links and "List your home"; the
+// boutique site (the private office) has a quiet serif masthead. On the home pages both lie on the band, over
+// the city map. Server components; the interactive bits come from ui.tsx.
 import { Heart, Menu } from "lucide-react"
 import Link from "next/link"
 import type { ReactNode } from "react"
@@ -9,9 +9,10 @@ import { Button } from "@/components/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 
+import { CITY_CSS } from "./city-css"
 import { BRAND, type Variant } from "./data"
 import { NAV, PRIVATE_NAV, to, type PageId } from "./site"
-import { ModeToggle } from "./ui"
+import { ModeToggle, ThisYear } from "./ui"
 
 export const WRAP = "mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8"
 
@@ -32,7 +33,7 @@ const CSS = `
 export function RealEstateRoot({ theme, brutal, children }: { theme?: string; brutal?: boolean; children: ReactNode }) {
   return (
     <div data-re-theme={theme} className={cn("re-root dc-theme flex min-h-svh flex-col bg-background text-foreground", brutal && "dc-brutal")}>
-      <style>{CSS}</style>
+      <style>{CSS + CITY_CSS}</style>
       {children}
     </div>
   )
@@ -73,32 +74,43 @@ function PhoneMenu({ base, items, className }: { base: string; items: { label: s
   )
 }
 
-function SavedLink({ base }: { base: string }) {
+function SavedLink({ base, band = false }: { base: string; band?: boolean }) {
   return (
-    <Link href={to(base, "saved")} className="hidden items-center gap-1.5 rounded-[var(--radius)] px-2 py-1.5 text-[15px] font-semibold text-[color:var(--dc-accent)] hover:bg-muted sm:inline-flex">
+    <Link
+      href={to(base, "saved")}
+      className={cn(
+        "hidden items-center gap-1.5 rounded-[var(--radius)] px-2 py-1.5 text-[15px] font-semibold sm:inline-flex",
+        band ? "text-foreground hover:bg-foreground/10" : "text-[color:var(--dc-accent)] hover:bg-muted",
+      )}
+    >
       <Heart className="size-4" aria-hidden="true" /> Saved
     </Link>
   )
 }
 
-export function PlatformHeader({ base, current }: { base: string; current: PageId; search?: boolean }) {
+/** The platform site's bar. On the home page (`band`) it lies on the band over the map, in the band's colors. */
+export function PlatformHeader({ base, current, band = false }: { base: string; current: PageId; band?: boolean }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur print:hidden">
+    <header className={cn("z-40 print:hidden", band ? "absolute inset-x-0 top-0" : "sticky top-0 border-b border-border bg-card/95 backdrop-blur")}>
       <SkipLink />
       <div className={cn(WRAP, "flex h-16 items-center gap-6")}>
         <Link href={to(base)} className="flex items-center gap-2" aria-current={current === "home" ? "page" : undefined}>
-          <Logo />
+          <Logo className={band ? "text-current" : undefined} />
           <span className="dc-h text-[22px] leading-none">{BRAND.name}</span>
         </Link>
         <nav aria-label="Main" className="mx-auto hidden items-center gap-1 text-[15px] font-medium lg:flex">
           {NAV.map((n) => (
-            <Link key={n.path} href={to(base, n.path)} className="rounded-[var(--radius)] px-3 py-2 text-foreground/80 transition-colors hover:bg-muted hover:text-foreground">
+            <Link
+              key={n.path}
+              href={to(base, n.path)}
+              className={cn("rounded-[var(--radius)] px-3 py-2 text-foreground/80 transition-colors hover:text-foreground", band ? "hover:bg-foreground/10" : "hover:bg-muted")}
+            >
               {n.label}
             </Link>
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
-          <SavedLink base={base} />
+          <SavedLink base={base} band={band} />
           <ModeToggle />
           <Button size="lg" className="hidden h-10 px-4 text-[15px] font-semibold sm:inline-flex" nativeButton={false} render={<Link href={to(base, "sell")} />}>
             List your home
@@ -149,7 +161,7 @@ export function PlatformFooter({ base }: { base: string }) {
       </div>
       <div className={cn(WRAP, "flex flex-wrap justify-between gap-3 border-t border-border py-5 text-[13px] text-muted-foreground")}>
         <span>
-          © {new Date().getFullYear()} {BRAND.legal} · {BRAND.city}
+          © <ThisYear /> {BRAND.legal} · {BRAND.city}
         </span>
         <span>
           {BRAND.license} · Equal housing opportunity
@@ -159,10 +171,11 @@ export function PlatformFooter({ base }: { base: string }) {
   )
 }
 
-/** The private office's masthead. Over the home page's photograph it is transparent with white type. */
+/** The private office's masthead. On the home page (`overlay`) it lies on the band over the map, in the band's
+ *  colors. */
 export function BoutiqueHeader({ base, current, overlay = false }: { base: string; current: PageId; overlay?: boolean }) {
   return (
-    <header className={cn("z-40 print:hidden", overlay ? "absolute inset-x-0 top-0 text-white" : "sticky top-0 border-b border-border bg-background/95 backdrop-blur")}>
+    <header className={cn("z-40 print:hidden", overlay ? "absolute inset-x-0 top-0 text-foreground" : "sticky top-0 border-b border-border bg-background/95 backdrop-blur")}>
       <SkipLink />
       <div className={cn(WRAP, "flex h-[72px] items-center gap-6")}>
         <Link href={to(base)} className="dc-h text-[26px] leading-none italic sm:text-[30px]" aria-current={current === "home" ? "page" : undefined}>
@@ -181,7 +194,7 @@ export function BoutiqueHeader({ base, current, overlay = false }: { base: strin
             href={to(base, "contact")}
             className={cn(
               "hidden h-10 items-center rounded-[var(--radius)] border px-4 text-[15px] transition-colors sm:inline-flex",
-              overlay ? "border-white/70 hover:bg-white hover:text-[#15163f]" : "border-foreground/30 hover:bg-foreground hover:text-background",
+              overlay ? "border-foreground/60 hover:bg-foreground hover:text-[color:var(--dc-band)]" : "border-foreground/30 hover:bg-foreground hover:text-background",
             )}
           >
             Book a private viewing
@@ -223,7 +236,7 @@ export function BoutiqueFooter({ base }: { base: string }) {
         ))}
       </div>
       <p className={cn(WRAP, "pb-8 text-[13px] text-muted-foreground")}>
-        © {new Date().getFullYear()} {BRAND.private} · {BRAND.license}
+        © <ThisYear /> {BRAND.private} · {BRAND.license}
       </p>
     </footer>
   )

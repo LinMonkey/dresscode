@@ -1,29 +1,16 @@
-// What Orbit does: a six-feature grid, three alternating feature rows (the reminders row can wear
-// the band), a bento of everything else, and how it works in three steps.
-import {
-  ArrowRight,
-  BellRing,
-  ChartColumn,
-  Check,
-  CreditCard,
-  FileSpreadsheet,
-  Fingerprint,
-  Globe,
-  Landmark,
-  Lock,
-  Mail,
-  Repeat,
-  Send,
-  Smartphone,
-  UserRoundCheck,
-} from "lucide-react"
+// What Orbit does: a six-feature grid, three alternating feature rows, a bento of everything else, and how it works
+// in three steps. The rows carry on the hero's story with the same studio and the same month as the dashboard
+// (orbit-app): INV-1042 to Fernwood Studio being sent, the reminder plan for Kato & Lee's late INV-1041, and the
+// overview's field with what November adds up to. The app pictures are hidden from screen readers; the copy beside
+// each one says what it shows.
+import { BellRing, ChartColumn, Check, CreditCard, FileSpreadsheet, Fingerprint, Globe, Landmark, Lock, Mail, Repeat, Send, Smartphone, UserRoundCheck } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 import { Photo, type PhotoName } from "./photos"
-import { BarChart } from "./product-preview"
+import { ProductPreview, money } from "./product-preview"
 import { Container, Kicker, Section, SectionHeading, StatusPill } from "./shared"
 
 const GRID = [
@@ -62,12 +49,20 @@ export function FeatureGrid() {
 
 // ---------- feature rows ----------
 
+/** INV-1042 as the dashboard has it: Fernwood Studio, issued Nov 14, due Nov 28, three lines and 5% tax. */
+const INV_1042 = [
+  { what: "Brand identity refresh, phase 2", qty: 1, rate: 2400 },
+  { what: "Website design, page templates", qty: 6, rate: 200 },
+  { what: "Design review calls (hours)", qty: 5, rate: 80 },
+]
+
 function InvoiceBuilder() {
+  const subtotal = INV_1042.reduce((s, l) => s + l.qty * l.rate, 0)
   return (
-    <div className="dc-card p-5 text-[14px]">
+    <div aria-hidden="true" className="dc-card p-5 text-[14px]">
       <div className="flex items-center justify-between">
         <p className="dc-h text-[18px]">New invoice</p>
-        <span className="dc-num text-muted-foreground">INV-1043</span>
+        <span className="dc-num text-muted-foreground">INV-1042</span>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div>
@@ -76,23 +71,29 @@ function InvoiceBuilder() {
         </div>
         <div>
           <p className="text-[12px] font-semibold">Due</p>
-          <p className="mt-1 flex h-9 items-center rounded-[var(--radius)] border border-ring px-3 ring-3 ring-ring/20">Dec 8, 2026</p>
+          <p className="mt-1 flex h-9 items-center rounded-[var(--radius)] border border-ring px-3 ring-3 ring-ring/20">Nov 28, 2026</p>
         </div>
       </div>
       <ul className="mt-4 divide-y divide-border border-y border-border">
-        {[
-          ["Brand identity", "$3,000.00"],
-          ["Website copy", "$1,200.00"],
-        ].map(([l, a]) => (
-          <li key={l} className="flex justify-between py-2.5">
-            <span>{l}</span>
-            <span className="dc-num">{a}</span>
+        {INV_1042.map((l) => (
+          <li key={l.what} className="flex items-baseline justify-between gap-4 py-2.5">
+            <span className="min-w-0">
+              {l.what}
+              <span className="dc-num ml-2 text-[12.5px] text-muted-foreground">
+                {l.qty} × {money(l.rate)}
+              </span>
+            </span>
+            <span className="dc-num">{money(l.qty * l.rate)}</span>
           </li>
         ))}
+        <li className="flex justify-between py-2.5 text-muted-foreground">
+          <span>Tax, 5%</span>
+          <span className="dc-num">{money(subtotal * 0.05)}</span>
+        </li>
       </ul>
       <div className="mt-3 flex items-center justify-between">
         <span className="text-muted-foreground">Total</span>
-        <span className="text-[22px] font-semibold tabular-nums">$4,200.00</span>
+        <span className="text-[22px] font-semibold tabular-nums">{money(subtotal * 1.05)}</span>
       </div>
       <div className="mt-4 flex justify-end gap-2">
         <span className="inline-flex h-9 items-center rounded-[var(--radius)] border border-input px-3 font-medium">Preview</span>
@@ -104,16 +105,17 @@ function InvoiceBuilder() {
   )
 }
 
+/** The reminder plan for INV-1041 (Kato & Lee, $1,860, due Nov 20): two sent, the firmer one goes out on Nov 27. */
 function ReminderPreview() {
   return (
-    <div className="grid gap-3 text-[14px] sm:grid-cols-[1.2fr_1fr]">
+    <div aria-hidden="true" className="grid gap-3 text-[14px] sm:grid-cols-[1.2fr_1fr]">
       <div className="dc-card p-5">
         <p className="flex items-center gap-2 text-[12px] text-muted-foreground">
-          <Mail className="size-3.5" aria-hidden="true" /> To: tom@katolee.studio
+          <Mail className="size-3.5" aria-hidden="true" /> To: ken@katolee.com, Nov 20
         </p>
-        <p className="mt-3 font-semibold">A quick nudge about INV-1041</p>
+        <p className="mt-3 font-semibold">INV-1041 is due today</p>
         <p className="mt-2 leading-relaxed text-muted-foreground">
-          Hi Tom, hope the launch went well. Invoice INV-1041 for $1,860 was due on Nov 20. You can pay it here in a minute.
+          Hi Ken, hope the launch went well. Invoice INV-1041 for $1,860.00 is due today. You can pay it here in a minute.
         </p>
         <span className="mt-4 inline-flex h-9 items-center rounded-[var(--radius)] bg-primary px-3 font-semibold text-primary-foreground">Pay invoice</span>
       </div>
@@ -121,9 +123,9 @@ function ReminderPreview() {
         <p className="font-semibold">Reminder plan</p>
         <ol className="mt-3 space-y-3">
           {[
-            ["3 days before", "Friendly heads-up", true],
-            ["On the due date", "Payment link again", true],
-            ["7 days after", "A firmer nudge", false],
+            ["3 days before", "Friendly heads-up, Nov 17", true],
+            ["On the due date", "Payment link again, Nov 20", true],
+            ["7 days after", "A firmer nudge, Nov 27", false],
           ].map(([when, what, done]) => (
             <li key={String(when)} className="flex gap-3">
               <span
@@ -146,29 +148,6 @@ function ReminderPreview() {
   )
 }
 
-function ForecastCard() {
-  return (
-    <div className="dc-card p-5 text-[14px]">
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p className="text-muted-foreground">Expected in December</p>
-          <p className="text-[30px] font-semibold tracking-tight tabular-nums">$18,450</p>
-        </div>
-        <span className="dc-pill dc-pill-hl">+$2,300 vs November</span>
-      </div>
-      <BarChart className="mt-5" />
-      <div className="mt-3 flex gap-5 text-[13px] text-muted-foreground">
-        <span className="inline-flex items-center gap-2">
-          <i className="size-2.5 rounded-full bg-[color:var(--chart-1)]" /> 2026
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <i className="size-2.5 rounded-full bg-[color:var(--chart-2)]" /> 2025
-        </span>
-      </div>
-    </div>
-  )
-}
-
 function Row({
   id,
   kicker,
@@ -179,7 +158,6 @@ function Row({
   photo,
   photoClass,
   flip = false,
-  band = false,
 }: {
   id: string
   kicker: string
@@ -192,13 +170,12 @@ function Row({
   /** Where the photo is cropped (an object-position class). */
   photoClass?: string
   flip?: boolean
-  band?: boolean
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn("overflow-x-clip", band ? "dc-band py-20 sm:py-28" : "py-14 sm:py-20")}>
+    <section id={id} aria-labelledby={`${id}-title`} className="overflow-x-clip py-14 sm:py-20">
       <Container className={cn("grid items-center gap-10 lg:gap-16", flip ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]")}>
         <div className={cn(flip && "lg:order-2")}>
-          <Kicker className="in-[.dc-band]:text-current">{kicker}</Kicker>
+          <Kicker>{kicker}</Kicker>
           <h2 id={`${id}-title`} className="dc-h mt-4 text-[30px] leading-[1.06] sm:text-[42px]">
             {title}
           </h2>
@@ -206,13 +183,13 @@ function Row({
           <ul className="mt-6 space-y-3">
             {points.map((p) => (
               <li key={p} className="flex gap-3">
-                <Check className="mt-0.5 size-5 shrink-0 text-[color:var(--dc-accent)] in-[.dc-band]:text-current" aria-hidden="true" />
+                <Check className="mt-0.5 size-5 shrink-0 text-[color:var(--dc-accent)]" aria-hidden="true" />
                 {p}
               </li>
             ))}
           </ul>
-          <Button variant="link" className="group dc-flat mt-5 h-auto px-0 text-[15px] font-semibold text-foreground">
-            Learn more <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          <Button variant="link" className="dc-flat mt-5 h-auto px-0 text-[15px] font-semibold text-foreground underline underline-offset-4">
+            Learn more
           </Button>
         </div>
         <div
@@ -236,7 +213,7 @@ function Row({
   )
 }
 
-export function FeatureRows({ band = false }: { band?: boolean }) {
+export function FeatureRows() {
   return (
     <div>
       <Row
@@ -259,15 +236,14 @@ export function FeatureRows({ band = false }: { band?: boolean }) {
         photo="train"
         photoClass="object-[30%_50%]"
         flip
-        band={band}
       />
       <Row
         id="forecast"
         kicker="Cash flow"
         title="See the month before it happens"
         body="Every invoice has a due date, so Orbit knows what should land and when. Plan the month on real numbers."
-        points={["Expected, received and at risk", "Compare with the same month last year", "A weekly summary in your inbox"]}
-        visual={<ForecastCard />}
+        points={["Paid, on its way and late, in one sentence", "The last twelve months side by side", "A weekly summary in your inbox"]}
+        visual={<ProductPreview />}
         photo="desk"
         photoClass="object-[60%_50%]"
       />
@@ -282,15 +258,16 @@ export function Bento() {
     <Section labelledBy="bento-title">
       <Container>
         <SectionHeading id="bento-title" kicker="And the rest" title="Small things that save whole afternoons" />
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
           <div className="dc-card p-6 md:col-span-2">
             <UserRoundCheck className="size-6 text-[color:var(--dc-accent)]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="dc-h mt-4 text-[22px]">A portal for every client</h3>
             <p className="mt-2 max-w-[440px] text-muted-foreground">Clients see every invoice you sent them, download receipts and pay, without an account.</p>
+            {/* Fernwood Studio's portal: the invoice from the row above, and last month's, paid. */}
             <ul aria-hidden="true" className="mt-6 divide-y divide-border rounded-[var(--radius)] border border-border text-[14px]">
               {[
-                ["INV-1040", "Website retainer, October", "Paid"],
-                ["INV-1042", "Brand identity", "Due"],
+                ["INV-1042", "Brand identity refresh, phase 2", "Due"],
+                ["INV-1021", "Design sprint, October", "Paid"],
               ].map(([id, what, st]) => (
                 <li key={id} className="flex items-center gap-3 px-4 py-3">
                   <span className="dc-num text-muted-foreground">{id}</span>

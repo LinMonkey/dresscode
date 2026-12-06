@@ -1,7 +1,7 @@
 "use client"
 
-// The small interactive pieces every page shares: the local clock, the status dot, copy-email, the
-// light/dark switch, the print button and the newsletter form.
+// The small interactive pieces every page shares: the local clock, the footer's year, the status dot,
+// copy-email, the light/dark switch, the print button and the newsletter form.
 import { Check, Copy, Moon, Printer, Sun } from "lucide-react"
 import { useState, useSyncExternalStore, type FormEvent } from "react"
 
@@ -43,6 +43,22 @@ export function LocalTime({ className }: { className?: string }) {
   )
   // Until the clock is known, an invisible 00:00 holds its width, so nothing moves when it appears.
   return <span className={cn("dc-num tabular-nums", !now && "invisible", className)}>{now || "00:00"}</span>
+}
+
+const never = () => () => {}
+
+/**
+ * The year it is now ("2026"), read in the browser. Empty on the server: a page built ahead of time never
+ * shows the year it was built in, and a project with Cache Components on (the default in a new Next.js
+ * project) still builds, since nothing reads the clock while the page is prerendered.
+ */
+export function ThisYear() {
+  const year = useSyncExternalStore(
+    never,
+    () => String(new Date().getFullYear()),
+    () => "",
+  )
+  return <>{year}</>
 }
 
 export function StatusDot({ className }: { className?: string }) {

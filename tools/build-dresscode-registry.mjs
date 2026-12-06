@@ -267,8 +267,8 @@ const ORBIT_APP_SCREEN = [
   'import { NotFoundScreen, RecurringScreen } from "@/components/orbit-app/states"',
   'import { dresscode } from "@/lib/dresscode-theme"',
   "",
-  "export const dynamicParams = false",
-  "",
+  "// No `dynamicParams = false` here: a new Next.js project has Cache Components on, which refuses that option.",
+  "// A screen that does not exist still ends in notFound() below.",
   "export function generateStaticParams() {",
   "  return SCREEN_IDS.map((screen) => ({ screen }))",
   "}",
@@ -391,7 +391,7 @@ const PORTFOLIO_NOT_FOUND = [
   "",
 ].join("\n")
 
-// The portfolio styles (Sidebar, Poster, Bento, Desktop, Garden): one home each, the Portfolio template's
+// The portfolio styles (Sidebar, Poster, Bento, Desktop, Garden, Shutter): one home each, the Portfolio template's
 // pages in the style's own frame, at the same /portfolio routes. Each installs the Portfolio template's
 // files too (components/portfolio), so it stands alone. A style may bring its own layout (opts.layout).
 const styleRoutes = (style, Site, meta, layout = PORTFOLIO_LAYOUT) => [
@@ -704,9 +704,10 @@ const BLOCKS = [
   {
     name: "orbit-landing",
     title: "Orbit landing page",
-    description: "A SaaS landing page in 18 modules (navbar, hero with product shot, who it is for, features, use cases, bento, steps, product facts, testimonials, integrations, pricing, plan comparison, FAQ, blog, closing call, footer) for a made-up invoicing product, with sample photographs (loaded from dresscodeui.com until you use your own) and a few scroll motions. Wears whichever DressCode theme is installed.",
+    description: "A SaaS landing page in 18 modules (navbar, a hero on the theme's band where one invoice gets paid, who it is for, features, use cases, bento, steps, product facts, testimonials, integrations, pricing, plan comparison, FAQ, blog, closing call, footer) for a made-up invoicing product, with sample photographs (loaded from dresscodeui.com until you use your own) and a few scroll motions. Wears whichever DressCode theme is installed.",
     dir: "registry/dresscode/blocks/orbit",
     target: "components/orbit",
+    exts: [".tsx", ".ts"], // paid-css.ts holds the hero's CSS
     exclude: ["theme-switcher.tsx"], // the demo's floating picker, not part of the template
     page: {
       target: "app/orbit/page.tsx",
@@ -730,7 +731,7 @@ const BLOCKS = [
     name: "orbit-app",
     title: "Orbit app dashboard",
     description:
-      "The app behind the Orbit landing page: a shell with sidebar, command palette, notifications and user menu, and 13 screens (overview, invoices, invoice detail and editor, recurring, clients and client detail, payments, reports, settings, sign in, sign up, not found). Wears whichever DressCode theme is installed, in light and dark.",
+      "The app behind the Orbit landing page. Every screen opens with one big figure on the theme's color, a sentence about it and bars to point at. A top bar with command palette, notifications and user menu, and 13 screens (overview, invoices, invoice detail and editor, recurring, clients and client detail, payments, reports, settings, sign in, sign up, not found). Wears whichever DressCode theme is installed, in light and dark.",
     dir: "registry/dresscode/blocks/orbit-app",
     target: "components/orbit-app",
     exts: [".tsx", ".ts"],
@@ -777,7 +778,7 @@ const BLOCKS = [
     name: "realestate",
     title: "Real estate site",
     description:
-      "A real estate site for a brokerage or a private office: two home pages (search first, or a full-bleed photograph), search with a list and a drawn map (filters, a drawn area, saved searches), listing pages with a photo viewer, tour booking, floor plan, schools and a payment calculator, agents, neighborhoods, a three-step valuation, a mortgage calculator, compare, saved homes, a journal, about and contact. Wears the installed DressCode theme in light and dark.",
+      "A real estate site for a brokerage or a private office: two home pages that open on a drawn map of the city (a brokerage's every listing, or a private office's residences and sales), search with a list and a drawn map (filters, a drawn area, saved searches), listing pages with a photo viewer, tour booking, floor plan, schools and a payment calculator, agents, neighborhoods, a three-step valuation, a mortgage calculator, compare, saved homes, a journal, about and contact. Wears the installed DressCode theme in light and dark.",
     dir: "registry/dresscode/blocks/realestate",
     target: "components/realestate",
     exts: [".tsx", ".ts"],
@@ -793,7 +794,7 @@ const BLOCKS = [
     name: "ecommerce",
     title: "E-commerce store",
     description:
-      "An online store for a brand or a shop with many departments: two home pages (a department store with a big search, or a brand with a full-bleed photograph), shop pages with filters in the address bar, product pages with colors, sizes, sold-out sizes, a size guide, reviews and pairs-well-with, a cart drawer with free-shipping progress, one-page checkout with discount codes, taxes and gift cards, order confirmation, account and orders, track an order, gift cards, saved items, search with suggestions, a journal, about, help and contact. Runs on local data with hooks for your payment provider. Wears the installed DressCode theme in light and dark.",
+      "An online store for a brand or a shop with many departments: two home pages, both opening on a shelf of the store's things (a long one for a department store, a short one under a headline for a brand), shop pages with filters in the address bar, product pages with colors, sizes, sold-out sizes, a size guide, reviews and pairs-well-with, a cart drawer with free-shipping progress, one-page checkout with discount codes, taxes and gift cards, order confirmation, account and orders, track an order, gift cards, saved items, search with suggestions, a journal, about, help and contact. Runs on local data with hooks for your payment provider. Wears the installed DressCode theme in light and dark.",
     dir: "registry/dresscode/blocks/ecommerce",
     target: "components/ecommerce",
     exts: [".tsx", ".ts"],
@@ -810,7 +811,7 @@ const BLOCKS = [
     name: "restaurant",
     title: "Restaurant & cafe site",
     description:
-      "A restaurant, bakery and cafe site with two home pages (Halden, reservation-first with split-flap times and cursor-hover menu; Morrow Bakehouse, bake-schedule hero, sticky horizontal bread shelf and expandable storefronts), filterable menu with allergens and printable A4/Letter view, table reservations with calendar and .ics download, online ordering with cart drawer and status tracker, private dining, drinks, locations, events, gallery lightbox, journal, team, gift cards, press, FAQ and careers. Wears the installed DressCode theme in light and dark.",
+      "A restaurant, bakery and cafe site with two home pages (Halden: a candlelit wall of tonight's dishes lit by the pointer, and a one-sentence table booking with the free times; Morrow Bakehouse: the same wall in morning light with add to order, a pastry box you fill for pickup and expandable storefronts), filterable menu with allergens and printable A4/Letter view, table reservations with calendar and .ics download, online ordering with cart drawer and status tracker, private dining, drinks, locations, events, gallery lightbox, journal, team, gift cards, press, FAQ and careers. Wears the installed DressCode theme in light and dark.",
     dir: "registry/dresscode/blocks/restaurant",
     target: "components/restaurant",
     exts: [".tsx", ".ts"],
@@ -832,6 +833,19 @@ const BLOCKS = [
     "Garden portfolio",
     "A personal site laid out like a quiet magazine that is also a digital garden: the home page is an issue with a lead essay, notes you can filter by how finished they are, the work as a photo spread and a newsletter band; essays get a drop cap, numbered margin notes and contents. Ships sample photographs and an RSS feed. Every page of the Portfolio template, in the same frame.",
     [{ name: "feed-route.ts", target: "app/portfolio/feed.xml/route.ts", content: 'export { portfolioFeed as GET } from "@/components/portfolio-garden/feed"\n' }],
+  ),
+  // Shutter (12-06): free. Its sample photographs are its own (public/portfolio/shutter) and load from the site.
+  portfolioStyle(
+    "shutter",
+    "Shutter portfolio",
+    "A personal site whose first screen is a shutter of six tall strips, one photograph per project. A closed strip shows a narrow cut of its photograph in the theme's two colors; point at it (or tab to it, or tap it) and it opens wide in full color with the project's title, while the others fold back. The work page is the same shutter lying down, and a project page is its strip opened all the way with the other five waiting at the side. Visitors who ask for less motion get the same pages standing still. Every page of the Portfolio template, in the same frame. Ships its own sample photographs, served from dresscodeui.com.",
+    [],
+    [
+      "Shutter portfolio: the style is in components/portfolio-shutter/ and the pages it shares with the Portfolio template are in components/portfolio/; the routes are /portfolio, /portfolio/work, /portfolio/about and so on.",
+      "Make it yours in components/portfolio/data.ts: your name, projects, posts and prices. A project with an image there shows that image in its strip; PERSON.portrait is the photo on the About page.",
+      "The sample photographs are listed in components/portfolio-shutter/assets.ts and are served from dresscodeui.com, so put your own in their place before you go live. Each one has a focus (where its subject is, as \"x% y%\") and may have a slit (where a closed strip cuts it, in percent from the left).",
+      "The two colors a resting photograph is printed in come from the theme. The shutter looks best with six projects and wide photographs, 1264 px or more.",
+    ],
   ),
 ]
 

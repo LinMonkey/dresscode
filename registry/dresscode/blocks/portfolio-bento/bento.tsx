@@ -19,7 +19,7 @@ import { ProjectPage } from "../portfolio/project"
 import { ContactPage, ServicesPage } from "../portfolio/services"
 import { PortfolioRoot, registerFrame } from "../portfolio/shell"
 import { formatDate, pageMeta, resolve, to, type PageId, type Route } from "../portfolio/site"
-import { LocalTime, ModeToggle, NewsletterForm, StatusDot } from "../portfolio/ui"
+import { LocalTime, ModeToggle, NewsletterForm, StatusDot, ThisYear } from "../portfolio/ui"
 import { PostPage, WritingPage } from "../portfolio/writing"
 
 import { BENTO_PORTRAIT } from "./assets"
@@ -118,7 +118,7 @@ export function BentoFooter({ base }: { base: string }) {
       </div>
       <p className="mt-5 flex flex-wrap justify-between gap-2 px-1 text-[13px] text-muted-foreground">
         <span>
-          © {new Date().getFullYear()} {PERSON.name}
+          © <ThisYear /> {PERSON.name}
         </span>
         <span>
           {PERSON.city} · <LocalTime />

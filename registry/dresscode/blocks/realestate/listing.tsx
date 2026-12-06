@@ -175,7 +175,7 @@ export function ListingPage({ base, variant, slug }: { base: string; variant: Va
                   ))}
                 </dl>
                 <Link href={to(base, "neighborhoods", hood.slug)} className="mt-4 inline-block text-[15px] font-semibold text-[color:var(--dc-accent)] hover:underline">
-                  More about {hood.name} →
+                  More about {hood.name}
                 </Link>
               </div>
             </div>

@@ -18,8 +18,8 @@ import { AppShell, StandaloneShell } from "@/components/orbit-app/shell"
 import { NotFoundScreen, RecurringScreen } from "@/components/orbit-app/states"
 import { dresscode } from "@/lib/dresscode-theme"
 
-export const dynamicParams = false
-
+// No `dynamicParams = false` here: a new Next.js project has Cache Components on, which refuses that option.
+// A screen that does not exist still ends in notFound() below.
 export function generateStaticParams() {
   return SCREEN_IDS.map((screen) => ({ screen }))
 }

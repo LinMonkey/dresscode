@@ -106,7 +106,7 @@ export const clientById = (id: string) => CLIENTS.find((c) => c.id === id) ?? CL
 // Day-of-year helpers for the fixed calendar (2026 is not a leap year).
 const MONTH_START = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
 const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-const dayOf = (label: string) => {
+export const dayOf = (label: string) => {
   const [m, d] = label.split(" ")
   return MONTH_START[SHORT.indexOf(m)] + Number(d)
 }
@@ -133,18 +133,27 @@ const RECENT: Seed[] = [
   [1031, "verity-legal", "Nov 20", "", "Draft", 1200],
   [1030, "tidewater-co", "Oct 24", "Nov 7", "Paid", 3480, "Nov 5"],
   [1029, "quill-and-ink", "Oct 20", "Nov 3", "Paid", 920, "Nov 2"],
+  [1028, "tidewater-co", "Nov 10", "Nov 24", "Paid", 2480, "Nov 24"],
+  [1027, "alder-coffee", "Oct 20", "Nov 19", "Paid", 1050, "Nov 20"],
+  [1026, "halcyon", "Oct 20", "Nov 19", "Paid", 1500, "Nov 19"],
+  [1025, "saltmarsh-films", "Oct 19", "Nov 18", "Paid", 2940, "Nov 19"],
+  [1024, "ola-bakery", "Oct 14", "Nov 13", "Paid", 640, "Nov 13"],
+  [1023, "mossgrove-architects", "Oct 13", "Nov 12", "Paid", 5100, "Nov 12"],
+  [1022, "verity-legal", "Oct 12", "Nov 11", "Paid", 1200, "Nov 6"],
+  [1021, "fernwood-studio", "Oct 9", "Nov 8", "Paid", 4400, "Nov 3"],
+  [1020, "northlight", "Oct 6", "Nov 5", "Paid", 6200, "Nov 3"],
 ]
 const OLDER_CLIENTS = ["northlight", "fernwood-studio", "halcyon", "alder-coffee", "juniper-labs", "brightedge", "saltmarsh-films", "kato-and-lee", "verity-legal", "tidewater-co", "ola-bakery", "pellucid-health", "quill-and-ink"]
 const OLDER_AMOUNTS = [6200, 1500, 1050, 2900, 4400, 820, 3150, 1860, 5100, 1200, 2480, 7450, 960]
 
 export const INVOICES: Invoice[] = [
   ...RECENT,
-  // Older invoices, all paid: one every three or four days back to mid-summer.
+  // Older invoices, all paid before November: one every three or four days back to mid-summer.
   ...Array.from({ length: 28 }, (_, i): Seed => {
-    const issuedDay = dayOf("Oct 17") - Math.round(i * 3.4)
+    const issuedDay = dayOf("Oct 5") - Math.round(i * 3.4)
     const term = i % 3 === 0 ? 30 : 14
     const paidAfter = 6 + ((i * 5) % 14)
-    return [1028 - i, OLDER_CLIENTS[i % OLDER_CLIENTS.length], labelOf(issuedDay), labelOf(issuedDay + term), "Paid", OLDER_AMOUNTS[i % OLDER_AMOUNTS.length], labelOf(issuedDay + paidAfter)]
+    return [1019 - i, OLDER_CLIENTS[i % OLDER_CLIENTS.length], labelOf(issuedDay), labelOf(issuedDay + term), "Paid", OLDER_AMOUNTS[i % OLDER_AMOUNTS.length], labelOf(issuedDay + paidAfter)]
   }),
 ].map(([n, clientId, issued, due, status, amount, paidOn]) => {
   const issuedDay = dayOf(issued)
@@ -172,9 +181,31 @@ export const STATUS_COUNTS = {
   Paid: INVOICES.filter((i) => i.status === "Paid").length,
 }
 
-export const OUTSTANDING = INVOICES.filter((i) => i.status === "Due" || i.status === "Overdue").reduce((s, i) => s + i.amount, 0)
+/** What is owed right now: the late ones first, then by due date. */
+export const OPEN = INVOICES.filter((i) => i.status === "Due" || i.status === "Overdue").sort((a, b) => a.dueDay - b.dueDay)
+export const OUTSTANDING = OPEN.reduce((s, i) => s + i.amount, 0)
 export const OVERDUE = INVOICES.filter((i) => i.status === "Overdue")
 export const OVERDUE_TOTAL = OVERDUE.reduce((s, i) => s + i.amount, 0)
+
+/** The invoices paid this month, the newest payment first. */
+export const PAID_NOV = INVOICES.filter((i) => i.status === "Paid" && i.paidOn?.startsWith("Nov")).sort((a, b) => dayOf(b.paidOn ?? "") - dayOf(a.paidOn ?? ""))
+export const PAID_NOV_TOTAL = PAID_NOV.reduce((s, i) => s + i.amount, 0)
+
+/** Paid to the studio month by month: the last twelve months, this one (so far) last. The screens' big figures read it. */
+export const PAID_MONTHS: { short: string; long: string; year: number; amount: number; invoices: number }[] = [
+  { short: "Dec", long: "December", year: 2025, amount: 29840, invoices: 9 },
+  { short: "Jan", long: "January", year: 2026, amount: 18300, invoices: 6 },
+  { short: "Feb", long: "February", year: 2026, amount: 22150, invoices: 8 },
+  { short: "Mar", long: "March", year: 2026, amount: 19480, invoices: 7 },
+  { short: "Apr", long: "April", year: 2026, amount: 26020, invoices: 9 },
+  { short: "May", long: "May", year: 2026, amount: 24360, invoices: 8 },
+  { short: "Jun", long: "June", year: 2026, amount: 30110, invoices: 11 },
+  { short: "Jul", long: "July", year: 2026, amount: 28440, invoices: 10 },
+  { short: "Aug", long: "August", year: 2026, amount: 33290, invoices: 12 },
+  { short: "Sep", long: "September", year: 2026, amount: 31150, invoices: 11 },
+  { short: "Oct", long: "October", year: 2026, amount: 42890, invoices: 14 },
+  { short: "Nov", long: "November", year: 2026, amount: PAID_NOV_TOTAL, invoices: PAID_NOV.length },
+]
 
 /** The line items behind an invoice. INV-1042 is written out; the rest split the amount in two or three. */
 export function lineItems(inv: Invoice): { items: LineItem[]; taxRate: number; discount: number } {
@@ -242,7 +273,8 @@ const PAYMENTS_UNSORTED: Payment[] = [
       detail,
       amount: inv.amount,
       fee: feeFor(method, inv.amount),
-      status: i === 6 ? "Refunded" : "Succeeded",
+      // One refund, in October: every payment of November went through.
+      status: i === 17 ? "Refunded" : "Succeeded",
     }
   }),
 ]
@@ -263,7 +295,7 @@ export const PENDING_INVITES = [{ email: "jo@ruizstudio.co", role: "Admin" as Ro
 
 export type Notice = { id: string; kind: "paid" | "viewed" | "reminder" | "payout" | "overdue"; text: string; detail: string; time: string; unread: boolean }
 export const NOTIFICATIONS: Notice[] = [
-  { id: "n1", kind: "paid", text: "Northlight paid INV-1040", detail: "$7,450.00 by card", time: "2h", unread: true },
+  { id: "n1", kind: "paid", text: "Tidewater Co. paid INV-1028", detail: "$2,480.00 by card", time: "2h", unread: true },
   { id: "n2", kind: "viewed", text: "Kato & Lee opened INV-1041", detail: "Third view, 4 days late", time: "5h", unread: true },
   { id: "n3", kind: "overdue", text: "INV-1036 is 15 days late", detail: "Pellucid Health, $1,250.00", time: "9h", unread: true },
   { id: "n4", kind: "reminder", text: "Reminder sent to Halcyon", detail: "INV-1037, due Dec 2", time: "Yesterday", unread: false },
@@ -274,6 +306,12 @@ export const money = (n: number, currency = "USD") =>
   new Intl.NumberFormat("en-US", { style: "currency", currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)
 export const moneyShort = (n: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n)
+
+/** An amount for a big figure: whole dollars when there are no cents ("$4,200"), cents when there are ("$6,214.40"). */
+export const moneyBig = (n: number, currency = "USD") => (Math.round(n * 100) % 100 === 0 ? new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(n) : money(n, currency))
+
+/** "A", "A and B", "A, B and C". */
+export const listOf = (names: string[]) => (names.length < 3 ? names.join(" and ") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`)
 
 export const initialsOf = (name: string) =>
   name

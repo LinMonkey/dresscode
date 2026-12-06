@@ -1,6 +1,7 @@
-// The frame every page sits in: Halden (quiet transparent header over dusk photography on home,
-// solid hairline header on inner pages, solid "Reserve" button) and Morrow Bakehouse (clean header
-// with live bag trigger and solid "Order" button). Also hosts the shared footer and CartDrawer.
+// The frame every page sits in: Halden (solid "Reserve" button) and Morrow Bakehouse (live bag trigger and solid
+// "Order" button). On the home pages the header stands on the theme's band, above the candlelit wall of dishes; on
+// inner pages it is a sticky hairline header. Also hosts the shared footer and CartDrawer, and injects the template's
+// own styles (signature.ts holds the wall's, the booking sentence's and the pastry box's).
 import { Menu } from "lucide-react"
 import Link from "next/link"
 import type { ReactNode } from "react"
@@ -12,7 +13,8 @@ import { cn } from "@/lib/utils"
 import { BRANDS, type Variant } from "./data"
 import { CartDrawer } from "./order"
 import { HALDEN_NAV, MORROW_NAV, to, type PageId } from "./site"
-import { CartTrigger, ModeToggle } from "./ui"
+import { SIGNATURE_CSS } from "./signature"
+import { CartTrigger, ModeToggle, ThisYear } from "./ui"
 
 export const WRAP = "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10"
 
@@ -73,7 +75,7 @@ export function RestaurantRoot({
         brutal && "dc-brutal",
       )}
     >
-      <style>{CSS}</style>
+      <style>{CSS + SIGNATURE_CSS}</style>
       {children}
     </div>
   )
@@ -83,30 +85,19 @@ function SkipLink() {
   return (
     <a
       href="#main"
-      className="sr-only z-50 rounded-[var(--radius)] bg-background px-3 py-2 text-[13px] text-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:outline-2 focus:outline-[color:var(--ring)]"
+      className="sr-only z-50 rounded-[var(--radius)] bg-background px-3 py-2 text-[13px] text-[color:var(--dc-ink)] focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:outline-2 focus:outline-[color:var(--ring)]"
     >
       Skip to content
     </a>
   )
 }
 
-function PhoneMenu({
-  base,
-  items,
-  overlay = false,
-}: {
-  base: string
-  items: { label: string; path: string }[]
-  overlay?: boolean
-}) {
+function PhoneMenu({ base, items }: { base: string; items: { label: string; path: string }[] }) {
   return (
     // A disclosure, as the details element it replaced: no open/close animation, the links stay in the page.
     <Collapsible className="group relative lg:hidden">
       <CollapsibleTrigger
-        className={cn(
-          "grid size-9 cursor-pointer place-items-center rounded-[var(--radius)] border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)]",
-          overlay ? "border-white/30 text-white" : "border-border text-foreground",
-        )}
+        className="grid size-9 cursor-pointer place-items-center rounded-[var(--radius)] border border-border text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)]"
         aria-label="Open navigation menu"
       >
         <Menu className="size-4" aria-hidden="true" />
@@ -114,7 +105,7 @@ function PhoneMenu({
       <CollapsibleContent
         keepMounted
         render={<nav aria-label="Mobile navigation" />}
-        className="absolute top-11 right-0 z-50 grid w-56 rounded-[var(--dc-radius-card)] border border-border bg-card p-2 text-[14px] text-foreground"
+        className="dc-card absolute top-11 right-0 z-50 grid w-56 rounded-[var(--dc-radius-card)] border border-border bg-card p-2 text-[14px] text-foreground"
       >
         {items.map((n) => (
           <Link
@@ -130,26 +121,16 @@ function PhoneMenu({
   )
 }
 
-export function HaldenHeader({
-  base,
-  current,
-  overlay = false,
-}: {
-  base: string
-  current: PageId
-  overlay?: boolean
-}) {
+/** The header's look: on the band (the home pages, edge to edge like the wall under it) or a sticky hairline bar. */
+const headerClass = (band: boolean) =>
+  cn("z-40 print:hidden", band ? "dc-band relative" : "sticky top-0 border-b border-border bg-background/95 text-foreground backdrop-blur")
+const headerRow = (band: boolean) => cn(band ? "px-[var(--rc-pad)]" : WRAP, "flex h-[72px] items-center gap-2 sm:gap-6")
+
+export function HaldenHeader({ base, current, band = false }: { base: string; current: PageId; band?: boolean }) {
   return (
-    <header
-      className={cn(
-        "z-40 print:hidden",
-        overlay
-          ? "absolute inset-x-0 top-0 text-white"
-          : "sticky top-0 border-b border-border bg-background/95 text-foreground backdrop-blur",
-      )}
-    >
+    <header className={headerClass(band)}>
       <SkipLink />
-      <div className={cn(WRAP, "flex h-[72px] items-center gap-2 sm:gap-6")}>
+      <div className={headerRow(band)}>
         <Link
           href={to(base)}
           className="dc-h min-w-0 truncate text-[22px] leading-none tracking-tight sm:text-[26px]"
@@ -181,7 +162,6 @@ export function HaldenHeader({
           </Button>
           <PhoneMenu
             base={base}
-            overlay={overlay}
             items={[
               ...HALDEN_NAV,
               { label: "Drinks", path: "drinks" },
@@ -197,11 +177,11 @@ export function HaldenHeader({
   )
 }
 
-export function MorrowHeader({ base, current }: { base: string; current: PageId }) {
+export function MorrowHeader({ base, current, band = false }: { base: string; current: PageId; band?: boolean }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 text-foreground backdrop-blur print:hidden">
+    <header className={headerClass(band)}>
       <SkipLink />
-      <div className={cn(WRAP, "flex h-[72px] items-center gap-2 sm:gap-6")}>
+      <div className={headerRow(band)}>
         <Link
           href={to(base)}
           className="dc-h min-w-0 truncate text-[18px] leading-none tracking-tight sm:text-[24px]"
@@ -350,7 +330,7 @@ export function SiteFooter({ base, variant }: { base: string; variant: Variant }
       <div className="border-t border-border">
         <div className={cn(WRAP, "flex flex-wrap items-center justify-center gap-x-4 gap-y-2 py-6 text-center text-[12px] text-muted-foreground")}>
           <span>
-            © 2026 {b.legal} · {b.city}
+            © <ThisYear /> {b.legal} · {b.city}
           </span>
           <span aria-hidden="true">·</span>
           <Link href={to(base, "privacy")} className="underline-offset-4 hover:text-foreground hover:underline">

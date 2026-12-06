@@ -1,6 +1,6 @@
 // The other pages: search, agents and an agent, neighborhoods and one neighborhood, sell (the valuation),
 // the mortgage calculator, compare, saved homes, the journal and a post, about, contact and the 404.
-import { ArrowRight, Mail, Phone } from "lucide-react"
+import { Mail, Phone } from "lucide-react"
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
@@ -224,7 +224,7 @@ export function HoodPage({ base, variant, slug }: P & { slug: string }) {
             Homes in {h.name}
           </h2>
           <Link href={`${to(base, "buy")}?hood=${h.slug}`} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[color:var(--dc-accent)] hover:underline">
-            Search {h.name} <ArrowRight className="size-4" aria-hidden="true" />
+            Search {h.name}
           </Link>
         </div>
         {homes.length ? (
@@ -391,7 +391,7 @@ export function PostPage({ base, variant, slug }: P & { slug: string }) {
       <nav aria-label="Next article" className={cn(WRAP, "max-w-[720px] border-t border-border pt-6 pb-20")}>
         <p className="text-[14px] text-muted-foreground">Next</p>
         <Link href={to(base, "journal", next.slug)} className="dc-h mt-1 inline-flex items-center gap-2 text-[24px] hover:underline">
-          {next.title} <ArrowRight className="size-5" aria-hidden="true" />
+          {next.title}
         </Link>
       </nav>
     </PageFrame>

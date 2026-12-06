@@ -1,8 +1,26 @@
 "use client"
 
-// Settings: profile and security, business details and how invoices look, the reminder plan, team
-// and roles, and plan and billing. Each section has its own URL (?tab=) so other screens can link in.
-import { Building2, Check, CreditCard, Laptop, Minus, ShieldCheck, Smartphone, Trash2, Upload, UserRound, Users, BellRing, Receipt, MoreHorizontal, Mail, RefreshCw } from "lucide-react"
+// Settings: the days left in the trial on top (the one number here that asks for something), then profile and
+// security, business details and how invoices look, the reminder plan, team and roles, and plan and billing.
+// Each section has its own URL (?tab=) so other screens can link in. Choose a plan and the sentence on top says so.
+import {
+  Building2,
+  Check,
+  CreditCard,
+  Laptop,
+  Minus,
+  ShieldCheck,
+  Smartphone,
+  Trash2,
+  Upload,
+  UserRound,
+  Users,
+  BellRing,
+  Receipt,
+  MoreHorizontal,
+  Mail,
+  RefreshCw,
+} from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
 import { Suspense, useState, type ReactNode } from "react"
 import { toast } from "sonner"
@@ -30,9 +48,16 @@ import { cn } from "@/lib/utils"
 
 import { useOrbit, useParam } from "./context"
 import { FormField, Head, SimpleSelect, opts } from "./controls"
-import { ME, PENDING_INVITES, TEAM, clientById, type Role } from "./data"
+import { CLIENTS, INVOICES, ME, PENDING_INVITES, TEAM, clientById, type Role } from "./data"
+import { Headline, Parts, usePick } from "./headline"
 import { InvoiceDocument, STUDIO } from "./invoice-doc"
-import { EmptyState, PageHeader, Panel, Pill, bare, choiceLabel, flat } from "./ui"
+import { Body, EmptyState, Panel, Pill, bare, choiceLabel, flat } from "./ui"
+
+// The 14-day trial: what is used and what is left. The strip under the figure.
+const TRIAL = [
+  { key: "used", value: 11, name: "Used", sum: "11 days, since Nov 13", label: "11 days used, since Nov 13" },
+  { key: "left", value: 3, name: "Left", sum: "3 days", label: "3 days left, until Nov 27", tone: "draft" as const },
+]
 
 const TABS = [
   { id: "profile", label: "Profile", icon: UserRound },
@@ -65,46 +90,76 @@ function Settings({ tab }: { tab: TabId }) {
     q.set("tab", id)
     router.replace(`${pathname}?${q}`, { scroll: false })
   }
+  const pick = usePick()
+  const [chosen, setChosen] = useState<string | null>(null)
+  const used = pick.at === 0
   return (
-    <div className="grid gap-6">
-      <PageHeader title="Settings" description="Your profile, how invoices look and remind, who can see what, and your plan." />
-      <div className="grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <nav aria-label="Settings" className="-mx-4 overflow-x-auto px-4 lg:sticky lg:top-20 lg:mx-0 lg:px-0">
-          <ul className="flex gap-1 lg:flex-col">
-            {TABS.map(({ id, label, icon: Icon }) => (
-              <li key={id}>
-                <Button
-                  type="button"
-                  variant="link"
-                  onClick={() => go(id)}
-                  aria-current={tab === id ? "page" : undefined}
-                  className={cn(
-                    bare,
-                    "flex h-9 w-full items-center gap-2.5 rounded-[var(--radius)] px-3 text-[14px] whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-[color:color-mix(in_oklab,var(--dc-accent)_12%,transparent)] aria-[current=page]:font-semibold aria-[current=page]:text-[color:var(--dc-accent)]",
-                  )}
-                >
-                  <Icon className="size-4" aria-hidden="true" />
-                  {label}
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="min-w-0">
-          {tab === "profile" ? <ProfileTab /> : null}
-          {tab === "business" ? <BusinessTab /> : null}
-          {tab === "reminders" ? <RemindersTab /> : null}
-          {tab === "team" ? <TeamTab /> : null}
-          {tab === "billing" ? <BillingTab /> : null}
+    <>
+      <Headline
+        title="Settings"
+        label={used ? "Used of your 14-day Pro trial" : "Left in your Pro trial"}
+        aside={used ? "Started Nov 13" : "Ends Nov 27"}
+        figure={used ? "11" : "3"}
+        unit="days"
+        strip={<Parts items={TRIAL} pick={pick} label="Your 14-day trial: days used and days left" onOpen={() => go("billing")} />}
+        actions={
+          chosen || tab === "billing" ? undefined : (
+            <Button className="font-semibold" onClick={() => go("billing")}>
+              <CreditCard /> Choose a plan
+            </Button>
+          )
+        }
+      >
+        {chosen ? (
+          <>
+            You chose <b>{chosen}</b>. It starts when the trial ends on Nov 27, and nothing changes until then.
+          </>
+        ) : (
+          <>
+            After <b>Nov 27</b> reminder plans, recurring invoices and your logo on invoices need a paid plan. <b>Pro is $10 a month</b>, billed yearly.
+          </>
+        )}
+      </Headline>
+
+      <Body>
+        <div className="grid items-start gap-x-[clamp(28px,4vw,64px)] gap-y-8 lg:grid-cols-[220px_minmax(0,1fr)]">
+          <nav aria-label="Settings" className="-mx-1 overflow-x-auto px-1 lg:sticky lg:top-20">
+            <ul className="flex gap-1 lg:flex-col">
+              {TABS.map(({ id, label, icon: Icon }) => (
+                <li key={id}>
+                  <Button
+                    type="button"
+                    variant="link"
+                    onClick={() => go(id)}
+                    aria-current={tab === id ? "page" : undefined}
+                    className={cn(
+                      bare,
+                      "flex h-9 w-full items-center gap-2.5 rounded-[var(--radius)] px-3 text-[14px] whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-[color:color-mix(in_oklab,var(--dc-accent)_12%,transparent)] aria-[current=page]:font-semibold aria-[current=page]:text-[color:var(--dc-accent)]",
+                    )}
+                  >
+                    <Icon className="size-4" aria-hidden="true" />
+                    {label}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="min-w-0">
+            {tab === "profile" ? <ProfileTab /> : null}
+            {tab === "business" ? <BusinessTab /> : null}
+            {tab === "reminders" ? <RemindersTab /> : null}
+            {tab === "team" ? <TeamTab /> : null}
+            {tab === "billing" ? <BillingTab chosen={chosen} onChoose={setChosen} /> : null}
+          </div>
         </div>
-      </div>
-    </div>
+      </Body>
+    </>
   )
 }
 
 function SaveBar({ label = "Save changes", note, onSave }: { label?: string; note?: string; onSave: () => void }) {
   return (
-    <div className="-mx-5 mt-5 -mb-5 flex items-center justify-end gap-3 border-t border-border bg-muted/40 px-5 py-3">
+    <div className="mt-6 flex items-center justify-end gap-3 border-t border-border pt-4">
       {note ? <p className="mr-auto text-[13px] text-muted-foreground">{note}</p> : null}
       <Button className="font-semibold" onClick={onSave}>
         {label}
@@ -155,10 +210,12 @@ function ProfileTab() {
     { icon: Laptop, device: "Windows · Chrome", where: "Seattle, WA", when: "Nov 19" },
   ])
   return (
-    <div className="grid gap-5">
+    <div className="grid gap-11">
       <Panel title="Your profile" description="How you show up to clients and your team.">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="grid size-16 place-items-center rounded-full bg-[color:var(--dc-highlight)] text-[20px] font-bold text-[color:var(--dc-highlight-fg)]">{ME.initials}</span>
+          <span className="grid size-16 place-items-center rounded-full bg-[color:var(--dc-highlight)] text-[20px] font-bold text-[color:var(--dc-highlight-fg)]">
+            {ME.initials}
+          </span>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={() => toast("Choose a square photo, at least 256 px.")}>
               <Upload /> Upload photo
@@ -179,7 +236,13 @@ function ProfileTab() {
             <Input id="sp-email" value={ME.email} readOnly className="bg-muted/60" />
           </FormField>
           <FormField label="Time zone" htmlFor="sp-tz" hint="Reminders go out at 9:00 in this zone.">
-            <SimpleSelect id="sp-tz" value={tz} onChange={setTz} options={opts("Pacific Time (Los Angeles)", "Mountain Time (Denver)", "Central Time (Chicago)", "Eastern Time (New York)", "London", "Berlin")} className="w-full" />
+            <SimpleSelect
+              id="sp-tz"
+              value={tz}
+              onChange={setTz}
+              options={opts("Pacific Time (Los Angeles)", "Mountain Time (Denver)", "Central Time (Chicago)", "Eastern Time (New York)", "London", "Berlin")}
+              className="w-full"
+            />
           </FormField>
           <FormField label="Date format" htmlFor="sp-fmt">
             <SimpleSelect id="sp-fmt" value={fmt} onChange={setFmt} options={opts("Nov 24, 2026", "24 Nov 2026", "11/24/2026", "24/11/2026", "2026-11-24")} className="w-full" />
@@ -239,9 +302,11 @@ function ProfileTab() {
         </div>
       </Panel>
 
-      <Panel title="Delete account" className="border-[color:color-mix(in_oklab,var(--dc-danger)_30%,var(--border))] in-[.dc-brutal]:border-[color:var(--dc-ink)]">
+      <Panel title="Delete account">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[14px] text-muted-foreground">Deletes Ruiz Studio, its 42 invoices and 64 clients. Export first if you need records for taxes.</p>
+          <p className="text-[14px] text-muted-foreground">
+            Deletes Ruiz Studio, its {INVOICES.length} invoices and {CLIENTS.length} clients. Export first if you need records for taxes.
+          </p>
           <Button variant="destructive" onClick={() => setDeleting(true)}>
             <Trash2 /> Delete account
           </Button>
@@ -293,8 +358,8 @@ function BusinessTab() {
   const [next, setNext] = useState("1043")
   const [footer, setFooter] = useState("Thank you for your business.")
   return (
-    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
-      <div className="grid gap-5">
+    <div className="grid items-start gap-x-10 gap-y-11 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid gap-11">
         <Panel title="Business details" description="Printed on every invoice and receipt.">
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="Business name" htmlFor="sb-name">
@@ -453,7 +518,7 @@ function RemindersTab() {
   const [copyMe, setCopyMe] = useState(false)
   const active = STEPS.filter((s) => steps[s.id]).length
   return (
-    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+    <div className="grid items-start gap-x-10 gap-y-11 xl:grid-cols-[minmax(0,1fr)_360px]">
       <Panel
         title="Automatic reminders"
         description={on ? `${active} reminders per invoice, sent at 9:00 your time. Stops the moment a client pays.` : "Off. Clients only hear from you when you write."}
@@ -472,12 +537,7 @@ function RemindersTab() {
               <Button variant="ghost" size="sm" className={cn(flat, "hidden text-[13px] sm:inline-flex")} onClick={() => setPreview(s.id)} disabled={!on}>
                 Preview
               </Button>
-              <Switch
-                checked={on && steps[s.id]}
-                disabled={!on}
-                onCheckedChange={(v) => setSteps((all) => ({ ...all, [s.id]: v }))}
-                aria-label={`Reminder ${s.title}`}
-              />
+              <Switch checked={on && steps[s.id]} disabled={!on} onCheckedChange={(v) => setSteps((all) => ({ ...all, [s.id]: v }))} aria-label={`Reminder ${s.title}`} />
             </li>
           ))}
         </ol>
@@ -498,7 +558,10 @@ function RemindersTab() {
           <SwitchRow title="Thank-you note" body="A short thanks with the receipt when an invoice is paid." checked={thanks} onChange={setThanks} />
           <SwitchRow title="Copy me on reminders" body={`Sends a copy to ${ME.email}.`} checked={copyMe} onChange={setCopyMe} disabled={!on} />
         </div>
-        <SaveBar label="Save reminder plan" onSave={() => toast.success("Reminder plan saved", { description: on ? `${active} reminders, ${tone.toLowerCase()} tone.` : "Reminders are off." })} />
+        <SaveBar
+          label="Save reminder plan"
+          onSave={() => toast.success("Reminder plan saved", { description: on ? `${active} reminders, ${tone.toLowerCase()} tone.` : "Reminders are off." })}
+        />
       </Panel>
       <div className="grid gap-2 xl:sticky xl:top-20">
         <p className="text-[13px] text-muted-foreground">Preview: {STEPS.find((s) => s.id === preview)?.title.toLowerCase()}</p>
@@ -543,7 +606,7 @@ function TeamTab() {
   const [invites, setInvites] = useState(PENDING_INVITES)
   const [removing, setRemoving] = useState<string | null>(null)
   return (
-    <div className="grid gap-5">
+    <div className="grid gap-11">
       <Panel
         title="Members"
         description={`${members.length + invites.length} of 5 seats used on Pro`}
@@ -554,7 +617,7 @@ function TeamTab() {
         }
         flush
       >
-        <div className="px-5 pb-4">
+        <div className="py-4">
           <div className="h-1.5 overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full bg-[color:var(--chart-1)]" style={{ width: `${((members.length + invites.length) / 5) * 100}%` }} />
           </div>
@@ -562,10 +625,10 @@ function TeamTab() {
         <Table className="text-[14px]">
           <TableHeader>
             <TableRow className="hover:bg-transparent">
-              <Head className="pl-5">Member</Head>
+              <Head>Member</Head>
               <Head>Role</Head>
               <Head className="hidden md:table-cell">Last active</Head>
-              <Head className="w-12 pr-4">
+              <Head className="w-12">
                 <span className="sr-only">Actions</span>
               </Head>
             </TableRow>
@@ -573,7 +636,7 @@ function TeamTab() {
           <TableBody>
             {members.map((m) => (
               <TableRow key={m.email}>
-                <TableCell className="pl-5">
+                <TableCell>
                   <span className="flex items-center gap-3">
                     <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-[11px] font-bold">{m.initials}</span>
                     <span className="min-w-0">
@@ -602,7 +665,7 @@ function TeamTab() {
                   )}
                 </TableCell>
                 <TableCell className="hidden text-muted-foreground md:table-cell">{m.lastSeen}</TableCell>
-                <TableCell className="pr-4 text-right">
+                <TableCell className="text-right">
                   {m.role !== "Owner" ? (
                     <DropdownMenu>
                       <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" className={cn(flat, "text-muted-foreground")} aria-label={`Actions for ${m.name}`} />}>
@@ -620,7 +683,7 @@ function TeamTab() {
             ))}
             {invites.map((inv) => (
               <TableRow key={inv.email}>
-                <TableCell className="pl-5">
+                <TableCell>
                   <span className="flex items-center gap-3">
                     <span className="grid size-8 shrink-0 place-items-center rounded-full border border-dashed border-input text-muted-foreground">
                       <Mail className="size-3.5" aria-hidden="true" />
@@ -639,7 +702,7 @@ function TeamTab() {
                     <RefreshCw /> Resend
                   </Button>
                 </TableCell>
-                <TableCell className="pr-4 text-right">
+                <TableCell className="text-right">
                   <Button
                     variant="ghost"
                     size="sm"
@@ -662,9 +725,9 @@ function TeamTab() {
         <Table className="text-[14px]">
           <TableHeader>
             <TableRow className="hover:bg-transparent">
-              <Head className="pl-5">Permission</Head>
+              <Head>Permission</Head>
               {ROLES.map((r) => (
-                <Head key={r} className="text-center last:pr-5">
+                <Head key={r} className="text-center">
                   {r}
                 </Head>
               ))}
@@ -673,9 +736,9 @@ function TeamTab() {
           <TableBody>
             {PERMS.map((p) => (
               <TableRow key={p.label} className="hover:bg-transparent">
-                <TableCell className="pl-5">{p.label}</TableCell>
+                <TableCell>{p.label}</TableCell>
                 {ROLES.map((r) => (
-                  <TableCell key={r} className="text-center last:pr-5">
+                  <TableCell key={r} className="text-center">
                     {p.roles.includes(r) ? (
                       <Check className="mx-auto size-4 text-[color:var(--dc-accent)]" aria-label="Yes" />
                     ) : (
@@ -719,90 +782,83 @@ function TeamTab() {
 
 const PLANS = [
   { id: "Starter", monthly: 0, yearly: 0, blurb: "For your first few clients.", features: ["5 invoices a month", "Card payments", "1 reminder per invoice"] },
-  { id: "Pro", monthly: 12, yearly: 10, blurb: "Everything a freelancer needs.", features: ["Unlimited invoices", "Reminder plans and late fees", "Recurring invoices", "Your logo and colors"] },
-  { id: "Team", monthly: 39, yearly: 32, blurb: "For studios that bill together.", features: ["Everything in Pro", "5 seats, roles and approvals", "Multi-currency", "Priority support"] },
+  {
+    id: "Pro",
+    monthly: 12,
+    yearly: 10,
+    blurb: "Everything a freelancer needs.",
+    features: ["Unlimited invoices", "Reminder plans and late fees", "Recurring invoices", "Your logo and colors"],
+  },
+  {
+    id: "Team",
+    monthly: 39,
+    yearly: 32,
+    blurb: "For studios that bill together.",
+    features: ["Everything in Pro", "5 seats, roles and approvals", "Multi-currency", "Priority support"],
+  },
 ]
 
-function BillingTab() {
+function BillingTab({ chosen, onChoose }: { chosen: string | null; onChoose: (plan: string) => void }) {
   const [yearly, setYearly] = useState("yearly")
-  const [chosen, setChosen] = useState<string | null>(null)
   return (
-    <div className="grid gap-5">
-      <Panel>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="flex items-center gap-2 text-[15px] font-semibold">
-              Pro trial <Pill tone="hl">3 days left</Pill>
-            </p>
-            <p className="mt-1 text-[14px] text-muted-foreground">
-              {chosen ? `You chose ${chosen}. It starts when the trial ends on Nov 27.` : "Ends Nov 27. Pick a plan to keep reminders, recurring invoices and your branding."}
-            </p>
-          </div>
-          <div className="w-full max-w-[220px]">
-            <div className="flex justify-between text-[12px] text-muted-foreground">
-              <span>Day 11 of 14</span>
-              <span>78%</span>
-            </div>
-            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
-              <div className="h-full w-[78%] rounded-full bg-primary" />
-            </div>
-          </div>
+    <div className="grid gap-11">
+      <Panel
+        title="Plans"
+        description={chosen ? `You chose ${chosen}. It starts on Nov 27.` : "You are on the Pro trial until Nov 27."}
+        action={
+          <Tabs value={yearly} onValueChange={(v) => setYearly(String(v))}>
+            <TabsList className="h-8">
+              <TabsTrigger value="monthly" className="px-3">
+                Monthly
+              </TabsTrigger>
+              <TabsTrigger value="yearly" className="px-3">
+                Yearly <span className="text-[11px] font-semibold text-[color:var(--dc-accent)]">−20%</span>
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        }
+      >
+        <div className="grid gap-4 md:grid-cols-3">
+          {PLANS.map((p) => {
+            const price = yearly === "yearly" ? p.yearly : p.monthly
+            const current = chosen ? chosen === p.id : p.id === "Pro"
+            return (
+              <div key={p.id} className={cn("dc-card flex flex-col p-5", current && "ring-2 ring-[color:var(--dc-accent)]")}>
+                <div className="flex items-center justify-between">
+                  <p className="text-[15px] font-semibold">{p.id}</p>
+                  {current ? <Pill tone="hl">{chosen ? "Chosen" : "On trial"}</Pill> : null}
+                </div>
+                <p className="mt-1 text-[13px] text-muted-foreground">{p.blurb}</p>
+                <p className="mt-4">
+                  <span className="dc-num text-[30px] font-semibold tracking-tight">${price}</span>
+                  <span className="text-[13px] text-muted-foreground"> /month{price && yearly === "yearly" ? ", billed yearly" : ""}</span>
+                </p>
+                <ul className="mt-4 grid gap-2 text-[14px]">
+                  {p.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2">
+                      <Check className="mt-0.5 size-4 shrink-0 text-[color:var(--dc-accent)]" aria-hidden="true" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  variant={p.id === "Pro" ? "default" : "outline"}
+                  className="mt-5 h-9 w-full font-semibold"
+                  disabled={chosen === p.id}
+                  onClick={() => {
+                    onChoose(p.id)
+                    toast.success(`${p.id} chosen`, { description: price ? `$${price}/month from Nov 27. Cancel any time.` : "Free from Nov 27." })
+                  }}
+                >
+                  {chosen === p.id ? "Chosen" : p.id === "Starter" ? "Switch to Starter" : `Choose ${p.id}`}
+                </Button>
+              </div>
+            )
+          })}
         </div>
       </Panel>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="dc-h text-[20px]">Plans</h2>
-        <Tabs value={yearly} onValueChange={(v) => setYearly(String(v))}>
-          <TabsList className="h-8">
-            <TabsTrigger value="monthly" className="px-3">
-              Monthly
-            </TabsTrigger>
-            <TabsTrigger value="yearly" className="px-3">
-              Yearly <span className="text-[11px] font-semibold text-[color:var(--dc-accent)]">−20%</span>
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-      </div>
-      <div className="grid gap-4 md:grid-cols-3">
-        {PLANS.map((p) => {
-          const price = yearly === "yearly" ? p.yearly : p.monthly
-          const current = chosen ? chosen === p.id : p.id === "Pro"
-          return (
-            <div key={p.id} className={cn("dc-card flex flex-col p-5", current && "ring-2 ring-[color:var(--dc-accent)]")}>
-              <div className="flex items-center justify-between">
-                <p className="text-[15px] font-semibold">{p.id}</p>
-                {current ? <Pill tone="hl">{chosen ? "Chosen" : "On trial"}</Pill> : null}
-              </div>
-              <p className="mt-1 text-[13px] text-muted-foreground">{p.blurb}</p>
-              <p className="mt-4">
-                <span className="dc-num text-[30px] font-semibold tracking-tight">${price}</span>
-                <span className="text-[13px] text-muted-foreground"> /month{price && yearly === "yearly" ? ", billed yearly" : ""}</span>
-              </p>
-              <ul className="mt-4 grid gap-2 text-[14px]">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-[color:var(--dc-accent)]" aria-hidden="true" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <Button
-                variant={p.id === "Pro" ? "default" : "outline"}
-                className="mt-5 h-9 w-full font-semibold"
-                disabled={chosen === p.id}
-                onClick={() => {
-                  setChosen(p.id)
-                  toast.success(`${p.id} chosen`, { description: price ? `$${price}/month from Nov 27. Cancel any time.` : "Free from Nov 27." })
-                }}
-              >
-                {chosen === p.id ? "Chosen" : p.id === "Starter" ? "Switch to Starter" : `Choose ${p.id}`}
-              </Button>
-            </div>
-          )
-        })}
-      </div>
-
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-x-10 gap-y-11 lg:grid-cols-2">
         <Panel title="Payment method">
           <div className="flex items-center gap-3">
             <span className="grid h-9 w-12 place-items-center rounded-[calc(var(--radius)-2px)] border border-border text-[11px] font-bold">VISA</span>
@@ -841,7 +897,12 @@ function BillingTab() {
       </div>
 
       <Panel title="Billing history" flush>
-        <EmptyState icon={Receipt} title="No bills yet" body="You're on the free trial. Your first bill comes on Nov 27 if you choose a paid plan, and every bill lands here as a PDF." className="py-10" />
+        <EmptyState
+          icon={Receipt}
+          title="No bills yet"
+          body="You're on the free trial. Your first bill comes on Nov 27 if you choose a paid plan, and every bill lands here as a PDF."
+          className="py-10"
+        />
       </Panel>
       <p className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
         <ShieldCheck className="size-4" aria-hidden="true" /> Card details are stored by our payment provider, never on Orbit’s servers.

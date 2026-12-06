@@ -51,7 +51,8 @@ export type DcTheme = {
   headingWeight: number
   headingTracking: string
   radius: { control: number; card: number }
-  /** Where the one colored band goes on the landing page. */
+  /** Where the theme likes its one colored band (its specimen, the AI kit's pages). The Orbit landing page always
+   *  puts it at the top, behind the hero. */
   bandAt: "hero" | "feature" | "cta"
   /** How the headline marks its key words. In dark mode the highlighter becomes a solid marker box. */
   mark: "highlighter" | "accent" | "muted" | "italic" | "none"

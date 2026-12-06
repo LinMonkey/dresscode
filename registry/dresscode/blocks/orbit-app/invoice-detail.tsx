@@ -1,9 +1,9 @@
 "use client"
 
-// One invoice: the document as the client sees it, what is still owed, the payment link, a timeline
-// of everything that happened to it, and the actions that fit its status.
+// One invoice: its amount, big, over a strip of everything that happened to it (point at a step to read it),
+// with the actions that fit its status. Under it the document as the client sees it, the payment link, the
+// timeline in full and the client.
 import {
-  ArrowLeft,
   BellRing,
   CircleCheck,
   CircleDollarSign,
@@ -41,10 +41,11 @@ import { cn } from "@/lib/utils"
 
 import { useOrbit, useParam } from "./context"
 import { CopyField } from "./controls"
-import { PAYMENTS, TODAY_DAY, clientById, invoiceById, lineItems, money, type Invoice } from "./data"
+import { PAYMENTS, TODAY_DAY, clientById, dayOf, invoiceById, lineItems, money, moneyBig, type Invoice } from "./data"
 import { RecordPaymentDialog } from "./dialogs"
 import { InvoiceDocument, totals } from "./invoice-doc"
-import { ClientMark, PageHeader, Panel, StatusPill } from "./ui"
+import { Headline, Parts, usePick } from "./headline"
+import { Body, ClientMark, Panel } from "./ui"
 
 export function InvoiceDetailScreen() {
   return (
@@ -60,36 +61,36 @@ function FromQuery() {
   return <InvoiceDetail key={inv.id} inv={inv} />
 }
 
-type Event = { icon: typeof Mail; title: string; detail: string; when: string; tone?: "good" | "bad" | "next" }
+type Event = { icon: typeof Mail; short: string; title: string; detail: string; when: string; tone?: "good" | "bad" | "next" }
 
 function timeline(inv: Invoice): Event[] {
   const c = clientById(inv.clientId)
   const first = c.contact.split(" ")[0]
-  const created: Event = { icon: FilePen, title: "Created by Ada Ruiz", detail: `${money(inv.amount)}, ${inv.status === "Draft" ? "not sent yet" : "from a saved template"}`, when: inv.issued }
-  if (inv.status === "Draft") return [created, { icon: Send, title: "Not sent", detail: "Send it, or schedule it for later.", when: "Next", tone: "next" }]
-  const sent: Event = { icon: Mail, title: `Sent to ${c.email}`, detail: "With the PDF and a payment link", when: `${inv.issued}, 9:14` }
-  const viewed: Event = { icon: Eye, title: `${first} opened it`, detail: inv.status === "Overdue" ? "3 times, last 5 hours ago" : "From the email, on desktop", when: inv.status === "Overdue" ? "Nov 24" : inv.issued }
+  const created: Event = { icon: FilePen, short: "Created", title: "Created by Ada Ruiz", detail: `${money(inv.amount)}, ${inv.status === "Draft" ? "not sent yet" : "from a saved template"}`, when: inv.issued }
+  if (inv.status === "Draft") return [created, { icon: Send, short: "Not sent", title: "Not sent", detail: "Send it, or schedule it for later.", when: "Next", tone: "next" }]
+  const sent: Event = { icon: Mail, short: "Sent", title: `Sent to ${c.email}`, detail: "With the PDF and a payment link", when: `${inv.issued}, 9:14` }
+  const viewed: Event = { icon: Eye, short: "Opened", title: `${first} opened it`, detail: inv.status === "Overdue" ? "3 times, last 5 hours ago" : "From the email, on desktop", when: inv.status === "Overdue" ? "Nov 24" : inv.issued }
   if (inv.status === "Paid") {
     const pay = PAYMENTS.find((p) => p.invoiceId === inv.id)
     return [
       created,
       sent,
       viewed,
-      { icon: CircleDollarSign, title: `Paid in full by ${pay?.method.toLowerCase() ?? "card"}`, detail: `${money(inv.amount)}${pay ? `, ${money(pay.fee)} fee` : ""}`, when: inv.paidOn ?? inv.due, tone: "good" },
-      { icon: Mail, title: "Receipt sent", detail: `To ${c.email}`, when: inv.paidOn ?? inv.due },
+      { icon: CircleDollarSign, short: "Paid", title: `Paid in full by ${pay?.method.toLowerCase() ?? "card"}`, detail: `${money(inv.amount)}${pay ? `, ${money(pay.fee)} fee` : ""}`, when: inv.paidOn ?? inv.due, tone: "good" },
+      { icon: Mail, short: "Receipt", title: "Receipt sent", detail: `To ${c.email}`, when: inv.paidOn ?? inv.due },
     ]
   }
   if (inv.status === "Overdue") {
     return [
       created,
       sent,
-      { icon: BellRing, title: "Friendly reminder sent", detail: "3 days before the due date", when: "Automatic" },
-      { icon: TriangleAlert, title: `Due date passed`, detail: inv.note, when: inv.due, tone: "bad" },
+      { icon: BellRing, short: "Reminder", title: "Friendly reminder sent", detail: "3 days before the due date", when: "Automatic" },
+      { icon: TriangleAlert, short: "Late", title: `Due date passed`, detail: inv.note, when: inv.due, tone: "bad" },
       viewed,
-      { icon: BellRing, title: "Next reminder", detail: "A firmer note, with a late-fee warning", when: "Tomorrow, 9:00", tone: "next" },
+      { icon: BellRing, short: "Next reminder", title: "Next reminder", detail: "A firmer note, with a late-fee warning", when: "Tomorrow, 9:00", tone: "next" },
     ]
   }
-  return [created, sent, viewed, { icon: BellRing, title: "First reminder", detail: "3 days before the due date", when: "Scheduled", tone: "next" }]
+  return [created, sent, viewed, { icon: BellRing, short: "Reminder", title: "First reminder", detail: "3 days before the due date", when: "Scheduled", tone: "next" }]
 }
 
 function InvoiceDetail({ inv }: { inv: Invoice }) {
@@ -97,6 +98,7 @@ function InvoiceDetail({ inv }: { inv: Invoice }) {
   const router = useRouter()
   const [recording, setRecording] = useState(false)
   const [voiding, setVoiding] = useState(false)
+  const pick = usePick()
   const c = clientById(inv.clientId)
   const detail = lineItems(inv)
   const pending = PAYMENTS.find((p) => p.invoiceId === inv.id && p.status === "Pending")
@@ -106,45 +108,58 @@ function InvoiceDetail({ inv }: { inv: Invoice }) {
   const daysLeft = inv.dueDay - TODAY_DAY
   const link = `pay.orbit.app/ruiz/${inv.id.toLowerCase()}`
 
+  const events = timeline(inv)
+  const pointed = pick.at != null ? events[pick.at] : undefined
+  const first = c.contact.split(" ")[0]
+  const pay = PAYMENTS.find((p) => p.invoiceId === inv.id && p.status !== "Pending")
+  const steps = events.map((e, i) => ({
+    key: `${i}${e.short}`,
+    value: 1,
+    name: e.short,
+    sum: e.when,
+    label: `${e.title}. ${e.detail}. ${e.when}`,
+    tone: e.tone === "bad" ? ("late" as const) : e.tone === "next" ? ("draft" as const) : undefined,
+  }))
+
   return (
-    <div className="grid gap-6">
-      <PageHeader
-        eyebrow={
-          <Link href={href("invoices")} className="inline-flex items-center gap-1 text-[13px] font-medium text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-3.5" aria-hidden="true" /> Invoices
-          </Link>
+    <>
+      <Headline
+        title={`Invoice ${inv.id}`}
+        back={{ label: "Invoices", href: href("invoices") }}
+        label={
+          pointed ? (
+            pointed.title
+          ) : (
+            <>
+              <span className="dc-num">{inv.id}</span> ·{" "}
+              <Link href={href("client", { id: c.id })} className="underline-offset-4 hover:underline">
+                {c.name}
+              </Link>{" "}
+              {inv.status === "Paid" ? "paid you" : inv.status === "Draft" ? "will owe you" : "owes you"}
+            </>
+          )
         }
-        title={
-          <span className="flex flex-wrap items-center gap-3">
-            <span className="dc-num">{inv.id}</span> <StatusPill status={inv.status} />
-          </span>
-        }
-        description={
-          <>
-            <Link href={href("client", { id: c.id })} className="font-medium text-foreground hover:underline">
-              {c.name}
-            </Link>
-            {inv.status === "Draft" ? " · Not sent yet" : ` · Issued ${inv.issued} · Due ${inv.due}`}
-          </>
-        }
+        aside={pointed ? `${pointed.detail} · ${pointed.when}` : inv.status === "Paid" ? `Paid ${inv.paidOn}` : inv.status === "Draft" ? "A draft, not sent yet" : inv.status === "Overdue" ? inv.note : `Due ${inv.due}, in ${daysLeft} days`}
+        figure={moneyBig(inv.status === "Paid" ? t.total : inv.amount)}
+        strip={<Parts items={steps} pick={pick} label={`What happened to ${inv.id}, in order`} />}
         actions={
           <>
             {inv.status === "Draft" ? (
               <>
-                <Button variant="outline" nativeButton={false} render={<Link href={href("invoice-new")} />}>
-                  <Pencil /> Edit
-                </Button>
                 <Button className="font-semibold" nativeButton={false} render={<Link href={href("invoice-new")} />}>
                   <Send /> Review and send
+                </Button>
+                <Button variant="outline" nativeButton={false} render={<Link href={href("invoice-new")} />}>
+                  <Pencil /> Edit
                 </Button>
               </>
             ) : open ? (
               <>
-                <Button variant="outline" onClick={() => toast.success(`Reminder sent to ${c.contact}`, { description: `${inv.id}, ${money(inv.amount)}` })}>
-                  <BellRing /> Send reminder
-                </Button>
                 <Button className="font-semibold" onClick={() => setRecording(true)}>
                   <Wallet /> Record payment
+                </Button>
+                <Button variant="outline" onClick={() => toast.success(`Reminder sent to ${c.contact}`, { description: `${inv.id}, ${money(inv.amount)}` })}>
+                  <BellRing /> Send reminder
                 </Button>
               </>
             ) : (
@@ -178,18 +193,36 @@ function InvoiceDetail({ inv }: { inv: Invoice }) {
             </DropdownMenu>
           </>
         }
-      />
+      >
+        {inv.status === "Draft" ? (
+          <>
+            <b>Not sent yet.</b> Review it, then send it now or pick a day for it to go out.
+          </>
+        ) : inv.status === "Overdue" ? (
+          <>
+            <b>{inv.note}.</b> {first} has opened it 3 times. The next reminder goes out tomorrow at 9:00, or send one now.
+          </>
+        ) : inv.status === "Paid" ? (
+          <>
+            <b>Paid in full</b>
+            {pay ? ` by ${pay.method.toLowerCase()}` : ""}, {Math.max(1, dayOf(inv.paidOn ?? inv.issued) - inv.issuedDay)} days after you sent it. The receipt went to {c.email}.
+          </>
+        ) : (
+          <>
+            {first} opened it from the email.{" "}
+            {pending ? (
+              <>
+                <b>{money(pending.amount)}</b> of it is already on its way by {pending.method}.
+              </>
+            ) : (
+              <>The first reminder goes out 3 days before it is due.</>
+            )}
+          </>
+        )}
+      </Headline>
 
-      {inv.status === "Overdue" ? (
-        <div role="status" className="flex items-start gap-3 rounded-[var(--dc-radius-card)] border border-[color:color-mix(in_oklab,var(--dc-danger)_28%,var(--border))] bg-[color:color-mix(in_oklab,var(--dc-danger)_7%,var(--card))] px-4 py-3 text-[14px]">
-          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-[color:var(--dc-danger)]" aria-hidden="true" />
-          <p>
-            <span className="font-semibold">{inv.note}.</span> {c.contact.split(" ")[0]} has opened it 3 times. The next reminder goes out tomorrow at 9:00, or send one now.
-          </p>
-        </div>
-      ) : null}
-
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_330px]">
+      <Body>
+      <div className="grid items-start gap-x-[clamp(28px,4vw,64px)] gap-y-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="grid min-w-0 gap-3">
           <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
             <Eye className="size-3.5" aria-hidden="true" /> What {c.name} sees
@@ -211,40 +244,39 @@ function InvoiceDetail({ inv }: { inv: Invoice }) {
           </div>
         </div>
 
-        <aside className="grid gap-4 lg:sticky lg:top-20">
-          <Panel>
-            <p className="text-[13px] text-muted-foreground">{inv.status === "Paid" ? "Paid" : "Amount due"}</p>
-            <p className="dc-num text-[30px] leading-tight font-semibold tracking-tight">{money(inv.status === "Paid" ? t.total : inv.amount)}</p>
-            <p className={cn("mt-0.5 text-[13px]", inv.status === "Overdue" ? "font-medium text-[color:var(--dc-danger)]" : "text-muted-foreground")}>
-              {inv.status === "Paid" ? `On ${inv.paidOn}, ${inv.note === `Paid ${inv.paidOn}` ? "in full" : ""}`.replace(/, $/, "") : inv.status === "Draft" ? "Not sent yet" : inv.status === "Overdue" ? inv.note : `Due ${inv.due}, in ${daysLeft} days`}
-            </p>
-            {pending ? (
-              <div className="mt-4">
-                <div className="flex justify-between text-[12px] text-muted-foreground">
-                  <span>{money(pending.amount)} on its way</span>
-                  <span>{Math.round((pending.amount / inv.amount) * 100)}%</span>
+        <aside className="grid gap-9 lg:sticky lg:top-24">
+          {pending || open ? (
+            <Panel title={pending ? "On its way" : "Payment link"}>
+              {pending ? (
+                <div>
+                  <div className="flex justify-between text-[13px] text-muted-foreground">
+                    <span>
+                      <span className="font-semibold text-foreground tabular-nums">{money(pending.amount)}</span> of {money(inv.amount)}
+                    </span>
+                    <span>{Math.round((pending.amount / inv.amount) * 100)}%</span>
+                  </div>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                    <div className="h-full rounded-full bg-[color:var(--chart-1)]" style={{ width: `${(pending.amount / inv.amount) * 100}%` }} />
+                  </div>
+                  <p className="mt-2 text-[13px] text-muted-foreground">ACH debit started {pending.date}, clears in 2 to 3 days.</p>
                 </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
-                  <div className="h-full rounded-full bg-[color:var(--chart-1)]" style={{ width: `${(pending.amount / inv.amount) * 100}%` }} />
+              ) : null}
+              {open ? (
+                <div className={cn("grid gap-1.5", pending && "mt-5")}>
+                  {pending ? <p className="text-[13px] font-medium">Payment link</p> : null}
+                  <CopyField value={link} label="Payment link" />
                 </div>
-                <p className="mt-1.5 text-[12px] text-muted-foreground">ACH debit started {pending.date}, clears in 2 to 3 days.</p>
-              </div>
-            ) : null}
-            {open ? (
-              <div className="mt-4 grid gap-1.5">
-                <p className="text-[13px] font-medium">Payment link</p>
-                <CopyField value={link} label="Payment link" />
-              </div>
-            ) : null}
-          </Panel>
+              ) : null}
+            </Panel>
+          ) : null}
 
           <Panel title="Timeline">
             <ol className="relative grid gap-4 before:absolute before:top-2 before:bottom-2 before:left-[13px] before:w-px before:bg-border">
-              {timeline(inv).map((e, i) => (
+              {events.map((e, i) => (
                 <li key={i} className="relative flex gap-3">
                   <span
                     className={cn(
-                      "z-10 grid size-7 shrink-0 place-items-center rounded-full border border-border bg-[color:var(--card)] text-muted-foreground",
+                      "z-10 grid size-7 shrink-0 place-items-center rounded-full border border-border bg-background text-muted-foreground",
                       e.tone === "good" && "border-transparent bg-[color:var(--dc-highlight)] text-[color:var(--dc-highlight-fg)]",
                       e.tone === "bad" && "border-transparent bg-[color:color-mix(in_oklab,var(--dc-danger)_14%,var(--card))] text-[color:var(--dc-danger)]",
                       e.tone === "next" && "border-dashed",
@@ -279,6 +311,7 @@ function InvoiceDetail({ inv }: { inv: Invoice }) {
           </Panel>
         </aside>
       </div>
+      </Body>
 
       <RecordPaymentDialog open={recording} onOpenChange={setRecording} invoiceId={inv.id} />
       <AlertDialog open={voiding} onOpenChange={setVoiding}>
@@ -303,6 +336,6 @@ function InvoiceDetail({ inv }: { inv: Invoice }) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </>
   )
 }

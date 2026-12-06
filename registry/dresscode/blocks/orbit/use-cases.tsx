@@ -25,7 +25,7 @@ const CASES: { id: string; label: string; title: string; body: string; points: s
     title: "One place for every client and retainer",
     body: "Recurring invoices bill your retainers, the forecast shows the month ahead, and everyone on the team sees the same numbers.",
     points: ["Recurring invoices for retainers", "Roles for partners and your bookkeeper", "A forecast you can plan hiring on"],
-    stat: { value: "$18,450", label: "expected next month, in one glance" },
+    stat: { value: "$9,860", label: "still on its way in November, from five open invoices" },
     photo: "receipt",
   },
   {
@@ -47,7 +47,7 @@ export function UseCases() {
         <Tabs defaultValue="studios" className="mt-12 items-start">
           <TabsList className="h-11! p-1">
             {CASES.map((c) => (
-              <TabsTrigger key={c.id} value={c.id} className="h-full px-4 text-[15px]">
+              <TabsTrigger key={c.id} value={c.id} className="h-full px-4 text-[15px] text-foreground/75">
                 {c.label}
               </TabsTrigger>
             ))}

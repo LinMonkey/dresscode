@@ -1,20 +1,21 @@
-// The two home pages.
-// PlatformHome: search first, then what is new, the neighborhoods, what the brokerage does, a valuation
-// band with the market's numbers, what you can afford, reviews, the agents, the journal, questions and
-// popular searches; for a brokerage or a local portal.
-// BoutiqueHome: a full-bleed photograph, one featured residence, the press, the current few, collections,
-// the director's note, how the office sells, recent sales, clients' words, the neighborhoods as an
-// editorial list and the journal; for a private office or a single agent.
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+// The two home pages. Both open on the city map (city-hero.tsx): the sea is the theme's band, every home on
+// the market is a price tag on the land, and a card travels from home to home.
+// PlatformHome: every listing on the map (for sale, to rent, sold), then what is new, the neighborhoods, what the
+// brokerage does, a valuation band with the market's numbers, what you can afford, reviews, the agents, the
+// journal, questions and popular searches; for a brokerage or a local portal.
+// BoutiqueHome: the homes for sale and the recent sales on the map, then one featured residence, the press, the
+// current few, collections, the director's note, how the office sells, recent sales, clients' words, the
+// neighborhoods as an editorial list and the journal; for a private office or a single agent.
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 import { Affordability } from "./afford"
+import { CityHero } from "./city-hero"
 import { AgentCard, Badge, ListingCard, Photo, Section } from "./cards"
 import { AGENTS, BRAND, HOODS, LISTINGS, MARKET, POSTS, PRIVATE_OFFICE } from "./data"
-import { HeroSearch, NoteForm, ValuationStart } from "./forms"
+import { NoteForm, ValuationStart } from "./forms"
 import { BoutiqueJournal, ClientWords, Collections, HowWeSell, PopularSearches, Press, Questions, Reviews, Services } from "./home-sections"
 import { BoutiqueFooter, BoutiqueHeader, PlatformFooter, PlatformHeader, WRAP } from "./shell"
 import { agentOf, formatDate, fullAddress, hoodOf, money, plain, searchPath, to } from "./site"
@@ -22,38 +23,10 @@ import { agentOf, formatDate, fullAddress, hoodOf, money, plain, searchPath, to 
 export function PlatformHome({ base }: { base: string }) {
   const forSale = LISTINGS.filter((l) => l.status === "sale")
   const fresh = forSale.filter((l) => !l.private).sort((a, b) => b.listed.localeCompare(a.listed)).slice(0, 4)
-  const hero = LISTINGS[0]
   return (
     <>
-      <PlatformHeader base={base} current="home" />
+      <CityHero base={base} header={<PlatformHeader base={base} current="home" band />} kicker={BRAND.mapKicker} city={BRAND.city} intro={BRAND.tagline} statuses={["sale", "rent", "sold"]} />
       <main id="main" className="flex-1">
-        <section aria-labelledby="re-hero" className={cn(WRAP, "pt-4 sm:pt-6")}>
-          <div className="relative overflow-hidden rounded-[calc(var(--dc-radius-card)+8px)]">
-            <div className="absolute inset-0">
-              <Photo src={hero.photos[0]} alt={`${fullAddress(hero)} at dusk`} priority className="re-zoom" />
-            </div>
-            <div className="absolute inset-0 bg-[linear-gradient(100deg,rgb(8_14_26/0.72)_0%,rgb(8_14_26/0.5)_38%,rgb(8_14_26/0.14)_62%,transparent_78%)]" aria-hidden="true" />
-            <div className="relative px-5 pt-10 pb-6 sm:px-10 sm:pt-16 lg:px-14 lg:pt-20">
-              <h1 id="re-hero" className="re-rise dc-h max-w-[11em] text-[clamp(2.4rem,5.4vw,4.6rem)] leading-[0.98] text-white">
-                {BRAND.tagline}
-              </h1>
-              <p className="re-rise mt-4 max-w-[30em] text-[clamp(1rem,1.4vw,1.25rem)] text-white/90" style={{ animationDelay: "80ms" }}>
-                {BRAND.intro}
-              </p>
-              <div className="re-rise mt-8 max-w-[880px] sm:mt-12" style={{ animationDelay: "160ms" }}>
-                <HeroSearch base={base} />
-              </div>
-            </div>
-          </div>
-          <nav aria-label="Popular neighborhoods" className="-mt-5 flex flex-wrap justify-center gap-2 px-4">
-            {HOODS.filter((h) => ["harbor-point", "old-mill", "cedar-heights", "westshore"].includes(h.slug)).map((h) => (
-              <Link key={h.slug} href={`${to(base, "buy")}?hood=${h.slug}`} className="dc-card relative rounded-full px-4 py-2 text-[14px] font-semibold text-[color:var(--dc-accent)] shadow-md hover:bg-muted">
-                {h.name}
-              </Link>
-            ))}
-          </nav>
-        </section>
-
         <Section id="re-new" title="New this week" link={{ href: to(base, "buy"), label: `See all ${forSale.length} homes` }} className={cn(WRAP, "mt-14 sm:mt-20")}>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {fresh.map((l) => (
@@ -185,25 +158,15 @@ export function BoutiqueHome({ base }: { base: string }) {
   const hoods = ["westshore", "bellmont", "harbor-point", "old-mill"].map(hoodOf)
   return (
     <>
-      <section aria-labelledby="re-b-hero" className="relative h-[min(100svh,880px)] min-h-[560px] overflow-hidden text-white">
-        <Photo src={featured.photos[0]} alt={`${fullAddress(featured)} at dusk`} priority className="re-zoom absolute inset-0" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(10_10_30/0.45),transparent_28%,transparent_55%,rgb(10_10_30/0.65))]" aria-hidden="true" />
-        <BoutiqueHeader base={base} current="home" overlay />
-        <div className={cn(WRAP, "absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-6 pb-10 sm:pb-14")}>
-          <div>
-            <h1 id="re-b-hero" className="re-rise dc-h max-w-[12em] text-[clamp(2.8rem,7vw,6rem)] leading-[0.95]">
-              {BRAND.privateTagline}
-            </h1>
-            <p className="re-rise mt-4 text-[clamp(1rem,1.4vw,1.2rem)] text-white/90" style={{ animationDelay: "90ms" }}>
-              {BRAND.privateIntro}
-            </p>
-          </div>
-          <Link href={to(base, "homes", featured.slug)} className="group inline-flex items-center gap-2 text-[15px] text-white/95 hover:text-white">
-            Featured · {fullAddress(featured)} · {money(featured.price)}
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      <CityHero
+        base={base}
+        header={<BoutiqueHeader base={base} current="home" overlay />}
+        kicker={BRAND.privateTagline}
+        city={BRAND.city}
+        intro={BRAND.privateIntro}
+        statuses={["sale", "sold"]}
+        first={featured.slug}
+      />
 
       <main id="main" className="flex-1">
         <section aria-labelledby="re-b-featured" className={cn(WRAP, "grid gap-8 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-14")}>
@@ -241,7 +204,7 @@ export function BoutiqueHome({ base }: { base: string }) {
               Current residences
             </h2>
             <Link href={to(base, "buy")} className="inline-flex items-center gap-1.5 text-[15px] text-[color:var(--dc-accent)] hover:underline">
-              View all residences <ArrowRight className="size-4" aria-hidden="true" />
+              View all residences
             </Link>
           </div>
           <ul className="grid gap-8 sm:grid-cols-3">
@@ -298,7 +261,7 @@ export function BoutiqueHome({ base }: { base: string }) {
               Recently sold
             </h2>
             <Link href={to(base, searchPath("sold"))} className="inline-flex items-center gap-1.5 text-[15px] text-[color:var(--dc-accent)] hover:underline">
-              View more sold homes <ArrowRight className="size-4" aria-hidden="true" />
+              View more sold homes
             </Link>
           </div>
           <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -335,7 +298,6 @@ export function BoutiqueHome({ base }: { base: string }) {
                   <span className="pointer-events-none absolute top-1/2 right-0 hidden h-[120%] w-[240px] -translate-y-1/2 overflow-hidden opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block" aria-hidden="true">
                     <Photo src={h.photo} alt="" />
                   </span>
-                  <ArrowUpRight className="absolute top-1/2 right-2 size-5 -translate-y-1/2 transition-opacity group-hover:opacity-0 max-sm:hidden" aria-hidden="true" />
                 </Link>
               </li>
             ))}

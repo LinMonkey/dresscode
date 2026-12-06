@@ -1,5 +1,4 @@
 // Cards the pages share: a listing (photo, badge, heart, price, specs, address), an agent and a photo.
-import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import type { ReactNode } from "react"
 
@@ -67,7 +66,7 @@ export function AgentCard({ base, a, className }: { base: string; a: Agent; clas
         </h3>
         <p className="truncate text-[14px] text-muted-foreground">{a.role}</p>
         <p className="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold text-[color:var(--dc-accent)]">
-          View listings <ArrowRight className="size-3.5" aria-hidden="true" />
+          View listings
         </p>
       </div>
     </article>
@@ -84,7 +83,7 @@ export function Section({ title, link, id, children, className }: { title: strin
         </h2>
         {link ? (
           <Link href={link.href} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[color:var(--dc-accent)] hover:underline">
-            {link.label} <ArrowRight className="size-4" aria-hidden="true" />
+            {link.label}
           </Link>
         ) : null}
       </div>

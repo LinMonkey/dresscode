@@ -4,7 +4,7 @@
 // query, IntersectionObserver visibility hook (so offscreen animations pause), hydration-safe live
 // open/closed indicator, quantity stepper, and photograph wrapper.
 import { Minus, Moon, Plus, ShoppingBag, Sun } from "lucide-react"
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react"
 
 import { Button } from "@/components/ui/button"
 import { SelectValue } from "@/components/ui/select"
@@ -97,6 +97,74 @@ export function useInView<T extends HTMLElement>() {
   return { ref, visible }
 }
 
+/** True a moment after the page is up, to start an opening: a timer, not an animation frame, so a page that opens
+ *  in a background tab still starts. */
+export function useReady(delay = 80) {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), delay)
+    return () => clearTimeout(t)
+  }, [delay])
+  return ready
+}
+
+/**
+ * For a section below the first screen: "wait" while it is still below the viewport (its opening's first position),
+ * "go" once its top is an eighth of the way up the viewport. It stays "idle", and shows everything at once, until the
+ * browser has looked, and for a section that is already on screen. The hidden first positions belong in a
+ * no-preference motion query.
+ */
+export function useReveal<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+  const [state, setState] = useState<"idle" | "wait" | "go">("idle")
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e) return
+        if (e.isIntersecting) {
+          setState((s) => (s === "wait" ? "go" : s))
+          io.disconnect()
+        } else if (e.boundingClientRect.top > 0) {
+          setState((s) => (s === "idle" ? "wait" : s))
+        }
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return { ref, state }
+}
+
+/**
+ * The font size (px) at which the widest of the measured lines fills `box`, between `min` and `max`. The lines sit in
+ * `ghost` at 100px, each a block; a ResizeObserver watches the box and every line, so a new width, another theme's
+ * heading face or a font that finishes loading all measure again.
+ */
+export function useFit(box: RefObject<HTMLElement | null>, ghost: RefObject<HTMLElement | null>, min: number, max: number) {
+  const [size, setSize] = useState(max)
+  useEffect(() => {
+    const b = box.current
+    const g = ghost.current
+    if (!b || !g) return
+    const measure = () => {
+      const cs = getComputedStyle(b)
+      const w = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+      const widest = Math.max(...[...g.children].map((c) => (c as HTMLElement).getBoundingClientRect().width))
+      if (!w || !widest) return
+      const next = Math.max(min, Math.min(max, (w / widest) * 100))
+      setSize((s) => (Math.abs(s - next) < 0.5 ? s : Math.floor(next * 10) / 10))
+    }
+    const ro = new ResizeObserver(measure)
+    ro.observe(b)
+    for (const c of g.children) ro.observe(c)
+    return () => ro.disconnect()
+  }, [box, ghost, min, max])
+  return size
+}
+
 /* Hydration-safe live Open / Closed status ------------------------------------------------------ */
 
 const clockListeners = new Set<() => void>()
@@ -124,6 +192,17 @@ function subscribeClock(on: () => void) {
 function getClientClockNow() {
   if (!clockNow) clockNow = Date.now()
   return clockNow
+}
+
+/** The time now (ms) in the browser, ticking each minute; 0 on the server and while hydrating. */
+export function useNow() {
+  return useSyncExternalStore(subscribeClock, getClientClockNow, () => 0)
+}
+
+/** This year, read in the browser: empty on the server, so a static build never prints the year it was built. */
+export function ThisYear() {
+  const now = useNow()
+  return <>{now ? new Date(now).getFullYear() : ""}</>
 }
 
 export function useOpenState(hours: DaySchedule[], timezone: string): OpenState {

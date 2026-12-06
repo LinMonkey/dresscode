@@ -318,7 +318,7 @@ export function pageMeta(route: Route | null, variant: Variant = "restaurant"): 
   if (route.page === "dish") {
     const item = menuItemOf(route.slug)
     return item
-      ? { title: `${item.name} · ${b.name}`, description: `${item.ingredients} — ${money(item.price)}. ${item.description}` }
+      ? { title: `${item.name} · ${b.name}`, description: `${item.ingredients}, ${money(item.price)}. ${item.description}` }
       : { title: simple["not-found"]![0], description: simple["not-found"]![1] }
   }
   if (route.page === "post") {

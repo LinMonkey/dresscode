@@ -2,7 +2,7 @@
 
 // Ctrl K / ⌘K: jump to any page, invoice or client, or run an action. With an empty query it shows a
 // few of each; typing searches all of them.
-import { ArrowRight, BellRing, ChartColumn, Download, FilePlus2, FileText, LayoutDashboard, Repeat, Settings, UserPlus, Users, Wallet } from "lucide-react"
+import { BellRing, ChartColumn, Download, FilePlus2, FileText, LayoutDashboard, Repeat, Settings, UserPlus, Users, Wallet } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -72,7 +72,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
                 <CommandItem value="invite teammate team member" onSelect={() => run(() => openDialog("invite"))}>
                   <UserPlus /> Invite a teammate
                 </CommandItem>
-                <CommandItem value="export csv download invoices" onSelect={() => run(() => toast("Exporting 42 invoices to CSV…"))}>
+                <CommandItem value="export csv download invoices" onSelect={() => run(() => toast(`Exporting ${INVOICES.length} invoices to CSV…`))}>
                   <Download /> Export invoices to CSV
                 </CommandItem>
               </>
@@ -83,7 +83,6 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
             {PAGES.map(({ screen, label, icon: Icon }) => (
               <CommandItem key={screen} value={`go ${label}`} onSelect={() => run(() => router.push(href(screen)))}>
                 <Icon /> {label}
-                <ArrowRight className="ml-auto size-3.5 text-muted-foreground opacity-0 group-data-selected/command-item:opacity-100" />
               </CommandItem>
             ))}
           </CommandGroup>

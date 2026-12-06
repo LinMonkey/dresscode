@@ -1,8 +1,9 @@
 // Everything the Real estate site says lives here: the brokerage, its city and neighborhoods, the
 // listings, the agents, the journal and the market numbers. Swap them for yours; every page reads
 // from this file. Photos are keys into PHOTOS (assets.ts); give a listing your own photo URLs there.
-// HOME picks the home page: "platform" (search first, for a brokerage or a local portal) or
-// "boutique" (a full-bleed photograph and a few homes, for a private office or a single agent).
+// HOME picks the home page: "platform" (every listing on the city map, for a brokerage or a local portal) or
+// "boutique" (the homes for sale and recent sales on the map, then a few homes told at length, for a private
+// office or a single agent).
 
 export type Variant = "platform" | "boutique"
 export const HOME: Variant = "platform"
@@ -20,6 +21,8 @@ export const BRAND = {
   address: "14 Quay Street, Port Avery",
   hours: "Mon–Sat, 9:00–18:00",
   tagline: "Find the home you'll grow into.",
+  /** The small words over the city's name on the home page's map. */
+  mapKicker: "Homes for sale and to rent in",
   intro: "Homes for sale and rent across Port Avery, with agents who live on your street.",
   /** The boutique home. */
   privateTagline: "Homes with a sense of place.",
@@ -59,7 +62,7 @@ export type Listing = {
   features: string[]
   /** Photo keys (assets.ts), the first is the cover. */
   photos: string[]
-  /** Where the pin sits on the map, in % of its width and height. */
+  /** Where the pin sits on the city map (map.tsx), in % of the map's width and height. */
   at: [number, number]
   agent: string
   /** ISO date it was listed. */
@@ -98,7 +101,7 @@ export const LISTINGS: Listing[] = [
     ],
     features: ["Kitchen renovated 2021", "Wood-burning fireplace", "Primary suite with walk-in closet", "Deck and raised garden beds", "Two blocks from Cedar Heights Elementary", "New roof 2019"],
     photos: ["cedar", "cedar-living", "cedar-kitchen", "cedar-dining", "cedar-bedroom", "cedar-yard", "cedar-porch"],
-    at: [53, 36],
+    at: [69.5, 31.8],
     agent: "maya-okafor",
     listed: "2026-11-20",
     history: [
@@ -133,8 +136,8 @@ export const LISTINGS: Listing[] = [
       "Both bedrooms have their own bathrooms. The building has a doorman, a gym, bike storage and a roof terrace, and the ferry pier is a three-minute walk.",
     ],
     features: ["Harbor views from every room", "Balcony over the water", "Doorman and gym", "Deeded parking and storage", "Pets allowed"],
-    photos: ["pierline", "cedar-kitchen", "cedar-bedroom", "cedar-dining"],
-    at: [76, 78],
+    photos: ["pierline", "pierline-kitchen", "pierline-bedroom", "pierline-balcony"],
+    at: [84.5, 74.2],
     agent: "daniel-reyes",
     listed: "2026-11-12",
     history: [
@@ -166,8 +169,8 @@ export const LISTINGS: Listing[] = [
       "Three bedrooms on two upper floors, a kitchen that opens to a walled garden and a dry basement with room for a workshop.",
     ],
     features: ["Original 1904 staircase", "New wiring and plumbing 2023", "Walled garden", "Dry basement", "Walk to the Old Mill market"],
-    photos: ["linden", "cedar-living", "cedar-kitchen", "cedar-bedroom"],
-    at: [20, 47],
+    photos: ["linden", "linden-living", "linden-stair", "linden-garden"],
+    at: [57.9, 45.2],
     agent: "priya-nair",
     listed: "2026-10-28",
     history: [
@@ -200,8 +203,8 @@ export const LISTINGS: Listing[] = [
       "Five bedrooms, a study with its own entrance and a garden of pines and native grasses that needs almost nothing.",
     ],
     features: ["Bay views from every level", "Study with a separate entrance", "Native garden", "Heated terrace", "EV charging"],
-    photos: ["bellmont", "saltmarsh-kitchen", "saltmarsh-bedroom", "cedar-living"],
-    at: [87, 40],
+    photos: ["bellmont", "hood-bellmont"],
+    at: [92.4, 43],
     agent: "elena-marsh",
     listed: "2026-11-22",
     history: [["2026-11-22", "Listed", 2_450_000]],
@@ -231,7 +234,7 @@ export const LISTINGS: Listing[] = [
     ],
     features: ["Direct path to the beach", "Ground-source heating", "Stone fireplace", "Deck over the dunes", "Architect-designed, 2019"],
     photos: ["saltmarsh", "saltmarsh-living", "saltmarsh-kitchen", "saltmarsh-bedroom", "saltmarsh-deck"],
-    at: [14, 87],
+    at: [51.1, 54.8],
     agent: "elena-marsh",
     listed: "2026-10-15",
     history: [["2026-10-15", "Listed", 3_900_000]],
@@ -262,8 +265,8 @@ export const LISTINGS: Listing[] = [
       "The Flats has the city's best coffee and its only record shop on the same block.",
     ],
     features: ["12-foot ceilings", "Original steel windows", "In-unit laundry", "Bike room", "Roof deck"],
-    photos: ["foundry", "cedar-kitchen", "cedar-bedroom"],
-    at: [39, 63],
+    photos: ["foundry", "foundry-living", "foundry-bedroom"],
+    at: [66.6, 65],
     agent: "tom-lindqvist",
     listed: "2026-11-19",
     history: [
@@ -296,8 +299,8 @@ export const LISTINGS: Listing[] = [
       "Twelve apple and pear trees, a vegetable garden and a shed with power. The heat pump and the solar panels are three years old.",
     ],
     features: ["Single story", "Twelve fruit trees", "Solar panels", "Heat pump 2023", "Shed with power"],
-    photos: ["orchard", "cedar-living", "cedar-kitchen", "cedar-yard"],
-    at: [43, 27],
+    photos: ["orchard", "orchard-living", "orchard-kitchen", "orchard-garden"],
+    at: [63.5, 25.2],
     agent: "maya-okafor",
     listed: "2026-11-08",
     history: [
@@ -329,8 +332,8 @@ export const LISTINGS: Listing[] = [
       "Available January 1 on a twelve-month lease. Heat and water included; one cat or small dog welcome.",
     ],
     features: ["Heat and water included", "Bay window on the harbor", "Gas range", "Pets considered", "12-month lease"],
-    photos: ["quay", "cedar-kitchen", "cedar-bedroom"],
-    at: [68, 72],
+    photos: ["quay", "quay-kitchen", "quay-bedroom"],
+    at: [74.8, 63.6],
     agent: "daniel-reyes",
     listed: "2026-11-21",
     history: [["2026-11-21", "Listed for rent", 3_200]],
@@ -356,7 +359,7 @@ export const LISTINGS: Listing[] = [
     description: ["A white family house with a porch, sold above asking after one weekend. Sold by Fieldhouse in 2026; ask us what a home like it would fetch today."],
     features: ["Sold 2026-10"],
     photos: ["sold-1"],
-    at: [47, 22],
+    at: [75.9, 22.2],
     agent: "maya-okafor",
     listed: "2026-10-30",
     history: [["2026-10-30", "Sold", 1020000]],
@@ -382,7 +385,7 @@ export const LISTINGS: Listing[] = [
     description: ["A brick rowhouse on Old Mill's sunniest street. Sold by Fieldhouse in 2026; ask us what a home like it would fetch today."],
     features: ["Sold 2026-10"],
     photos: ["sold-2"],
-    at: [23, 41],
+    at: [55.2, 34.4],
     agent: "priya-nair",
     listed: "2026-10-12",
     history: [["2026-10-12", "Sold", 742000]],
@@ -408,7 +411,7 @@ export const LISTINGS: Listing[] = [
     description: ["A glass-fronted house on the ridge, sold privately before it was listed. Sold by Fieldhouse in 2026; ask us what a home like it would fetch today."],
     features: ["Sold 2026-09"],
     photos: ["sold-3"],
-    at: [82, 33],
+    at: [95.6, 26.2],
     agent: "elena-marsh",
     listed: "2026-09-18",
     history: [["2026-09-18", "Sold", 2680000]],
@@ -434,7 +437,7 @@ export const LISTINGS: Listing[] = [
     description: ["A two-bedroom loft in the old pattern shop. Sold by Fieldhouse in 2026; ask us what a home like it would fetch today."],
     features: ["Sold 2026-09"],
     photos: ["sold-4"],
-    at: [35, 60],
+    at: [61.9, 70.6],
     agent: "tom-lindqvist",
     listed: "2026-09-02",
     history: [["2026-09-02", "Sold", 610000]],
@@ -451,7 +454,7 @@ export type Hood = {
   photo: string
   homes: number
   median: number
-  /** Label position on the map, in %. */
+  /** Where the name sits on the city map, in % of its width and height. */
   at: [number, number]
   scores: { walk: number; transit: number; bike: number }
   schools: [string, number, number][]
@@ -466,7 +469,7 @@ export const HOODS: Hood[] = [
     photo: "hood-harbor-point",
     homes: 96,
     median: 845_000,
-    at: [80, 66],
+    at: [84.5, 61.2],
     scores: { walk: 94, transit: 88, bike: 79 },
     schools: [
       ["Harbor Point Elementary", 7, 0.3],
@@ -482,7 +485,7 @@ export const HOODS: Hood[] = [
     photo: "hood-old-mill",
     homes: 64,
     median: 642_000,
-    at: [17, 38],
+    at: [60, 39.8],
     scores: { walk: 86, transit: 62, bike: 84 },
     schools: [
       ["Mill Street Elementary", 8, 0.4],
@@ -498,7 +501,7 @@ export const HOODS: Hood[] = [
     photo: "hood-cedar-heights",
     homes: 72,
     median: 918_000,
-    at: [50, 18],
+    at: [71.6, 37.4],
     scores: { walk: 72, transit: 48, bike: 81 },
     schools: [
       ["Cedar Heights Elementary", 8, 0.4],
@@ -514,7 +517,7 @@ export const HOODS: Hood[] = [
     photo: "hood-bellmont",
     homes: 58,
     median: 1_890_000,
-    at: [86, 26],
+    at: [94, 35],
     scores: { walk: 41, transit: 30, bike: 52 },
     schools: [
       ["Bellmont Elementary", 9, 0.8],
@@ -530,7 +533,7 @@ export const HOODS: Hood[] = [
     photo: "hood-the-flats",
     homes: 51,
     median: 498_000,
-    at: [37, 55],
+    at: [65, 59],
     scores: { walk: 91, transit: 84, bike: 90 },
     schools: [
       ["Foundry Street Elementary", 6, 0.5],
@@ -546,7 +549,7 @@ export const HOODS: Hood[] = [
     photo: "hood-westshore",
     homes: 48,
     median: 2_350_000,
-    at: [14, 75],
+    at: [51.2, 61],
     scores: { walk: 35, transit: 22, bike: 61 },
     schools: [
       ["Westshore Elementary", 8, 1.2],

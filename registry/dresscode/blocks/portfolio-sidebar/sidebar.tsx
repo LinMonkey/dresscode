@@ -18,7 +18,7 @@ import { ProjectPage, WorkPage } from "../portfolio/project"
 import { ContactPage, ServicesPage } from "../portfolio/services"
 import { PortfolioRoot, registerFrame } from "../portfolio/shell"
 import { formatDate, pageMeta, resolve, to, type PageId, type Route } from "../portfolio/site"
-import { LocalTime, ModeToggle, StatusDot } from "../portfolio/ui"
+import { LocalTime, ModeToggle, StatusDot, ThisYear } from "../portfolio/ui"
 import { PostPage, WritingPage } from "../portfolio/writing"
 
 import { PageList, SectionSpy, Spotlight } from "./sidebar-client"
@@ -206,7 +206,7 @@ export function SidebarFrame({ base, current, children }: { base: string; curren
       <main id="main" className="min-w-0 pt-6 pb-16 lg:pt-16 print:p-0">
         {children}
         <footer className="mt-24 border-t border-border pt-6 text-[14px] text-muted-foreground print:hidden">
-          © {new Date().getFullYear()} {PERSON.name}. Made in {PERSON.city}.{" "}
+          © <ThisYear /> {PERSON.name}. Made in {PERSON.city}.{" "}
           <Link href={to(base, "uses")} className="underline-offset-4 hover:underline">
             Uses
           </Link>{" "}
