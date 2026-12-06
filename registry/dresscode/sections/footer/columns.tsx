@@ -61,7 +61,7 @@ export default function FooterColumns() {
           </nav>
         </div>
         <div className="mt-14 flex flex-col justify-between gap-3 border-t border-border pt-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center">
-          <p>© 2026 Acme Inc.. All rights reserved.</p>
+          <p>© 2026 Acme Inc. All rights reserved.</p>
           <ul aria-label="Social and status" className="flex flex-wrap gap-x-5 gap-y-2">
             {SOCIAL.map((s) => (
               <li key={s}>

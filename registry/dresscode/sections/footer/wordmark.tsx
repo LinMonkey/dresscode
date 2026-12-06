@@ -87,7 +87,7 @@ export default function FooterWordmark() {
           </nav>
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Acme Inc.. All rights reserved.</p>
+          <p>© 2026 Acme Inc. All rights reserved.</p>
           <ul aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
             {LEGAL.map((l) => (
               <li key={l}>

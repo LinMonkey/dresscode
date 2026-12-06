@@ -146,7 +146,7 @@ export default function FooterNewsletter() {
             <a href="#top" aria-label="Acme home" className={cn(link, "inline-flex text-foreground")}>
               <Logo />
             </a>
-            <p>© 2026 Acme Inc.. All rights reserved.</p>
+            <p>© 2026 Acme Inc. All rights reserved.</p>
           </div>
           <ul aria-label="More links" className="flex flex-wrap gap-x-5 gap-y-2">
             {SMALL.map((s) => (
