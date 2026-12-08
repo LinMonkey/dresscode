@@ -18,6 +18,11 @@ export type ComponentVariant = {
   description: string
   /** Height of the live preview on the docs page, in px. */
   height: number
+  /**
+   * Height when the preview is under 768px wide (phones, tablets, narrow windows), for examples that wrap
+   * or stack and grow taller there. Without it the preview is `height` at every width.
+   */
+  narrowHeight?: number
   /** How the demo page places the example: centered in the frame (default), or from the top full width. */
   layout?: "center" | "top"
 }

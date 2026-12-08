@@ -23,7 +23,8 @@ export default function BreadcrumbFilePathExample() {
   }, [copied])
 
   return (
-    <div className="grid w-full max-w-lg gap-3 rounded-xl border bg-card p-4 text-card-foreground">
+    // min-w-0 and grid-cols-1 let the card shrink to a phone's width; the commit line then truncates.
+    <div className="grid w-full max-w-lg min-w-0 grid-cols-1 gap-3 rounded-xl border bg-card p-4 text-card-foreground">
       <div className="flex items-center justify-between gap-2">
         <Breadcrumb>
           <BreadcrumbList className="gap-1 font-mono text-[13px]">

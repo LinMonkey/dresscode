@@ -8,8 +8,8 @@ const meta: ComponentMeta = {
   keywords: ["shadcn timeline", "react timeline component", "tailwind timeline"],
   seo: { heading: "Shadcn Timeline" },
   variants: [
-    { id: "activity", title: "Activity feed", description: "Who did what and when, with an icon or avatar per event.", height: 600 },
-    { id: "changelog", title: "Changelog", description: "Releases with their date and version on the left and what changed on the right.", height: 560 },
+    { id: "activity", title: "Activity feed", description: "Who did what and when, with an icon or avatar per event.", height: 600, narrowHeight: 750 },
+    { id: "changelog", title: "Changelog", description: "Releases with their date and version on the left and what changed on the right.", height: 560, narrowHeight: 750 },
     { id: "order-tracking", title: "Order tracking", description: "Done, in progress and upcoming steps in a card, with overall progress.", height: 600 },
     { id: "milestones", title: "Roadmap", description: "A horizontal timeline of milestones that scrolls sideways on phones.", height: 300 },
   ],

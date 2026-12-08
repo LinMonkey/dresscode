@@ -47,7 +47,7 @@ export default function SkeletonProductsExample() {
   const [round, setRound] = React.useState(0)
 
   return (
-    <div className="grid w-full max-w-lg gap-4">
+    <div className="grid w-full max-w-sm gap-4 sm:max-w-lg">
       <div className="flex items-center justify-between gap-3">
         <p className="font-medium">Knitwear and basics</p>
         <Button variant="outline" size="sm" onClick={() => setRound((r) => r + 1)}>

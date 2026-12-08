@@ -10,7 +10,13 @@ const meta: ComponentMeta = {
   variants: [
     { id: "profile", title: "Profile card", description: "A card whose skeleton has the same photo, lines, stats and button as the card that replaces it.", height: 400 },
     { id: "table", title: "Table rows", description: "A real header over rows of bones sized like the text that will fill them.", height: 400 },
-    { id: "products", title: "Product grid with photos", description: "Each photo keeps its own placeholder until that image has loaded, so the grid never jumps.", height: 360 },
+    {
+      id: "products",
+      title: "Product grid with photos",
+      description: "Each photo keeps its own placeholder until that image has loaded, so the grid never jumps.",
+      height: 360,
+      narrowHeight: 570,
+    },
     {
       id: "dashboard",
       title: "Dashboard stats and a chart",

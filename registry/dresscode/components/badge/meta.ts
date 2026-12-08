@@ -34,7 +34,13 @@ const meta: ComponentMeta = {
       height: 420,
     },
     { id: "releases", title: "Release notes tagged by kind", description: "Version badges, a Latest label and New, Fix, Beta and Breaking tags on each change.", height: 400 },
-    { id: "topics", title: "Badges as toggle buttons", description: "An onboarding step to pick up to three topics; each badge is a button with aria-pressed.", height: 350 },
+    {
+      id: "topics",
+      title: "Badges as toggle buttons",
+      description: "An onboarding step to pick up to three topics; each badge is a button with aria-pressed.",
+      height: 350,
+      narrowHeight: 410,
+    },
   ],
   usage: {
     notes: [

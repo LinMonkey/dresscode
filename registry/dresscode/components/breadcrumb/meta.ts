@@ -15,7 +15,13 @@ const meta: ComponentMeta = {
   ],
   shadcn: { heading: "Shadcn Breadcrumb", slug: "breadcrumb", add: "breadcrumb" },
   variants: [
-    { id: "page-header", title: "Page header", description: "A trail above the page's heading, with an icon-only Home link and the current page at the end.", height: 220 },
+    {
+      id: "page-header",
+      title: "Page header",
+      description: "A trail above the page's heading, with an icon-only Home link and the current page at the end.",
+      height: 220,
+      narrowHeight: 230,
+    },
     {
       id: "collapsed",
       title: "Collapsed with a dropdown",

@@ -19,8 +19,15 @@ const meta: ComponentMeta = {
       title: "With an action button",
       description: "A trial notice with Upgrade and an update notice with Reload, pinned to the corner with AlertAction.",
       height: 300,
+      narrowHeight: 330,
     },
-    { id: "dismiss", title: "Dismissible notice", description: "A maintenance notice with a labelled close button; focus moves to the button that brings it back.", height: 330 },
+    {
+      id: "dismiss",
+      title: "Dismissible notice",
+      description: "A maintenance notice with a labelled close button; focus moves to the button that brings it back.",
+      height: 330,
+      narrowHeight: 340,
+    },
     {
       id: "payment",
       title: "Failed payment with retry",

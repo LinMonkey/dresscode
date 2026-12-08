@@ -13,6 +13,7 @@ const meta: ComponentMeta = {
       title: "Sorting and pagination",
       description: "Sort menus on every header, money right-aligned with totals, page size and page controls, and loading rows.",
       height: 840,
+      narrowHeight: 860,
       layout: "top",
     },
     {
@@ -20,6 +21,7 @@ const meta: ComponentMeta = {
       title: "Search and filters",
       description: "Search across columns, faceted status and client filters with counts, a reset button and a column visibility menu.",
       height: 700,
+      narrowHeight: 770,
       layout: "top",
     },
     {
@@ -33,7 +35,8 @@ const meta: ComponentMeta = {
       id: "expandable-rows",
       title: "Expandable rows",
       description: "Rows that open in place to show an invoice's line items, totals and payment details.",
-      height: 890,
+      height: 900,
+      narrowHeight: 1180,
       layout: "top",
     },
     {
