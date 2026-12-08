@@ -451,7 +451,7 @@
       "name": "chat",
       "type": "registry:ui",
       "title": "Chat",
-      "description": "The parts of a chat UI: a message list that follows the newest message, messages with avatars, times and read receipts, bubbles for text, files, images and code, a typing indicator, quick replies and a composer that grows as you type. For AI assistants, support chats, inboxes and help widgets."
+      "description": "The parts of a chat UI for shadcn/ui: a message list that follows the newest message, messages with avatars, times and read receipts, bubbles for text, files, images and code, a typing indicator, quick replies and a composer that grows as you type. For AI assistants, support chats, inboxes and help widgets."
     },
     {
       "name": "chat-ai-assistant",
@@ -487,7 +487,7 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color picker",
-      "description": "A color picker with a saturation and brightness area, hue and alpha sliders, hex, RGB and HSL inputs, an eyedropper, preset swatches and recent colors. Keyboard and touch friendly, controlled or uncontrolled, no extra packages."
+      "description": "A color picker for shadcn/ui with a saturation and brightness area, hue and alpha sliders, hex, RGB and HSL inputs, an eyedropper, preset swatches and recent colors. Keyboard and touch friendly, controlled or uncontrolled, no extra packages."
     },
     {
       "name": "color-picker-popover",
@@ -565,7 +565,7 @@
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data table",
-      "description": "A shadcn/ui data table on TanStack Table: sortable columns, search and faceted filters, pagination, row selection with bulk actions, column visibility, expandable rows, inline editing, a sticky header and pinned columns."
+      "description": "A data table for shadcn/ui on TanStack Table, in 6 real examples: sortable columns with totals and pagination, search with faceted filters and column visibility, row selection with bulk actions, expandable rows, inline editing, and a sticky header with pinned columns."
     },
     {
       "name": "data-table-sorting-pagination",
@@ -607,7 +607,7 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date picker",
-      "description": "A date field that opens a calendar in a popover: a single date, or a range with presets and two months side by side. With min and max dates, disabled days, a clear button and hidden inputs for forms."
+      "description": "A date picker and date range picker for shadcn/ui: a date field that opens the Calendar in a popover, for a single date or a range with presets and two months side by side. With min and max dates, disabled days, a clear button and hidden inputs for forms."
     },
     {
       "name": "date-picker-single",
@@ -937,7 +937,7 @@
       "name": "multi-select",
       "type": "registry:ui",
       "title": "Multi select",
-      "description": "A field for picking several values from a searchable list: the picks show as removable chips, with groups, disabled options, a limit, an empty state and new values created on the spot. Full keyboard support, controlled or uncontrolled."
+      "description": "A multi select for shadcn/ui on Base UI's Combobox: pick several values from a searchable list and see them as removable chips, with groups, disabled options, a limit, an empty state and new values created on the spot. Full keyboard support, controlled or uncontrolled."
     },
     {
       "name": "multi-select-tags",
@@ -1141,7 +1141,7 @@
       "name": "stepper",
       "type": "registry:ui",
       "title": "Stepper",
-      "description": "Numbered steps across the top or down the side, with done, current, loading and error states. Controlled or uncontrolled, linear or in any order, with arrow-key navigation. For checkouts, form wizards and onboarding."
+      "description": "Numbered steps for shadcn/ui, across the top or down the side, with done, current, loading and error states. Controlled or uncontrolled, linear or in any order, with arrow-key navigation. For checkouts, multi-step forms and onboarding."
     },
     {
       "name": "stepper-horizontal",
@@ -1273,7 +1273,7 @@
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
-      "description": "A list of events joined by a line, vertical or horizontal, with a status for each step: done, in progress or still to come. For activity feeds, changelogs, order tracking and roadmaps."
+      "description": "A timeline for shadcn/ui: events joined by a line, vertical or horizontal, with a status for each one (done, in progress or still to come). For activity feeds, changelogs, order tracking and roadmaps."
     },
     {
       "name": "timeline-activity",

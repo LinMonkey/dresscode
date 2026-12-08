@@ -3,7 +3,7 @@
   "name": "chat",
   "type": "registry:ui",
   "title": "Chat",
-  "description": "The parts of a chat UI: a message list that follows the newest message, messages with avatars, times and read receipts, bubbles for text, files, images and code, a typing indicator, quick replies and a composer that grows as you type. For AI assistants, support chats, inboxes and help widgets.",
+  "description": "The parts of a chat UI for shadcn/ui: a message list that follows the newest message, messages with avatars, times and read receipts, bubbles for text, files, images and code, a typing indicator, quick replies and a composer that grows as you type. For AI assistants, support chats, inboxes and help widgets.",
   "author": "DressCode UI <https://dresscodeui.com>",
   "dependencies": [
     "lucide-react@^1.73.0"

@@ -3,7 +3,7 @@
   "name": "multi-select",
   "type": "registry:ui",
   "title": "Multi select",
-  "description": "A field for picking several values from a searchable list: the picks show as removable chips, with groups, disabled options, a limit, an empty state and new values created on the spot. Full keyboard support, controlled or uncontrolled.",
+  "description": "A multi select for shadcn/ui on Base UI's Combobox: pick several values from a searchable list and see them as removable chips, with groups, disabled options, a limit, an empty state and new values created on the spot. Full keyboard support, controlled or uncontrolled.",
   "author": "DressCode UI <https://dresscodeui.com>",
   "dependencies": [
     "@base-ui/react@^1.9.0",

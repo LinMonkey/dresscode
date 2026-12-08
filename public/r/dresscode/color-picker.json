@@ -3,7 +3,7 @@
   "name": "color-picker",
   "type": "registry:ui",
   "title": "Color picker",
-  "description": "A color picker with a saturation and brightness area, hue and alpha sliders, hex, RGB and HSL inputs, an eyedropper, preset swatches and recent colors. Keyboard and touch friendly, controlled or uncontrolled, no extra packages.",
+  "description": "A color picker for shadcn/ui with a saturation and brightness area, hue and alpha sliders, hex, RGB and HSL inputs, an eyedropper, preset swatches and recent colors. Keyboard and touch friendly, controlled or uncontrolled, no extra packages.",
   "author": "DressCode UI <https://dresscodeui.com>",
   "dependencies": [
     "lucide-react@^1.73.0"

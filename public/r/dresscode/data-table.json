@@ -3,7 +3,7 @@
   "name": "data-table",
   "type": "registry:ui",
   "title": "Data table",
-  "description": "A shadcn/ui data table on TanStack Table: sortable columns, search and faceted filters, pagination, row selection with bulk actions, column visibility, expandable rows, inline editing, a sticky header and pinned columns.",
+  "description": "A data table for shadcn/ui on TanStack Table, in 6 real examples: sortable columns with totals and pagination, search with faceted filters and column visibility, row selection with bulk actions, expandable rows, inline editing, and a sticky header with pinned columns.",
   "author": "DressCode UI <https://dresscodeui.com>",
   "dependencies": [
     "@tanstack/react-table@^8.21.3",

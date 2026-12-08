@@ -3,7 +3,7 @@
   "name": "date-picker",
   "type": "registry:ui",
   "title": "Date picker",
-  "description": "A date field that opens a calendar in a popover: a single date, or a range with presets and two months side by side. With min and max dates, disabled days, a clear button and hidden inputs for forms.",
+  "description": "A date picker and date range picker for shadcn/ui: a date field that opens the Calendar in a popover, for a single date or a range with presets and two months side by side. With min and max dates, disabled days, a clear button and hidden inputs for forms.",
   "author": "DressCode UI <https://dresscodeui.com>",
   "dependencies": [
     "date-fns@^4.4.0",

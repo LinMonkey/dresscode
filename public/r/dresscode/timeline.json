@@ -3,7 +3,7 @@
   "name": "timeline",
   "type": "registry:ui",
   "title": "Timeline",
-  "description": "A list of events joined by a line, vertical or horizontal, with a status for each step: done, in progress or still to come. For activity feeds, changelogs, order tracking and roadmaps.",
+  "description": "A timeline for shadcn/ui: events joined by a line, vertical or horizontal, with a status for each one (done, in progress or still to come). For activity feeds, changelogs, order tracking and roadmaps.",
   "author": "DressCode UI <https://dresscodeui.com>",
   "dependencies": [],
   "registryDependencies": [],
