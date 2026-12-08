@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-actions",
+  "type": "registry:block",
+  "title": "Alert: With an action button",
+  "description": "A trial notice with Upgrade and an update notice with Reload, pinned to the corner with AlertAction.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "alert",
+    "button",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/alert/examples/actions.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/alert-actions.tsx",
+      "content": "\"use client\"\n\n// Alerts with an action. AlertAction pins a button to the alert's top-right corner, and the stock styles pad\n// the text so it never runs under it (padded more here, for these labels). The trial notice offers an\n// upgrade; the update notice reloads, shows a spinner while it works, and then says it is up to date. Both\n// are notices, not emergencies, so they use role=\"status\" instead of the stock role=\"alert\".\nimport * as React from \"react\"\nimport { Clock, RefreshCw } from \"lucide-react\"\n\nimport { Alert, AlertAction, AlertDescription, AlertTitle } from \"@/components/ui/alert\"\nimport { Button } from \"@/components/ui/button\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\nexport default function AlertActionsExample() {\n  const [update, setUpdate] = React.useState<\"ready\" | \"loading\" | \"done\">(\"ready\")\n\n  function reload() {\n    setUpdate(\"loading\")\n    setTimeout(() => setUpdate(\"done\"), 1400)\n  }\n\n  return (\n    <div className=\"grid w-full max-w-md gap-3\">\n      <Alert role=\"status\" className=\"has-data-[slot=alert-action]:pr-24\">\n        <Clock />\n        <AlertTitle>Your trial ends on December 18</AlertTitle>\n        <AlertDescription>Upgrade to keep your projects, custom domains and team seats.</AlertDescription>\n        <AlertAction>\n          <Button size=\"xs\" nativeButton={false} render={<a href=\"#pricing\" />}>\n            Upgrade\n          </Button>\n        </AlertAction>\n      </Alert>\n\n      <Alert role=\"status\" className=\"has-data-[slot=alert-action]:pr-28\">\n        <RefreshCw />\n        <AlertTitle>{update === \"done\" ? \"You're on the latest version\" : \"A new version is available\"}</AlertTitle>\n        <AlertDescription>{update === \"done\" ? \"Version 4.8 is running. Nothing else to do.\" : \"Reload to get version 4.8. Your open drafts are kept.\"}</AlertDescription>\n        {update !== \"done\" ? (\n          <AlertAction>\n            <Button size=\"xs\" variant=\"outline\" disabled={update === \"loading\"} onClick={reload}>\n              {update === \"loading\" ? <Spinner data-icon=\"inline-start\" /> : null}\n              Reload\n            </Button>\n          </AlertAction>\n        ) : null}\n      </Alert>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/alert-actions.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

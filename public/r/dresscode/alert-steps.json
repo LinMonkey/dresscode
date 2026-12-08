@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-steps",
+  "type": "registry:block",
+  "title": "Alert: Steps, a value to copy and links",
+  "description": "A domain that isn't verified yet: numbered steps, the DNS record with a copy button and a check that turns into a confirmation.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "alert",
+    "button",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/alert/examples/steps.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/alert-steps.tsx",
+      "content": "\"use client\"\n\n// An alert with more than a sentence in it: a domain that isn't verified yet, with numbered steps, the DNS\n// record to add and a copy button. AlertDescription styles links and spaces paragraphs; the list and the\n// record are ordinary markup inside it. Check again turns the same alert into a short confirmation.\nimport * as React from \"react\"\nimport { Check, Copy, Globe, TriangleAlert } from \"lucide-react\"\n\nimport { Alert, AlertDescription, AlertTitle } from \"@/components/ui/alert\"\nimport { Button } from \"@/components/ui/button\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\nconst RECORD = \"verify=dc-7f3a91c2\"\n\nexport default function AlertStepsExample() {\n  const [copied, setCopied] = React.useState(false)\n  const [state, setState] = React.useState<\"pending\" | \"checking\" | \"verified\">(\"pending\")\n  const startOverRef = React.useRef<HTMLButtonElement>(null)\n\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(RECORD)\n    } catch {\n      // Clipboard can be blocked in a frame; the value is still on screen to copy by hand.\n    }\n    setCopied(true)\n    setTimeout(() => setCopied(false), 1600)\n  }\n\n  function check() {\n    setState(\"checking\")\n    setTimeout(() => {\n      setState(\"verified\")\n      // The button that had focus is gone; hand focus to the one that replaces it.\n      requestAnimationFrame(() => startOverRef.current?.focus())\n    }, 1300)\n  }\n\n  const verified = state === \"verified\"\n\n  // One Alert for both states, so its live region stays on the page and the change is read out.\n  return (\n    <div className=\"grid w-full max-w-md gap-3\">\n      <Alert role=\"status\">\n        {verified ? <Globe /> : <TriangleAlert />}\n        <AlertTitle>{verified ? \"shop.example.com is verified\" : \"shop.example.com isn't verified yet\"}</AlertTitle>\n        <AlertDescription>\n          {verified ? (\n            <p>\n              The certificate is issued and the domain is live. You can remove the TXT record. <a href=\"#domains\">Back to domains</a>\n            </p>\n          ) : (\n            <>\n              <ol className=\"mt-1 mb-3 grid list-decimal gap-1 pl-4\">\n                <li>Open the DNS settings where you bought the domain.</li>\n                <li>Add a TXT record for the name @ with this value.</li>\n                <li>Wait a few minutes, then check again.</li>\n              </ol>\n              <div className=\"mb-3 flex items-center gap-2 rounded-md border bg-background py-1 pr-1 pl-2.5\">\n                <code className=\"min-w-0 flex-1 truncate font-mono text-xs text-foreground\">{RECORD}</code>\n                <Button variant=\"ghost\" size=\"icon-xs\" aria-label={copied ? \"Copied\" : \"Copy the TXT value\"} onClick={copy}>\n                  {copied ? <Check /> : <Copy />}\n                </Button>\n              </div>\n              <p>\n                DNS changes can take a while to spread. <a href=\"#dns-help\">How to add a TXT record</a>\n              </p>\n              <Button size=\"sm\" className=\"mt-3\" onClick={check} disabled={state === \"checking\"}>\n                {state === \"checking\" ? <Spinner data-icon=\"inline-start\" /> : null}\n                {state === \"checking\" ? \"Checking\" : \"Check again\"}\n              </Button>\n            </>\n          )}\n        </AlertDescription>\n      </Alert>\n      {verified ? (\n        <Button ref={startOverRef} variant=\"outline\" className=\"justify-self-start\" onClick={() => setState(\"pending\")}>\n          Start over\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/alert-steps.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

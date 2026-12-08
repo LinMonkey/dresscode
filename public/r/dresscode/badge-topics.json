@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-topics",
+  "type": "registry:block",
+  "title": "Badge: Badges as toggle buttons",
+  "description": "An onboarding step to pick up to three topics; each badge is a button with aria-pressed.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/badge/examples/topics.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/badge-topics.tsx",
+      "content": "\"use client\"\n\n// Badges as toggle buttons: an onboarding step that asks for up to three topics. render={<button />} makes\n// each badge a real button with aria-pressed, so Tab reaches it and Space or Enter toggles it. Picked\n// topics turn solid and get a check; once three are picked the rest are disabled, and a live region\n// says how many are left.\nimport * as React from \"react\"\nimport { Check } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\n\nconst TOPICS = [\"Design systems\", \"React\", \"Accessibility\", \"Performance\", \"Testing\", \"CSS\", \"TypeScript\", \"Animation\", \"Career\"]\nconst MAX = 3\n\nexport default function BadgeTopicsExample() {\n  const [picked, setPicked] = React.useState<string[]>([\"React\"])\n  const full = picked.length >= MAX\n\n  function toggle(t: string) {\n    setPicked((p) => (p.includes(t) ? p.filter((x) => x !== t) : p.length < MAX ? [...p, t] : p))\n  }\n\n  return (\n    <div className=\"grid w-full max-w-md gap-4 rounded-xl border bg-card p-5 text-card-foreground\">\n      <div className=\"grid gap-1\">\n        <h2 id=\"badge-topics-title\" className=\"font-medium\">\n          What do you want to read about?\n        </h2>\n        <p className=\"text-sm text-muted-foreground\">Pick up to {MAX}. You can change them later in Settings.</p>\n      </div>\n      <div role=\"group\" aria-labelledby=\"badge-topics-title\" className=\"flex flex-wrap gap-2\">\n        {TOPICS.map((t) => {\n          const on = picked.includes(t)\n          return (\n            <Badge\n              key={t}\n              variant={on ? \"default\" : \"outline\"}\n              render={<button type=\"button\" aria-pressed={on} disabled={!on && full} onClick={() => toggle(t)} />}\n              className=\"h-7 cursor-pointer px-3 text-sm disabled:cursor-not-allowed disabled:opacity-50 aria-[pressed=false]:hover:bg-muted\"\n            >\n              {on ? <Check data-icon=\"inline-start\" /> : null}\n              {t}\n            </Badge>\n          )\n        })}\n      </div>\n      <div className=\"flex items-center justify-between gap-3\">\n        <p role=\"status\" aria-live=\"polite\" className=\"text-sm text-muted-foreground\">\n          {full ? \"That's three. Unpick one to change.\" : `${MAX - picked.length} more to pick`}\n        </p>\n        <Button disabled={picked.length === 0}>Continue</Button>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/badge-topics.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

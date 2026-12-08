@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-upload",
+  "type": "registry:block",
+  "title": "Avatar: Change a profile photo",
+  "description": "Upload shows the new photo at once, Remove goes back to initials, and files that are too big are refused.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/avatar/examples/upload.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/avatar-upload.tsx",
+      "content": "\"use client\"\n\n// Changing a profile photo. \"Upload photo\" opens the file picker (a hidden input that accepts images only);\n// the chosen file shows in the avatar right away from an object URL, and Remove goes back to the initials.\n// Files over 2 MB or not images are refused with a message the field points to with aria-describedby.\nimport * as React from \"react\"\nimport { Upload } from \"lucide-react\"\n\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\n\nconst MAX_MB = 2\n\nexport default function AvatarUploadExample() {\n  const [url, setUrl] = React.useState<string | null>(\"https://dresscodeui.com/realestate/agent-maya.webp\")\n  const [error, setError] = React.useState(\"\")\n  const input = React.useRef<HTMLInputElement>(null)\n\n  // Free the last object URL when it is replaced or the example goes away.\n  React.useEffect(\n    () => () => {\n      if (url?.startsWith(\"blob:\")) URL.revokeObjectURL(url)\n    },\n    [url],\n  )\n\n  function pick(e: React.ChangeEvent<HTMLInputElement>) {\n    const file = e.target.files?.[0]\n    e.target.value = \"\"\n    if (!file) return\n    if (!file.type.startsWith(\"image/\")) return setError(\"That file isn't an image. Choose a JPG, PNG or WebP.\")\n    if (file.size > MAX_MB * 1024 * 1024) return setError(`That image is over ${MAX_MB} MB. Choose a smaller one.`)\n    setError(\"\")\n    setUrl(URL.createObjectURL(file))\n  }\n\n  return (\n    <div className=\"flex w-full max-w-sm items-center gap-5 rounded-xl border bg-card p-5 text-card-foreground\">\n      <Avatar size=\"lg\" className=\"size-20\">\n        {url ? <AvatarImage src={url} alt=\"Your profile photo\" className=\"object-top\" /> : null}\n        <AvatarFallback className=\"text-xl\">ML</AvatarFallback>\n      </Avatar>\n      <div className=\"grid gap-2\">\n        <p className=\"font-medium\">Profile photo</p>\n        <div className=\"flex flex-wrap gap-2\">\n          <Button size=\"sm\" onClick={() => input.current?.click()} aria-describedby=\"avatar-upload-hint\">\n            <Upload data-icon=\"inline-start\" />\n            Upload photo\n          </Button>\n          <Button size=\"sm\" variant=\"ghost\" disabled={!url} onClick={() => setUrl(null)}>\n            Remove\n          </Button>\n        </div>\n        <p id=\"avatar-upload-hint\" className={error ? \"text-xs text-destructive\" : \"text-xs text-muted-foreground\"} aria-live=\"polite\">\n          {error || `JPG, PNG or WebP, up to ${MAX_MB} MB.`}\n        </p>\n        <input ref={input} type=\"file\" accept=\"image/*\" className=\"sr-only\" tabIndex={-1} aria-hidden onChange={pick} />\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/avatar-upload.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

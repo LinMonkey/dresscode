@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu-export",
+  "type": "registry:block",
+  "title": "Dropdown Menu: Disabled item with a reason",
+  "description": "An export menu whose PDF item needs a higher plan, says so, and is followed by a link to upgrade.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "dropdown-menu",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/dropdown-menu/examples/export.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/dropdown-menu-export.tsx",
+      "content": "\"use client\"\n\n// An export menu where one format needs a higher plan. The PDF item is disabled, but Base UI keeps it in\n// the arrow-key order, so keyboard users find it and hear why: the reason is part of the item's text, and\n// a link to upgrade sits right after it. Picking a format shows a spinner on the button until it is ready.\nimport * as React from \"react\"\nimport { ChevronDown, Download, FileSpreadsheet, FileText, Sheet, Sparkles } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\nexport default function DropdownMenuExportExample() {\n  const [busy, setBusy] = React.useState<string | null>(null)\n  const [done, setDone] = React.useState(\"\")\n\n  function exportAs(format: string) {\n    setBusy(format)\n    setDone(\"\")\n    setTimeout(() => {\n      setBusy(null)\n      setDone(`report-december.${format.toLowerCase()} is ready`)\n    }, 1200)\n  }\n\n  return (\n    <div className=\"grid w-full max-w-sm justify-items-start gap-3\">\n      <p className=\"font-medium\">Sales report, December</p>\n      <DropdownMenu>\n        <DropdownMenuTrigger render={<Button variant=\"outline\" disabled={busy !== null} />}>\n          {busy ? <Spinner data-icon=\"inline-start\" /> : <Download data-icon=\"inline-start\" />}\n          {busy ? `Exporting ${busy}` : \"Export\"}\n          <ChevronDown data-icon=\"inline-end\" className=\"opacity-60\" />\n        </DropdownMenuTrigger>\n        <DropdownMenuContent className=\"w-60\">\n          <DropdownMenuGroup>\n            <DropdownMenuLabel>Download as</DropdownMenuLabel>\n            <DropdownMenuItem onClick={() => exportAs(\"CSV\")}>\n              <Sheet />\n              CSV\n            </DropdownMenuItem>\n            <DropdownMenuItem onClick={() => exportAs(\"XLSX\")}>\n              <FileSpreadsheet />\n              Excel\n            </DropdownMenuItem>\n            <DropdownMenuItem disabled>\n              <FileText />\n              PDF\n              <Badge variant=\"outline\" className=\"ml-auto\">\n                Pro plan\n              </Badge>\n            </DropdownMenuItem>\n          </DropdownMenuGroup>\n          <DropdownMenuSeparator />\n          <DropdownMenuItem render={<a href=\"#upgrade\" />}>\n            <Sparkles />\n            Upgrade to export PDF\n          </DropdownMenuItem>\n        </DropdownMenuContent>\n      </DropdownMenu>\n      <p role=\"status\" className=\"text-sm text-muted-foreground\">\n        {done}\n      </p>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/dropdown-menu-export.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

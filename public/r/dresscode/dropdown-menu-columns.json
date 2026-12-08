@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu-columns",
+  "type": "registry:block",
+  "title": "Dropdown Menu: Show and hide columns",
+  "description": "Checkbox items that stay open while you switch table columns on and off; Name is checked and disabled.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu",
+    "table"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/dropdown-menu/examples/columns.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/dropdown-menu-columns.tsx",
+      "content": "\"use client\"\n\n// A \"Columns\" menu that shows and hides table columns. Checkbox items stay open when clicked (Base UI's\n// default for them), so several columns can be switched in one go. Name can't be hidden: its item is\n// checked and disabled, and Base UI keeps a disabled item reachable with the arrow keys.\nimport * as React from \"react\"\nimport { Columns3 } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from \"@/components/ui/table\"\n\nconst COLUMNS = [\n  { id: \"email\", label: \"Email\" },\n  { id: \"plan\", label: \"Plan\" },\n  { id: \"seats\", label: \"Seats\" },\n  { id: \"joined\", label: \"Joined\" },\n] as const\ntype Col = (typeof COLUMNS)[number][\"id\"]\n\nconst ROWS: Record<Col | \"name\", string>[] = [\n  { name: \"Harbor & Pine\", email: \"ops@harborpine.example\", plan: \"Team\", seats: \"12\", joined: \"Mar 2025\" },\n  { name: \"Fennel Bakery\", email: \"hello@fennel.example\", plan: \"Pro\", seats: \"3\", joined: \"Jul 2025\" },\n  { name: \"Atlas Gym\", email: \"desk@atlas.example\", plan: \"Pro\", seats: \"5\", joined: \"Sep 2025\" },\n]\n\nexport default function DropdownMenuColumnsExample() {\n  const [shown, setShown] = React.useState<Col[]>([\"plan\", \"seats\"])\n  const cols = COLUMNS.filter((c) => shown.includes(c.id))\n\n  return (\n    <div className=\"grid w-full max-w-xl gap-3\">\n      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"font-medium\">Customers</p>\n        <DropdownMenu>\n          <DropdownMenuTrigger render={<Button variant=\"outline\" size=\"sm\" />}>\n            <Columns3 data-icon=\"inline-start\" />\n            Columns\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align=\"end\" className=\"w-48\">\n            <DropdownMenuGroup>\n              <DropdownMenuLabel>Show columns</DropdownMenuLabel>\n              <DropdownMenuCheckboxItem checked disabled>\n                Name\n                <span className=\"ml-auto text-xs text-muted-foreground\">Always</span>\n              </DropdownMenuCheckboxItem>\n              {COLUMNS.map((c) => (\n                <DropdownMenuCheckboxItem\n                  key={c.id}\n                  checked={shown.includes(c.id)}\n                  onCheckedChange={(on) => setShown((s) => (on ? COLUMNS.map((x) => x.id).filter((id) => id === c.id || s.includes(id)) : s.filter((id) => id !== c.id)))}\n                >\n                  {c.label}\n                </DropdownMenuCheckboxItem>\n              ))}\n            </DropdownMenuGroup>\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </div>\n      <div className=\"overflow-x-auto rounded-lg border\">\n        <Table>\n          <TableHeader>\n            <TableRow>\n              <TableHead className=\"pl-3\">Name</TableHead>\n              {cols.map((c) => (\n                <TableHead key={c.id} className={c.id === \"seats\" ? \"text-right\" : undefined}>\n                  {c.label}\n                </TableHead>\n              ))}\n            </TableRow>\n          </TableHeader>\n          <TableBody>\n            {ROWS.map((r) => (\n              <TableRow key={r.name}>\n                <TableCell className=\"pl-3 font-medium\">{r.name}</TableCell>\n                {cols.map((c) => (\n                  <TableCell key={c.id} className={c.id === \"seats\" ? \"text-right tabular-nums\" : \"text-muted-foreground\"}>\n                    {r[c.id]}\n                  </TableCell>\n                ))}\n              </TableRow>\n            ))}\n          </TableBody>\n        </Table>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/dropdown-menu-columns.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

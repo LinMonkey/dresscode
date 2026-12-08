@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-import",
+  "type": "registry:block",
+  "title": "Alert: Progress that updates",
+  "description": "One alert follows a CSV import from ready to progress to the result, with a link to the skipped rows.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "alert",
+    "button",
+    "progress",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/alert/examples/import.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/alert-import.tsx",
+      "content": "\"use client\"\n\n// An alert that follows a job. It is on the page from the start (\"Ready to import\"), so its live region\n// exists before anything changes; Import turns it into progress and then into the result, with a link to\n// the rows that were skipped. role=\"status\" lets screen readers finish what they are saying first, and the\n// row counter is hidden from them so they hear the start and the end, not every step.\nimport * as React from \"react\"\nimport { CircleCheck, FileUp, Info } from \"lucide-react\"\n\nimport { Alert, AlertDescription, AlertTitle } from \"@/components/ui/alert\"\nimport { Button } from \"@/components/ui/button\"\nimport { Progress } from \"@/components/ui/progress\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\nconst TOTAL = 240\nconst SKIPPED = 2\n\nexport default function AlertImportExample() {\n  const [done, setDone] = React.useState<number | null>(null)\n  const timer = React.useRef<ReturnType<typeof setInterval> | null>(null)\n  const running = done !== null && done < TOTAL\n\n  function start() {\n    setDone(0)\n    timer.current = setInterval(() => {\n      setDone((d) => {\n        const next = Math.min(TOTAL, (d ?? 0) + 30)\n        if (next === TOTAL && timer.current) clearInterval(timer.current)\n        return next\n      })\n    }, 250)\n  }\n\n  React.useEffect(\n    () => () => {\n      if (timer.current) clearInterval(timer.current)\n    },\n    [],\n  )\n\n  return (\n    <div className=\"grid w-full max-w-md gap-4\">\n      <div className=\"flex items-center justify-between gap-3 rounded-lg border p-3\">\n        <div className=\"grid text-sm\">\n          <span className=\"font-medium\">contacts-december.csv</span>\n          <span className=\"text-muted-foreground\">{TOTAL} rows, 18 KB</span>\n        </div>\n        <Button size=\"sm\" onClick={start} disabled={running}>\n          <FileUp data-icon=\"inline-start\" />\n          {done === TOTAL ? \"Import again\" : \"Import\"}\n        </Button>\n      </div>\n\n      <Alert role=\"status\">\n        {done === null ? <Info /> : running ? <Spinner role=\"presentation\" aria-label={undefined} /> : <CircleCheck />}\n        <AlertTitle>{done === null ? \"Ready to import\" : running ? \"Importing contacts\" : `Imported ${TOTAL - SKIPPED} contacts, ${SKIPPED} skipped`}</AlertTitle>\n        <AlertDescription className=\"grid gap-2\">\n          {done === null ? (\n            \"Rows without an email address are skipped and listed for you to fix.\"\n          ) : running ? (\n            <>\n              <span aria-hidden>\n                {done} of {TOTAL} rows\n              </span>\n              <Progress value={(done / TOTAL) * 100} aria-label=\"Import progress\" />\n            </>\n          ) : (\n            <span>\n              Two rows had no email address. <a href=\"#skipped-rows\">Download the skipped rows</a> to fix them and import them again.\n            </span>\n          )}\n        </AlertDescription>\n      </Alert>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/alert-import.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

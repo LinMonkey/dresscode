@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-form-errors",
+  "type": "registry:block",
+  "title": "Alert: Error summary above a form",
+  "description": "Submitting with mistakes lists them in a destructive alert; each one is a link that moves focus to its field.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "alert",
+    "button",
+    "input",
+    "label"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/alert/examples/form-errors.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/alert-form-errors.tsx",
+      "content": "\"use client\"\n\n// An error summary above a form. Submitting with mistakes shows a destructive Alert that lists them, each\n// a link that moves focus to its field; the alert takes focus itself, and since the stock Alert has\n// role=\"alert\", screen readers read it as it appears. Each field also gets aria-invalid and its own message.\nimport * as React from \"react\"\nimport { CircleAlert } from \"lucide-react\"\n\nimport { Alert, AlertDescription, AlertTitle } from \"@/components/ui/alert\"\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\n\ntype Values = { name: string; email: string; company: string }\nconst FIELDS: { id: keyof Values; label: string; type: string; check: (v: string) => string | null }[] = [\n  { id: \"name\", label: \"Full name\", type: \"text\", check: (v) => (v.trim() ? null : \"Enter your full name\") },\n  { id: \"email\", label: \"Work email\", type: \"email\", check: (v) => (/^\\S+@\\S+\\.\\S+$/.test(v) ? null : \"Enter an email like name@company.com\") },\n  { id: \"company\", label: \"Company\", type: \"text\", check: (v) => (v.trim().length >= 2 ? null : \"Enter your company's name\") },\n]\n\nexport default function AlertFormErrorsExample() {\n  const [values, setValues] = React.useState<Values>({ name: \"\", email: \"dana@\", company: \"\" })\n  const [errors, setErrors] = React.useState<Partial<Record<keyof Values, string>>>({})\n  const [sent, setSent] = React.useState(false)\n  const summaryRef = React.useRef<HTMLDivElement>(null)\n  const list = FIELDS.filter((f) => errors[f.id])\n\n  function submit(e: React.FormEvent) {\n    e.preventDefault()\n    const next = Object.fromEntries(FIELDS.map((f) => [f.id, f.check(values[f.id])]).filter(([, m]) => m))\n    setErrors(next)\n    setSent(Object.keys(next).length === 0)\n    if (Object.keys(next).length) requestAnimationFrame(() => summaryRef.current?.focus())\n  }\n\n  return (\n    <form noValidate onSubmit={submit} className=\"grid w-full max-w-sm gap-4\">\n      {list.length ? (\n        <Alert variant=\"destructive\" ref={summaryRef} tabIndex={-1} className=\"outline-none focus-visible:ring-3 focus-visible:ring-destructive/30\">\n          <CircleAlert />\n          <AlertTitle>{list.length === 1 ? \"1 thing to fix\" : `${list.length} things to fix`} before you continue</AlertTitle>\n          <AlertDescription>\n            <ul className=\"mt-1 grid list-disc gap-0.5 pl-4\">\n              {list.map((f) => (\n                <li key={f.id}>\n                  <a\n                    href={`#alert-form-${f.id}`}\n                    onClick={(e) => {\n                      e.preventDefault()\n                      document.getElementById(`alert-form-${f.id}`)?.focus()\n                    }}\n                  >\n                    {errors[f.id]}\n                  </a>\n                </li>\n              ))}\n            </ul>\n          </AlertDescription>\n        </Alert>\n      ) : null}\n      {sent ? (\n        <Alert>\n          <AlertTitle>Request sent</AlertTitle>\n          <AlertDescription>We&apos;ll email {values.email} within one working day.</AlertDescription>\n        </Alert>\n      ) : null}\n\n      {FIELDS.map((f) => (\n        <div key={f.id} className=\"grid gap-1.5\">\n          <Label htmlFor={`alert-form-${f.id}`}>{f.label}</Label>\n          <Input\n            id={`alert-form-${f.id}`}\n            type={f.type}\n            value={values[f.id]}\n            aria-invalid={errors[f.id] ? true : undefined}\n            aria-describedby={errors[f.id] ? `alert-form-${f.id}-error` : undefined}\n            onChange={(e) => setValues((v) => ({ ...v, [f.id]: e.target.value }))}\n          />\n          {errors[f.id] ? (\n            <p id={`alert-form-${f.id}-error`} className=\"text-sm text-destructive\">\n              {errors[f.id]}\n            </p>\n          ) : null}\n        </div>\n      ))}\n      <Button type=\"submit\">Request a demo</Button>\n    </form>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/alert-form-errors.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

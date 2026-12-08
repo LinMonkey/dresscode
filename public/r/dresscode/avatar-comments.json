@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-comments",
+  "type": "registry:block",
+  "title": "Avatar: Comment thread",
+  "description": "Avatars beside comments and indented replies, and your own beside the reply box.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "textarea"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/avatar/examples/comments.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/avatar-comments.tsx",
+      "content": "\"use client\"\n\n// Avatars in a comment thread. The name is printed next to each avatar, so the photo's alt is empty and\n// screen readers hear the name once, not twice. Replies are indented under the comment they answer, and\n// your own avatar sits beside the reply box; posting adds your comment to the end.\nimport * as React from \"react\"\n\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\nimport { Textarea } from \"@/components/ui/textarea\"\nimport { cn } from \"@/lib/utils\"\n\nconst PHOTO = \"https://dresscodeui.com/realestate\"\ntype Comment = { id: string; name: string; initials: string; src?: string; when: string; text: string; reply?: boolean }\n\nconst START: Comment[] = [\n  {\n    id: \"c1\",\n    name: \"Maya Lin\",\n    initials: \"ML\",\n    src: `${PHOTO}/agent-maya.webp`,\n    when: \"2 hours ago\",\n    text: \"Can we move the launch email to Tuesday? Monday is a holiday in two of our markets.\",\n  },\n  { id: \"c2\", name: \"Tom Becker\", initials: \"TB\", src: `${PHOTO}/agent-tom.webp`, when: \"1 hour ago\", text: \"Tuesday works. I'll update the schedule.\", reply: true },\n  { id: \"c3\", name: \"Jonas Weber\", initials: \"JW\", when: \"35 minutes ago\", text: \"Then the landing page goes live Monday night, so links in the email work.\", reply: true },\n]\n\nexport default function AvatarCommentsExample() {\n  const [comments, setComments] = React.useState(START)\n  const [draft, setDraft] = React.useState(\"\")\n\n  function post(e: React.FormEvent) {\n    e.preventDefault()\n    if (!draft.trim()) return\n    setComments((c) => [...c, { id: `c${c.length + 1}`, name: \"You\", initials: \"YO\", when: \"Just now\", text: draft.trim() }])\n    setDraft(\"\")\n  }\n\n  return (\n    <div className=\"grid w-full max-w-md gap-5\">\n      <ul className=\"grid gap-4\">\n        {comments.map((c) => (\n          <li key={c.id} className={cn(\"flex gap-3\", c.reply && \"pl-11\")}>\n            <Avatar size={c.reply ? \"sm\" : \"default\"}>\n              {c.src ? <AvatarImage src={c.src} alt=\"\" className=\"object-top\" /> : null}\n              <AvatarFallback>{c.initials}</AvatarFallback>\n            </Avatar>\n            <div className=\"grid flex-1 gap-0.5 text-sm\">\n              <p>\n                <span className=\"font-medium\">{c.name}</span> <span className=\"text-xs text-muted-foreground\">{c.when}</span>\n              </p>\n              <p className=\"text-muted-foreground\">{c.text}</p>\n            </div>\n          </li>\n        ))}\n      </ul>\n      <form onSubmit={post} className=\"flex gap-3\">\n        <Avatar>\n          <AvatarFallback>YO</AvatarFallback>\n        </Avatar>\n        <div className=\"grid flex-1 gap-2\">\n          <Textarea value={draft} onChange={(e) => setDraft(e.target.value)} placeholder=\"Add a comment\" aria-label=\"Add a comment\" rows={2} />\n          <Button type=\"submit\" size=\"sm\" className=\"justify-self-end\" disabled={!draft.trim()}>\n            Comment\n          </Button>\n        </div>\n      </form>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/avatar-comments.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

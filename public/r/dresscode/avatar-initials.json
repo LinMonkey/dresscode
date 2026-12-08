@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-initials",
+  "type": "registry:block",
+  "title": "Avatar: Initials with a color per person",
+  "description": "A customer list without photos, each initial tinted with a theme chart color chosen by the name.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "avatar",
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/avatar/examples/initials.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/avatar-initials.tsx",
+      "content": "// Initials with a color per person, for a customer list where nobody has a photo. The color is picked from\n// the theme's chart colors by the name, so a person keeps theirs everywhere; it is mixed into the page\n// color so the initials in the text color stay readable in light and dark. The name is printed beside each\n// avatar, so the initials are hidden from screen readers.\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\nimport { Badge } from \"@/components/ui/badge\"\n\nconst CUSTOMERS = [\n  { name: \"Harbor & Pine Co.\", email: \"billing@harborpine.example\", plan: \"Team\" },\n  { name: \"Fennel Bakery\", email: \"hello@fennel.example\", plan: \"Pro\" },\n  { name: \"Atlas Climbing Gym\", email: \"front.desk@atlas.example\", plan: \"Pro\" },\n  { name: \"Oak Street Dental\", email: \"office@oakstreet.example\", plan: \"Starter\" },\n  { name: \"Northwind Studio\", email: \"studio@northwind.example\", plan: \"Team\" },\n]\n\nconst initials = (name: string) =>\n  name\n    .replace(/&/g, \"\")\n    .split(/\\s+/)\n    .filter(Boolean)\n    .slice(0, 2)\n    .map((w) => w[0].toUpperCase())\n    .join(\"\")\n\n// The same name always gives the same chart color.\nconst tint = (name: string) => {\n  let h = 0\n  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0\n  return `color-mix(in oklab, var(--chart-${(h % 5) + 1}) 28%, var(--background))`\n}\n\nexport default function AvatarInitialsExample() {\n  return (\n    <ul className=\"grid w-full max-w-md divide-y rounded-lg border\">\n      {CUSTOMERS.map((c) => (\n        <li key={c.name} className=\"flex items-center gap-3 px-3 py-2.5\">\n          <Avatar aria-hidden>\n            <AvatarFallback className=\"text-xs font-medium text-foreground\" style={{ background: tint(c.name) }}>\n              {initials(c.name)}\n            </AvatarFallback>\n          </Avatar>\n          <div className=\"grid min-w-0 flex-1 text-sm\">\n            <span className=\"truncate font-medium\">{c.name}</span>\n            <span className=\"truncate text-muted-foreground\">{c.email}</span>\n          </div>\n          <Badge variant=\"outline\">{c.plan}</Badge>\n        </li>\n      ))}\n    </ul>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/avatar-initials.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

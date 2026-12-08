@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-form",
+  "type": "registry:block",
+  "title": "Skeleton: Settings form",
+  "description": "Labels and hints stay as text while the saved values load into bones the height of the inputs.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "card",
+    "input",
+    "label",
+    "skeleton",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/skeleton/examples/form.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/skeleton-form.tsx",
+      "content": "\"use client\"\n\n// A settings form while the saved values load. The labels and hints are known, so they stay as text and\n// only the inputs are bones of the same height; the form is aria-busy and Save stays disabled until there\n// is something to save. When the values arrive, they fill real inputs.\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { Skeleton } from \"@/components/ui/skeleton\"\nimport { Switch } from \"@/components/ui/switch\"\nimport { cn } from \"@/lib/utils\"\n\n// bg-muted can match the card's own color in dark themes, so the bones use a tint of the text color, and\n// they stop pulsing for people who ask the system for reduced motion.\nfunction Bone({ className }: { className?: string }) {\n  return <Skeleton className={cn(\"bg-foreground/10 motion-reduce:animate-none\", className)} />\n}\n\n// Stands in for a fetch: each run \"loads\" for ms, and reload() starts a new run.\nfunction useLoad(ms: number) {\n  const [run, setRun] = React.useState(0)\n  const [loaded, setLoaded] = React.useState(-1)\n  React.useEffect(() => {\n    const t = setTimeout(() => setLoaded(run), ms)\n    return () => clearTimeout(t)\n  }, [run, ms])\n  return [loaded !== run, () => setRun((r) => r + 1)] as const\n}\n\nconst SAVED = { store: \"Fennel Bakery\", email: \"orders@fennel.example\", digest: true }\n\nexport default function SkeletonFormExample() {\n  const [loading, reload] = useLoad(1500)\n  const [store, setStore] = React.useState(SAVED.store)\n  const [email, setEmail] = React.useState(SAVED.email)\n  const [digest, setDigest] = React.useState(SAVED.digest)\n  const dirty = store !== SAVED.store || email !== SAVED.email || digest !== SAVED.digest\n\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Store settings</CardTitle>\n        <CardDescription>Shown on receipts and order emails.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <form id=\"skeleton-form\" aria-busy={loading} className=\"grid gap-4\" onSubmit={(e) => e.preventDefault()}>\n          <div className=\"grid gap-1.5\">\n            <Label htmlFor=\"skeleton-form-store\">Store name</Label>\n            {loading ? <Bone className=\"h-8 w-full\" /> : <Input id=\"skeleton-form-store\" value={store} onChange={(e) => setStore(e.target.value)} />}\n          </div>\n          <div className=\"grid gap-1.5\">\n            <Label htmlFor=\"skeleton-form-email\">Reply-to email</Label>\n            {loading ? <Bone className=\"h-8 w-full\" /> : <Input id=\"skeleton-form-email\" type=\"email\" value={email} onChange={(e) => setEmail(e.target.value)} />}\n          </div>\n          <div className=\"flex items-center justify-between gap-3\">\n            <div className=\"grid gap-0.5\">\n              <Label htmlFor=\"skeleton-form-digest\">Daily sales email</Label>\n              <p className=\"text-xs text-muted-foreground\">A summary at 8:00 each morning</p>\n            </div>\n            {loading ? <Bone className=\"h-[18px] w-8 rounded-full\" /> : <Switch id=\"skeleton-form-digest\" checked={digest} onCheckedChange={setDigest} />}\n          </div>\n          <p role=\"status\" className=\"sr-only\">\n            {loading ? \"Loading your settings\" : \"\"}\n          </p>\n        </form>\n      </CardContent>\n      <CardFooter className=\"justify-between gap-2\">\n        <Button variant=\"ghost\" size=\"sm\" onClick={reload} disabled={loading}>\n          Reload\n        </Button>\n        <Button type=\"submit\" form=\"skeleton-form\" disabled={loading || !dirty}>\n          Save changes\n        </Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/skeleton-form.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

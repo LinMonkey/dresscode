@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-move",
+  "type": "registry:block",
+  "title": "Command: Move to project in a popover",
+  "description": "A popover list of projects that offers to create the one you typed when nothing matches.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "command",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/command/examples/move.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/command-move.tsx",
+      "content": "\"use client\"\n\n// \"Move to project\" in a popover. The command list filters the projects as you type; when nothing matches,\n// a \"Create\" item offers the name you typed, so Enter makes a new project and moves the task there. The\n// trigger shows where the task is now, and the popover returns focus to it when it closes.\nimport * as React from \"react\"\nimport { ChevronsUpDown, FolderClosed, Plus } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from \"@/components/ui/command\"\nimport { Popover, PopoverContent, PopoverTrigger } from \"@/components/ui/popover\"\n\nexport default function CommandMoveExample() {\n  const [projects, setProjects] = React.useState([\"Website redesign\", \"Spring campaign\", \"Mobile app\", \"Support handbook\"])\n  const [project, setProject] = React.useState(\"Spring campaign\")\n  const [open, setOpen] = React.useState(false)\n  const [query, setQuery] = React.useState(\"\")\n  const name = query.trim()\n  const exists = projects.some((p) => p.toLowerCase() === name.toLowerCase())\n\n  function move(to: string) {\n    if (!projects.includes(to)) setProjects((p) => [...p, to])\n    setProject(to)\n    setOpen(false)\n    setQuery(\"\")\n  }\n\n  return (\n    <div className=\"grid w-full max-w-sm gap-3 rounded-xl border bg-card p-4 text-card-foreground\">\n      <div className=\"grid gap-1\">\n        <p className=\"font-medium\">Write the launch email</p>\n        <p className=\"text-sm text-muted-foreground\">Due Tuesday, assigned to Maya</p>\n      </div>\n      <div className=\"flex items-center justify-between gap-3 border-t pt-3\">\n        <span id=\"command-move-label\" className=\"text-sm text-muted-foreground\">\n          Project\n        </span>\n        <Popover\n          open={open}\n          onOpenChange={(o) => {\n            setOpen(o)\n            if (!o) setQuery(\"\")\n          }}\n        >\n          <PopoverTrigger render={<Button variant=\"outline\" size=\"sm\" aria-labelledby=\"command-move-label command-move-value\" />}>\n            <FolderClosed data-icon=\"inline-start\" />\n            <span id=\"command-move-value\">{project}</span>\n            <ChevronsUpDown data-icon=\"inline-end\" className=\"opacity-50\" />\n          </PopoverTrigger>\n          <PopoverContent align=\"end\" className=\"w-64 p-0\">\n            <Command label=\"Move to project\">\n              <CommandInput placeholder=\"Find or create a project\" value={query} onValueChange={setQuery} />\n              <CommandList>\n                <CommandEmpty className=\"py-3\">No project called that.</CommandEmpty>\n                <CommandGroup heading=\"Projects\">\n                  {projects.map((p) => (\n                    <CommandItem key={p} value={p} data-checked={p === project} onSelect={() => move(p)}>\n                      <FolderClosed />\n                      {p}\n                    </CommandItem>\n                  ))}\n                </CommandGroup>\n                {name && !exists ? (\n                  <>\n                    <CommandSeparator />\n                    <CommandGroup forceMount>\n                      <CommandItem forceMount value={`create ${name}`} onSelect={() => move(name)}>\n                        <Plus />\n                        Create &ldquo;{name}&rdquo;\n                      </CommandItem>\n                    </CommandGroup>\n                  </>\n                ) : null}\n              </CommandList>\n            </Command>\n          </PopoverContent>\n        </Popover>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/command-move.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

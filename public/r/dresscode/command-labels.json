@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-labels",
+  "type": "registry:block",
+  "title": "Command: Pick several labels",
+  "description": "Items that toggle with the stock check mark, and the picked labels shown as badges.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge",
+    "command"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/command/examples/labels.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/command-labels.tsx",
+      "content": "\"use client\"\n\n// Picking several labels from one list. Each item toggles instead of closing anything, and the stock\n// CommandItem draws its check mark when the item has data-checked=\"true\". The picked labels show as\n// badges above the list, and the item's text says \"selected\" to screen readers, since a check alone isn't read.\nimport * as React from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from \"@/components/ui/command\"\n\nconst LABELS = [\n  { name: \"Bug\", color: \"var(--chart-1)\" },\n  { name: \"Feature\", color: \"var(--chart-2)\" },\n  { name: \"Docs\", color: \"var(--chart-3)\" },\n  { name: \"Design\", color: \"var(--chart-4)\" },\n  { name: \"Performance\", color: \"var(--chart-5)\" },\n  { name: \"Good first issue\", color: \"var(--muted-foreground)\" },\n]\n\nexport default function CommandLabelsExample() {\n  const [picked, setPicked] = React.useState<string[]>([\"Bug\", \"Performance\"])\n\n  function toggle(name: string) {\n    setPicked((p) => (p.includes(name) ? p.filter((x) => x !== name) : [...p, name]))\n  }\n\n  return (\n    <div className=\"grid w-full max-w-xs gap-3\">\n      <div className=\"flex min-h-6 flex-wrap gap-1.5\" aria-label=\"Labels on this issue\" role=\"list\">\n        {picked.length ? (\n          LABELS.filter((l) => picked.includes(l.name)).map((l) => (\n            <Badge key={l.name} variant=\"outline\" role=\"listitem\">\n              <span className=\"size-2 rounded-full\" style={{ background: l.color }} />\n              {l.name}\n            </Badge>\n          ))\n        ) : (\n          <span className=\"text-sm text-muted-foreground\">No labels</span>\n        )}\n      </div>\n      <Command label=\"Labels\" className=\"rounded-xl! border shadow-sm\">\n        <CommandInput placeholder=\"Filter labels\" />\n        <CommandList>\n          <CommandEmpty>No label with that name.</CommandEmpty>\n          <CommandGroup heading={`${picked.length} selected`}>\n            {LABELS.map((l) => {\n              const on = picked.includes(l.name)\n              return (\n                <CommandItem key={l.name} value={l.name} data-checked={on} onSelect={() => toggle(l.name)}>\n                  <span className=\"size-2.5 rounded-full\" style={{ background: l.color }} />\n                  {l.name}\n                  {on ? <span className=\"sr-only\">, selected</span> : null}\n                </CommandItem>\n              )\n            })}\n          </CommandGroup>\n        </CommandList>\n      </Command>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/command-labels.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

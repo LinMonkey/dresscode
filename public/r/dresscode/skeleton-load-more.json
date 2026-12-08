@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-load-more",
+  "type": "registry:block",
+  "title": "Skeleton: Rows added below a list",
+  "description": "Show more appends skeleton rows under the loaded ones, then moves focus to the first new row.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "skeleton"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/skeleton/examples/load-more.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/skeleton-load-more.tsx",
+      "content": "\"use client\"\n\n// Skeletons added below a list instead of replacing it. \"Show more\" keeps the loaded items where they are\n// and appends three bones shaped like rows; when the next page arrives they become rows, and focus moves to\n// the first new one so keyboard users carry on from there. A hidden status says how many were added.\nimport * as React from \"react\"\nimport { FileText } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Skeleton } from \"@/components/ui/skeleton\"\nimport { cn } from \"@/lib/utils\"\n\n// bg-muted can match a card's own color in dark themes, so the bones use a tint of the text color, and\n// they stop pulsing for people who ask the system for reduced motion.\nfunction Bone({ className }: { className?: string }) {\n  return <Skeleton className={cn(\"bg-foreground/10 motion-reduce:animate-none\", className)} />\n}\n\nconst DOCS = [\n  \"Q4 planning notes\",\n  \"Hiring plan 2027\",\n  \"Pricing test results\",\n  \"Launch checklist\",\n  \"Support handbook\",\n  \"Brand guidelines\",\n  \"Board update, November\",\n  \"Onboarding survey\",\n  \"Security review\",\n]\nconst PAGE = 3\n\nexport default function SkeletonLoadMoreExample() {\n  const [count, setCount] = React.useState(PAGE)\n  const [loading, setLoading] = React.useState(false)\n  const [news, setNews] = React.useState(\"\")\n  const firstNew = React.useRef<HTMLAnchorElement>(null)\n\n  function more() {\n    setLoading(true)\n    setNews(\"\")\n    setTimeout(() => {\n      setCount((c) => Math.min(DOCS.length, c + PAGE))\n      setLoading(false)\n      setNews(`${PAGE} more documents loaded`)\n      requestAnimationFrame(() => firstNew.current?.focus())\n    }, 1200)\n  }\n\n  const shown = DOCS.slice(0, count)\n\n  return (\n    <div className=\"grid w-full max-w-sm gap-3\">\n      <p className=\"font-medium\">Recent documents</p>\n      <ul className=\"divide-y rounded-lg border\" aria-busy={loading}>\n        {shown.map((d, i) => (\n          <li key={d}>\n            <a\n              ref={i === count - PAGE && count > PAGE ? firstNew : undefined}\n              href={`#doc-${i}`}\n              className=\"flex items-center gap-3 px-3 py-2.5 text-sm outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50\"\n            >\n              <FileText className=\"size-4 text-muted-foreground\" />\n              {d}\n            </a>\n          </li>\n        ))}\n        {loading\n          ? Array.from({ length: PAGE }, (_, i) => (\n              <li key={`bone-${i}`} className=\"flex items-center gap-3 px-3 py-2.5\">\n                <Bone className=\"size-4 rounded-sm\" />\n                <Bone className={cn(\"h-3.5\", [\"w-40\", \"w-32\", \"w-48\"][i])} />\n              </li>\n            ))\n          : null}\n      </ul>\n      {count < DOCS.length ? (\n        <Button variant=\"outline\" onClick={more} disabled={loading}>\n          {loading ? \"Loading\" : \"Show more\"}\n        </Button>\n      ) : (\n        <p className=\"text-center text-sm text-muted-foreground\">That&apos;s everything.</p>\n      )}\n      <p role=\"status\" className=\"sr-only\">\n        {news}\n      </p>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/skeleton-load-more.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

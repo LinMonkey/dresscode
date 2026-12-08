@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-truncate",
+  "type": "registry:block",
+  "title": "Breadcrumb: Long names that truncate",
+  "description": "A trail that stays on one line: each link truncates at a max width and shows the full name on hover.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "breadcrumb"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/breadcrumb/examples/truncate.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/breadcrumb-truncate.tsx",
+      "content": "// Long names in a narrow space. The list doesn't wrap: the current page keeps at least 8rem, the links\n// before it shrink and truncate, and a title shows each full name on hover. Truncation is only visual, so\n// screen readers still read every name in full. min-w-0 on the nav lets it shrink inside a grid or flex box.\nimport * as React from \"react\"\n\nimport { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from \"@/components/ui/breadcrumb\"\n\nconst TRAIL = [\n  { name: \"Client projects\", href: \"#clients\" },\n  { name: \"Harborview Medical Center rebrand\", href: \"#harborview\" },\n  { name: \"Brand guidelines and launch assets\", href: \"#guidelines\" },\n]\nconst PAGE = \"Final logo files for print, web and signage\"\n\nexport default function BreadcrumbTruncateExample() {\n  return (\n    <div className=\"grid w-full max-w-sm gap-3 rounded-xl border bg-card p-4 text-card-foreground\">\n      <Breadcrumb className=\"min-w-0\">\n        <BreadcrumbList className=\"flex-nowrap\">\n          {TRAIL.map((t) => (\n            <React.Fragment key={t.name}>\n              <BreadcrumbItem className=\"min-w-0\">\n                <BreadcrumbLink href={t.href} title={t.name} className=\"max-w-24 truncate\">\n                  {t.name}\n                </BreadcrumbLink>\n              </BreadcrumbItem>\n              <BreadcrumbSeparator className=\"shrink-0\" />\n            </React.Fragment>\n          ))}\n          <BreadcrumbItem className=\"min-w-0 flex-[1_0_8rem]\">\n            <BreadcrumbPage title={PAGE} className=\"truncate\">\n              {PAGE}\n            </BreadcrumbPage>\n          </BreadcrumbItem>\n        </BreadcrumbList>\n      </Breadcrumb>\n      <h2 className=\"font-heading text-lg font-semibold\">{PAGE}</h2>\n      <p className=\"text-sm text-muted-foreground\">12 files, last changed by Elena Ruiz on December 4.</p>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/breadcrumb-truncate.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

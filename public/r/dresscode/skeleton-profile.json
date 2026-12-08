@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-profile",
+  "type": "registry:block",
+  "title": "Skeleton: Profile card",
+  "description": "A card whose skeleton has the same photo, lines, stats and button as the card that replaces it.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "card",
+    "skeleton"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/skeleton/examples/profile.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/skeleton-profile.tsx",
+      "content": "\"use client\"\n\n// A profile card that loads. The skeleton has the same shape as what replaces it (photo, two lines, stats,\n// a button), so nothing jumps when the data arrives. The card is aria-busy while it loads and a hidden\n// status says \"Loading profile\", since the bones themselves are empty and screen readers skip them.\nimport * as React from \"react\"\n\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardFooter } from \"@/components/ui/card\"\nimport { Skeleton } from \"@/components/ui/skeleton\"\nimport { cn } from \"@/lib/utils\"\n\n// bg-muted can match the card's own color in dark themes, so the bones use a tint of the text color, and\n// they stop pulsing for people who ask the system for reduced motion.\nfunction Bone({ className }: { className?: string }) {\n  return <Skeleton className={cn(\"bg-foreground/10 motion-reduce:animate-none\", className)} />\n}\n\n// Stands in for a fetch: each run \"loads\" for ms, and reload() starts a new run.\nfunction useLoad(ms: number) {\n  const [run, setRun] = React.useState(0)\n  const [loaded, setLoaded] = React.useState(-1)\n  React.useEffect(() => {\n    const t = setTimeout(() => setLoaded(run), ms)\n    return () => clearTimeout(t)\n  }, [run, ms])\n  return [loaded !== run, () => setRun((r) => r + 1)] as const\n}\n\nconst STATS = [\n  { label: \"Listings\", value: \"24\" },\n  { label: \"Sold\", value: \"61\" },\n  { label: \"Rating\", value: \"4.9\" },\n]\n\nexport default function SkeletonProfileExample() {\n  const [loading, reload] = useLoad(1600)\n\n  return (\n    <div className=\"grid w-full max-w-xs gap-3\">\n      <Card aria-busy={loading}>\n        <CardContent className=\"grid gap-4\">\n          <div className=\"flex items-center gap-3\">\n            {loading ? (\n              <Bone className=\"size-12 rounded-full\" />\n            ) : (\n              <Avatar className=\"size-12\">\n                <AvatarImage src=\"https://dresscodeui.com/realestate/agent-elena.webp\" alt=\"\" className=\"object-top\" />\n                <AvatarFallback>EV</AvatarFallback>\n              </Avatar>\n            )}\n            <div className=\"grid flex-1 gap-1.5\">\n              {loading ? (\n                <>\n                  <Bone className=\"h-4 w-28\" />\n                  <Bone className=\"h-3 w-36\" />\n                </>\n              ) : (\n                <>\n                  <p className=\"leading-none font-medium\">Elena Varga</p>\n                  <p className=\"text-sm text-muted-foreground\">Agent, Northside office</p>\n                </>\n              )}\n            </div>\n          </div>\n          <dl className=\"grid grid-cols-3 gap-2 text-center\">\n            {STATS.map((s) => (\n              <div key={s.label} className=\"grid justify-items-center gap-1 rounded-lg border py-2\">\n                <dt className=\"text-xs text-muted-foreground\">{s.label}</dt>\n                <dd className=\"text-base font-semibold tabular-nums\">{loading ? <Bone className=\"my-1 h-4 w-8\" /> : s.value}</dd>\n              </div>\n            ))}\n          </dl>\n        </CardContent>\n        <CardFooter>{loading ? <Bone className=\"h-8 w-full\" /> : <Button className=\"w-full\">Message Elena</Button>}</CardFooter>\n      </Card>\n      <p role=\"status\" className=\"sr-only\">\n        {loading ? \"Loading profile\" : \"\"}\n      </p>\n      <Button variant=\"outline\" size=\"sm\" className=\"justify-self-center\" onClick={reload} disabled={loading}>\n        Load again\n      </Button>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/skeleton-profile.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-responsive",
+  "type": "registry:block",
+  "title": "Breadcrumb: Back link on narrow screens",
+  "description": "A container query swaps the full trail for a single Back to Billing link when the panel is narrow.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "breadcrumb",
+    "toggle-group"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/breadcrumb/examples/responsive.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/breadcrumb-responsive.tsx",
+      "content": "\"use client\"\n\n// One breadcrumb for every width. A wide panel shows the full trail; under 28rem it becomes a single \"Back to\n// Billing\" link, which is all a phone needs. It's a container query, so it follows the panel, not the window.\n// The version not shown is display: none, so screen readers get one or the other. Switch widths to compare.\nimport * as React from \"react\"\nimport { ChevronLeft } from \"lucide-react\"\n\nimport { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from \"@/components/ui/breadcrumb\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\n\ntype Width = \"wide\" | \"narrow\"\n\nexport default function BreadcrumbResponsiveExample() {\n  const [width, setWidth] = React.useState<Width>(\"wide\")\n\n  return (\n    <div className=\"grid w-full justify-items-center gap-4\">\n      <ToggleGroup variant=\"outline\" size=\"sm\" spacing={0} value={[width]} onValueChange={(v) => v[0] && setWidth(v[0] as Width)} aria-label=\"Panel width\">\n        <ToggleGroupItem value=\"wide\">Wide</ToggleGroupItem>\n        <ToggleGroupItem value=\"narrow\">Narrow</ToggleGroupItem>\n      </ToggleGroup>\n      <div className=\"@container w-full rounded-xl border bg-card p-4 text-card-foreground transition-[max-width]\" style={{ maxWidth: width === \"wide\" ? \"36rem\" : \"20rem\" }}>\n        <Breadcrumb className=\"hidden @md:block\">\n          <BreadcrumbList>\n            <BreadcrumbItem>\n              <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n            </BreadcrumbItem>\n            <BreadcrumbSeparator />\n            <BreadcrumbItem>\n              <BreadcrumbLink href=\"#settings\">Settings</BreadcrumbLink>\n            </BreadcrumbItem>\n            <BreadcrumbSeparator />\n            <BreadcrumbItem>\n              <BreadcrumbLink href=\"#billing\">Billing</BreadcrumbLink>\n            </BreadcrumbItem>\n            <BreadcrumbSeparator />\n            <BreadcrumbItem>\n              <BreadcrumbPage>Invoice 2041</BreadcrumbPage>\n            </BreadcrumbItem>\n          </BreadcrumbList>\n        </Breadcrumb>\n        <a href=\"#billing\" className=\"inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground @md:hidden\">\n          <ChevronLeft className=\"size-4\" />\n          Back to Billing\n        </a>\n        <div className=\"mt-4 flex items-baseline justify-between gap-3\">\n          <h2 className=\"font-heading text-xl font-semibold\">Invoice 2041</h2>\n          <p className=\"text-sm text-muted-foreground tabular-nums\">$240.00</p>\n        </div>\n        <p className=\"mt-1 text-sm text-muted-foreground\">Paid on December 1 with the Visa ending 1881.</p>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/breadcrumb-responsive.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-payment",
+  "type": "registry:block",
+  "title": "Alert: Failed payment with retry",
+  "description": "A destructive alert on a billing card that says what happened and what's next; Retry fails once, then succeeds.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "alert",
+    "button",
+    "card",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/alert/examples/payment.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/alert-payment.tsx",
+      "content": "\"use client\"\n\n// A failed payment on a billing page. The destructive Alert says what happened, what happens next and what\n// to do, with the buttons under it. Retry shows a spinner; the first try fails again and the alert says so,\n// the second succeeds and the alert turns into a plain one with the receipt.\nimport * as React from \"react\"\nimport { CircleAlert, CircleCheck, CreditCard } from \"lucide-react\"\n\nimport { Alert, AlertDescription, AlertTitle } from \"@/components/ui/alert\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\ntype State = \"failed\" | \"retrying\" | \"failed-again\" | \"paid\"\n\nexport default function AlertPaymentExample() {\n  const [state, setState] = React.useState<State>(\"failed\")\n  const tries = React.useRef(0)\n\n  function retry() {\n    setState(\"retrying\")\n    tries.current += 1\n    setTimeout(() => setState(tries.current === 1 ? \"failed-again\" : \"paid\"), 1200)\n  }\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Billing</CardTitle>\n        <CardDescription>Pro plan, $49.00 a month</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-4\">\n        {state === \"paid\" ? (\n          <Alert>\n            <CircleCheck />\n            <AlertTitle>Payment received</AlertTitle>\n            <AlertDescription>\n              $49.00 was charged to the Visa ending in 4242. <a href=\"#receipt\">View receipt</a>\n            </AlertDescription>\n          </Alert>\n        ) : (\n          <Alert variant=\"destructive\">\n            <CircleAlert />\n            <AlertTitle>{state === \"failed-again\" ? \"The card was declined again\" : \"Your payment didn't go through\"}</AlertTitle>\n            <AlertDescription>\n              {state === \"failed-again\"\n                ? \"Your bank declined the charge. Try another card, or ask your bank to allow it.\"\n                : \"We couldn't charge $49.00 to the Visa ending in 4242 on Dec 1. We'll try again on Dec 4; your projects stay online until Dec 8.\"}\n            </AlertDescription>\n          </Alert>\n        )}\n\n        <div className=\"flex items-center justify-between gap-3 rounded-lg border p-3\">\n          <div className=\"flex items-center gap-3\">\n            <CreditCard className=\"size-5 text-muted-foreground\" />\n            <div className=\"grid text-sm\">\n              <span className=\"font-medium\">Visa ending in 4242</span>\n              <span className=\"text-muted-foreground\">Expires 08/27</span>\n            </div>\n          </div>\n          <Button variant=\"outline\" size=\"sm\">\n            Update card\n          </Button>\n        </div>\n\n        {state !== \"paid\" ? (\n          <Button onClick={retry} disabled={state === \"retrying\"}>\n            {state === \"retrying\" ? <Spinner data-icon=\"inline-start\" /> : null}\n            {state === \"retrying\" ? \"Charging $49.00\" : \"Retry payment\"}\n          </Button>\n        ) : null}\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/alert-payment.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dismiss",
+  "type": "registry:block",
+  "title": "Alert: Dismissible notice",
+  "description": "A maintenance notice with a labelled close button; focus moves to the button that brings it back.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "alert",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/alert/examples/dismiss.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/alert-dismiss.tsx",
+      "content": "\"use client\"\n\n// A notice that can be dismissed. It is information, not an emergency, so it overrides the stock\n// role=\"alert\" with role=\"status\". The close button is an icon button with a label; once the notice is\n// gone, focus moves to the button that brings it back instead of falling to the top of the page.\nimport * as React from \"react\"\nimport { Wrench, X } from \"lucide-react\"\n\nimport { Alert, AlertAction, AlertDescription, AlertTitle } from \"@/components/ui/alert\"\nimport { Button } from \"@/components/ui/button\"\n\nexport default function AlertDismissExample() {\n  const [shown, setShown] = React.useState(true)\n  const showRef = React.useRef<HTMLButtonElement>(null)\n  const closeRef = React.useRef<HTMLButtonElement>(null)\n\n  return (\n    <div className=\"grid w-full max-w-md gap-4\">\n      {shown ? (\n        <Alert role=\"status\">\n          <Wrench />\n          <AlertTitle>Scheduled maintenance on Sunday</AlertTitle>\n          <AlertDescription>\n            The dashboard is read-only from 02:00 to 03:00 UTC. Payments and the API keep working. <a href=\"#status\">Status page</a>\n          </AlertDescription>\n          <AlertAction>\n            <Button\n              ref={closeRef}\n              variant=\"ghost\"\n              size=\"icon-xs\"\n              aria-label=\"Dismiss notice\"\n              onClick={() => {\n                setShown(false)\n                requestAnimationFrame(() => showRef.current?.focus())\n              }}\n            >\n              <X />\n            </Button>\n          </AlertAction>\n        </Alert>\n      ) : (\n        <div className=\"flex items-center justify-between gap-3 rounded-lg border border-dashed px-3 py-2 text-sm text-muted-foreground\">\n          Notice dismissed.\n          <Button\n            ref={showRef}\n            variant=\"outline\"\n            size=\"sm\"\n            onClick={() => {\n              setShown(true)\n              requestAnimationFrame(() => closeRef.current?.focus())\n            }}\n          >\n            Show it again\n          </Button>\n        </div>\n      )}\n      <div className=\"grid gap-2 rounded-lg border p-4\">\n        <p className=\"font-medium\">Revenue this month</p>\n        <p className=\"text-2xl font-semibold tabular-nums\">$12,480.00</p>\n        <p className=\"text-sm text-muted-foreground\">From 214 payments</p>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/alert-dismiss.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

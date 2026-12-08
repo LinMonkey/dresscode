@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-releases",
+  "type": "registry:block",
+  "title": "Badge: Release notes tagged by kind",
+  "description": "Version badges, a Latest label and New, Fix, Beta and Breaking tags on each change.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "separator"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/badge/examples/releases.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/badge-releases.tsx",
+      "content": "// Release notes. The version is an outline badge in a monospace font, the newest release is marked Latest,\n// and each change is tagged by kind: Breaking is destructive so it stands out, Beta carries an icon, and\n// the rest are outline. Every badge is a word, so the kinds don't depend on color.\nimport { FlaskConical } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Separator } from \"@/components/ui/separator\"\n\ntype Kind = \"New\" | \"Fix\" | \"Breaking\" | \"Beta\"\n\nconst RELEASES: { version: string; date: string; changes: { kind: Kind; text: string }[] }[] = [\n  {\n    version: \"v3.2.0\",\n    date: \"Dec 4\",\n    changes: [\n      { kind: \"New\", text: \"Export any report as CSV from its menu.\" },\n      { kind: \"Beta\", text: \"Scheduled reports, sent by email every Monday.\" },\n      { kind: \"Fix\", text: \"Totals now round the same way on screen and in exports.\" },\n    ],\n  },\n  {\n    version: \"v3.1.0\",\n    date: \"Nov 20\",\n    changes: [\n      { kind: \"Breaking\", text: \"The /v1/invoices endpoint is gone; use /v2/invoices.\" },\n      { kind: \"New\", text: \"Invoices can have more than one tax rate.\" },\n    ],\n  },\n]\n\nconst VARIANT = { New: \"outline\", Fix: \"outline\", Breaking: \"destructive\", Beta: \"secondary\" } as const\n\nexport default function BadgeReleasesExample() {\n  return (\n    <div className=\"grid w-full max-w-md gap-5\">\n      {RELEASES.map((r, i) => (\n        <section key={r.version} aria-labelledby={`release-${r.version}`} className=\"grid gap-3\">\n          {i > 0 ? <Separator /> : null}\n          <div className=\"flex flex-wrap items-center gap-2\">\n            <h2 id={`release-${r.version}`} className=\"flex\">\n              <Badge variant=\"outline\" className=\"font-mono\">\n                {r.version}\n              </Badge>\n            </h2>\n            {i === 0 ? <Badge>Latest</Badge> : null}\n            <span className=\"text-sm text-muted-foreground\">{r.date}</span>\n          </div>\n          <ul className=\"grid gap-2\">\n            {r.changes.map((c) => (\n              <li key={c.text} className=\"flex items-start gap-2 text-sm\">\n                <Badge variant={VARIANT[c.kind]} className=\"mt-px w-20\">\n                  {c.kind === \"Beta\" ? <FlaskConical data-icon=\"inline-start\" /> : null}\n                  {c.kind}\n                </Badge>\n                <span>{c.text}</span>\n              </li>\n            ))}\n          </ul>\n        </section>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/badge-releases.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

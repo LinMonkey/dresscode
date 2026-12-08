@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-dashboard",
+  "type": "registry:block",
+  "title": "Skeleton: Dashboard stats and a chart",
+  "description": "Labels show at once and only the numbers and the chart are bones; changing the range reloads just those.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "skeleton",
+    "toggle-group"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/skeleton/examples/dashboard.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/skeleton-dashboard.tsx",
+      "content": "\"use client\"\n\n// A dashboard that fills in. The stat labels are known before the numbers, so they show at once and only\n// the values are bones; the chart's bone has the chart's height, and its bars come in when the data does.\n// Changing the range reloads just the numbers and the chart, not the page around them.\nimport * as React from \"react\"\n\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Skeleton } from \"@/components/ui/skeleton\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\nimport { cn } from \"@/lib/utils\"\n\n// bg-muted can match a card's own color in dark themes, so the bones use a tint of the text color, and\n// they stop pulsing for people who ask the system for reduced motion.\nfunction Bone({ className }: { className?: string }) {\n  return <Skeleton className={cn(\"bg-foreground/10 motion-reduce:animate-none\", className)} />\n}\n\ntype Range = \"7d\" | \"30d\"\nconst DATA: Record<Range, { stats: string[]; bars: number[] }> = {\n  \"7d\": { stats: [\"$3,240\", \"86\", \"2.4%\"], bars: [40, 62, 48, 70, 55, 82, 64] },\n  \"30d\": { stats: [\"$12,480\", \"341\", \"2.1%\"], bars: Array.from({ length: 30 }, (_, i) => 40 + ((i * 37) % 50)) },\n}\nconst LABELS = [\"Revenue\", \"Orders\", \"Conversion\"]\n\nexport default function SkeletonDashboardExample() {\n  const [range, setRange] = React.useState<Range>(\"7d\")\n  const [loadedRange, setLoadedRange] = React.useState<Range | null>(null)\n  const loading = loadedRange !== range\n\n  React.useEffect(() => {\n    const t = setTimeout(() => setLoadedRange(range), 1300)\n    return () => clearTimeout(t)\n  }, [range])\n\n  const data = DATA[range]\n\n  return (\n    <div className=\"grid w-full max-w-xl gap-4\" aria-busy={loading}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"font-medium\">Store overview</p>\n        <ToggleGroup variant=\"outline\" size=\"sm\" spacing={0} value={[range]} onValueChange={(v) => v[0] && setRange(v[0] as Range)} aria-label=\"Date range\">\n          <ToggleGroupItem value=\"7d\">7 days</ToggleGroupItem>\n          <ToggleGroupItem value=\"30d\">30 days</ToggleGroupItem>\n        </ToggleGroup>\n      </div>\n      <div className=\"grid grid-cols-3 gap-3\">\n        {LABELS.map((label, i) => (\n          <Card key={label} size=\"sm\">\n            <CardContent className=\"grid gap-1.5\">\n              <p className=\"text-xs text-muted-foreground\">{label}</p>\n              {loading ? <Bone className=\"h-6 w-16\" /> : <p className=\"text-lg font-semibold tabular-nums\">{data.stats[i]}</p>}\n            </CardContent>\n          </Card>\n        ))}\n      </div>\n      <Card size=\"sm\">\n        <CardHeader>\n          <CardTitle>Revenue by day</CardTitle>\n          <CardDescription>{range === \"7d\" ? \"The last 7 days\" : \"The last 30 days\"}</CardDescription>\n        </CardHeader>\n        <CardContent>\n          {loading ? (\n            <Bone className=\"h-36 w-full\" />\n          ) : (\n            <div\n              className={cn(\"flex h-36 items-end\", range === \"7d\" ? \"gap-1.5\" : \"gap-0.5\")}\n              role=\"img\"\n              aria-label={`Revenue bars for the ${range === \"7d\" ? \"last 7 days\" : \"last 30 days\"}`}\n            >\n              {data.bars.map((h, i) => (\n                <div key={i} className=\"flex-1 rounded-t-sm bg-primary\" style={{ height: `${h}%` }} />\n              ))}\n            </div>\n          )}\n        </CardContent>\n      </Card>\n      <p role=\"status\" className=\"sr-only\">\n        {loading ? \"Loading the store overview\" : \"\"}\n      </p>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/skeleton-dashboard.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

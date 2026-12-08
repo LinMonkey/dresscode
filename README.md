@@ -73,7 +73,7 @@ autocomplete, charts, chat, color-picker, data-table, date-picker, file-upload, 
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/data-table-filters.json
 ```
 
-And ready examples for 13 of shadcn/ui's own components (97 in all): accordion, button, calendar, card, carousel, combobox, dialog, drawer, form, input, select, tabs, toast.
+And ready examples for 21 of shadcn/ui's own components (154 in all): accordion, alert, alert-dialog, avatar, badge, breadcrumb, button, calendar, card, carousel, combobox, command, dialog, drawer, dropdown-menu, form, input, select, skeleton, tabs, toast.
 Each example installs the component with it. Drawer and carousel are shadcn/ui's Base UI versions and form is built on
 Base UI's Form and Field (no form library); those three install from this registry, the rest from shadcn/ui:
 

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-status",
+  "type": "registry:block",
+  "title": "Avatar: Presence dot",
+  "description": "A profile header whose AvatarBadge shows Online, Away or Do not disturb, with the status also written out.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "avatar",
+    "label",
+    "toggle-group"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/avatar/examples/status.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/avatar-status.tsx",
+      "content": "\"use client\"\n\n// A profile header with a presence dot. AvatarBadge sits on the avatar's corner with a ring in the page\n// color; its color changes with the status, and the status is also written next to the name, because a\n// dot alone says nothing to a screen reader or to people who can't tell the colors apart. The name is\n// printed too, so the avatar itself is hidden from screen readers.\nimport * as React from \"react\"\n\nimport { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\"\nimport { Label } from \"@/components/ui/label\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\nimport { cn } from \"@/lib/utils\"\n\nconst STATUS = {\n  online: { label: \"Online\", dot: \"bg-primary\" },\n  away: { label: \"Away\", dot: \"bg-muted-foreground\" },\n  busy: { label: \"Do not disturb\", dot: \"bg-destructive\" },\n} as const\ntype Status = keyof typeof STATUS\n\nexport default function AvatarStatusExample() {\n  const [status, setStatus] = React.useState<Status>(\"online\")\n\n  return (\n    <div className=\"grid w-full max-w-sm gap-5\">\n      <div className=\"flex items-center gap-4\">\n        <Avatar size=\"lg\" className=\"size-16\" aria-hidden>\n          <AvatarImage src=\"https://dresscodeui.com/realestate/agent-daniel.webp\" alt=\"\" className=\"object-top\" />\n          <AvatarFallback className=\"text-lg\">DO</AvatarFallback>\n          <AvatarBadge className={cn(\"size-4!\", STATUS[status].dot)} />\n        </Avatar>\n        <div className=\"grid gap-0.5\">\n          <p className=\"text-lg font-semibold\">Daniel Ortiz</p>\n          <p className=\"text-sm text-muted-foreground\">\n            Support lead <span aria-hidden>·</span> <span className=\"text-foreground\">{STATUS[status].label}</span>\n          </p>\n        </div>\n      </div>\n      <div className=\"grid gap-2\">\n        <Label id=\"avatar-status-label\">Set your status</Label>\n        <ToggleGroup aria-labelledby=\"avatar-status-label\" variant=\"outline\" size=\"sm\" spacing={0} value={[status]} onValueChange={(v) => v[0] && setStatus(v[0] as Status)}>\n          {(Object.keys(STATUS) as Status[]).map((s) => (\n            <ToggleGroupItem key={s} value={s}>\n              <span className={cn(\"size-2 rounded-full\", STATUS[s].dot)} />\n              {STATUS[s].label}\n            </ToggleGroupItem>\n          ))}\n        </ToggleGroup>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/avatar-status.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog-publish",
+  "type": "registry:block",
+  "title": "Alert Dialog: Confirm with Don't ask again",
+  "description": "A harmless confirmation that people can turn off, and a switch on the card that turns it back on.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "alert-dialog",
+    "button",
+    "checkbox",
+    "label",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/alert-dialog/examples/publish.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/alert-dialog-publish.tsx",
+      "content": "\"use client\"\n\n// A confirmation that isn't about danger: publishing sends the post to RSS readers right away. Focus starts\n// on Publish. People who publish often can tick \"Don't ask me again\", and the Ask before publishing switch\n// on the card brings the question back. In an app, keep that choice in the user's settings.\nimport * as React from \"react\"\n\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n} from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\nimport { Checkbox } from \"@/components/ui/checkbox\"\nimport { Label } from \"@/components/ui/label\"\nimport { Switch } from \"@/components/ui/switch\"\n\nexport default function AlertDialogPublishExample() {\n  const [ask, setAsk] = React.useState(true)\n  const [open, setOpen] = React.useState(false)\n  const [dontAsk, setDontAsk] = React.useState(false)\n  const [published, setPublished] = React.useState(false)\n  const publishRef = React.useRef<HTMLButtonElement>(null)\n\n  function onButton() {\n    if (published) return setPublished(false)\n    if (!ask) return setPublished(true)\n    setDontAsk(false)\n    setOpen(true)\n  }\n\n  function publish() {\n    setPublished(true)\n    if (dontAsk) setAsk(false)\n    setOpen(false)\n  }\n\n  return (\n    <div className=\"grid w-full max-w-sm gap-4 rounded-xl border bg-card p-4 text-card-foreground\">\n      <div className=\"grid gap-1\">\n        <p className=\"font-medium\">Our winter menu is here</p>\n        <p className=\"text-sm text-muted-foreground\">{published ? \"Published at /blog/winter-menu\" : \"Draft, last edited a few minutes ago\"}</p>\n      </div>\n      <div className=\"flex items-center gap-2\">\n        <Switch id=\"publish-ask\" checked={ask} onCheckedChange={(on) => setAsk(on)} />\n        <Label htmlFor=\"publish-ask\" className=\"font-normal\">\n          Ask before publishing\n        </Label>\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <Button variant={published ? \"outline\" : \"default\"} onClick={onButton}>\n          {published ? \"Unpublish\" : \"Publish\"}\n        </Button>\n        <p role=\"status\" className=\"text-sm text-muted-foreground\">\n          {published ? \"The post is live.\" : \"\"}\n        </p>\n      </div>\n      <AlertDialog open={open} onOpenChange={setOpen}>\n        <AlertDialogContent initialFocus={publishRef}>\n          <AlertDialogHeader>\n            <AlertDialogTitle>Publish this post?</AlertDialogTitle>\n            <AlertDialogDescription>\n              &ldquo;Our winter menu is here&rdquo; goes live at /blog/winter-menu and appears in your RSS feed. You can unpublish it later, but feed readers may keep a copy.\n            </AlertDialogDescription>\n          </AlertDialogHeader>\n          <div className=\"flex items-center gap-2\">\n            <Checkbox id=\"publish-dont-ask\" checked={dontAsk} onCheckedChange={(on) => setDontAsk(on)} />\n            <Label htmlFor=\"publish-dont-ask\" className=\"font-normal\">\n              Don&apos;t ask me again\n            </Label>\n          </div>\n          <AlertDialogFooter>\n            <AlertDialogCancel>Not yet</AlertDialogCancel>\n            <AlertDialogAction ref={publishRef} onClick={publish}>\n              Publish\n            </AlertDialogAction>\n          </AlertDialogFooter>\n        </AlertDialogContent>\n      </AlertDialog>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/alert-dialog-publish.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

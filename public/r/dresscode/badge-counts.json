@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-counts",
+  "type": "registry:block",
+  "title": "Badge: Unread counts",
+  "description": "A count on the corner of a bell button and beside each folder in a nav, capped at 99+, with words for screen readers.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/badge/examples/counts.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/badge-counts.tsx",
+      "content": "\"use client\"\n\n// Unread counts on an icon button and in a side nav. The bell's count sits on its corner and is hidden from\n// screen readers because the button's label already says it (\"Notifications, 3 unread\"); the nav counts\n// add the word \"unread\" for them. Counts over 99 show as 99+. Opening a folder clears its count.\nimport * as React from \"react\"\nimport { Bell, FileText, Inbox, Send } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nconst FOLDERS = [\n  { id: \"inbox\", label: \"Inbox\", Icon: Inbox, unread: 128 },\n  { id: \"drafts\", label: \"Drafts\", Icon: FileText, unread: 3 },\n  { id: \"sent\", label: \"Sent\", Icon: Send, unread: 0 },\n]\n\nconst cap = (n: number) => (n > 99 ? \"99+\" : String(n))\n\nexport default function BadgeCountsExample() {\n  const [alerts, setAlerts] = React.useState(3)\n  const [unread, setUnread] = React.useState<Record<string, number>>(Object.fromEntries(FOLDERS.map((f) => [f.id, f.unread])))\n  const [open, setOpen] = React.useState(\"sent\")\n\n  return (\n    <div className=\"w-full max-w-sm overflow-hidden rounded-xl border bg-card text-card-foreground\">\n      <div className=\"flex items-center justify-between border-b px-4 py-3\">\n        <p className=\"font-medium\">Mail</p>\n        <Button variant=\"ghost\" size=\"icon\" className=\"relative\" aria-label={alerts ? `Notifications, ${alerts} unread` : \"Notifications\"} onClick={() => setAlerts(0)}>\n          <Bell />\n          {alerts > 0 ? (\n            <Badge aria-hidden className=\"absolute -top-0.5 -right-0.5 h-4 min-w-4 px-1 text-[10px] tabular-nums\">\n              {cap(alerts)}\n            </Badge>\n          ) : null}\n        </Button>\n      </div>\n      <nav aria-label=\"Folders\" className=\"grid gap-0.5 p-2\">\n        {FOLDERS.map(({ id, label, Icon }) => {\n          const n = unread[id]\n          return (\n            <Button\n              key={id}\n              variant=\"ghost\"\n              aria-current={open === id ? \"page\" : undefined}\n              className={cn(\"justify-start\", open === id && \"bg-muted\")}\n              onClick={() => {\n                setOpen(id)\n                setUnread((u) => ({ ...u, [id]: 0 }))\n              }}\n            >\n              <Icon data-icon=\"inline-start\" />\n              {label}\n              {n > 0 ? (\n                <Badge variant={id === \"inbox\" ? \"default\" : \"outline\"} className=\"ml-auto tabular-nums\">\n                  {cap(n)}\n                  <span className=\"sr-only\"> unread</span>\n                </Badge>\n              ) : null}\n            </Button>\n          )\n        })}\n      </nav>\n      <p className=\"border-t px-4 py-3 text-sm text-muted-foreground\">Open a folder or the bell to clear its count.</p>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/badge-counts.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

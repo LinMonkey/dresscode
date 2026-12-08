@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-links",
+  "type": "registry:block",
+  "title": "Badge: Tags that are links",
+  "description": "Blog post cards whose topic tags are real links, drawn with the render prop.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "card"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/badge/examples/links.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/badge-links.tsx",
+      "content": "// Tags that are links. render={<a href=\"...\" />} turns the badge into a real link, so it is focusable, shows\n// the theme's focus ring and opens in a new tab; the stock styles shade an <a> badge on hover. The list of\n// tags is named \"Tags\" for screen readers.\nimport { Clock } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\n\nconst POSTS = [\n  {\n    title: \"Moving our docs from Markdown to MDX\",\n    summary: \"What broke, what we kept, and the build step we could finally delete.\",\n    tags: [\"Next.js\", \"MDX\", \"Docs\"],\n    minutes: 6,\n  },\n  {\n    title: \"A color scale that passes contrast in dark mode\",\n    summary: \"Picking the steps by contrast first, then by how they look.\",\n    tags: [\"Design\", \"Accessibility\"],\n    minutes: 9,\n  },\n]\n\nconst slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, \"-\")\n\nexport default function BadgeLinksExample() {\n  return (\n    <div className=\"grid w-full max-w-md gap-4\">\n      {POSTS.map((p) => (\n        <Card key={p.title} size=\"sm\">\n          <CardHeader>\n            <CardTitle>\n              <a href={`#post-${slug(p.title)}`} className=\"hover:underline hover:underline-offset-4\">\n                {p.title}\n              </a>\n            </CardTitle>\n            <CardDescription>{p.summary}</CardDescription>\n          </CardHeader>\n          <CardContent className=\"flex flex-wrap items-center gap-1.5\">\n            <ul aria-label=\"Tags\" className=\"flex flex-wrap gap-1.5\">\n              {p.tags.map((t) => (\n                <li key={t} className=\"flex\">\n                  <Badge variant=\"outline\" render={<a href={`#tag-${slug(t)}`} />}>\n                    {t}\n                  </Badge>\n                </li>\n              ))}\n            </ul>\n            <span className=\"ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground\">\n              <Clock className=\"size-3\" />\n              {p.minutes} min read\n            </span>\n          </CardContent>\n        </Card>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/badge-links.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

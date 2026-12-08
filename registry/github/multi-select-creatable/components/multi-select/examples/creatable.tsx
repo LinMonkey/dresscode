@@ -1,7 +1,8 @@
 "use client"
 
-// Invoice tags: find a tag or type a new one and pick "Create “…”" (or press Enter). New tags join the
-// workspace list, so they show up for the next invoice too.
+// Invoice tags: find a tag or type a new one and pick "Create “…”" at the end of the list. The first
+// match is highlighted, so Enter picks it ("Rush" + Enter adds "Rush job"); Enter creates only when
+// nothing else matches. New tags join the workspace list, so they show up for the next invoice too.
 import * as React from "react"
 import { SparklesIcon } from "lucide-react"
 
@@ -70,7 +71,7 @@ export default function MultiSelectCreatable() {
               Created “{lastCreated}”. It is in the workspace tag list now.
             </>
           ) : (
-            `${tags.length} tags in this workspace. Press Enter to create the one you typed.`
+            `${tags.length} tags in this workspace. For a new one, type its name and pick Create at the end of the list.`
           )}
         </p>
       </CardContent>

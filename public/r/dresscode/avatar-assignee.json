@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-assignee",
+  "type": "registry:block",
+  "title": "Avatar: Assignee picker",
+  "description": "A task's assignee as an avatar button that opens a menu of people with their avatars.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/avatar/examples/assignee.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/avatar-assignee.tsx",
+      "content": "\"use client\"\n\n// An assignee picker on a task. The trigger shows the assignee's avatar, or a dashed circle when nobody is\n// assigned, and its accessible name says what it is for (\"Assignee: Priya Shah\"). The menu lists people\n// with their avatars as radio items: arrow keys move through them and the check marks the current one.\nimport * as React from \"react\"\nimport { UserRound } from \"lucide-react\"\n\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\n\nconst PHOTO = \"https://dresscodeui.com/realestate\"\nconst PEOPLE = [\n  { id: \"priya\", name: \"Priya Shah\", initials: \"PS\", src: `${PHOTO}/agent-priya.webp` },\n  { id: \"daniel\", name: \"Daniel Ortiz\", initials: \"DO\", src: `${PHOTO}/agent-daniel.webp` },\n  { id: \"elena\", name: \"Elena Varga\", initials: \"EV\", src: `${PHOTO}/agent-elena.webp` },\n  { id: \"jonas\", name: \"Jonas Weber\", initials: \"JW\", src: \"\" },\n]\n\nfunction Face({ id, size = \"sm\" }: { id: string; size?: \"sm\" | \"default\" }) {\n  const p = PEOPLE.find((x) => x.id === id)\n  if (!p)\n    return (\n      <span className=\"flex size-6 items-center justify-center rounded-full border border-dashed text-muted-foreground\">\n        <UserRound className=\"size-3.5\" />\n      </span>\n    )\n  return (\n    <Avatar size={size}>\n      {p.src ? <AvatarImage src={p.src} alt=\"\" className=\"object-top\" /> : null}\n      <AvatarFallback>{p.initials}</AvatarFallback>\n    </Avatar>\n  )\n}\n\nexport default function AvatarAssigneeExample() {\n  const [assignee, setAssignee] = React.useState(\"priya\")\n  const person = PEOPLE.find((p) => p.id === assignee)\n\n  return (\n    <div className=\"grid w-full max-w-sm gap-3 rounded-xl border bg-card p-4 text-card-foreground\">\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"grid gap-1\">\n          <p className=\"font-medium\">Update the refund policy page</p>\n          <p className=\"text-sm text-muted-foreground\">Due Friday</p>\n        </div>\n        <Badge variant=\"outline\">In progress</Badge>\n      </div>\n      <div className=\"flex items-center justify-between gap-3 border-t pt-3\">\n        <span className=\"text-sm text-muted-foreground\">Assignee</span>\n        <DropdownMenu>\n          <DropdownMenuTrigger render={<Button variant=\"ghost\" size=\"sm\" className=\"gap-2 pl-1\" aria-label={`Assignee: ${person?.name ?? \"Unassigned\"}`} />}>\n            <Face id={assignee} />\n            {person?.name ?? \"Unassigned\"}\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align=\"end\" className=\"w-52\">\n            <DropdownMenuGroup>\n              <DropdownMenuLabel>Assign to</DropdownMenuLabel>\n              <DropdownMenuRadioGroup value={assignee} onValueChange={(v) => setAssignee(v as string)}>\n                {PEOPLE.map((p) => (\n                  <DropdownMenuRadioItem key={p.id} value={p.id}>\n                    <Face id={p.id} />\n                    {p.name}\n                  </DropdownMenuRadioItem>\n                ))}\n                <DropdownMenuSeparator />\n                <DropdownMenuRadioItem value=\"\">\n                  <Face id=\"\" />\n                  Unassigned\n                </DropdownMenuRadioItem>\n              </DropdownMenuRadioGroup>\n            </DropdownMenuGroup>\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/avatar-assignee.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

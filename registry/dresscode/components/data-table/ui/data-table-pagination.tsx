@@ -27,7 +27,8 @@ function DataTablePagination<TData>({
 }: DataTablePaginationProps<TData>) {
   const labelId = React.useId()
   const { pageIndex, pageSize } = table.getState().pagination
-  const total = table.getFilteredRowModel().rows.length
+  // getRowCount() is the rowCount option with manualPagination, else the rows left after filtering.
+  const total = table.getRowCount()
   const pageCount = Math.max(table.getPageCount(), 1)
   const selectable = Boolean(table.options.enableRowSelection)
   const selected = selectable ? table.getFilteredSelectedRowModel().rows.length : 0

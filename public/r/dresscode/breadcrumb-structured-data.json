@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-structured-data",
+  "type": "registry:block",
+  "title": "Breadcrumb: BreadcrumbList structured data",
+  "description": "One array renders the trail and the JSON-LD that search engines read, shown below the breadcrumb.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "breadcrumb"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/breadcrumb/examples/structured-data.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/breadcrumb-structured-data.tsx",
+      "content": "// One array feeds both the breadcrumb and its BreadcrumbList structured data, so the two never disagree, and\n// search engines can show the trail in results instead of the raw URL. The JSON below is the same object the\n// example puts in a script tag. The last item is the current page, so it has no link in the trail.\nimport * as React from \"react\"\n\nimport { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from \"@/components/ui/breadcrumb\"\n\nconst SITE = \"https://example.com\"\nconst TRAIL = [\n  { name: \"Recipes\", path: \"/recipes\" },\n  { name: \"Soups\", path: \"/recipes/soups\" },\n  { name: \"Roasted tomato soup\", path: \"/recipes/soups/roasted-tomato\" },\n]\n\nconst jsonLd = {\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  itemListElement: TRAIL.map((t, i) => ({ \"@type\": \"ListItem\", position: i + 1, name: t.name, item: SITE + t.path })),\n}\n\nexport default function BreadcrumbStructuredDataExample() {\n  const last = TRAIL.length - 1\n\n  return (\n    <div className=\"grid w-full max-w-lg gap-3\">\n      <script type=\"application/ld+json\" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, \"\\u003c\") }} />\n      <Breadcrumb>\n        <BreadcrumbList>\n          {TRAIL.map((t, i) =>\n            i < last ? (\n              <React.Fragment key={t.path}>\n                <BreadcrumbItem>\n                  <BreadcrumbLink href={SITE + t.path}>{t.name}</BreadcrumbLink>\n                </BreadcrumbItem>\n                <BreadcrumbSeparator />\n              </React.Fragment>\n            ) : (\n              <BreadcrumbItem key={t.path}>\n                <BreadcrumbPage>{t.name}</BreadcrumbPage>\n              </BreadcrumbItem>\n            ),\n          )}\n        </BreadcrumbList>\n      </Breadcrumb>\n      <pre tabIndex={0} aria-label=\"BreadcrumbList JSON-LD\" className=\"max-h-52 overflow-auto rounded-lg border bg-muted/50 p-3 font-mono text-xs leading-relaxed\">\n        {JSON.stringify(jsonLd, null, 2)}\n      </pre>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/breadcrumb-structured-data.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

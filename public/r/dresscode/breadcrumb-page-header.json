@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-page-header",
+  "type": "registry:block",
+  "title": "Breadcrumb: Page header",
+  "description": "A trail above the page's heading, with an icon-only Home link and the current page at the end.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "breadcrumb",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/breadcrumb/examples/page-header.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/breadcrumb-page-header.tsx",
+      "content": "// A page header. The breadcrumb sits above the page's heading and ends with the current page, which the\n// stock BreadcrumbPage marks with aria-current=\"page\". The Home link is only an icon, so it has a hidden\n// \"Home\" label.\nimport { Home, UserPlus } from \"lucide-react\"\n\nimport { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from \"@/components/ui/breadcrumb\"\nimport { Button } from \"@/components/ui/button\"\n\nexport default function BreadcrumbPageHeaderExample() {\n  return (\n    <div className=\"grid w-full max-w-xl gap-3\">\n      <Breadcrumb>\n        <BreadcrumbList>\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#home\">\n              <Home className=\"size-4\" />\n              <span className=\"sr-only\">Home</span>\n            </BreadcrumbLink>\n          </BreadcrumbItem>\n          <BreadcrumbSeparator />\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#settings\">Settings</BreadcrumbLink>\n          </BreadcrumbItem>\n          <BreadcrumbSeparator />\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#workspace\">Workspace</BreadcrumbLink>\n          </BreadcrumbItem>\n          <BreadcrumbSeparator />\n          <BreadcrumbItem>\n            <BreadcrumbPage>Members</BreadcrumbPage>\n          </BreadcrumbItem>\n        </BreadcrumbList>\n      </Breadcrumb>\n      <div className=\"flex flex-wrap items-end justify-between gap-3 border-b pb-4\">\n        <div className=\"grid gap-1\">\n          <h2 className=\"font-heading text-2xl font-semibold tracking-tight\">Members</h2>\n          <p className=\"text-sm text-muted-foreground\">People who can open Northwind Studio, and what each of them can change.</p>\n        </div>\n        <Button size=\"sm\">\n          <UserPlus data-icon=\"inline-start\" />\n          Invite\n        </Button>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/breadcrumb-page-header.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

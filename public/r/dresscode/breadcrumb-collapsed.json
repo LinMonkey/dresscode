@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-collapsed",
+  "type": "registry:block",
+  "title": "Breadcrumb: Collapsed with a dropdown",
+  "description": "A deep folder path that keeps the first and last two folders and puts the rest in a menu behind the ellipsis.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "breadcrumb",
+    "button",
+    "dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/breadcrumb/examples/collapsed.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/breadcrumb-collapsed.tsx",
+      "content": "\"use client\"\n\n// A deep folder path, collapsed in the middle. The first folder and the last two stay; the ones between move\n// into a dropdown menu behind the ellipsis, where they are links. BreadcrumbEllipsis is aria-hidden, so the\n// button around it carries the label and says how many folders it hides.\nimport { FileImage, Folder } from \"lucide-react\"\n\nimport { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from \"@/components/ui/breadcrumb\"\nimport { Button } from \"@/components/ui/button\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\n\nconst HIDDEN = [\n  { label: \"Clients\", href: \"#clients\" },\n  { label: \"Harborview\", href: \"#harborview\" },\n  { label: \"2026\", href: \"#2026\" },\n]\nconst FILES = [\"logo-full-color.svg\", \"logo-one-color.svg\", \"logo-mark.png\"]\n\nexport default function BreadcrumbCollapsedExample() {\n  return (\n    <div className=\"grid w-full max-w-md gap-3 rounded-xl border bg-card p-4 text-card-foreground\">\n      <Breadcrumb>\n        <BreadcrumbList>\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#drive\">Drive</BreadcrumbLink>\n          </BreadcrumbItem>\n          <BreadcrumbSeparator />\n          <BreadcrumbItem>\n            <DropdownMenu>\n              <DropdownMenuTrigger render={<Button variant=\"ghost\" size=\"icon-xs\" aria-label={`Show ${HIDDEN.length} more folders`} />}>\n                <BreadcrumbEllipsis />\n              </DropdownMenuTrigger>\n              <DropdownMenuContent align=\"start\" className=\"w-44\">\n                {HIDDEN.map((f) => (\n                  <DropdownMenuItem key={f.label} render={<a href={f.href} />}>\n                    <Folder />\n                    {f.label}\n                  </DropdownMenuItem>\n                ))}\n              </DropdownMenuContent>\n            </DropdownMenu>\n          </BreadcrumbItem>\n          <BreadcrumbSeparator />\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#brand\">Brand</BreadcrumbLink>\n          </BreadcrumbItem>\n          <BreadcrumbSeparator />\n          <BreadcrumbItem>\n            <BreadcrumbPage>Logo files</BreadcrumbPage>\n          </BreadcrumbItem>\n        </BreadcrumbList>\n      </Breadcrumb>\n      <ul className=\"grid gap-1 text-sm\">\n        {FILES.map((f) => (\n          <li key={f} className=\"flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-muted\">\n            <FileImage className=\"size-4 text-muted-foreground\" />\n            {f}\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/breadcrumb-collapsed.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

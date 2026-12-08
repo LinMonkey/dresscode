@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog-delete",
+  "type": "registry:block",
+  "title": "Alert Dialog: Delete with a pending state",
+  "description": "Focus starts on Cancel; Delete shows a spinner and the dialog closes only when the delete is done.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "alert-dialog",
+    "button",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/alert-dialog/examples/delete.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/alert-dialog-delete.tsx",
+      "content": "\"use client\"\n\n// Deleting something that can't come back. Focus starts on Cancel (initialFocus), so a quick Enter doesn't\n// delete. The stock AlertDialogAction is a plain button that doesn't close the dialog, which is what a slow\n// delete needs: it shows a spinner, both buttons wait, and the dialog closes only when the work is done.\n// Afterward the trigger is disabled, so finalFocus sends focus to the Reset button instead.\nimport * as React from \"react\"\nimport { flushSync } from \"react-dom\"\nimport { Trash2 } from \"lucide-react\"\n\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\nexport default function AlertDialogDeleteExample() {\n  const [open, setOpen] = React.useState(false)\n  const [deleting, setDeleting] = React.useState(false)\n  const [deleted, setDeleted] = React.useState(false)\n  const cancelRef = React.useRef<HTMLButtonElement>(null)\n  const resetRef = React.useRef<HTMLButtonElement>(null)\n  const triggerRef = React.useRef<HTMLButtonElement>(null)\n\n  function remove() {\n    setDeleting(true)\n    setTimeout(() => {\n      setDeleting(false)\n      setDeleted(true)\n      setOpen(false)\n    }, 1400)\n  }\n\n  return (\n    <div className=\"grid w-full max-w-sm gap-3 rounded-xl border bg-card p-4 text-card-foreground\">\n      <div className=\"grid gap-1\">\n        <p className=\"font-medium\">{deleted ? \"Workspace deleted\" : \"Delete this workspace\"}</p>\n        <p className=\"text-sm text-muted-foreground\">\n          {deleted ? \"Northwind Studio and its 38 documents are gone.\" : \"Removes Northwind Studio, its 38 documents and every member's access.\"}\n        </p>\n      </div>\n      {deleted ? (\n        <Button\n          ref={resetRef}\n          variant=\"ghost\"\n          size=\"sm\"\n          className=\"justify-self-start\"\n          onClick={() => {\n            flushSync(() => setDeleted(false))\n            triggerRef.current?.focus()\n          }}\n        >\n          Reset example\n        </Button>\n      ) : null}\n      <AlertDialog open={open} onOpenChange={(o) => !deleting && setOpen(o)}>\n        <AlertDialogTrigger ref={triggerRef} render={<Button variant=\"destructive\" className=\"justify-self-start\" />} disabled={deleted}>\n          <Trash2 data-icon=\"inline-start\" />\n          Delete workspace\n        </AlertDialogTrigger>\n        <AlertDialogContent initialFocus={cancelRef} finalFocus={() => resetRef.current ?? true}>\n          <AlertDialogHeader>\n            <AlertDialogTitle>Delete Northwind Studio?</AlertDialogTitle>\n            <AlertDialogDescription>All 38 documents and their history are deleted for everyone. This can&apos;t be undone.</AlertDialogDescription>\n          </AlertDialogHeader>\n          <AlertDialogFooter>\n            <AlertDialogCancel ref={cancelRef} disabled={deleting}>\n              Cancel\n            </AlertDialogCancel>\n            <AlertDialogAction variant=\"destructive\" onClick={remove} disabled={deleting} focusableWhenDisabled>\n              {deleting ? <Spinner data-icon=\"inline-start\" /> : null}\n              {deleting ? \"Deleting\" : \"Delete workspace\"}\n            </AlertDialogAction>\n          </AlertDialogFooter>\n        </AlertDialogContent>\n      </AlertDialog>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/alert-dialog-delete.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

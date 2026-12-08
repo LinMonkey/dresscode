@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-group",
+  "type": "registry:block",
+  "title": "Avatar: Stacked group with a count",
+  "description": "Who a project is shared with: four faces, a +5 count and a sentence that names them; switch the size.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "card",
+    "toggle-group"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/avatar/examples/group.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/avatar-group.tsx",
+      "content": "\"use client\"\n\n// Who a project is shared with: a stacked AvatarGroup with an AvatarGroupCount for the rest. Faces and \"+5\"\n// mean little read out one by one, so the stack is hidden from screen readers and the sentence beside it\n// names the people. The size switch shows the group following the avatars' size (sm, default, lg).\nimport * as React from \"react\"\n\nimport { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\n\nconst PHOTO = \"https://dresscodeui.com/realestate\"\nconst PEOPLE = [\n  { name: \"Elena Varga\", initials: \"EV\", src: `${PHOTO}/agent-elena.webp` },\n  { name: \"Daniel Ortiz\", initials: \"DO\", src: `${PHOTO}/agent-daniel.webp` },\n  { name: \"Priya Shah\", initials: \"PS\", src: `${PHOTO}/agent-priya.webp` },\n  { name: \"Maya Lin\", initials: \"ML\", src: `${PHOTO}/agent-maya.webp` },\n]\nconst OTHERS = 5\n\ntype Size = \"sm\" | \"default\" | \"lg\"\n\nexport default function AvatarGroupExample() {\n  const [size, setSize] = React.useState<Size>(\"default\")\n\n  return (\n    <div className=\"grid w-full max-w-sm gap-4\">\n      <Card>\n        <CardHeader>\n          <CardTitle>Spring campaign</CardTitle>\n          <CardDescription>Shared with {PEOPLE.length + OTHERS} people</CardDescription>\n        </CardHeader>\n        <CardContent className=\"flex items-center gap-3\">\n          <AvatarGroup aria-hidden>\n            {PEOPLE.map((p) => (\n              <Avatar key={p.name} size={size}>\n                <AvatarImage src={p.src} alt=\"\" className=\"object-top\" />\n                <AvatarFallback>{p.initials}</AvatarFallback>\n              </Avatar>\n            ))}\n            <AvatarGroupCount className=\"text-xs font-medium\">+{OTHERS}</AvatarGroupCount>\n          </AvatarGroup>\n          <p className=\"text-sm text-muted-foreground\">\n            {PEOPLE[0].name}, {PEOPLE[1].name} and {PEOPLE.length - 2 + OTHERS} others\n          </p>\n        </CardContent>\n        <CardFooter>\n          <Button variant=\"outline\" size=\"sm\">\n            Manage access\n          </Button>\n        </CardFooter>\n      </Card>\n      <ToggleGroup\n        variant=\"outline\"\n        size=\"sm\"\n        spacing={0}\n        value={[size]}\n        onValueChange={(v) => v[0] && setSize(v[0] as Size)}\n        aria-label=\"Avatar size\"\n        className=\"justify-self-center\"\n      >\n        <ToggleGroupItem value=\"sm\">Small</ToggleGroupItem>\n        <ToggleGroupItem value=\"default\">Default</ToggleGroupItem>\n        <ToggleGroupItem value=\"lg\">Large</ToggleGroupItem>\n      </ToggleGroup>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/avatar-group.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

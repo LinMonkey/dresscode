@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-products",
+  "type": "registry:block",
+  "title": "Skeleton: Product grid with photos",
+  "description": "Each photo keeps its own placeholder until that image has loaded, so the grid never jumps.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "skeleton"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/skeleton/examples/products.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/skeleton-products.tsx",
+      "content": "\"use client\"\n\n// A product grid where each photo has its own skeleton. The text arrives with the data, but every image\n// keeps a bone in its square until that image has loaded, so slow photos don't leave holes or push the\n// grid around. The alt text is set from the start; the bone is only a picture of \"not yet\".\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Skeleton } from \"@/components/ui/skeleton\"\nimport { cn } from \"@/lib/utils\"\n\n// bg-muted can match a card's own color in dark themes, so the bones use a tint of the text color, and\n// they stop pulsing for people who ask the system for reduced motion.\nfunction Bone({ className }: { className?: string }) {\n  return <Skeleton className={cn(\"bg-foreground/10 motion-reduce:animate-none\", className)} />\n}\n\nconst PHOTO = \"https://dresscodeui.com/ecommerce\"\nconst PRODUCTS = [\n  { name: \"Merino crew neck\", price: \"$118\", src: `${PHOTO}/sweater-moss.webp` },\n  { name: \"Lounge trousers\", price: \"$76\", src: `${PHOTO}/pant-grey.webp` },\n  { name: \"Cotton tee\", price: \"$32\", src: `${PHOTO}/tee-white.webp` },\n  { name: \"Knit crew, oat\", price: \"$118\", src: `${PHOTO}/sweater-oat.webp` },\n]\n\nfunction Photo({ src, alt }: { src: string; alt: string }) {\n  const [ready, setReady] = React.useState(false)\n  return (\n    <div className=\"relative aspect-square overflow-hidden rounded-lg\">\n      {ready ? null : <Bone className=\"absolute inset-0 size-full rounded-none\" />}\n      {/* eslint-disable-next-line @next/next/no-img-element -- plain img so the example runs outside Next.js too */}\n      <img\n        src={src}\n        alt={alt}\n        loading=\"lazy\"\n        onLoad={() => setReady(true)}\n        ref={(el) => {\n          if (el?.complete && el.naturalWidth) setReady(true)\n        }}\n        className={cn(\"size-full object-cover transition-opacity duration-300 motion-reduce:transition-none\", ready ? \"opacity-100\" : \"opacity-0\")}\n      />\n    </div>\n  )\n}\n\nexport default function SkeletonProductsExample() {\n  const [round, setRound] = React.useState(0)\n\n  return (\n    <div className=\"grid w-full max-w-lg gap-4\">\n      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"font-medium\">Knitwear and basics</p>\n        <Button variant=\"outline\" size=\"sm\" onClick={() => setRound((r) => r + 1)}>\n          Reload photos\n        </Button>\n      </div>\n      <ul className=\"grid grid-cols-2 gap-4 sm:grid-cols-4\">\n        {PRODUCTS.map((p) => (\n          <li key={`${round}-${p.name}`} className=\"grid gap-2\">\n            <Photo src={`${p.src}?v=${round}`} alt={p.name} />\n            <div className=\"grid gap-0.5 text-sm\">\n              <span className=\"font-medium\">{p.name}</span>\n              <span className=\"text-muted-foreground\">{p.price}</span>\n            </div>\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/skeleton-products.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-plans",
+  "type": "registry:block",
+  "title": "Badge: Labels on a plan picker",
+  "description": "Most popular and Current plan badges inside radio cards, and a 2 months free badge on the yearly switch.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "label",
+    "radio-group",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/badge/examples/plans.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/badge-plans.tsx",
+      "content": "\"use client\"\n\n// Labels on a plan picker. \"Most popular\" and \"Current plan\" are badges inside the radio cards, so they are\n// read with the plan's name; the yearly switch carries a \"2 months free\" badge whose text is true for the\n// prices shown (yearly is ten times monthly).\nimport * as React from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Label } from \"@/components/ui/label\"\nimport { RadioGroup, RadioGroupItem } from \"@/components/ui/radio-group\"\nimport { Switch } from \"@/components/ui/switch\"\n\nconst PLANS = [\n  { id: \"starter\", name: \"Starter\", monthly: 0, note: \"1 project, community support\" },\n  { id: \"pro\", name: \"Pro\", monthly: 12, note: \"Unlimited projects, email support\", popular: true },\n  { id: \"team\", name: \"Team\", monthly: 29, note: \"Shared workspace, roles, audit log\" },\n]\nconst CURRENT = \"starter\"\n\nexport default function BadgePlansExample() {\n  const [yearly, setYearly] = React.useState(true)\n  const [plan, setPlan] = React.useState(\"pro\")\n  const price = (m: number) => (m === 0 ? \"Free\" : yearly ? `$${m * 10}/yr` : `$${m}/mo`)\n\n  return (\n    <div className=\"grid w-full max-w-md gap-4\">\n      <div className=\"flex items-center gap-2\">\n        <Switch id=\"badge-plans-yearly\" checked={yearly} onCheckedChange={setYearly} />\n        <Label htmlFor=\"badge-plans-yearly\">Bill yearly</Label>\n        <Badge variant=\"outline\">2 months free</Badge>\n      </div>\n      <RadioGroup value={plan} onValueChange={(v) => setPlan(v as string)} aria-label=\"Plan\" className=\"gap-2\">\n        {PLANS.map((p) => (\n          <Label\n            key={p.id}\n            htmlFor={`badge-plans-${p.id}`}\n            className=\"flex items-start gap-3 rounded-lg border p-3 font-normal has-data-checked:border-primary has-data-checked:bg-primary/5\"\n          >\n            <RadioGroupItem id={`badge-plans-${p.id}`} value={p.id} className=\"mt-0.5\" />\n            <span className=\"grid flex-1 gap-1\">\n              <span className=\"flex flex-wrap items-center gap-1.5\">\n                <span className=\"font-medium\">{p.name}</span>\n                {p.popular ? <Badge>Most popular</Badge> : null}\n                {p.id === CURRENT ? <Badge variant=\"outline\">Current plan</Badge> : null}\n              </span>\n              <span className=\"text-sm text-muted-foreground\">{p.note}</span>\n            </span>\n            <span className=\"font-medium tabular-nums\">{price(p.monthly)}</span>\n          </Label>\n        ))}\n      </RadioGroup>\n      <Button disabled={plan === CURRENT}>{plan === CURRENT ? \"This is your plan\" : `Switch to ${PLANS.find((p) => p.id === plan)?.name}`}</Button>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/badge-plans.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

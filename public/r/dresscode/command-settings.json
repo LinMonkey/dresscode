@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-settings",
+  "type": "registry:block",
+  "title": "Command: Settings search with keywords",
+  "description": "Grouped settings that also match the words people type for them: password, card, dark.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "command"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/command/examples/settings.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/command-settings.tsx",
+      "content": "\"use client\"\n\n// A settings search that sits in the page. Groups keep the results sorted by area, and keywords give each\n// setting the other words people type: \"password\" finds Two-step sign-in, \"card\" finds Payment method,\n// \"dark\" finds Appearance. The list is always open here, so Command is used without a dialog or popover.\nimport * as React from \"react\"\nimport { Bell, CreditCard, KeyRound, Mail, Palette, Receipt, ShieldCheck, UserRound } from \"lucide-react\"\n\nimport { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from \"@/components/ui/command\"\n\nconst GROUPS = [\n  {\n    heading: \"Account\",\n    items: [\n      { label: \"Profile\", Icon: UserRound, keywords: [\"name\", \"photo\", \"avatar\"] },\n      { label: \"Two-step sign-in\", Icon: ShieldCheck, keywords: [\"password\", \"security\", \"2fa\", \"authenticator\"] },\n      { label: \"API keys\", Icon: KeyRound, keywords: [\"token\", \"developer\"] },\n    ],\n  },\n  {\n    heading: \"Billing\",\n    items: [\n      { label: \"Payment method\", Icon: CreditCard, keywords: [\"card\", \"visa\", \"bank\"] },\n      { label: \"Invoices\", Icon: Receipt, keywords: [\"receipt\", \"tax\", \"vat\"] },\n    ],\n  },\n  {\n    heading: \"Preferences\",\n    items: [\n      { label: \"Appearance\", Icon: Palette, keywords: [\"theme\", \"dark\", \"light\", \"color\"] },\n      { label: \"Notifications\", Icon: Bell, keywords: [\"alerts\", \"push\"] },\n      { label: \"Email digest\", Icon: Mail, keywords: [\"newsletter\", \"weekly\", \"summary\"] },\n    ],\n  },\n]\n\nexport default function CommandSettingsExample() {\n  const [opened, setOpened] = React.useState(\"\")\n\n  return (\n    <div className=\"grid w-full max-w-sm gap-3\">\n      <Command label=\"Search settings\" className=\"rounded-xl! border shadow-sm\">\n        <CommandInput placeholder=\"Search settings, try “password”\" />\n        <CommandList className=\"max-h-80\">\n          <CommandEmpty>No setting matches that.</CommandEmpty>\n          {GROUPS.map((g, i) => (\n            <React.Fragment key={g.heading}>\n              {i > 0 ? <CommandSeparator /> : null}\n              <CommandGroup heading={g.heading}>\n                {g.items.map(({ label, Icon, keywords }) => (\n                  <CommandItem key={label} keywords={keywords} onSelect={() => setOpened(`${g.heading}, ${label}`)}>\n                    <Icon />\n                    {label}\n                  </CommandItem>\n                ))}\n              </CommandGroup>\n            </React.Fragment>\n          ))}\n        </CommandList>\n      </Command>\n      <p role=\"status\" className=\"text-sm text-muted-foreground\">\n        {opened ? `Opened ${opened}` : \"Pick a setting to open it.\"}\n      </p>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/command-settings.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

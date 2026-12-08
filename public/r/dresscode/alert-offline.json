@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-offline",
+  "type": "registry:block",
+  "title": "Alert: Offline banner",
+  "description": "A full-width alert across the top of a document when the browser goes offline, with a switch to try it.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "alert",
+    "button",
+    "label",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/alert/examples/offline.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/alert-offline.tsx",
+      "content": "\"use client\"\n\n// A full-width banner when the connection drops. It listens to the browser's online and offline events\n// (and has a switch to try it here), and it is drawn as an Alert with the corners and side borders taken\n// off. Going offline is urgent, so it keeps the stock role=\"alert\"; coming back is announced politely.\nimport * as React from \"react\"\nimport { CloudOff } from \"lucide-react\"\n\nimport { Alert, AlertDescription, AlertTitle } from \"@/components/ui/alert\"\nimport { Button } from \"@/components/ui/button\"\nimport { Label } from \"@/components/ui/label\"\nimport { Switch } from \"@/components/ui/switch\"\n\nfunction subscribe(onChange: () => void) {\n  window.addEventListener(\"online\", onChange)\n  window.addEventListener(\"offline\", onChange)\n  return () => {\n    window.removeEventListener(\"online\", onChange)\n    window.removeEventListener(\"offline\", onChange)\n  }\n}\n\nexport default function AlertOfflineExample() {\n  const browserOffline = React.useSyncExternalStore(\n    subscribe,\n    () => !navigator.onLine,\n    () => false,\n  )\n  const [tryOffline, setTryOffline] = React.useState(false)\n  const offline = browserOffline || tryOffline\n  // \"Back online\" is set when offline turns false, during render (React's pattern for reacting to a change).\n  const [wasOffline, setWasOffline] = React.useState(offline)\n  const [back, setBack] = React.useState(\"\")\n  if (offline !== wasOffline) {\n    setWasOffline(offline)\n    setBack(offline ? \"\" : \"Back online. Your changes are saved.\")\n  }\n\n  return (\n    <div className=\"grid w-full max-w-lg gap-4\">\n      <div className=\"overflow-hidden rounded-xl border bg-card text-card-foreground\">\n        {offline ? (\n          <Alert className=\"rounded-none border-x-0 border-t-0 bg-muted/50\">\n            <CloudOff />\n            <AlertTitle>You&apos;re offline</AlertTitle>\n            <AlertDescription>Edits are kept on this device and saved when you reconnect.</AlertDescription>\n          </Alert>\n        ) : null}\n        <div className=\"grid gap-3 p-4\">\n          <p className=\"font-medium\">Q4 planning notes</p>\n          <p className=\"text-sm text-muted-foreground\">Hiring plan, the pricing test and the January launch list. Last edited by Maya, 10 minutes ago.</p>\n          <div className=\"flex gap-2\">\n            <Button size=\"sm\">Share</Button>\n            <Button size=\"sm\" variant=\"outline\">\n              History\n            </Button>\n          </div>\n        </div>\n      </div>\n      <div className=\"flex items-center gap-2\">\n        <Switch id=\"alert-offline-try\" checked={tryOffline} onCheckedChange={setTryOffline} />\n        <Label htmlFor=\"alert-offline-try\">Pretend to be offline</Label>\n      </div>\n      <p role=\"status\" aria-live=\"polite\" className=\"sr-only\">\n        {back}\n      </p>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/alert-offline.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

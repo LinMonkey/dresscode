@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-switcher",
+  "type": "registry:block",
+  "title": "Breadcrumb: Workspace and project switchers",
+  "description": "Crumbs with a button beside them that opens a radio menu of the other workspaces or projects.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "breadcrumb",
+    "button",
+    "dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/breadcrumb/examples/switcher.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/breadcrumb-switcher.tsx",
+      "content": "\"use client\"\n\n// Crumbs that switch. The workspace and project crumbs are links with a small button beside each that opens a\n// radio menu of the other workspaces or projects, so moving to a sibling doesn't mean going up a level first.\n// Each button's label says what it switches, and the line under the trail tells screen readers what changed.\nimport * as React from \"react\"\nimport { ChevronsUpDown } from \"lucide-react\"\n\nimport { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from \"@/components/ui/breadcrumb\"\nimport { Button } from \"@/components/ui/button\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\n\nconst PROJECTS: Record<string, string[]> = {\n  Northwind: [\"Website refresh\", \"Spring catalog\", \"Mobile app\"],\n  \"Acme Retail\": [\"Store locator\", \"Loyalty emails\"],\n  Personal: [\"Portfolio\"],\n}\n\nfunction SiblingMenu({ label, value, options, onChange }: { label: string; value: string; options: string[]; onChange: (v: string) => void }) {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"ghost\" size=\"icon-xs\" aria-label={`Switch ${label.toLowerCase()}`} />}>\n        <ChevronsUpDown />\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align=\"start\" className=\"w-48\">\n        <DropdownMenuRadioGroup value={value} onValueChange={(v) => onChange(v as string)}>\n          <DropdownMenuLabel>{label}s</DropdownMenuLabel>\n          {options.map((o) => (\n            <DropdownMenuRadioItem key={o} value={o} closeOnClick>\n              {o}\n            </DropdownMenuRadioItem>\n          ))}\n        </DropdownMenuRadioGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}\n\nexport default function BreadcrumbSwitcherExample() {\n  const [team, setTeam] = React.useState(\"Northwind\")\n  const [project, setProject] = React.useState(\"Website refresh\")\n\n  return (\n    <div className=\"grid w-full max-w-md gap-3 rounded-xl border bg-card p-4 text-card-foreground\">\n      <Breadcrumb>\n        <BreadcrumbList>\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#workspace\">{team}</BreadcrumbLink>\n            <SiblingMenu\n              label=\"Workspace\"\n              value={team}\n              options={Object.keys(PROJECTS)}\n              onChange={(t) => {\n                setTeam(t)\n                setProject(PROJECTS[t][0])\n              }}\n            />\n          </BreadcrumbItem>\n          <BreadcrumbSeparator />\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#project\">{project}</BreadcrumbLink>\n            <SiblingMenu label=\"Project\" value={project} options={PROJECTS[team]} onChange={setProject} />\n          </BreadcrumbItem>\n          <BreadcrumbSeparator />\n          <BreadcrumbItem>\n            <BreadcrumbPage>Issues</BreadcrumbPage>\n          </BreadcrumbItem>\n        </BreadcrumbList>\n      </Breadcrumb>\n      <p role=\"status\" className=\"text-sm text-muted-foreground\">\n        Showing open issues in {project}, {team}.\n      </p>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/breadcrumb-switcher.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

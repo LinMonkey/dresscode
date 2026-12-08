@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-fallback",
+  "type": "registry:block",
+  "title": "Avatar: Initials when a photo fails",
+  "description": "A photo that loads, one that is missing and a person with no photo; the fallback waits a moment before showing.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "avatar",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/avatar/examples/fallback.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/avatar-fallback.tsx",
+      "content": "\"use client\"\n\n// What happens when a photo is slow or missing. Base UI renders AvatarImage only once the image has\n// loaded; until then, or if it fails, AvatarFallback shows the initials. delay on the fallback waits a\n// moment first, so a photo that loads quickly doesn't flash initials. The status under each person comes\n// from onLoadingStatusChange. Each name is printed under its avatar, so the avatars are hidden from screen\n// readers and the initials aren't spelled out.\nimport * as React from \"react\"\n\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\n\nconst PEOPLE = [\n  { name: \"Priya Shah\", initials: \"PS\", src: \"https://dresscodeui.com/realestate/agent-priya.webp\", note: \"Photo loads\" },\n  { name: \"Tom Becker\", initials: \"TB\", src: \"https://dresscodeui.com/realestate/missing-photo.webp\", note: \"Photo missing\" },\n  { name: \"Ana Ruiz\", initials: \"AR\", src: \"\", note: \"No photo set\" },\n]\n\ntype LoadStatus = \"idle\" | \"loading\" | \"loaded\" | \"error\"\n\nfunction Person({ name, initials, src, note }: (typeof PEOPLE)[number]) {\n  const [status, setStatus] = React.useState<LoadStatus>(\"idle\")\n  return (\n    <li className=\"grid justify-items-center gap-2 text-center\">\n      <Avatar size=\"lg\" className=\"size-14\" aria-hidden>\n        {src ? <AvatarImage src={src} alt=\"\" className=\"object-top\" onLoadingStatusChange={setStatus} /> : null}\n        <AvatarFallback delay={src ? 400 : 0} className=\"text-base\">\n          {initials}\n        </AvatarFallback>\n      </Avatar>\n      <div className=\"grid gap-0.5\">\n        <p className=\"text-sm font-medium\">{name}</p>\n        <p className=\"text-xs text-muted-foreground\">\n          {note}\n          {src ? `: ${status === \"loaded\" ? \"shown\" : status === \"error\" ? \"initials\" : \"waiting\"}` : \"\"}\n        </p>\n      </div>\n    </li>\n  )\n}\n\nexport default function AvatarFallbackExample() {\n  const [round, setRound] = React.useState(0)\n\n  return (\n    <div className=\"grid w-full max-w-md gap-5\">\n      <ul className=\"grid grid-cols-3 gap-4\">\n        {PEOPLE.map((p) => (\n          <Person key={`${round}-${p.name}`} {...p} src={p.src ? `${p.src}?v=${round}` : \"\"} />\n        ))}\n      </ul>\n      <Button variant=\"outline\" size=\"sm\" className=\"justify-self-center\" onClick={() => setRound((r) => r + 1)}>\n        Load the photos again\n      </Button>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/avatar-fallback.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

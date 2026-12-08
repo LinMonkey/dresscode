@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu-sort",
+  "type": "registry:block",
+  "title": "Dropdown Menu: Sort with radio items",
+  "description": "Two radio groups under labels pick the field and the direction, and the button says the current order.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/dropdown-menu/examples/sort.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/dropdown-menu-sort.tsx",
+      "content": "\"use client\"\n\n// A sort menu over a product list. The button says the current order; inside, a radio group picks what to\n// sort by and a second one picks the direction, each under its own label. Radio items stay open when\n// clicked, so both can be set before the menu closes, and the list re-sorts at once.\nimport * as React from \"react\"\nimport { ArrowDownUp } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\n\ntype Product = { name: string; price: number; added: number; rating: number }\nconst PRODUCTS: Product[] = [\n  { name: \"Merino crew neck\", price: 118, added: 3, rating: 4.8 },\n  { name: \"Lounge trousers\", price: 76, added: 1, rating: 4.5 },\n  { name: \"Cotton tee\", price: 32, added: 4, rating: 4.6 },\n  { name: \"Field jacket\", price: 148, added: 2, rating: 4.9 },\n]\n\nconst BY = { added: \"Date added\", price: \"Price\", rating: \"Rating\", name: \"Name\" } as const\ntype By = keyof typeof BY\n\nexport default function DropdownMenuSortExample() {\n  const [by, setBy] = React.useState<By>(\"added\")\n  const [dir, setDir] = React.useState<\"asc\" | \"desc\">(\"desc\")\n  const sorted = [...PRODUCTS].sort((a, b) => {\n    const x = by === \"name\" ? a.name.localeCompare(b.name) : a[by] - b[by]\n    return dir === \"asc\" ? x : -x\n  })\n  const words =\n    by === \"name\" ? (dir === \"asc\" ? \"A to Z\" : \"Z to A\") : by === \"added\" ? (dir === \"desc\" ? \"newest first\" : \"oldest first\") : dir === \"desc\" ? \"high to low\" : \"low to high\"\n\n  return (\n    <div className=\"grid w-full max-w-sm gap-3\">\n      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"font-medium\">{PRODUCTS.length} products</p>\n        <DropdownMenu>\n          <DropdownMenuTrigger render={<Button variant=\"outline\" size=\"sm\" />}>\n            <ArrowDownUp data-icon=\"inline-start\" />\n            {BY[by]}, {words}\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align=\"end\" className=\"w-48\">\n            <DropdownMenuGroup>\n              <DropdownMenuLabel>Sort by</DropdownMenuLabel>\n              <DropdownMenuRadioGroup value={by} onValueChange={(v) => setBy(v as By)}>\n                {(Object.keys(BY) as By[]).map((k) => (\n                  <DropdownMenuRadioItem key={k} value={k}>\n                    {BY[k]}\n                  </DropdownMenuRadioItem>\n                ))}\n              </DropdownMenuRadioGroup>\n            </DropdownMenuGroup>\n            <DropdownMenuSeparator />\n            <DropdownMenuGroup>\n              <DropdownMenuLabel>Order</DropdownMenuLabel>\n              <DropdownMenuRadioGroup value={dir} onValueChange={(v) => setDir(v as \"asc\" | \"desc\")}>\n                <DropdownMenuRadioItem value=\"asc\">Ascending</DropdownMenuRadioItem>\n                <DropdownMenuRadioItem value=\"desc\">Descending</DropdownMenuRadioItem>\n              </DropdownMenuRadioGroup>\n            </DropdownMenuGroup>\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </div>\n      <ol className=\"divide-y rounded-lg border\">\n        {sorted.map((p) => (\n          <li key={p.name} className=\"flex items-center justify-between gap-3 px-3 py-2 text-sm\">\n            <span>{p.name}</span>\n            <span className=\"text-muted-foreground tabular-nums\">\n              ${p.price} <span aria-hidden>·</span> {p.rating}\n              <span className=\"sr-only\"> stars</span>\n            </span>\n          </li>\n        ))}\n      </ol>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/dropdown-menu-sort.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

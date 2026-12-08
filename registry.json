@@ -4329,6 +4329,330 @@
       "docs": "The example is in components/dresscode/accordion-checkout.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
     },
     {
+      "name": "alert-form-errors",
+      "type": "registry:block",
+      "title": "Alert: Error summary above a form",
+      "description": "Submitting with mistakes lists them in a destructive alert; each one is a link that moves focus to its field.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert/examples/form-errors.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-form-errors.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-form-errors.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-actions",
+      "type": "registry:block",
+      "title": "Alert: With an action button",
+      "description": "A trial notice with Upgrade and an update notice with Reload, pinned to the corner with AlertAction.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert/examples/actions.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-actions.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-actions.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-dismiss",
+      "type": "registry:block",
+      "title": "Alert: Dismissible notice",
+      "description": "A maintenance notice with a labelled close button; focus moves to the button that brings it back.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert/examples/dismiss.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-dismiss.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-dismiss.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-payment",
+      "type": "registry:block",
+      "title": "Alert: Failed payment with retry",
+      "description": "A destructive alert on a billing card that says what happened and what's next; Retry fails once, then succeeds.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "card",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert/examples/payment.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-payment.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-payment.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-import",
+      "type": "registry:block",
+      "title": "Alert: Progress that updates",
+      "description": "One alert follows a CSV import from ready to progress to the result, with a link to the skipped rows.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "progress",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert/examples/import.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-import.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-import.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-offline",
+      "type": "registry:block",
+      "title": "Alert: Offline banner",
+      "description": "A full-width alert across the top of a document when the browser goes offline, with a switch to try it.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "label",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert/examples/offline.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-offline.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-offline.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-steps",
+      "type": "registry:block",
+      "title": "Alert: Steps, a value to copy and links",
+      "description": "A domain that isn't verified yet: numbered steps, the DNS record with a copy button and a check that turns into a confirmation.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert/examples/steps.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-steps.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-steps.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-dialog-delete",
+      "type": "registry:block",
+      "title": "Alert Dialog: Delete with a pending state",
+      "description": "Focus starts on Cancel; Delete shows a spinner and the dialog closes only when the delete is done.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "button",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert-dialog/examples/delete.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-dialog-delete.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-dialog-delete.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-dialog-allow",
+      "type": "registry:block",
+      "title": "Alert Dialog: Small permission prompt",
+      "description": "size=\"sm\" with an icon asks before turning on notifications, with two equal buttons.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert-dialog/examples/allow.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-dialog-allow.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-dialog-allow.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-dialog-unsaved",
+      "type": "registry:block",
+      "title": "Alert Dialog: Leave with unsaved changes",
+      "description": "Section links open the dialog from code when the form has changes: keep editing, discard, or save and leave.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "alert-dialog",
+        "button",
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert-dialog/examples/unsaved.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-dialog-unsaved.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-dialog-unsaved.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-dialog-cancel-subscription",
+      "type": "registry:block",
+      "title": "Alert Dialog: Cancel a plan, with an error",
+      "description": "The first try fails and says so inside the dialog; Try again works and the card shows the plan's end date.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "badge",
+        "button",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert-dialog/examples/cancel-subscription.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-dialog-cancel-subscription.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-dialog-cancel-subscription.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-dialog-session",
+      "type": "registry:block",
+      "title": "Alert Dialog: Session timeout warning",
+      "description": "A one-minute countdown with Stay signed in and Sign out, announced at 30 and 10 seconds.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert-dialog/examples/session.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-dialog-session.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-dialog-session.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-dialog-bulk",
+      "type": "registry:block",
+      "title": "Alert Dialog: Archive several items",
+      "description": "Pick projects, then confirm a dialog that lists them by name; Undo brings them back.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "button",
+        "checkbox",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert-dialog/examples/bulk.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-dialog-bulk.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-dialog-bulk.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "alert-dialog-publish",
+      "type": "registry:block",
+      "title": "Alert Dialog: Confirm with Don't ask again",
+      "description": "A harmless confirmation that people can turn off, and a switch on the card that turns it back on.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "alert-dialog",
+        "button",
+        "checkbox",
+        "label",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/alert-dialog/examples/publish.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/alert-dialog-publish.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/alert-dialog-publish.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "Autocomplete",
@@ -4524,6 +4848,461 @@
         }
       ],
       "docs": "The example is in components/dresscode/autocomplete-form-field.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "avatar-status",
+      "type": "registry:block",
+      "title": "Avatar: Presence dot",
+      "description": "A profile header whose AvatarBadge shows Online, Away or Do not disturb, with the status also written out.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "label",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/avatar/examples/status.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/avatar-status.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/avatar-status.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "avatar-fallback",
+      "type": "registry:block",
+      "title": "Avatar: Initials when a photo fails",
+      "description": "A photo that loads, one that is missing and a person with no photo; the fallback waits a moment before showing.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/avatar/examples/fallback.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/avatar-fallback.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/avatar-fallback.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "avatar-group",
+      "type": "registry:block",
+      "title": "Avatar: Stacked group with a count",
+      "description": "Who a project is shared with: four faces, a +5 count and a sentence that names them; switch the size.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "card",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/avatar/examples/group.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/avatar-group.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/avatar-group.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "avatar-comments",
+      "type": "registry:block",
+      "title": "Avatar: Comment thread",
+      "description": "Avatars beside comments and indented replies, and your own beside the reply box.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/avatar/examples/comments.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/avatar-comments.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/avatar-comments.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "avatar-assignee",
+      "type": "registry:block",
+      "title": "Avatar: Assignee picker",
+      "description": "A task's assignee as an avatar button that opens a menu of people with their avatars.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/avatar/examples/assignee.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/avatar-assignee.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/avatar-assignee.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "avatar-upload",
+      "type": "registry:block",
+      "title": "Avatar: Change a profile photo",
+      "description": "Upload shows the new photo at once, Remove goes back to initials, and files that are too big are refused.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/avatar/examples/upload.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/avatar-upload.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/avatar-upload.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "avatar-initials",
+      "type": "registry:block",
+      "title": "Avatar: Initials with a color per person",
+      "description": "A customer list without photos, each initial tinted with a theme chart color chosen by the name.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/avatar/examples/initials.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/avatar-initials.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/avatar-initials.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "badge-status",
+      "type": "registry:block",
+      "title": "Badge: Order statuses in a table",
+      "description": "Paid, Pending, Shipped, Refunded and Failed as words with icons, so the status reads the same without color.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "badge",
+        "table"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/badge/examples/status.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/badge-status.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/badge-status.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "badge-counts",
+      "type": "registry:block",
+      "title": "Badge: Unread counts",
+      "description": "A count on the corner of a bell button and beside each folder in a nav, capped at 99+, with words for screen readers.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/badge/examples/counts.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/badge-counts.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/badge-counts.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "badge-filters",
+      "type": "registry:block",
+      "title": "Badge: Removable filter chips",
+      "description": "Applied filters above a product list, each with a remove button; focus moves to the next chip and the result count is announced.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/badge/examples/filters.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/badge-filters.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/badge-filters.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "badge-links",
+      "type": "registry:block",
+      "title": "Badge: Tags that are links",
+      "description": "Blog post cards whose topic tags are real links, drawn with the render prop.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/badge/examples/links.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/badge-links.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/badge-links.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "badge-plans",
+      "type": "registry:block",
+      "title": "Badge: Labels on a plan picker",
+      "description": "Most popular and Current plan badges inside radio cards, and a 2 months free badge on the yearly switch.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "label",
+        "radio-group",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/badge/examples/plans.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/badge-plans.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/badge-plans.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "badge-releases",
+      "type": "registry:block",
+      "title": "Badge: Release notes tagged by kind",
+      "description": "Version badges, a Latest label and New, Fix, Beta and Breaking tags on each change.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "badge",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/badge/examples/releases.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/badge-releases.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/badge-releases.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "badge-topics",
+      "type": "registry:block",
+      "title": "Badge: Badges as toggle buttons",
+      "description": "An onboarding step to pick up to three topics; each badge is a button with aria-pressed.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/badge/examples/topics.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/badge-topics.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/badge-topics.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "breadcrumb-page-header",
+      "type": "registry:block",
+      "title": "Breadcrumb: Page header",
+      "description": "A trail above the page's heading, with an icon-only Home link and the current page at the end.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/breadcrumb/examples/page-header.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/breadcrumb-page-header.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/breadcrumb-page-header.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "breadcrumb-collapsed",
+      "type": "registry:block",
+      "title": "Breadcrumb: Collapsed with a dropdown",
+      "description": "A deep folder path that keeps the first and last two folders and puts the rest in a menu behind the ellipsis.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/breadcrumb/examples/collapsed.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/breadcrumb-collapsed.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/breadcrumb-collapsed.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "breadcrumb-responsive",
+      "type": "registry:block",
+      "title": "Breadcrumb: Back link on narrow screens",
+      "description": "A container query swaps the full trail for a single Back to Billing link when the panel is narrow.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/breadcrumb/examples/responsive.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/breadcrumb-responsive.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/breadcrumb-responsive.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "breadcrumb-switcher",
+      "type": "registry:block",
+      "title": "Breadcrumb: Workspace and project switchers",
+      "description": "Crumbs with a button beside them that opens a radio menu of the other workspaces or projects.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/breadcrumb/examples/switcher.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/breadcrumb-switcher.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/breadcrumb-switcher.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "breadcrumb-file-path",
+      "type": "registry:block",
+      "title": "Breadcrumb: File path with slashes",
+      "description": "A repository path in the mono font with slash separators, folder links and a Copy path button.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/breadcrumb/examples/file-path.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/breadcrumb-file-path.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/breadcrumb-file-path.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "breadcrumb-truncate",
+      "type": "registry:block",
+      "title": "Breadcrumb: Long names that truncate",
+      "description": "A trail that stays on one line: each link truncates at a max width and shows the full name on hover.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "breadcrumb"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/breadcrumb/examples/truncate.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/breadcrumb-truncate.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/breadcrumb-truncate.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "breadcrumb-structured-data",
+      "type": "registry:block",
+      "title": "Breadcrumb: BreadcrumbList structured data",
+      "description": "One array renders the trail and the JSON-LD that search engines read, shown below the breadcrumb.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "breadcrumb"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/breadcrumb/examples/structured-data.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/breadcrumb-structured-data.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/breadcrumb-structured-data.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
     },
     {
       "name": "button-variants",
@@ -5862,6 +6641,158 @@
       "docs": "The example is in components/dresscode/combobox-form-stack.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
     },
     {
+      "name": "command-palette",
+      "type": "registry:block",
+      "title": "Command: Ctrl K command palette",
+      "description": "A CommandDialog that opens with ⌘K or Ctrl K, with pages, actions and themes in groups and working shortcuts.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "command",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/command/examples/palette.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/command-palette.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/command-palette.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "command-move",
+      "type": "registry:block",
+      "title": "Command: Move to project in a popover",
+      "description": "A popover list of projects that offers to create the one you typed when nothing matches.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "command",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/command/examples/move.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/command-move.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/command-move.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "command-settings",
+      "type": "registry:block",
+      "title": "Command: Settings search with keywords",
+      "description": "Grouped settings that also match the words people type for them: password, card, dark.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "command"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/command/examples/settings.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/command-settings.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/command-settings.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "command-server-search",
+      "type": "registry:block",
+      "title": "Command: Results from a server",
+      "description": "shouldFilter off, a debounced query, a spinner while it waits and stale answers dropped.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "command",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/command/examples/server-search.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/command-server-search.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/command-server-search.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "command-pages",
+      "type": "registry:block",
+      "title": "Command: Pages inside one menu",
+      "description": "Change status and Assign to open a second list in the same box; Backspace goes back.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "badge",
+        "command"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/command/examples/pages.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/command-pages.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/command-pages.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "command-labels",
+      "type": "registry:block",
+      "title": "Command: Pick several labels",
+      "description": "Items that toggle with the stock check mark, and the picked labels shown as badges.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "badge",
+        "command"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/command/examples/labels.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/command-labels.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/command-labels.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "command-recent",
+      "type": "registry:block",
+      "title": "Command: Recent items first",
+      "description": "Opening a document moves it to the top of Recent; typing searches everything, and Recent can be cleared.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "command"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/command/examples/recent.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/command-recent.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/command-recent.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data table",
@@ -6631,6 +7562,189 @@
         }
       ],
       "docs": "The example is in components/dresscode/drawer-navigation.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "dropdown-menu-row-actions",
+      "type": "registry:block",
+      "title": "Dropdown Menu: Row actions with a delete dialog",
+      "description": "A More actions button on each table row; Delete opens an alert dialog and focus comes back to the right row.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "button",
+        "dropdown-menu",
+        "table"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/dropdown-menu/examples/row-actions.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/dropdown-menu-row-actions.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/dropdown-menu-row-actions.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "dropdown-menu-account",
+      "type": "registry:block",
+      "title": "Dropdown Menu: Account menu",
+      "description": "An avatar button that opens who is signed in, their pages, a Theme submenu with radio items and Sign out.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/dropdown-menu/examples/account.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/dropdown-menu-account.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/dropdown-menu-account.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "dropdown-menu-columns",
+      "type": "registry:block",
+      "title": "Dropdown Menu: Show and hide columns",
+      "description": "Checkbox items that stay open while you switch table columns on and off; Name is checked and disabled.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "table"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/dropdown-menu/examples/columns.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/dropdown-menu-columns.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/dropdown-menu-columns.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "dropdown-menu-sort",
+      "type": "registry:block",
+      "title": "Dropdown Menu: Sort with radio items",
+      "description": "Two radio groups under labels pick the field and the direction, and the button says the current order.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/dropdown-menu/examples/sort.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/dropdown-menu-sort.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/dropdown-menu-sort.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "dropdown-menu-submenu",
+      "type": "registry:block",
+      "title": "Dropdown Menu: Submenus and shortcuts",
+      "description": "A file's menu with Move to and Share submenus, and F2 and Ctrl D shortcuts that work.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/dropdown-menu/examples/submenu.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/dropdown-menu-submenu.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/dropdown-menu-submenu.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "dropdown-menu-split-button",
+      "type": "registry:block",
+      "title": "Dropdown Menu: Split button",
+      "description": "Merge a pull request with the main button; the arrow beside it picks the merge method.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "button-group",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/dropdown-menu/examples/split-button.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/dropdown-menu-split-button.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/dropdown-menu-split-button.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "dropdown-menu-export",
+      "type": "registry:block",
+      "title": "Dropdown Menu: Disabled item with a reason",
+      "description": "An export menu whose PDF item needs a higher plan, says so, and is followed by a link to upgrade.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "dropdown-menu",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/dropdown-menu/examples/export.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/dropdown-menu-export.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/dropdown-menu-export.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "dropdown-menu-links",
+      "type": "registry:block",
+      "title": "Dropdown Menu: Items that are links",
+      "description": "A help menu whose items are real links, with the ones that leave the site opening in a new tab.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/dropdown-menu/examples/links.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/dropdown-menu-links.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/dropdown-menu-links.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
     },
     {
       "name": "file-upload",
@@ -8191,6 +9305,158 @@
         }
       ],
       "docs": "The example is in components/dresscode/sidebar-right-panel.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "skeleton-profile",
+      "type": "registry:block",
+      "title": "Skeleton: Profile card",
+      "description": "A card whose skeleton has the same photo, lines, stats and button as the card that replaces it.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "card",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/skeleton/examples/profile.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/skeleton-profile.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/skeleton-profile.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "skeleton-table",
+      "type": "registry:block",
+      "title": "Skeleton: Table rows",
+      "description": "A real header over rows of bones sized like the text that will fill them.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "table"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/skeleton/examples/table.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/skeleton-table.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/skeleton-table.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "skeleton-products",
+      "type": "registry:block",
+      "title": "Skeleton: Product grid with photos",
+      "description": "Each photo keeps its own placeholder until that image has loaded, so the grid never jumps.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/skeleton/examples/products.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/skeleton-products.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/skeleton-products.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "skeleton-dashboard",
+      "type": "registry:block",
+      "title": "Skeleton: Dashboard stats and a chart",
+      "description": "Labels show at once and only the numbers and the chart are bones; changing the range reloads just those.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "card",
+        "skeleton",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/skeleton/examples/dashboard.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/skeleton-dashboard.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/skeleton-dashboard.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "skeleton-suspense",
+      "type": "registry:block",
+      "title": "Skeleton: As a Suspense fallback",
+      "description": "Comments read a promise with use(), and Suspense shows a skeleton shaped like them until it resolves.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/skeleton/examples/suspense.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/skeleton-suspense.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/skeleton-suspense.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "skeleton-form",
+      "type": "registry:block",
+      "title": "Skeleton: Settings form",
+      "description": "Labels and hints stay as text while the saved values load into bones the height of the inputs.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input",
+        "label",
+        "skeleton",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/skeleton/examples/form.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/skeleton-form.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/skeleton-form.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "skeleton-load-more",
+      "type": "registry:block",
+      "title": "Skeleton: Rows added below a list",
+      "description": "Show more appends skeleton rows under the loaded ones, then moves focus to the first new row.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/components/skeleton/examples/load-more.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/skeleton-load-more.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/skeleton-load-more.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
     },
     {
       "name": "stepper",

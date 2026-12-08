@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu-split-button",
+  "type": "registry:block",
+  "title": "Dropdown Menu: Split button",
+  "description": "Merge a pull request with the main button; the arrow beside it picks the merge method.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "button-group",
+    "dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/dropdown-menu/examples/split-button.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/dropdown-menu-split-button.tsx",
+      "content": "\"use client\"\n\n// A split button for merging a pull request. The main button runs the chosen merge method; the arrow beside\n// it opens a menu of methods as radio items with a line about each, and picking one changes the main\n// button's label. Both halves sit in a ButtonGroup, and the arrow has its own label.\nimport * as React from \"react\"\nimport { ChevronDown, GitMerge } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\n\nconst METHODS = {\n  merge: { label: \"Create a merge commit\", hint: \"Keeps every commit and adds a merge commit.\" },\n  squash: { label: \"Squash and merge\", hint: \"Combines the commits into one.\" },\n  rebase: { label: \"Rebase and merge\", hint: \"Replays the commits onto the base branch.\" },\n} as const\ntype Method = keyof typeof METHODS\n\nexport default function DropdownMenuSplitButtonExample() {\n  const [method, setMethod] = React.useState<Method>(\"squash\")\n  const [merged, setMerged] = React.useState<Method | null>(null)\n\n  return (\n    <div className=\"grid w-full max-w-md gap-3 rounded-xl border bg-card p-4 text-card-foreground\">\n      <div className=\"grid gap-1\">\n        <p className=\"font-medium\">Add CSV export to reports #482</p>\n        <p className=\"text-sm text-muted-foreground\">{merged ? `Merged with \"${METHODS[merged].label}\"` : \"All checks have passed. This branch has no conflicts.\"}</p>\n      </div>\n      <ButtonGroup aria-label=\"Merge pull request\">\n        <Button disabled={merged !== null} onClick={() => setMerged(method)}>\n          <GitMerge data-icon=\"inline-start\" />\n          {METHODS[method].label}\n        </Button>\n        <DropdownMenu>\n          <DropdownMenuTrigger render={<Button size=\"icon\" disabled={merged !== null} aria-label=\"Choose a merge method\" />}>\n            <ChevronDown />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align=\"end\" className=\"w-72\">\n            <DropdownMenuRadioGroup value={method} onValueChange={(v) => setMethod(v as Method)}>\n              {(Object.keys(METHODS) as Method[]).map((m) => (\n                <DropdownMenuRadioItem key={m} value={m} closeOnClick className=\"items-start\">\n                  <span className=\"grid gap-0.5\">\n                    <span className=\"font-medium\">{METHODS[m].label}</span>\n                    <span className=\"text-xs text-muted-foreground\">{METHODS[m].hint}</span>\n                  </span>\n                </DropdownMenuRadioItem>\n              ))}\n            </DropdownMenuRadioGroup>\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </ButtonGroup>\n      {merged ? (\n        <Button variant=\"link\" className=\"h-auto justify-self-start px-0\" onClick={() => setMerged(null)}>\n          Reset the example\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/dropdown-menu-split-button.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-status",
+  "type": "registry:block",
+  "title": "Badge: Order statuses in a table",
+  "description": "Paid, Pending, Shipped, Refunded and Failed as words with icons, so the status reads the same without color.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "table"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/badge/examples/status.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/badge-status.tsx",
+      "content": "// Order statuses in a table. Each status is a word in a Badge with an icon, so it reads the same without\n// color: Paid and Shipped are outline badges, Pending is secondary, Refunded is a ghost badge and Failed\n// is destructive, the one state that needs action.\nimport { CircleAlert, CircleCheck, Clock, Truck, Undo2 } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from \"@/components/ui/table\"\n\ntype Status = \"Paid\" | \"Pending\" | \"Shipped\" | \"Refunded\" | \"Failed\"\n\nconst ORDERS: { id: string; customer: string; total: string; status: Status }[] = [\n  { id: \"#3210\", customer: \"Olivia Martin\", total: \"$129.00\", status: \"Shipped\" },\n  { id: \"#3209\", customer: \"Jackson Lee\", total: \"$39.00\", status: \"Paid\" },\n  { id: \"#3208\", customer: \"Isabella Nguyen\", total: \"$299.00\", status: \"Pending\" },\n  { id: \"#3207\", customer: \"William Kim\", total: \"$99.00\", status: \"Refunded\" },\n  { id: \"#3206\", customer: \"Sofia Davis\", total: \"$54.00\", status: \"Failed\" },\n]\n\nconst LOOK = {\n  Paid: { variant: \"outline\", Icon: CircleCheck },\n  Shipped: { variant: \"outline\", Icon: Truck },\n  Pending: { variant: \"secondary\", Icon: Clock },\n  Refunded: { variant: \"ghost\", Icon: Undo2 },\n  Failed: { variant: \"destructive\", Icon: CircleAlert },\n} as const\n\nexport default function BadgeStatusExample() {\n  return (\n    <div className=\"w-full max-w-xl rounded-lg border\">\n      <Table>\n        <TableCaption className=\"mb-3\">Orders from the last 24 hours</TableCaption>\n        <TableHeader>\n          <TableRow>\n            <TableHead className=\"pl-3\">Order</TableHead>\n            <TableHead className=\"max-sm:hidden\">Customer</TableHead>\n            <TableHead className=\"text-right\">Total</TableHead>\n            <TableHead className=\"pr-3\">Status</TableHead>\n          </TableRow>\n        </TableHeader>\n        <TableBody>\n          {ORDERS.map((o) => {\n            const { variant, Icon } = LOOK[o.status]\n            return (\n              <TableRow key={o.id}>\n                <TableCell className=\"pl-3 font-medium\">{o.id}</TableCell>\n                <TableCell className=\"max-sm:hidden\">{o.customer}</TableCell>\n                <TableCell className=\"text-right tabular-nums\">{o.total}</TableCell>\n                <TableCell className=\"pr-3\">\n                  <Badge variant={variant}>\n                    <Icon data-icon=\"inline-start\" />\n                    {o.status}\n                  </Badge>\n                </TableCell>\n              </TableRow>\n            )\n          })}\n        </TableBody>\n      </Table>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/badge-status.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,4 +1,6 @@
-// Order tracking: steps that are done, the one in progress, and what is still to come.
+// Order tracking: steps that are done, the one in progress, and what is still to come. Status is more than a
+// color: done steps get a check, each title ends with hidden status words, and the current step has
+// aria-current="step".
 import { Check, Home, Package, PackageCheck, Truck } from "lucide-react"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -23,6 +25,8 @@ const STEPS = [
   { icon: Home, title: "Delivered", status: "upcoming" },
 ] as const
 
+const STATUS = { done: ", done", current: ", in progress", upcoming: ", not yet" }
+
 export default function TimelineOrderTracking() {
   return (
     <Card className="w-full max-w-md">
@@ -34,12 +38,15 @@ export default function TimelineOrderTracking() {
       <CardContent>
         <Timeline>
           {STEPS.map((s) => (
-            <TimelineItem key={s.title} status={s.status}>
+            <TimelineItem key={s.title} status={s.status} aria-current={s.status === "current" ? "step" : undefined}>
               <TimelineSeparator />
               <TimelineIndicator>{s.status === "done" ? <Check /> : <s.icon />}</TimelineIndicator>
               <TimelineContent>
                 <TimelineHeader className="justify-between">
-                  <TimelineTitle>{s.title}</TimelineTitle>
+                  <TimelineTitle>
+                    {s.title}
+                    <span className="sr-only">{STATUS[s.status]}</span>
+                  </TimelineTitle>
                   {"time" in s ? <TimelineTime>{s.time}</TimelineTime> : null}
                 </TimelineHeader>
                 {"note" in s ? <TimelineDescription>{s.note}</TimelineDescription> : null}

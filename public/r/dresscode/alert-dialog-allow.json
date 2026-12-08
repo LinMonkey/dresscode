@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog-allow",
+  "type": "registry:block",
+  "title": "Alert Dialog: Small permission prompt",
+  "description": "size=\"sm\" with an icon asks before turning on notifications, with two equal buttons.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "alert-dialog",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/alert-dialog/examples/allow.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/alert-dialog-allow.tsx",
+      "content": "\"use client\"\n\n// A small permission prompt. size=\"sm\" centers the header and lays the two buttons side by side at equal\n// width, which suits a short question; AlertDialogMedia puts an icon above the title. The answer is kept\n// and shown under the button, and the browser's own permission prompt would come after \"Allow\".\nimport * as React from \"react\"\nimport { Bell, BellOff } from \"lucide-react\"\n\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogMedia,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\n\nexport default function AlertDialogAllowExample() {\n  const [open, setOpen] = React.useState(false)\n  const [answer, setAnswer] = React.useState<\"allowed\" | \"declined\" | null>(null)\n\n  return (\n    <div className=\"grid justify-items-center gap-3 text-center\">\n      <AlertDialog\n        open={open}\n        onOpenChange={(o) => {\n          setOpen(o)\n          if (!o && answer === null) setAnswer(\"declined\")\n        }}\n      >\n        <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n          {answer === \"allowed\" ? <Bell data-icon=\"inline-start\" /> : <BellOff data-icon=\"inline-start\" />}\n          Order updates\n        </AlertDialogTrigger>\n        <AlertDialogContent size=\"sm\">\n          <AlertDialogHeader>\n            <AlertDialogMedia>\n              <Bell />\n            </AlertDialogMedia>\n            <AlertDialogTitle>Get order updates?</AlertDialogTitle>\n            <AlertDialogDescription>We&apos;ll tell you when your order ships and when it&apos;s out for delivery. Nothing else.</AlertDialogDescription>\n          </AlertDialogHeader>\n          <AlertDialogFooter>\n            <AlertDialogCancel onClick={() => setAnswer(\"declined\")}>Not now</AlertDialogCancel>\n            <AlertDialogAction\n              onClick={() => {\n                setAnswer(\"allowed\")\n                setOpen(false)\n              }}\n            >\n              Allow\n            </AlertDialogAction>\n          </AlertDialogFooter>\n        </AlertDialogContent>\n      </AlertDialog>\n      <p role=\"status\" className=\"text-sm text-muted-foreground\">\n        {answer === \"allowed\" ? \"Order updates are on.\" : answer === \"declined\" ? \"No updates. Ask again from the button.\" : \"Ask before turning on notifications.\"}\n      </p>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/alert-dialog-allow.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

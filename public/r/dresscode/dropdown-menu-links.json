@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu-links",
+  "type": "registry:block",
+  "title": "Dropdown Menu: Items that are links",
+  "description": "A help menu whose items are real links, with the ones that leave the site opening in a new tab.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/dropdown-menu/examples/links.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/dropdown-menu-links.tsx",
+      "content": "\"use client\"\n\n// A help menu whose items are links. render={<a href=\"...\" />} makes each item a real <a> that keeps the\n// menu item's role, keyboard behavior and look; links that leave the site open in a new tab, say so with\n// an icon and a hidden \"opens in a new tab\", and use rel=\"noreferrer\".\nimport { BookOpen, CircleHelp, ExternalLink, Keyboard, LifeBuoy, Megaphone } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\n\nconst INSIDE = [\n  { label: \"Keyboard shortcuts\", href: \"#shortcuts\", Icon: Keyboard },\n  { label: \"What's new\", href: \"#changelog\", Icon: Megaphone },\n]\nconst OUTSIDE = [\n  { label: \"shadcn/ui docs\", href: \"https://ui.shadcn.com/docs\", Icon: BookOpen },\n  { label: \"Base UI menu\", href: \"https://base-ui.com/react/components/menu\", Icon: LifeBuoy },\n]\n\nexport default function DropdownMenuLinksExample() {\n  return (\n    <div className=\"flex w-full max-w-md items-center justify-between gap-3 rounded-xl border bg-card px-4 py-3 text-card-foreground\">\n      <p className=\"font-medium\">Dashboard</p>\n      <DropdownMenu>\n        <DropdownMenuTrigger render={<Button variant=\"ghost\" size=\"sm\" />}>\n          <CircleHelp data-icon=\"inline-start\" />\n          Help\n        </DropdownMenuTrigger>\n        <DropdownMenuContent align=\"end\" className=\"w-56\">\n          <DropdownMenuGroup>\n            <DropdownMenuLabel>In this app</DropdownMenuLabel>\n            {INSIDE.map(({ label, href, Icon }) => (\n              <DropdownMenuItem key={label} render={<a href={href} />}>\n                <Icon />\n                {label}\n              </DropdownMenuItem>\n            ))}\n          </DropdownMenuGroup>\n          <DropdownMenuSeparator />\n          <DropdownMenuGroup>\n            <DropdownMenuLabel>On the web</DropdownMenuLabel>\n            {OUTSIDE.map(({ label, href, Icon }) => (\n              <DropdownMenuItem key={label} render={<a href={href} target=\"_blank\" rel=\"noreferrer\" />}>\n                <Icon />\n                {label}\n                <ExternalLink className=\"ml-auto text-muted-foreground\" />\n                <span className=\"sr-only\"> (opens in a new tab)</span>\n              </DropdownMenuItem>\n            ))}\n          </DropdownMenuGroup>\n        </DropdownMenuContent>\n      </DropdownMenu>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/dropdown-menu-links.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

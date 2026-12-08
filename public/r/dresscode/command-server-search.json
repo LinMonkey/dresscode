@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-server-search",
+  "type": "registry:block",
+  "title": "Command: Results from a server",
+  "description": "shouldFilter off, a debounced query, a spinner while it waits and stale answers dropped.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "command",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/command/examples/server-search.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/command-server-search.tsx",
+      "content": "\"use client\"\n\n// Results from a server. shouldFilter={false} turns off cmdk's own filtering, because the server already\n// decides what matches; the query is debounced, a spinner shows while a request is out, and stale answers\n// are dropped if a newer query has been typed. Here the \"server\" is a list searched after a short wait.\nimport * as React from \"react\"\nimport { UserRound } from \"lucide-react\"\n\nimport { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from \"@/components/ui/command\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\ntype Customer = { id: string; name: string; email: string }\n\nconst DB: Customer[] = [\n  { id: \"cus_01\", name: \"Olivia Martin\", email: \"olivia@harborpine.example\" },\n  { id: \"cus_02\", name: \"Jackson Lee\", email: \"jackson@fennel.example\" },\n  { id: \"cus_03\", name: \"Isabella Nguyen\", email: \"isabella@atlas.example\" },\n  { id: \"cus_04\", name: \"William Kim\", email: \"will@oakstreet.example\" },\n  { id: \"cus_05\", name: \"Sofia Davis\", email: \"sofia@northwind.example\" },\n  { id: \"cus_06\", name: \"Liam Johnson\", email: \"liam@harborpine.example\" },\n  { id: \"cus_07\", name: \"Emma Brown\", email: \"emma@fennel.example\" },\n]\n\nfunction searchCustomers(q: string): Promise<Customer[]> {\n  const t = q.toLowerCase()\n  return new Promise((resolve) => setTimeout(() => resolve(DB.filter((c) => c.name.toLowerCase().includes(t) || c.email.includes(t)).slice(0, 5)), 600))\n}\n\nexport default function CommandServerSearchExample() {\n  const [query, setQuery] = React.useState(\"\")\n  // The last answer and the query it belongs to; while they differ, a search is pending.\n  const [answer, setAnswer] = React.useState<{ q: string; results: Customer[] }>({ q: \"\", results: [] })\n  const [picked, setPicked] = React.useState<Customer | null>(null)\n  const latest = React.useRef(0)\n  const q = query.trim()\n  const loading = q !== \"\" && answer.q !== q\n  const results = q && !loading ? answer.results : []\n\n  React.useEffect(() => {\n    const id = ++latest.current\n    if (!q) return\n    const t = setTimeout(async () => {\n      const found = await searchCustomers(q)\n      if (id === latest.current) setAnswer({ q, results: found }) // drop answers to older queries\n    }, 250)\n    return () => clearTimeout(t)\n  }, [q])\n\n  return (\n    <div className=\"grid w-full max-w-sm gap-3\">\n      <Command label=\"Find a customer\" shouldFilter={false} className=\"rounded-xl! border shadow-sm\">\n        <CommandInput placeholder=\"Find a customer by name or email\" value={query} onValueChange={setQuery} />\n        <CommandList>\n          {!q ? <p className=\"py-6 text-center text-sm text-muted-foreground\">Start typing to search {DB.length} customers.</p> : null}\n          {loading ? (\n            <div className=\"flex items-center justify-center gap-2 py-6 text-sm text-muted-foreground\">\n              <Spinner />\n              Searching\n            </div>\n          ) : null}\n          {q && !loading ? <CommandEmpty>No customer matches &ldquo;{q}&rdquo;.</CommandEmpty> : null}\n          {results.length ? (\n            <CommandGroup heading=\"Customers\">\n              {results.map((c) => (\n                <CommandItem key={c.id} value={c.id} onSelect={() => setPicked(c)}>\n                  <UserRound />\n                  <span className=\"grid min-w-0\">\n                    <span className=\"truncate\">{c.name}</span>\n                    <span className=\"truncate text-xs text-muted-foreground\">{c.email}</span>\n                  </span>\n                </CommandItem>\n              ))}\n            </CommandGroup>\n          ) : null}\n        </CommandList>\n      </Command>\n      <p role=\"status\" className=\"text-sm text-muted-foreground\">\n        {picked ? `Opened ${picked.name}` : q && !loading ? `${results.length} ${results.length === 1 ? \"customer\" : \"customers\"} found` : \"\"}\n      </p>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/command-server-search.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}
