@@ -33,6 +33,7 @@ npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-app.json       #
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/portfolio.json       # personal site, two homes, at /portfolio
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/realestate.json      # real estate site, two homes, at /realestate
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/ecommerce.json       # online store, two homes, at /store
+npx shadcn@latest add https://dresscodeui.com/r/dresscode/admin.json           # store admin dashboard, 14 screens, at /admin
 npx shadcn@latest add https://dresscodeui.com/r/dresscode/restaurant.json      # restaurant and cafe, two homes, at /restaurant
 ```
 
@@ -153,6 +154,7 @@ In Claude Code, the plugin installs from this repository:
 - `registry/dresscode/themes.ts`: the 9 themes (every color role in both modes, fonts, corners) and how they map
   onto shadcn's variables; `dresscode.css` holds the few classes the templates and blocks use; `fonts.ts` loads the families.
 - `registry/dresscode/blocks/orbit` and `blocks/orbit-app`: the Orbit landing page and dashboard;
+  `blocks/admin`: the Hollis admin dashboard for an online store (its `AGENTS.md` tells an AI tool which screen to copy);
   `blocks/portfolio`, `blocks/realestate`, `blocks/ecommerce` and `blocks/restaurant`: the Portfolio site, the
   Real estate site, the E-commerce store and the Restaurant site (each one's content is all in its `data.ts`); `blocks/portfolio-<style>`: the free
   portfolio styles (sidebar, poster, bento, desktop, garden, shutter).
@@ -170,8 +172,8 @@ In Claude Code, the plugin installs from this repository:
 - `registry.json`: the same registry as a source for the GitHub install: each item points at its files in this
   repository. `registry/github/<item>` holds the files the generator writes or rewrites for an item (a theme's
   `lib/dresscode-theme.ts`, the pages a template installs), as they install.
-- `examples/orbit`, `examples/orbit-app`, `examples/portfolio`, `examples/realestate`, `examples/store` and
-  `examples/restaurant`: the
+- `examples/orbit`, `examples/orbit-app`, `examples/portfolio`, `examples/realestate`, `examples/store`,
+  `examples/admin` and `examples/restaurant`: the
   pages the templates install into `app/`; `examples/portfolio-<style>`: the pages each portfolio style installs
   into `app/portfolio`.
 

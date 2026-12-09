@@ -9,6 +9,8 @@
 //       npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json
 //   public/r/dresscode/orbit-app.json         the Orbit app dashboard: its screens and /orbit-app/<screen> pages
 //       npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-app.json
+//   public/r/dresscode/admin.json             the Hollis admin dashboard: its screens and /admin/<screen> pages
+//       npx shadcn@latest add https://dresscodeui.com/r/dresscode/admin.json
 //   public/r/dresscode/portfolio.json         the Portfolio site: its pages and /portfolio/<page> routes
 //       npx shadcn@latest add https://dresscodeui.com/r/dresscode/portfolio.json
 //   public/r/dresscode/<component>[-<example>].json  a component and its examples (registry/dresscode/components)
@@ -211,7 +213,7 @@ function themeItem(t) {
       `DressCode ${t.name} is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.`,
       `Fonts: ${fontNames}. The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.${extraFontOptions(roles)}`,
       `${t.name} was designed ${t.mode}: ${t.mode === "dark" ? 'put className="dark" on <html> for it' : `add className="dark" on <html> for its ${other} version`} (or use next-themes).`,
-      `Templates: npx shadcn@latest add ${url("orbit-landing")} (landing page), ${url("orbit-app")} (app dashboard) and ${url("portfolio")} (personal site)`,
+      `Templates: npx shadcn@latest add ${url("orbit-landing")} (landing page), ${url("orbit-app")} (app dashboard), ${url("admin")} (store admin) and ${url("portfolio")} (personal site)`,
       "Components and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks",
     ].join("\n"),
   }
@@ -310,6 +312,119 @@ const ORBIT_APP_SCREEN = [
   "      {view}",
   "    </StandaloneShell>",
   "  )",
+  "}",
+  "",
+].join("\n")
+
+// The Hollis admin: the shell in the layout (so the sidebar keeps its state from screen to screen), every screen
+// at /admin/<screen>, /admin opening the overview, and the template's own 404.
+const ADMIN_LAYOUT = [
+  "// The Hollis admin in your DressCode theme (lib/dresscode-theme.ts, written by the theme install).",
+  "// The shell sits here, over the screens, so the sidebar keeps its state from one screen to the next.",
+  "// Light or dark is <html class=\"dark\">, as in shadcn/ui. The user menu's switch flips it, writes ?mode= into the",
+  "// address and remembers it under localStorage \"theme\", the key next-themes uses. The script below applies the",
+  "// pick before the first paint, so a reload keeps it, with or without a ThemeProvider in your root layout.",
+  'import type { Metadata } from "next"',
+  'import type { ReactNode } from "react"',
+  "",
+  'import { AdminShell } from "@/components/admin/shell"',
+  'import { dresscode } from "@/lib/dresscode-theme"',
+  "",
+  'export const metadata: Metadata = { title: { default: "Hollis admin", template: "%s · Hollis admin" } }',
+  "",
+  'const MODE = `try{var m=new URLSearchParams(location.search).get("mode"),k=m==="light"||m==="dark";if(k)localStorage.setItem("theme",m);else m=localStorage.getItem("theme");if(m==="light"||m==="dark")document.documentElement.classList.toggle("dark",m==="dark")}catch(e){}`',
+  "",
+  "export default function AdminLayout({ children }: { children: ReactNode }) {",
+  "  const { glow, brutal } = dresscode.layout",
+  "  return (",
+  "    <>",
+  "      <script dangerouslySetInnerHTML={{ __html: MODE }} />",
+  '      <div className={brutal ? "dc-theme dc-brutal min-h-svh" : "dc-theme min-h-svh"}>',
+  '        <AdminShell base="/admin" defaultMode={dresscode.mode} glow={glow} brutal={brutal}>',
+  "          {children}",
+  "        </AdminShell>",
+  "      </div>",
+  "    </>",
+  "  )",
+  "}",
+  "",
+].join("\n")
+
+const ADMIN_INDEX = [
+  'import { redirect } from "next/navigation"',
+  "",
+  "export default function AdminIndex() {",
+  '  redirect("/admin/overview")',
+  "}",
+  "",
+].join("\n")
+
+const ADMIN_SCREEN = [
+  "// Every screen of the admin: /admin/overview, /admin/orders, /admin/settings and so on.",
+  "// A new screen is three steps: a line in SCREENS (components/admin/screens.ts), its component, and a line in",
+  "// VIEWS below. components/admin/AGENTS.md says which screen to copy for which kind of page.",
+  'import type { Metadata } from "next"',
+  'import { notFound } from "next/navigation"',
+  'import type { ReactNode } from "react"',
+  "",
+  'import { AnalyticsScreen } from "@/components/admin/analytics"',
+  'import { ForgotPasswordScreen, SignInScreen, SignUpScreen } from "@/components/admin/auth"',
+  'import { CustomerScreen } from "@/components/admin/customer"',
+  'import { CustomersScreen } from "@/components/admin/customers"',
+  'import { InboxScreen } from "@/components/admin/inbox"',
+  'import { OrderScreen } from "@/components/admin/order"',
+  'import { OrdersScreen } from "@/components/admin/orders"',
+  'import { OverviewScreen } from "@/components/admin/overview"',
+  'import { ProductScreen } from "@/components/admin/product"',
+  'import { ProductsScreen } from "@/components/admin/products"',
+  'import { SCREENS, SCREEN_IDS, isScreen, type Screen } from "@/components/admin/screens"',
+  'import { SettingsScreen } from "@/components/admin/settings"',
+  'import { NotFoundScreen } from "@/components/admin/states"',
+  "",
+  "// No `dynamicParams = false` here: a new Next.js project has Cache Components on, which refuses that option.",
+  "// A screen that does not exist still ends in notFound() below, and app/admin/not-found.tsx shows the 404.",
+  "export function generateStaticParams() {",
+  "  return SCREEN_IDS.map((screen) => ({ screen }))",
+  "}",
+  "",
+  "type Params = { params: Promise<{ screen: string }> }",
+  "",
+  "export async function generateMetadata({ params }: Params): Promise<Metadata> {",
+  "  const { screen } = await params",
+  '  return { title: isScreen(screen) ? SCREENS[screen].label : "Page not found" }',
+  "}",
+  "",
+  "const VIEWS: Record<Screen, () => ReactNode> = {",
+  "  overview: () => <OverviewScreen />,",
+  "  orders: () => <OrdersScreen />,",
+  "  order: () => <OrderScreen />,",
+  "  products: () => <ProductsScreen />,",
+  "  product: () => <ProductScreen />,",
+  "  customers: () => <CustomersScreen />,",
+  "  customer: () => <CustomerScreen />,",
+  "  inbox: () => <InboxScreen />,",
+  "  analytics: () => <AnalyticsScreen />,",
+  "  settings: () => <SettingsScreen />,",
+  '  "sign-in": () => <SignInScreen />,',
+  '  "sign-up": () => <SignUpScreen />,',
+  '  "forgot-password": () => <ForgotPasswordScreen />,',
+  '  "not-found": () => <NotFoundScreen />,',
+  "}",
+  "",
+  "export default async function AdminScreen({ params }: Params) {",
+  "  const { screen } = await params",
+  "  if (!isScreen(screen)) notFound()",
+  "  return VIEWS[screen]()",
+  "}",
+  "",
+].join("\n")
+
+const ADMIN_NOT_FOUND = [
+  "// An address under /admin that is not a screen: the template's own 404, outside the sidebar frame.",
+  'import { NotFoundScreen } from "@/components/admin/states"',
+  "",
+  "export default function AdminNotFound() {",
+  "  return <NotFoundScreen />",
   "}",
   "",
 ].join("\n")
@@ -754,6 +869,32 @@ const BLOCKS = [
     ],
   },
   {
+    name: "admin",
+    title: "Hollis admin dashboard",
+    description:
+      "An admin dashboard for an online store, in 14 screens: an overview that opens on the best seller in a window with its numbers, orders with a quick view and refunds, products with a photo editor, customers, an inbox, analytics, settings (store, team, plan and billing, notifications), sign in, sign up, forgot password and a 404. A sidebar that folds to icons, a Ctrl K command palette, notifications, a store switcher whose new store shows every empty state, and a phone layout for each screen. Sample data in one file.",
+    dir: "registry/dresscode/blocks/admin",
+    target: "components/admin",
+    exts: [".tsx", ".ts"],
+    exclude: ["theme-switcher.tsx"], // the demo's floating picker, not part of the template
+    // The demo takes the mode type from the theme data; in a project it is just light or dark.
+    rewrite: [['import type { Mode } from "@/registry/dresscode/themes"\n\nexport type { Mode }', 'export type Mode = "light" | "dark"']],
+    // A note for the AI tools that read AGENTS.md: where the data is, which screen to copy, which parts to reuse.
+    notes: [{ path: "registry/dresscode/blocks/admin/AGENTS.md", target: "components/admin/AGENTS.md" }],
+    pages: [
+      { name: "layout.tsx", target: "app/admin/layout.tsx", content: ADMIN_LAYOUT },
+      { name: "page.tsx", target: "app/admin/page.tsx", content: ADMIN_INDEX },
+      { name: "screen-page.tsx", target: "app/admin/[screen]/page.tsx", content: ADMIN_SCREEN },
+      { name: "not-found.tsx", target: "app/admin/not-found.tsx", content: ADMIN_NOT_FOUND },
+    ],
+    docs: [
+      "Hollis admin dashboard: the screens are in components/admin/ and the routes are /admin/<screen> (start at /admin, which opens /admin/overview).",
+      "Sample data lives in components/admin/data.ts and what you change while clicking around in components/admin/state.ts; replace both with calls to your backend as you wire each screen up.",
+      "components/admin/AGENTS.md tells you, or your AI tool, which screen to copy for a new list or detail page and which parts are made to be reused.",
+      "The sample photographs load from dresscodeui.com; point the keys in components/admin/assets.ts at your own photos.",
+    ],
+  },
+  {
     name: "portfolio",
     title: "Portfolio site",
     description:
@@ -903,6 +1044,8 @@ function blockItem(b) {
     // The real estate photos are too many to pack: the installed site loads the samples from the site.
     if (path === "registry/dresscode/blocks/realestate/assets.ts") src = src.replaceAll('"/realestate/', `"${BASE}/realestate/`)
     if (path === "registry/dresscode/blocks/ecommerce/assets.ts") src = src.replaceAll("`/ecommerce/", `\`${BASE}/ecommerce/`)
+    // The admin shows the same store's photographs, and their cut-outs.
+    if (path === "registry/dresscode/blocks/admin/assets.ts") src = src.replaceAll("`/ecommerce/", `\`${BASE}/ecommerce/`)
     if (path === "registry/dresscode/blocks/restaurant/assets.ts") src = src.replaceAll('"/restaurant/', `"${BASE}/restaurant/`)
     if (path === "registry/dresscode/blocks/orbit/photos.tsx") src = src.replaceAll('"/orbit/', `"${BASE}/orbit/`)
     // A portfolio style's large sample photographs (public/portfolio/<set>/) load from the site too.
@@ -917,6 +1060,8 @@ function blockItem(b) {
     deps.ui.forEach((x) => ui.add(x))
     return { path, type: "registry:component", target, content: toProject(src) }
   })
+  // Plain files that ride along (a template's AGENTS.md): no imports to follow, only its paths to turn.
+  const notes = (b.notes ?? []).map(({ path, target }) => ({ path, type: "registry:file", target, content: toProject(read(path)) }))
   const pages = b.pages
     ? b.pages.map((p) => ({ path: `${b.dir}/pages/${p.name}`, type: "registry:page", target: p.target, content: p.content }))
     : [{ path: `${b.dir}/page.tsx`, type: "registry:page", target: b.page.target, content: b.page.content }]
@@ -929,7 +1074,7 @@ function blockItem(b) {
     author: AUTHOR,
     dependencies: [...npm].sort().map(pinned),
     registryDependencies: [...ui].sort(),
-    files: [...out, ...pages],
+    files: [...out, ...notes, ...pages],
     docs: [
       ...(b.docs ?? [`${b.title}: the blocks are in ${b.target}/ and the page is at /${b.page.target.replace(/^app\//, "").replace(/\/page\.tsx$/, "")}.`]),
       `It reads lib/dresscode-theme.ts, so install a DressCode theme first (any of the nine), e.g. npx shadcn@latest add ${url("mono")}`,

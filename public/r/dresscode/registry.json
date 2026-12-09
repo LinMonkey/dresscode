@@ -70,6 +70,12 @@
       "description": "The app behind the Orbit landing page. Every screen opens with one big figure on the theme's color, a sentence about it and bars to point at. A top bar with command palette, notifications and user menu, and 13 screens (overview, invoices, invoice detail and editor, recurring, clients and client detail, payments, reports, settings, sign in, sign up, not found). Wears whichever DressCode theme is installed, in light and dark."
     },
     {
+      "name": "admin",
+      "type": "registry:block",
+      "title": "Hollis admin dashboard",
+      "description": "An admin dashboard for an online store, in 14 screens: an overview that opens on the best seller in a window with its numbers, orders with a quick view and refunds, products with a photo editor, customers, an inbox, analytics, settings (store, team, plan and billing, notifications), sign in, sign up, forgot password and a 404. A sidebar that folds to icons, a Ctrl K command palette, notifications, a store switcher whose new store shows every empty state, and a phone layout for each screen. Sample data in one file."
+    },
+    {
       "name": "portfolio",
       "type": "registry:block",
       "title": "Portfolio site",

@@ -270,7 +270,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "DressCode Mono is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Geist (--font-sans), Geist Mono (--font-mono). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.\nMono was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
+      "docs": "DressCode Mono is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Geist (--font-sans), Geist Mono (--font-mono). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.\nMono was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard), https://dresscodeui.com/r/dresscode/admin.json (store admin) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
     },
     {
       "name": "cobalt",
@@ -539,7 +539,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "DressCode Cobalt is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Inter (--font-sans), Inter Tight (--font-heading). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.\nCobalt was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
+      "docs": "DressCode Cobalt is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Inter (--font-sans), Inter Tight (--font-heading). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.\nCobalt was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard), https://dresscodeui.com/r/dresscode/admin.json (store admin) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
     },
     {
       "name": "matcha",
@@ -808,7 +808,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "DressCode Matcha is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Instrument Sans (--font-sans), Fraunces (--font-heading). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource. For an exact match with the demo (true italics, optical sizes), add style: [\"normal\",\"italic\"], axes: [\"opsz\"] to the Fraunces(...) call in app/layout.tsx.\nMatcha was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
+      "docs": "DressCode Matcha is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Instrument Sans (--font-sans), Fraunces (--font-heading). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource. For an exact match with the demo (true italics, optical sizes), add style: [\"normal\",\"italic\"], axes: [\"opsz\"] to the Fraunces(...) call in app/layout.tsx.\nMatcha was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard), https://dresscodeui.com/r/dresscode/admin.json (store admin) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
     },
     {
       "name": "harbor",
@@ -1075,7 +1075,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "DressCode Harbor is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Manrope (--font-sans). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.\nHarbor was designed dark: put className=\"dark\" on <html> for it (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
+      "docs": "DressCode Harbor is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Manrope (--font-sans). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.\nHarbor was designed dark: put className=\"dark\" on <html> for it (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard), https://dresscodeui.com/r/dresscode/admin.json (store admin) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
     },
     {
       "name": "pop",
@@ -1344,7 +1344,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "DressCode Pop is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: DM Sans (--font-sans), Bricolage Grotesque (--font-heading). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource. For an exact match with the demo (true italics, optical sizes), add axes: [\"opsz\"] to the Bricolage_Grotesque(...) call in app/layout.tsx.\nPop was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
+      "docs": "DressCode Pop is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: DM Sans (--font-sans), Bricolage Grotesque (--font-heading). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource. For an exact match with the demo (true italics, optical sizes), add axes: [\"opsz\"] to the Bricolage_Grotesque(...) call in app/layout.tsx.\nPop was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard), https://dresscodeui.com/r/dresscode/admin.json (store admin) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
     },
     {
       "name": "midnight",
@@ -1613,7 +1613,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "DressCode Midnight is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Geist (--font-sans), Geist Mono (--font-mono). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.\nMidnight was designed dark: put className=\"dark\" on <html> for it (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
+      "docs": "DressCode Midnight is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Geist (--font-sans), Geist Mono (--font-mono). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.\nMidnight was designed dark: put className=\"dark\" on <html> for it (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard), https://dresscodeui.com/r/dresscode/admin.json (store admin) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
     },
     {
       "name": "klein",
@@ -1882,7 +1882,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "DressCode Klein is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: DM Sans (--font-sans), Instrument Serif (--font-heading). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource. For an exact match with the demo (true italics, optical sizes), add style: [\"normal\",\"italic\"] to the Instrument_Serif(...) call in app/layout.tsx.\nKlein was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
+      "docs": "DressCode Klein is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: DM Sans (--font-sans), Instrument Serif (--font-heading). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource. For an exact match with the demo (true italics, optical sizes), add style: [\"normal\",\"italic\"] to the Instrument_Serif(...) call in app/layout.tsx.\nKlein was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard), https://dresscodeui.com/r/dresscode/admin.json (store admin) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
     },
     {
       "name": "sorbet",
@@ -2149,7 +2149,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "DressCode Sorbet is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Plus Jakarta Sans (--font-sans). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.\nSorbet was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
+      "docs": "DressCode Sorbet is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Plus Jakarta Sans (--font-sans). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.\nSorbet was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard), https://dresscodeui.com/r/dresscode/admin.json (store admin) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
     },
     {
       "name": "hivis",
@@ -2418,7 +2418,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "DressCode Hi-Vis is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Barlow (--font-sans), Barlow Condensed (--font-heading). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.\nHi-Vis was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
+      "docs": "DressCode Hi-Vis is installed: both modes' colors in globals.css (:root is light, .dark is dark), the dc-* classes, and lib/dresscode-theme.ts.\nFonts: Barlow (--font-sans), Barlow Condensed (--font-heading). The CLI added the next/font calls to app/layout.tsx and their variables to <html>; outside Next.js it installs them from Fontsource.\nHi-Vis was designed light: add className=\"dark\" on <html> for its dark version (or use next-themes).\nTemplates: npx shadcn@latest add https://dresscodeui.com/r/dresscode/orbit-landing.json (landing page), https://dresscodeui.com/r/dresscode/orbit-app.json (app dashboard), https://dresscodeui.com/r/dresscode/admin.json (store admin) and https://dresscodeui.com/r/dresscode/portfolio.json (personal site)\nComponents and blocks that wear it: https://dresscodeui.com/components and https://dresscodeui.com/blocks"
     },
     {
       "name": "orbit-landing",
@@ -2686,6 +2686,199 @@
         }
       ],
       "docs": "Orbit app dashboard: the screens are in components/orbit-app/ and the routes are /orbit-app/<screen> (start at /orbit-app/overview).\nSample data lives in components/orbit-app/data.ts; replace it with your own as you wire the screens to your backend.\nIt reads lib/dresscode-theme.ts, so install a DressCode theme first (any of the nine), e.g. npx shadcn@latest add https://dresscodeui.com/r/dresscode/mono.json\nBuilt on shadcn/ui with Base UI (components.json style base-*): every button, field, select, checkbox, switch, slider, tab and menu is your own shadcn/ui component (the CLI adds the ones you don't have), wearing the template's look through its className, and the menus and sheet use Base UI's render prop."
+    },
+    {
+      "name": "admin",
+      "type": "registry:block",
+      "title": "Hollis admin dashboard",
+      "description": "An admin dashboard for an online store, in 14 screens: an overview that opens on the best seller in a window with its numbers, orders with a quick view and refunds, products with a photo editor, customers, an inbox, analytics, settings (store, team, plan and billing, notifications), sign in, sign up, forgot password and a 404. A sidebar that folds to icons, a Ctrl K command palette, notifications, a store switcher whose new store shows every empty state, and a phone layout for each screen. Sample data in one file.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0",
+        "sonner@^2.0.8"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "avatar",
+        "badge",
+        "breadcrumb",
+        "button",
+        "calendar",
+        "checkbox",
+        "command",
+        "dialog",
+        "dropdown-menu",
+        "field",
+        "input",
+        "input-group",
+        "kbd",
+        "label",
+        "pagination",
+        "popover",
+        "progress",
+        "radio-group",
+        "select",
+        "separator",
+        "sheet",
+        "sidebar",
+        "skeleton",
+        "slider",
+        "sonner",
+        "spinner",
+        "switch",
+        "table",
+        "tabs",
+        "textarea",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/dresscode/blocks/admin/analytics.tsx",
+          "type": "registry:component",
+          "target": "components/admin/analytics.tsx"
+        },
+        {
+          "path": "registry/github/admin/blocks/admin/assets.ts",
+          "type": "registry:component",
+          "target": "components/admin/assets.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/auth.tsx",
+          "type": "registry:component",
+          "target": "components/admin/auth.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/command-palette.tsx",
+          "type": "registry:component",
+          "target": "components/admin/command-palette.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/context.tsx",
+          "type": "registry:component",
+          "target": "components/admin/context.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/customer.tsx",
+          "type": "registry:component",
+          "target": "components/admin/customer.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/customers.tsx",
+          "type": "registry:component",
+          "target": "components/admin/customers.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/data.ts",
+          "type": "registry:component",
+          "target": "components/admin/data.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/inbox.tsx",
+          "type": "registry:component",
+          "target": "components/admin/inbox.tsx"
+        },
+        {
+          "path": "registry/github/admin/blocks/admin/mode.ts",
+          "type": "registry:component",
+          "target": "components/admin/mode.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/order.tsx",
+          "type": "registry:component",
+          "target": "components/admin/order.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/orders.tsx",
+          "type": "registry:component",
+          "target": "components/admin/orders.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/overview.tsx",
+          "type": "registry:component",
+          "target": "components/admin/overview.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/parts.tsx",
+          "type": "registry:component",
+          "target": "components/admin/parts.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/product.tsx",
+          "type": "registry:component",
+          "target": "components/admin/product.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/products.tsx",
+          "type": "registry:component",
+          "target": "components/admin/products.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/screens.ts",
+          "type": "registry:component",
+          "target": "components/admin/screens.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/settings.tsx",
+          "type": "registry:component",
+          "target": "components/admin/settings.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/shell.tsx",
+          "type": "registry:component",
+          "target": "components/admin/shell.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/state.ts",
+          "type": "registry:component",
+          "target": "components/admin/state.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/states.tsx",
+          "type": "registry:component",
+          "target": "components/admin/states.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/store.ts",
+          "type": "registry:component",
+          "target": "components/admin/store.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/styles.ts",
+          "type": "registry:component",
+          "target": "components/admin/styles.ts"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/ui.tsx",
+          "type": "registry:component",
+          "target": "components/admin/ui.tsx"
+        },
+        {
+          "path": "registry/dresscode/blocks/admin/AGENTS.md",
+          "type": "registry:file",
+          "target": "components/admin/AGENTS.md"
+        },
+        {
+          "path": "registry/github/admin/blocks/admin/pages/layout.tsx",
+          "type": "registry:page",
+          "target": "app/admin/layout.tsx"
+        },
+        {
+          "path": "registry/github/admin/blocks/admin/pages/page.tsx",
+          "type": "registry:page",
+          "target": "app/admin/page.tsx"
+        },
+        {
+          "path": "registry/github/admin/blocks/admin/pages/screen-page.tsx",
+          "type": "registry:page",
+          "target": "app/admin/[screen]/page.tsx"
+        },
+        {
+          "path": "registry/github/admin/blocks/admin/pages/not-found.tsx",
+          "type": "registry:page",
+          "target": "app/admin/not-found.tsx"
+        }
+      ],
+      "docs": "Hollis admin dashboard: the screens are in components/admin/ and the routes are /admin/<screen> (start at /admin, which opens /admin/overview).\nSample data lives in components/admin/data.ts and what you change while clicking around in components/admin/state.ts; replace both with calls to your backend as you wire each screen up.\ncomponents/admin/AGENTS.md tells you, or your AI tool, which screen to copy for a new list or detail page and which parts are made to be reused.\nThe sample photographs load from dresscodeui.com; point the keys in components/admin/assets.ts at your own photos.\nIt reads lib/dresscode-theme.ts, so install a DressCode theme first (any of the nine), e.g. npx shadcn@latest add https://dresscodeui.com/r/dresscode/mono.json\nBuilt on shadcn/ui with Base UI (components.json style base-*): every button, field, select, checkbox, switch, slider, tab and menu is your own shadcn/ui component (the CLI adds the ones you don't have), wearing the template's look through its className, and the menus and sheet use Base UI's render prop."
     },
     {
       "name": "portfolio",
