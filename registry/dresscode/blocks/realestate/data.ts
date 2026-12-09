@@ -2,8 +2,8 @@
 // listings, the agents, the journal and the market numbers. Swap them for yours; every page reads
 // from this file. Photos are keys into PHOTOS (assets.ts); give a listing your own photo URLs there.
 // HOME picks the home page: "platform" (every listing on the city map, for a brokerage or a local portal) or
-// "boutique" (the homes for sale and recent sales on the map, then a few homes told at length, for a private
-// office or a single agent).
+// "boutique" (the book a private office prints for each residence: one home to a spread, its pages turning, then
+// the director's foreword and recent sales; for a private office or a single agent).
 
 export type Variant = "platform" | "boutique"
 export const HOME: Variant = "platform"
@@ -791,6 +791,9 @@ export const FAQ: [string, string][] = [
 
 /** Where the private office has been written about (made-up titles: put your own press here). */
 export const PRESS = ["The Avery Ledger", "Coastline", "House & Harbour", "Quarterly Interiors", "The Northshore Review"]
+
+/** The boutique home's book: the homes for sale it opens on, a spread each, in this order (listing slugs). */
+export const BOOK: string[] = ["3-saltmarsh-way", "77-bellmont-lane", "12-pierline-avenue-5b", "15-orchard-close", "908-cedar-heights-road"]
 
 /** The boutique home's collections: a photo and the search each one opens (status sale). */
 export const COLLECTIONS: { title: string; photo: string; hood?: string; type?: HomeType; tag?: Feature }[] = [

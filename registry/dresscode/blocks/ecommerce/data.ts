@@ -3,8 +3,8 @@
 // copy, reviews, the journal, the help pages and a sample customer. Swap them for yours; every page
 // reads from this file. Photos are keys into PHOTOS (assets.ts).
 // HOME picks the home page and the look of every page: "department" (a long shelf of everything and a
-// shelf per department, for a store with many lines) or "brand" (a headline over a short shelf, rooms and
-// stories, for a brand that makes its own things).
+// shelf per department, for a store with many lines) or "brand" (the brand's pictures pinned loose around a
+// headline, tidying into its rooms as you scroll, then its stories; for a brand that makes its own things).
 
 export type Variant = "department" | "brand"
 export const HOME: Variant = "department"
@@ -787,13 +787,25 @@ export const HOME_DEPARTMENT = {
 }
 
 export const HOME_BRAND = {
-  /** The first screen: a few things on a short shelf, under the headline. */
-  hero: { title: "Linen that gets better every night.", text: "Stonewashed European flax, cut and sewn in Portugal. Duvet covers from $248.", cta: "Shop bedding", href: "shop/bedding", link: "How it's made", linkHref: "about", shelf: ["cedar-fig-candle", "waffle-bath-towel", "washed-linen-duvet-cover", "wool-throw", "cedar-fig-hand-soap"] },
-  rooms: [
-    { name: "Bedroom", href: "shop/bedding", photo: "dept-bedding" },
-    { name: "Bathroom", href: "shop/bath-body", photo: "dept-bath" },
-    { name: "Kitchen", href: "shop/kitchen-dining", photo: "dept-kitchen" },
-  ],
+  /** The first screen: the headline, with the board's pictures pinned loose around it (board.tsx). */
+  hero: { title: "Well-made things for everyday living.", text: "Linen, stoneware, cast iron and merino, made with family-run workshops in Portugal and one foundry in France.", cta: "Shop everything", href: "shop", link: "Meet the makers", linkHref: "about" },
+  /** The board: up to eight pictures (photo keys; pos crops one) or one note in the band color. Scroll and they
+   *  tidy into a grid under this title; on a phone the first five and the note stay. */
+  board: {
+    title: "Shop by room",
+    link: "Shop everything",
+    href: "shop",
+    items: [
+      { label: "Bedding", href: "shop/bedding", photo: "room-bedroom", pos: "72% 60%" },
+      { label: "Apparel", href: "shop/apparel", photo: "model-kitchen", pos: "50% 28%" },
+      { label: "Kitchen", href: "shop/kitchen-dining", photo: "story-skillet", pos: "34% 62%" },
+      { label: "Bath", href: "shop/bath-body", photo: "dept-bath" },
+      { label: "The makers", href: "about", photo: "story-workshop" },
+      { label: "Travel", href: "shop/bags-travel", photo: "dept-bags", pos: "42% 60%" },
+      { label: "Journal", href: "journal", photo: "post-linen-wash" },
+      { label: "Our linen", href: "journal/percale-sateen-or-linen", note: "Linen that gets better every night." },
+    ] as { label: string; href: string; photo?: string; pos?: string; note?: string }[],
+  },
   band: { title: "Flax, water and time. Nothing else.", text: "Our linen is grown in France and Belgium, woven in Portugal, then washed three times so it arrives soft.", cta: "Read about our linen", href: "journal/percale-sateen-or-linen", facts: [["100%", "European flax"], ["3×", "stonewashed before it ships"], ["100 nights", "to try it at home"]] as [string, string][] },
   story: { kicker: "The Skillet", title: "One pan for the next forty years.", text: "Enameled cast iron that goes from stove to oven to table. No seasoning, no fuss, and a lifetime warranty.", slug: "cast-iron-skillet", photo: "story-skillet" },
   maker: { title: "Made by people we know.", text: "We work with four family-run workshops in Portugal and one foundry in France, and we visit each of them twice a year.", photo: "story-workshop" },

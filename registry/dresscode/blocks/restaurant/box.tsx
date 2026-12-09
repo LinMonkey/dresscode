@@ -4,8 +4,8 @@
 // a pastry and it drops into the next well; press one in the box and it comes out and the rest close up. Four or six
 // to a box. The sentence beside it says where and when it will be ready: the bakehouse and pickup time are the order
 // bag's own (store.ts), so the box, the bag and checkout always agree, and the times still ahead today are read from
-// that bakehouse's pickup times against the clock in Port Avery, in the browser only. Morrow Bakehouse's second
-// screen, and the top of its order-ahead page.
+// that bakehouse's pickup times against the clock in Port Avery, in the browser only. On Morrow Bakehouse's home under
+// the morning paper (whose notice "A box for pickup" links here), and at the top of its order-ahead page.
 import { Plus, X } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react"

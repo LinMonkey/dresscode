@@ -13,6 +13,7 @@ import { NewsletterForm } from "./forms"
 import { CartButton, DepartmentsMenu, PhoneMenu, SearchBox, SearchButton } from "./nav"
 import { BRAND_NAV, DEPARTMENT_NAV, FOOTER_LINKS, to, type PageId } from "./site"
 import { WRAP } from "./styles"
+import { BOARD_CSS } from "./board-css"
 import { SHELF_CSS } from "./shelf-css"
 import { ModeToggle, ThisYear } from "./ui"
 
@@ -35,7 +36,7 @@ const CSS = `
 export function EcommerceRoot({ theme, brutal, children }: { theme?: string; brutal?: boolean; children: ReactNode }) {
   return (
     <div data-ec-theme={theme} className={cn("ec-root dc-theme flex min-h-svh flex-col bg-background text-foreground", brutal && "dc-brutal")}>
-      <style>{CSS + SHELF_CSS}</style>
+      <style>{CSS + SHELF_CSS + BOARD_CSS}</style>
       {children}
     </div>
   )

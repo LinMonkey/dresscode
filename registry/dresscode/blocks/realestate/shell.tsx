@@ -1,6 +1,7 @@
 // The frame every page sits in. The platform site has a bar with the search links and "List your home"; the
-// boutique site (the private office) has a quiet serif masthead. On the home pages both lie on the band, over
-// the city map. Server components; the interactive bits come from ui.tsx.
+// boutique site (the private office) has a quiet serif masthead. On the platform home it lies on the band over the
+// city map; on the boutique home, on the paper above the book. Server components; the interactive bits come from
+// ui.tsx.
 import { Heart, Menu } from "lucide-react"
 import Link from "next/link"
 import type { ReactNode } from "react"
@@ -9,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 
+import { BOOK_CSS } from "./book-css"
 import { CITY_CSS } from "./city-css"
 import { BRAND, type Variant } from "./data"
 import { NAV, PRIVATE_NAV, to, type PageId } from "./site"
@@ -33,7 +35,7 @@ const CSS = `
 export function RealEstateRoot({ theme, brutal, children }: { theme?: string; brutal?: boolean; children: ReactNode }) {
   return (
     <div data-re-theme={theme} className={cn("re-root dc-theme flex min-h-svh flex-col bg-background text-foreground", brutal && "dc-brutal")}>
-      <style>{CSS + CITY_CSS}</style>
+      <style>{CSS + CITY_CSS + BOOK_CSS}</style>
       {children}
     </div>
   )
@@ -171,8 +173,7 @@ export function PlatformFooter({ base }: { base: string }) {
   )
 }
 
-/** The private office's masthead. On the home page (`overlay`) it lies on the band over the map, in the band's
- *  colors. */
+/** The private office's masthead. On the home page (`overlay`) it lies over the top of the book. */
 export function BoutiqueHeader({ base, current, overlay = false }: { base: string; current: PageId; overlay?: boolean }) {
   return (
     <header className={cn("z-40 print:hidden", overlay ? "absolute inset-x-0 top-0 text-foreground" : "sticky top-0 border-b border-border bg-background/95 backdrop-blur")}>

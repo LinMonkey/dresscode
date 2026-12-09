@@ -1,6 +1,6 @@
 // The frame every page sits in: Halden (solid "Reserve" button) and Morrow Bakehouse (live bag trigger and solid
-// "Order" button). On the home pages the header stands on the theme's band, above the candlelit wall of dishes; on
-// inner pages it is a sticky hairline header. Also hosts the shared footer and CartDrawer, and injects the template's
+// "Order" button). On Halden's home the header stands on the theme's band, above the candlelit wall of dishes; on
+// Morrow's it stands on the page above the morning paper; on inner pages it is a sticky hairline header. Also hosts the shared footer and CartDrawer, and injects the template's
 // own styles (signature.ts holds the wall's, the booking sentence's and the pastry box's).
 import { Menu } from "lucide-react"
 import Link from "next/link"
@@ -177,19 +177,21 @@ export function HaldenHeader({ base, current, band = false }: { base: string; cu
   )
 }
 
-export function MorrowHeader({ base, current, band = false }: { base: string; current: PageId; band?: boolean }) {
+/** Morrow's header. `paper`: the home page's, standing on the page above the morning paper's masthead, which carries
+ *  the name, so the wordmark is kept for screen readers only and the navigation starts at the left. */
+export function MorrowHeader({ base, current, band = false, paper = false }: { base: string; current: PageId; band?: boolean; paper?: boolean }) {
   return (
-    <header className={headerClass(band)}>
+    <header className={paper ? "relative z-40 text-foreground print:hidden" : headerClass(band)}>
       <SkipLink />
-      <div className={headerRow(band)}>
+      <div className={paper ? cn("px-[var(--rc-pad)]", "flex h-[72px] items-center gap-2 sm:gap-6") : headerRow(band)}>
         <Link
           href={to(base)}
-          className="dc-h min-w-0 truncate text-[18px] leading-none tracking-tight sm:text-[24px]"
+          className={paper ? "sr-only" : "dc-h min-w-0 truncate text-[18px] leading-none tracking-tight sm:text-[24px]"}
           aria-current={current === "home" ? "page" : undefined}
         >
           {BRANDS.cafe.name}
         </Link>
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-7 text-[13px] lg:flex">
+        <nav aria-label="Main" className={cn("hidden items-center gap-7 text-[13px] lg:flex", paper ? "ml-0" : "ml-auto")}>
           {MORROW_NAV.map((n) => (
             <Link
               key={n.path}
@@ -201,7 +203,7 @@ export function MorrowHeader({ base, current, band = false }: { base: string; cu
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 lg:ml-4">
+        <div className={cn("ml-auto flex shrink-0 items-center gap-1 sm:gap-2", !paper && "lg:ml-4")}>
           <CartTrigger />
           <ModeToggle />
           <Button

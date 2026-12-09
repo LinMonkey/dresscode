@@ -1,6 +1,7 @@
 // The home pages' further sections, as real estate home pages have them.
 // Platform: services (buy, rent, sell, finance), reviews, questions and popular searches.
-// Boutique: press, collections, how the office sells, clients' words and the journal.
+// Boutique: the book's back pages (the director's foreword, recent sales), press, collections, how the office sells,
+// clients' words and the journal.
 import { KeyRound, Landmark, Search, Star, Tag } from "lucide-react"
 import Link from "next/link"
 
@@ -9,9 +10,9 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { cn } from "@/lib/utils"
 
 import { Photo } from "./cards"
-import { BRAND, COLLECTIONS, FAQ, FEATURES, HOODS, LISTINGS, POSTS, PRESS, PRIVATE_SERVICES, PRIVATE_WORDS, REVIEWS, SERVICES, type Feature, type HomeType, type Status } from "./data"
+import { BOOK, BRAND, COLLECTIONS, FAQ, FEATURES, HOODS, LISTINGS, POSTS, PRESS, PRIVATE_OFFICE, PRIVATE_SERVICES, PRIVATE_WORDS, REVIEWS, SERVICES, type Feature, type HomeType, type Status } from "./data"
 import { WRAP } from "./shell"
-import { agentOf, formatDate, hoodOf, searchPath, short, to } from "./site"
+import { agentOf, formatDate, fullAddress, hoodOf, money, searchPath, short, to } from "./site"
 
 const ICONS = { search: Search, key: KeyRound, tag: Tag, landmark: Landmark }
 
@@ -216,6 +217,84 @@ export function PopularSearches({ base }: { base: string }) {
 
 /* Boutique ------------------------------------------------------------------------------------- */
 
+/** The book's last two pages, under the book (book.tsx): the director's foreword on the left, what the office has
+ *  sold on the right. Styles: book-css.ts. */
+export function BookBack({ base }: { base: string }) {
+  const director = agentOf(PRIVATE_OFFICE.agent)
+  const sold = LISTINGS.filter((l) => l.status === "sold")
+  const book = PRIVATE_SERVICES.find(([k]) => k === "Presentation")?.[1]
+  const page = BOOK.length * 2 + 2
+  return (
+    <section aria-labelledby="re-b-sold" className="bk-backpages">
+      <div className="bk-half bk-fore">
+        <p className="bk-run">Foreword</p>
+        <blockquote className="dc-h bk-quote">“{PRIVATE_OFFICE.quote}”</blockquote>
+        <div className="bk-sign">
+          <p className="bk-sign-who">
+            <span className="bk-sign-pic">
+              <Photo src={director.photo} alt={`Portrait of ${director.name}`} />
+            </span>
+            <span>
+              <Link href={to(base, "agents", director.slug)} className="bk-sign-name hover:underline">
+                {director.name}
+              </Link>
+              <span className="bk-sign-role">{director.role}</span>
+            </span>
+          </p>
+          <dl className="bk-stats">
+            {PRIVATE_OFFICE.stats.map(([v, k]) => (
+              <div key={k}>
+                <dt className="sr-only">{k}</dt>
+                <dd>
+                  <span className="bk-stat">{v}</span>
+                  <span className="bk-stat-k">{k}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <p className="bk-folio">
+          <span>{page}</span>
+          <span>{BRAND.private}</span>
+        </p>
+      </div>
+      <div className="bk-half bk-soldpage">
+        <h2 id="re-b-sold" className="dc-h bk-soldtitle">
+          Recently sold
+        </h2>
+        <ol className="bk-soldlist">
+          {sold.map((s) => (
+            <li key={s.slug}>
+              <Link href={to(base, "homes", s.slug)} className="bk-soldrow">
+                <span className="bk-soldpic">
+                  <Photo src={s.photos[0]} alt="" />
+                </span>
+                <span className="dc-h bk-soldaddr">{fullAddress(s)}</span>
+                <span className="bk-soldmeta">
+                  {hoodOf(s.hood).name} · Sold for {money(s.price)}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+        {book ? <p className="bk-bookline">{book}</p> : null}
+        <p className="bk-links">
+          <Link href={to(base, searchPath("sold"))} className="bk-link">
+            Every sale
+          </Link>
+          <Link href={to(base, "sell")} className="bk-link bk-link-quiet">
+            Sell privately
+          </Link>
+        </p>
+        <p className="bk-folio bk-folio-end">
+          <span>{page + 1}</span>
+        </p>
+      </div>
+      <span className="bk-spine" aria-hidden="true" />
+    </section>
+  )
+}
+
 const PRESS_LOOK = [
   "font-serif italic text-[22px]",
   "uppercase tracking-[0.32em] text-[15px] font-semibold",
@@ -226,9 +305,9 @@ const PRESS_LOOK = [
 
 export function Press() {
   return (
-    <section aria-labelledby="re-b-press" className={cn(WRAP, "pb-14 sm:pb-20")}>
+    <section aria-labelledby="re-b-press" className={cn(WRAP, "py-14 sm:py-20")}>
       <div className="flex flex-col items-center gap-6 border-y border-border py-8 lg:flex-row lg:justify-between">
-        <h2 id="re-b-press" className="shrink-0 text-[13px] tracking-[0.2em] text-muted-foreground uppercase">
+        <h2 id="re-b-press" className="dc-h shrink-0 text-[19px] text-muted-foreground italic">
           As featured in
         </h2>
         <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-muted-foreground lg:justify-end">
@@ -310,7 +389,7 @@ export function ClientWords() {
   return (
     <section aria-labelledby="re-b-words" className="border-y border-border bg-[color:var(--dc-surface)]">
       <div className={cn(WRAP, "py-16 sm:py-24")}>
-        <h2 id="re-b-words" className="text-[13px] tracking-[0.2em] text-muted-foreground uppercase">
+        <h2 id="re-b-words" className="dc-h text-[19px] text-muted-foreground italic">
           In our clients&apos; words
         </h2>
         <figure className="mt-6 max-w-[52rem]">
@@ -348,7 +427,7 @@ export function BoutiqueJournal({ base }: { base: string }) {
               <span className="block aspect-[3/2] overflow-hidden">
                 <Photo src={p.photo} alt="" className="transition-transform duration-700 group-hover:scale-[1.04]" />
               </span>
-              <span className="mt-4 block text-[13px] tracking-[0.14em] text-muted-foreground uppercase">
+              <span className="mt-4 block text-[14px] text-muted-foreground">
                 {p.category} · {formatDate(p.date)}
               </span>
               <span className="dc-h mt-2 block text-[clamp(1.4rem,2vw,1.75rem)] leading-tight underline-offset-[6px] group-hover:underline">{p.title}</span>

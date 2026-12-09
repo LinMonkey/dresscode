@@ -22,7 +22,7 @@ export const SHELF_CSS = `
 .ec-row::before { content: ""; position: absolute; top: calc(var(--ec-top) + var(--ec-stage)); right: 0; left: 0; height: var(--ec-edge); background: var(--ec-board); box-shadow: 0 14px 22px -16px rgb(0 0 0 / 0.5); }
 .ec-shelf[data-center] { --ec-top: 12px; }
 .ec-shelf[data-center] .ec-row { justify-content: center; }
-/* A short row that has to fit (the brand home): on a laptop or wider, the stage shrinks until every thing stands in
+/* A short row that has to fit (a "fill" shelf of a few things): on a laptop or wider, the stage shrinks until every thing stands in
    one row. Set by the shelf: --ec-sum, the wider things' width in stage heights; --ec-narrow, how many keep their
    7.5rem; --ec-gaps, the number of gaps. */
 @media (min-width: 1024px) {

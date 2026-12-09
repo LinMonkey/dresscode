@@ -58,6 +58,8 @@ export const BRANDS = {
   },
   cafe: {
     name: "Morrow Bakehouse",
+    /** The name on the home page's masthead: the home is the front page of a morning paper. */
+    paper: "The Morrow Morning",
     legal: "Morrow Bakehouse Co.",
     tagline: "Naturally leavened bread, laminated pastry and coffee across Port Avery.",
     shortLine: "Three neighborhood bakehouses · Doors at 7:00 every morning.",
@@ -521,6 +523,79 @@ export const MENU_ITEMS: MenuItem[] = [
     allergens: ["Wheat", "Rye", "Fish", "Sesame"],
     pairing: { title: "Filter coffee", note: "Bright, savory and built for a quick lunch at The Flats." },
     orderable: true,
+  },
+]
+
+/* Morrow's oven (the home page's front page) ---------------------------------------------------- */
+
+export type OvenBake = {
+  /** Minutes after midnight in Port Avery. */
+  at: number
+  /** "7:40" */
+  time: string
+  /** What comes out, as a sentence says it. */
+  what: string
+  /** The front page's headline for it. */
+  headline: string
+  /** The menu items it brings, each a link to its dish page. */
+  items: string[]
+  photo: string
+  alt: string
+  caption: string
+}
+
+/** The morning's oven, in order. 7:40, 8:15 and 9:00 are the FAQ's bake times; 10:00 is the focaccia's own note
+ *  ("warm from the oven at ten o'clock"); 11:00 is when lunch is served from. */
+export const MORROW_OVEN: OvenBake[] = [
+  {
+    at: 7 * 60 + 40,
+    time: "7:40",
+    what: "butter croissants and pain au chocolat",
+    headline: "Croissants out at 7:40.",
+    items: ["butter-croissant", "pain-au-chocolat"],
+    photo: "morrow-croissants",
+    alt: "A tray of butter croissants cooling on a floured bench",
+    caption: "Butter croissants and pain au chocolat, three days in the making.",
+  },
+  {
+    at: 8 * 60 + 15,
+    time: "8:15",
+    what: "cardamom buns",
+    headline: "Cardamom buns at 8:15.",
+    items: ["cardamom-bun"],
+    photo: "morrow-cardamom",
+    alt: "Cardamom buns on baking paper, scattered with pearl sugar",
+    caption: "Knotted buns with green cardamom, shelled and cracked by hand that morning.",
+  },
+  {
+    at: 9 * 60,
+    time: "9:00",
+    what: "country sourdough and seeded rye",
+    headline: "Sourdough and rye at nine.",
+    items: ["country-sourdough-loaf", "seeded-rye"],
+    photo: "morrow-sourdough",
+    alt: "Three dark-crusted country sourdough loaves on a wooden bench",
+    caption: "Country loaves and seeded rye, baked dark on the hearth stone.",
+  },
+  {
+    at: 10 * 60,
+    time: "10:00",
+    what: "rosemary focaccia",
+    headline: "Focaccia, warm at ten.",
+    items: ["focaccia-slice"],
+    photo: "morrow-focaccia",
+    alt: "A slab of rosemary focaccia on a stoneware plate",
+    caption: "Rosemary focaccia, warm from the oven at ten o'clock every morning.",
+  },
+  {
+    at: 11 * 60,
+    time: "11:00",
+    what: "focaccia sandwiches and rye tartines",
+    headline: "Lunch from eleven, until it runs out.",
+    items: ["rosemary-focaccia-sandwich", "smoked-trout-rye-tartine"],
+    photo: "morrow-carrot-focaccia",
+    alt: "A roasted carrot and labneh focaccia sandwich cut in half",
+    caption: "Focaccia sandwiches and rye tartines, served from eleven until sold out.",
   },
 ]
 

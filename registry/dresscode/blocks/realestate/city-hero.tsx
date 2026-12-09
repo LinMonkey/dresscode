@@ -4,8 +4,8 @@
 // every home on the market is a price tag on it. A card with the photograph travels from home to home on its own
 // (pointing at a tag or the card holds it); For sale / To rent / Sold changes which tags stand on the map. The words
 // sit on the sea, left of the land. On a phone or an upright tablet the words come first, the map follows the home
-// in focus and the card is docked under it. The platform home shows every listing; the boutique home its
-// residences and sales.
+// in focus and the card is docked under it. The platform home shows every listing (the boutique home opens on its
+// book instead, book.tsx).
 import Link from "next/link"
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react"
 

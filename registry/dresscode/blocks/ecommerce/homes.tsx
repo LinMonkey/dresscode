@@ -1,15 +1,18 @@
-// The two home pages. Both open on the store's shelf, standing on the theme's colored band under the
-// header: point at a thing and it lifts, press it and it goes in the cart (shelf.tsx).
-// DepartmentHome: a long shelf of everything, two offers, a shelf per department behind tabs, the
-// store's promises, "Shop the room", the new things' shelf and the journal; for a store with many lines.
-// BrandHome: a headline over a short shelf, rooms, best sellers, the material, a product story,
-// customers' words and the makers; for a brand that makes its own things.
+// The two home pages.
+// DepartmentHome opens on the store's shelf, standing on the theme's colored band under the header: point
+// at a thing and it lifts, press it and it goes in the cart (shelf.tsx). Then two offers, a shelf per
+// department behind tabs, the store's promises, "Shop the room", the new things' shelf and the journal; for
+// a store with many lines.
+// BrandHome opens on the brand's board: its pictures pinned loose around the headline, tidying into the
+// rooms as you scroll (board.tsx). Then best sellers, the material, a product story, customers' words and
+// the makers; for a brand that makes its own things.
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 import { cutOf } from "./assets"
+import { BrandBoard } from "./board"
 import { Dot, Photo, Section } from "./cards"
 import { HOME_BRAND, HOME_DEPARTMENT, POSTS, PRODUCTS, REVIEWS, type Post } from "./data"
 import { DepartmentShelves, ShopTheRoom } from "./home-client"
@@ -181,47 +184,14 @@ export function DepartmentHome({ base }: { base: string }) {
 
 export function BrandHome({ base }: { base: string }) {
   const h = HOME_BRAND
-  const shelf = h.hero.shelf.map((s) => productOf(s)!)
-  const best = bestSelling(PRODUCTS.filter((p) => !h.hero.shelf.includes(p.slug))).slice(0, 8)
+  const best = bestSelling(PRODUCTS).slice(0, 8)
   const skillet = productOf(h.story.slug)!
   const words = REVIEWS.filter((r) => r.featured)
   return (
-    <PageFrame base={base} look="brand" current="home" band>
-      <section aria-labelledby="ec-hero" className="dc-band pt-8 pb-8 sm:pt-12 sm:pb-10">
-        <div className={cn(WRAP, "text-center")}>
-          <h1 id="ec-hero" className="ec-rise dc-h mx-auto max-w-[11em] text-[clamp(2.4rem,5.4vw,4.4rem)] leading-[0.98]">
-            {h.hero.title}
-          </h1>
-          <p className="ec-rise mx-auto mt-4 max-w-[30em] text-[17px] text-muted-foreground sm:text-[19px]" style={{ animationDelay: "80ms" }}>
-            {h.hero.text}
-          </p>
-          <div className="ec-rise mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-3" style={{ animationDelay: "140ms" }}>
-            <Button nativeButton={false} render={<Link href={to(base, h.hero.href)} />} className={cn(PRIMARY, "dc-h h-12 px-6 text-[17px]")}>
-              {h.hero.cta}
-            </Button>
-            <Link href={to(base, h.hero.linkHref)} className="text-[16px] underline underline-offset-4 hover:no-underline">
-              {h.hero.link}
-            </Link>
-          </div>
-        </div>
-        <Shelf base={base} products={shelf} look="brand" center fill enter eager={5} label="On the shelf" className="mt-4 sm:mt-6" />
-      </section>
+    <PageFrame base={base} look="brand" current="home">
+      <BrandBoard base={base} />
 
-      <Section id="ec-rooms" title="Shop by room" className={cn(WRAP, "mt-12")}>
-        <ul className="grid gap-3 sm:grid-cols-3">
-          {h.rooms.map((r) => (
-            <li key={r.name}>
-              <Link href={to(base, r.href)} className="group relative block aspect-[16/9] overflow-hidden rounded-[var(--dc-radius-card)]">
-                <Photo src={r.photo} alt="" imgClassName="transition-transform duration-700 group-hover:scale-[1.05]" />
-                <span className="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.55),transparent_55%)]" aria-hidden="true" />
-                <span className="dc-h absolute bottom-4 left-5 text-[24px] text-white underline-offset-4 group-hover:underline">{r.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <section aria-labelledby="ec-best" className="mt-14">
+      <section aria-labelledby="ec-best" className="mt-12 sm:mt-16">
         <Shelf
           base={base}
           products={best}

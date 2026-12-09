@@ -1,61 +1,38 @@
 "use client"
 
-// The first screen of both home pages: the menu as one wall of photographs printed in two colors taken from the
+// The first screen of Halden's home: tonight's menu as one wall of photographs printed in two colors taken from the
 // theme's band, like a menu printed that afternoon. A pool of light walks from plate to plate and brings each one back
-// to its real color, and the panel in the wall names the dish under it with its price; a pointer carries the light, a
-// tap or a focused tile moves it. Halden shows its twelve photographed dishes by candlelight with a link to each dish;
-// Morrow Bakehouse shows its ten photographed bakes and coffees in the morning light, each one a button away from the
-// order bag. Every color is read from the theme in the browser, so the wall follows the installed theme, light or dark.
+// to its real color by candlelight, and the panel in the wall names the dish under it with its price and a link to the
+// dish; a pointer carries the light, a tap or a focused tile moves it. Every color is read from the theme in the
+// browser, so the wall follows the installed theme, light or dark. (Morrow Bakehouse opens on its own morning paper,
+// paper.tsx.)
 import Link from "next/link"
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 
-import { Button } from "@/components/ui/button"
-
 import { focusOf, photo } from "./assets"
-import { MENU_ITEMS, type Variant } from "./data"
+import { MENU_ITEMS } from "./data"
 import { money, to } from "./site"
-import { cart } from "./store"
 import { useFit, useInView, useReady, useReducedMotion } from "./ui"
 
-const ITEMS = {
-  restaurant: MENU_ITEMS.filter((m) => m.brand === "restaurant" && m.photo),
-  cafe: MENU_ITEMS.filter((m) => m.brand === "cafe" && m.photo),
-}
+const ITEMS = MENU_ITEMS.filter((m) => m.brand === "restaurant" && m.photo)
 
 /** The order the light walks in when nobody is pointing: across the wall, never to a neighbour. */
-const WALK_ORDER: Record<Variant, string[]> = {
-  restaurant: [
-    "dry-aged-duck",
-    "raw-scallops",
-    "burnt-honey-tart",
-    "charred-leeks",
-    "halibut-mussels",
-    "smoked-quince-spritz",
-    "smoked-carrots",
-    "dark-chocolate-olive-oil",
-    "wood-fired-flatbread",
-    "warm-castelvetrano-olives",
-    "ember-roasted-squash",
-    "harbor-martini",
-  ],
-  cafe: [
-    "butter-croissant",
-    "country-sourdough-loaf",
-    "flat-white",
-    "cardamom-bun",
-    "smoked-trout-rye-tartine",
-    "seeded-rye",
-    "pain-au-chocolat",
-    "rosemary-focaccia-sandwich",
-    "filter-coffee",
-    "focaccia-slice",
-  ],
-}
+const WALK_ORDER = [
+  "dry-aged-duck",
+  "raw-scallops",
+  "burnt-honey-tart",
+  "charred-leeks",
+  "halibut-mussels",
+  "smoked-quince-spritz",
+  "smoked-carrots",
+  "dark-chocolate-olive-oil",
+  "wood-fired-flatbread",
+  "warm-castelvetrano-olives",
+  "ember-roasted-squash",
+  "harbor-martini",
+]
 
-const WALKS = {
-  restaurant: WALK_ORDER.restaurant.map((s) => ITEMS.restaurant.findIndex((m) => m.slug === s)).filter((i) => i >= 0),
-  cafe: WALK_ORDER.cafe.map((s) => ITEMS.cafe.findIndex((m) => m.slug === s)).filter((i) => i >= 0),
-}
+const WALK = WALK_ORDER.map((s) => ITEMS.findIndex((m) => m.slug === s)).filter((i) => i >= 0)
 
 /* The print's two colors ------------------------------------------------------------------------------------------- */
 
@@ -171,14 +148,12 @@ type Pt = { x: number; y: number }
 
 export function CandleWall({
   base,
-  variant,
   title,
   label,
   lede,
   actions,
 }: {
   base: string
-  variant: Variant
   /** The heading, one line per entry; each line is sized to fill the title's column. */
   title: string[]
   /** The heading as one sentence, for screen readers. */
@@ -186,8 +161,8 @@ export function CandleWall({
   lede: ReactNode
   actions: ReactNode
 }) {
-  const items = ITEMS[variant]
-  const walk = WALKS[variant]
+  const items = ITEMS
+  const walk = WALK
   const reduce = useReducedMotion()
   const ready = useReady(80)
   const section = useRef<HTMLElement>(null)
@@ -345,11 +320,11 @@ export function CandleWall({
   const fit = useFit(box, ghost, 44, 132)
 
   return (
-    <section ref={section} className="rc-cw dc-band" data-variant={variant} data-ready={ready || reduce ? "" : undefined} aria-labelledby={`rc-cw-${variant}`}>
+    <section ref={section} className="rc-cw dc-band" data-ready={ready || reduce ? "" : undefined} aria-labelledby="rc-cw-title">
       <div className="rc-cw-wall" ref={wall} onPointerMove={onMove}>
         <div className="rc-cw-grid">
           <div className="rc-cw-title" ref={box}>
-            <h1 id={`rc-cw-${variant}`} style={{ "--fit": `${fit}px` } as CSSProperties} aria-label={label}>
+            <h1 id="rc-cw-title" style={{ "--fit": `${fit}px` } as CSSProperties} aria-label={label}>
               {title.map((line, n) => (
                 <span key={line} style={{ "--n": n } as CSSProperties}>
                   {line}
@@ -379,17 +354,10 @@ export function CandleWall({
               {item.ingredients}
             </p>
             <div className="rc-cw-say-act">
-              {variant === "cafe" ? (
-                <Button type="button" className="rc-cw-add" onClick={() => cart.add({ slug: item.slug, name: item.name, price: item.price, photo: item.photo }, 1, { open: true })}>
-                  Add to order
-                  <span className="sr-only">: {item.name}</span>
-                </Button>
-              ) : (
-                <Link href={to(base, "menu", item.slug)} className="rc-cw-dish">
-                  See the dish
-                  <span className="sr-only">: {item.name}</span>
-                </Link>
-              )}
+              <Link href={to(base, "menu", item.slug)} className="rc-cw-dish">
+                See the dish
+                <span className="sr-only">: {item.name}</span>
+              </Link>
             </div>
           </div>
           {items.map((d, i) => (

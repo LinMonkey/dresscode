@@ -1,24 +1,25 @@
-// The two home pages. Both open on the city map (city-hero.tsx): the sea is the theme's band, every home on
-// the market is a price tag on the land, and a card travels from home to home.
-// PlatformHome: every listing on the map (for sale, to rent, sold), then what is new, the neighborhoods, what the
+// The two home pages, each with its own first screen.
+// PlatformHome opens on the city map (city-hero.tsx): the sea is the theme's band, every home on the market is a
+// price tag on the land, and a card travels from home to home. Then what is new, the neighborhoods, what the
 // brokerage does, a valuation band with the market's numbers, what you can afford, reviews, the agents, the
 // journal, questions and popular searches; for a brokerage or a local portal.
-// BoutiqueHome: the homes for sale and the recent sales on the map, then one featured residence, the press, the
-// current few, collections, the director's note, how the office sells, recent sales, clients' words, the
-// neighborhoods as an editorial list and the journal; for a private office or a single agent.
+// BoutiqueHome opens as the book the private office prints for each residence (book.tsx): one home to a spread,
+// its pages turning. Then the book's back pages (the director's foreword, recent sales), the press, collections,
+// how the office sells, clients' words, the neighborhoods as an editorial list and the journal; for a private
+// office or a single agent.
 import Link from "next/link"
 
-import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 import { Affordability } from "./afford"
-import { CityHero } from "./city-hero"
+import { BookHero } from "./book"
 import { AgentCard, Badge, ListingCard, Photo, Section } from "./cards"
-import { AGENTS, BRAND, HOODS, LISTINGS, MARKET, POSTS, PRIVATE_OFFICE } from "./data"
+import { CityHero } from "./city-hero"
+import { AGENTS, BRAND, HOODS, LISTINGS, MARKET, POSTS } from "./data"
 import { NoteForm, ValuationStart } from "./forms"
-import { BoutiqueJournal, ClientWords, Collections, HowWeSell, PopularSearches, Press, Questions, Reviews, Services } from "./home-sections"
+import { BookBack, BoutiqueJournal, ClientWords, Collections, HowWeSell, PopularSearches, Press, Questions, Reviews, Services } from "./home-sections"
 import { BoutiqueFooter, BoutiqueHeader, PlatformFooter, PlatformHeader, WRAP } from "./shell"
-import { agentOf, formatDate, fullAddress, hoodOf, money, plain, searchPath, to } from "./site"
+import { formatDate, hoodOf, money, to } from "./site"
 
 export function PlatformHome({ base }: { base: string }) {
   const forSale = LISTINGS.filter((l) => l.status === "sale")
@@ -150,140 +151,23 @@ export function PlatformHome({ base }: { base: string }) {
 }
 
 export function BoutiqueHome({ base }: { base: string }) {
-  const featured = LISTINGS.find((l) => l.private && l.status === "sale" && l.price === Math.max(...LISTINGS.filter((x) => x.private).map((x) => x.price))) ?? LISTINGS[0]
-  const current = LISTINGS.filter((l) => l.status === "sale" && l.slug !== featured.slug)
-    .sort((a, b) => b.price - a.price)
-    .slice(0, 3)
-  const director = agentOf(PRIVATE_OFFICE.agent)
   const hoods = ["westshore", "bellmont", "harbor-point", "old-mill"].map(hoodOf)
   return (
     <>
-      <CityHero
-        base={base}
-        header={<BoutiqueHeader base={base} current="home" overlay />}
-        kicker={BRAND.privateTagline}
-        city={BRAND.city}
-        intro={BRAND.privateIntro}
-        statuses={["sale", "sold"]}
-        first={featured.slug}
-      />
+      <BookHero base={base} header={<BoutiqueHeader base={base} current="home" overlay />} />
 
       <main id="main" className="flex-1">
-        <section aria-labelledby="re-b-featured" className={cn(WRAP, "grid gap-8 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-14")}>
-          <div className="aspect-[16/10] overflow-hidden">
-            <Photo src={featured.photos[1] ?? featured.photos[0]} alt={`Inside ${fullAddress(featured)}`} />
-          </div>
-          <div>
-            <p className="text-[15px] text-muted-foreground">Featured residence</p>
-            <h2 id="re-b-featured" className="dc-h mt-2 text-[clamp(2.4rem,4.4vw,3.8rem)] leading-none">
-              {fullAddress(featured)}
-            </h2>
-            <p className="mt-3 text-[18px]">
-              {hoodOf(featured.hood).name} · {money(featured.price)}
-            </p>
-            <p className="mt-1 text-[15px] text-muted-foreground">
-              {featured.beds} bedrooms · {featured.baths} baths · {plain(featured.sqft)} sq ft{featured.lot ? ` · ${featured.lot} acres` : ""}
-            </p>
-            <p className="mt-5 max-w-[34em] text-[16px] leading-relaxed text-muted-foreground">{featured.description[0]}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button size="lg" className="h-11 px-6 text-[15px]" nativeButton={false} render={<Link href={to(base, "homes", featured.slug)} />}>
-                View the residence
-              </Button>
-              <Button variant="outline" size="lg" className="h-11 px-6 text-[15px]" nativeButton={false} render={<Link href={to(base, "contact")} />}>
-                Request the brochure
-              </Button>
-            </div>
-          </div>
-        </section>
+        <BookBack base={base} />
 
         <Press />
 
-        <section aria-labelledby="re-b-current" className={cn(WRAP, "pb-16 sm:pb-24")}>
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <h2 id="re-b-current" className="dc-h text-[clamp(2rem,3.6vw,3rem)] leading-none">
-              Current residences
-            </h2>
-            <Link href={to(base, "buy")} className="inline-flex items-center gap-1.5 text-[15px] text-[color:var(--dc-accent)] hover:underline">
-              View all residences
-            </Link>
-          </div>
-          <ul className="grid gap-8 sm:grid-cols-3">
-            {current.map((l) => (
-              <li key={l.slug}>
-                <Link href={to(base, "homes", l.slug)} className="group block">
-                  <span className="block aspect-[4/5] overflow-hidden">
-                    <Photo src={l.photos[0]} alt={`${fullAddress(l)}, ${hoodOf(l.hood).name}`} className="transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.05]" />
-                  </span>
-                  <span className="dc-h mt-4 block text-[clamp(1.5rem,2.2vw,1.9rem)] leading-tight underline-offset-[6px] group-hover:underline">{fullAddress(l)}</span>
-                  <span className="mt-1 block text-[15px] text-muted-foreground">
-                    {hoodOf(l.hood).name} · {money(l.price)}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <Collections base={base} />
-
-        <section aria-labelledby="re-b-director" className="dc-band">
-          <div className={cn(WRAP, "grid gap-8 py-12 sm:grid-cols-[200px_minmax(0,1fr)] sm:items-center sm:gap-12 sm:py-16")}>
-            <div className="aspect-[3/4] w-40 overflow-hidden sm:w-full">
-              <Photo src={director.photo} alt={`Portrait of ${director.name}`} />
-            </div>
-            <div>
-              <blockquote id="re-b-director" className="dc-h text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.08] italic">
-                “{PRIVATE_OFFICE.quote}”
-              </blockquote>
-              <p className="mt-4 text-[16px]">
-                {director.name}, {director.role}
-              </p>
-              <dl className="mt-6 flex flex-wrap divide-x divide-[color:var(--dc-band-line)]">
-                {PRIVATE_OFFICE.stats.map(([v, k]) => (
-                  <div key={k} className="pr-5 not-first:pl-5 sm:pr-8 sm:not-first:pl-8">
-                    <dt className="sr-only">{k}</dt>
-                    <dd>
-                      <span className="dc-h block text-[clamp(1.8rem,3vw,2.6rem)] leading-none">{v}</span>
-                      <span className="text-[14px] opacity-80">{k}</span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </section>
 
         <HowWeSell base={base} />
 
-        <section aria-labelledby="re-b-sold" className={cn(WRAP, "py-14 sm:py-20")}>
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <h2 id="re-b-sold" className="dc-h text-[clamp(2rem,3.6vw,3rem)] leading-none">
-              Recently sold
-            </h2>
-            <Link href={to(base, searchPath("sold"))} className="inline-flex items-center gap-1.5 text-[15px] text-[color:var(--dc-accent)] hover:underline">
-              View more sold homes
-            </Link>
-          </div>
-          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {LISTINGS.filter((l) => l.status === "sold")
-              .slice(0, 4)
-              .map((s) => (
-                <li key={s.slug}>
-                  <Link href={to(base, "homes", s.slug)} className="group block">
-                    <span className="relative block aspect-[3/2] overflow-hidden">
-                      <Photo src={s.photos[0]} alt={`${fullAddress(s)}, sold`} className="transition-transform duration-700 group-hover:scale-[1.04]" />
-                      <Badge className="absolute top-2.5 left-2.5 bg-[color:var(--dc-surface)] text-[color:var(--dc-ink)]">Sold</Badge>
-                    </span>
-                    <span className="mt-2 block text-[15px]">
-                      {hoodOf(s.hood).name} · {money(s.price)}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-          </ul>
-        </section>
-
-        <ClientWords />
+        <div className="mt-16 sm:mt-24">
+          <ClientWords />
+        </div>
 
         <section aria-labelledby="re-b-hoods" className={cn(WRAP, "py-14 sm:py-20")}>
           <h2 id="re-b-hoods" className="dc-h mb-4 text-[clamp(2rem,3.6vw,3rem)] leading-none">
