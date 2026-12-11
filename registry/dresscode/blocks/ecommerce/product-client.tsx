@@ -370,7 +370,7 @@ export function ProductView({ p }: { p: Product }) {
             {soldOutSizes.length ? (
               <p className="mt-3 text-[14px] text-muted-foreground">
                 {soldOutSizes.map((s) => s.name).join(", ")}
-                {color ? ` in ${color}` : ""} {soldOutSizes.length > 1 ? "are" : "is"} sold out —{" "}
+                {color ? ` in ${color}` : ""} {soldOutSizes.length > 1 ? "are" : "is"} sold out.{" "}
                 <Button type="button" variant="link" onClick={() => setNotify(`${soldOutSizes[0].name}${color ? ` in ${color}` : ""}`)} className={cn(BARE, "cursor-pointer font-medium text-[color:var(--dc-accent)] underline underline-offset-4 hover:no-underline")}>
                   Notify me
                 </Button>
@@ -383,7 +383,7 @@ export function ProductView({ p }: { p: Product }) {
         <div className="flex gap-3 pt-5">
           <Stepper value={qty} onChange={(n) => setQty(Math.max(1, n))} label={p.name} size="lg" max={Math.max(1, Math.min(10, Number.isFinite(stock) ? stock : 10))} />
           <Button type="button" onClick={add} disabled={out} className={cn(PRIMARY, "h-12 flex-1 text-[16px]", needsSize && "opacity-90")} aria-describedby={needsSize ? "ec-need-size" : undefined}>
-            {out ? "Sold out" : needsSize ? `Choose a ${sizeLabel.toLowerCase()}` : added ? "Added — add another?" : <>Add to cart — {money(price * qty)}</>}
+            {out ? "Sold out" : needsSize ? `Choose a ${sizeLabel.toLowerCase()}` : added ? "Added. Add another?" : <>Add to cart · {money(price * qty)}</>}
           </Button>
           <SaveButton slug={p.slug} label={p.name} variant="square" />
         </div>
@@ -402,7 +402,7 @@ export function ProductView({ p }: { p: Product }) {
           <li className="flex items-center gap-3 px-4 py-3">
             <Truck className="size-5 shrink-0" aria-hidden="true" />
             <span>
-              {price * qty >= STORE.freeShippingOver ? "Free shipping" : `Free shipping over ${money(STORE.freeShippingOver)}`} — order today, arrives {arrives(today, STORE.standardDays)}
+              {price * qty >= STORE.freeShippingOver ? "Free shipping" : `Free shipping over ${money(STORE.freeShippingOver)}`}. Order today, arrives {arrives(today, STORE.standardDays)}
             </span>
           </li>
           <li className="flex items-center gap-3 px-4 py-3">

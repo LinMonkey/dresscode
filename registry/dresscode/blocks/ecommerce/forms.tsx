@@ -301,7 +301,7 @@ export function GiftCardForm() {
         <Textarea id="ec-g-msg" value={message} onChange={(e) => setMessage(e.target.value.slice(0, 240))} rows={3} placeholder="For the new kitchen. Love, Sam" className={TEXTAREA} />
       </Field>
       <Button type="submit" className={cn(PRIMARY, "h-12 text-[16px]")}>
-        <Gift className="size-4" aria-hidden="true" /> Add to cart — {money(amount)}
+        <Gift className="size-4" aria-hidden="true" /> Add to cart · {money(amount)}
       </Button>
     </form>
   )
