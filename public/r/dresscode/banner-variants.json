@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner-variants",
+  "type": "registry:block",
+  "title": "Banner: Five colors",
+  "description": "Default, secondary, outline, inverse and destructive, all taken from the theme.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "https://dresscodeui.com/r/dresscode/banner.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/banner/examples/variants.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/banner-variants.tsx",
+      "content": "\"use client\"\n\n// The five colors, all from the theme: default (primary) for news, secondary for quiet notes, outline\n// on busy pages, inverse for a store's top bar, destructive when something is wrong.\nimport { CircleAlertIcon, InfoIcon, MegaphoneIcon, SparklesIcon, TruckIcon } from \"lucide-react\"\n\nimport { Banner, BannerClose, BannerContent, BannerDescription, BannerIcon, BannerTitle } from \"@/components/ui/banner\"\n\nconst ROWS = [\n  { variant: \"default\", icon: SparklesIcon, title: \"New:\", text: \"Gift cards are here.\" },\n  { variant: \"secondary\", icon: InfoIcon, title: \"Heads up:\", text: \"Orders placed after 2 PM ship the next day.\" },\n  { variant: \"outline\", icon: MegaphoneIcon, title: \"Bedding:\", text: \"Try washed linen for 100 nights.\" },\n  { variant: \"inverse\", icon: TruckIcon, title: \"Free shipping\", text: \"on orders over $75.\" },\n  { variant: \"destructive\", icon: CircleAlertIcon, title: \"Payment failed.\", text: \"Update your card to keep your plan.\" },\n] as const\n\nexport default function BannerVariants() {\n  return (\n    <div className=\"grid w-full max-w-xl gap-3\">\n      {ROWS.map((row) => (\n        <Banner key={row.variant} layout=\"inline\" variant={row.variant} role={row.variant === \"destructive\" ? \"alert\" : undefined}>\n          <BannerIcon>\n            <row.icon />\n          </BannerIcon>\n          <BannerContent className=\"gap-x-1\">\n            <BannerTitle>{row.title}</BannerTitle>\n            <BannerDescription>{row.text}</BannerDescription>\n          </BannerContent>\n          <BannerClose aria-label={`Dismiss ${row.variant} banner`} className=\"-my-1\" />\n        </Banner>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/banner-variants.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

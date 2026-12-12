@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "map-palette",
+  "type": "registry:block",
+  "title": "Map: Three palettes, one theme",
+  "description": "The default paper look, one tinted with --primary and a night map in reversed ink, all from the palette prop.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://dresscodeui.com/r/dresscode/map.json",
+    "https://dresscodeui.com/r/dresscode/segmented-control.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/map/examples/palette.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/map-palette.tsx",
+      "content": "\"use client\"\n\n// The map's colors are plain CSS. By default it mixes paper, ink and grey from the theme's --background,\n// --foreground and --muted-foreground; palette changes any part, with theme variables and color-mix() as you would\n// write them in a stylesheet. Here are three looks from the same theme: the default, one tinted with --primary and\n// a night map in reversed ink.\nimport * as React from \"react\"\n\nimport { Map, MapControls, type MapPalette } from \"@/components/ui/map\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\nconst tint = (pct: number) => `color-mix(in oklab, var(--primary) ${pct}%, var(--background))`\nconst night = (pct: number) => `color-mix(in oklab, var(--background) ${pct}%, var(--foreground))`\n\nconst LOOKS: Record<string, { label: string; note: string; palette?: Partial<MapPalette> }> = {\n  paper: { label: \"Paper\", note: \"The default: the page's own paper and ink.\" },\n  tinted: {\n    label: \"Tinted\",\n    note: \"Water, parks and buildings in tints of --primary.\",\n    palette: {\n      land: tint(4),\n      water: tint(30),\n      park: tint(14),\n      building: tint(11),\n      road: \"var(--background)\",\n      roadMajor: \"var(--background)\",\n      motorway: tint(35),\n      rail: tint(25),\n    },\n  },\n  night: {\n    label: \"Night\",\n    note: \"Reversed: --foreground becomes the land, --background the labels.\",\n    palette: {\n      land: \"var(--foreground)\",\n      park: night(7),\n      water: night(20),\n      building: night(10),\n      road: night(15),\n      roadMajor: night(24),\n      motorway: night(34),\n      rail: night(22),\n      boundary: night(45),\n      label: \"var(--background)\",\n      labelMuted: night(70),\n      labelWater: night(60),\n      halo: \"var(--foreground)\",\n    },\n  },\n}\n\nexport default function MapPaletteExample() {\n  const [look, setLook] = React.useState(\"paper\")\n\n  return (\n    <div className=\"grid w-full max-w-3xl gap-3\">\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <div>\n          <h2 className=\"font-heading text-lg font-semibold\">The same theme, three maps</h2>\n          <p className=\"text-sm text-muted-foreground\">{LOOKS[look].note}</p>\n        </div>\n        <SegmentedControl value={look} onValueChange={(v) => setLook(String(v))} aria-label=\"Map colors\">\n          {Object.entries(LOOKS).map(([id, l]) => (\n            <SegmentedControlItem key={id} value={id}>\n              {l.label}\n            </SegmentedControlItem>\n          ))}\n        </SegmentedControl>\n      </div>\n      <Map label=\"Map of central London along the Thames\" center={[-0.1225, 51.5045]} zoom={13.6} scrollZoom={false} palette={LOOKS[look].palette} className=\"h-[24rem]\">\n        <MapControls />\n      </Map>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/map-palette.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

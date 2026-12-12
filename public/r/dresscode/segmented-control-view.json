@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control-view",
+  "type": "registry:block",
+  "title": "Segmented control: Grid or list",
+  "description": "A Grid and List switch above a product list, with icons and labels.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "https://dresscodeui.com/r/dresscode/segmented-control.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/segmented-control/examples/view.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/segmented-control-view.tsx",
+      "content": "\"use client\"\n\n// Grid or list: the control above a product list switches how it is laid out. The choice is a value\n// like any other state, so it can live in the URL or in localStorage.\nimport * as React from \"react\"\nimport { LayoutGridIcon, ListIcon } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\nimport { cn } from \"@/lib/utils\"\n\nconst PRODUCTS = [\n  { name: \"Merino Crew Sweater\", price: 128, photo: \"sweater-moss\", stock: \"In stock\" },\n  { name: \"Enameled Cast Iron Skillet\", price: 95, photo: \"skillet-clay\", stock: \"In stock\" },\n  { name: \"Gooseneck Kettle, 1 L\", price: 79, photo: \"kettle-black\", stock: \"Low stock\" },\n  { name: \"Stoneware Dinner Plates, Set of 4\", price: 64, photo: \"plates-sage\", stock: \"In stock\" },\n]\n\ntype View = \"grid\" | \"list\"\n\nexport default function SegmentedControlView() {\n  const [view, setView] = React.useState<View>(\"grid\")\n\n  return (\n    <div className=\"grid w-full max-w-2xl gap-4\">\n      <div className=\"flex items-center justify-between gap-3\">\n        <div>\n          <p className=\"font-medium\">Kitchen and home</p>\n          <p className=\"text-sm text-muted-foreground\">{PRODUCTS.length} products</p>\n        </div>\n        <SegmentedControl value={view} onValueChange={(value) => setView(value as View)} aria-label=\"View\">\n          <SegmentedControlItem value=\"grid\">\n            <LayoutGridIcon />\n            Grid\n          </SegmentedControlItem>\n          <SegmentedControlItem value=\"list\">\n            <ListIcon />\n            List\n          </SegmentedControlItem>\n        </SegmentedControl>\n      </div>\n      <ul className={cn(view === \"grid\" ? \"grid grid-cols-2 gap-3 sm:grid-cols-4\" : \"divide-y rounded-xl border\")}>\n        {PRODUCTS.map((product) => (\n          <li key={product.name} className={cn(view === \"grid\" ? \"grid content-start gap-2\" : \"flex items-center gap-3 p-3\")}>\n            {/* eslint-disable-next-line @next/next/no-img-element */}\n            <img\n              src={`https://dresscodeui.com/ecommerce/${product.photo}.webp`}\n              alt=\"\"\n              className={cn(\"shrink-0 rounded-lg bg-muted object-cover\", view === \"grid\" ? \"aspect-square w-full\" : \"size-12\")}\n            />\n            <div className={cn(\"grid min-w-0 gap-0.5 text-sm\", view === \"list\" && \"flex-1\")}>\n              <span className=\"truncate font-medium\">{product.name}</span>\n              <span className=\"text-muted-foreground tabular-nums\">${product.price}</span>\n            </div>\n            {view === \"list\" && <Badge variant={product.stock === \"Low stock\" ? \"outline\" : \"secondary\"}>{product.stock}</Badge>}\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/segmented-control-view.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

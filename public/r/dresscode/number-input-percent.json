@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input-percent",
+  "type": "registry:block",
+  "title": "Number input: Percent discount",
+  "description": "A 15% discount stored as 0.15, one percent per step and ten with Shift, with the sale prices worked out below.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge",
+    "card",
+    "input",
+    "label",
+    "https://dresscodeui.com/r/dresscode/number-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/number-input/examples/percent.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/number-input-percent.tsx",
+      "content": "\"use client\"\n\n// A discount in percent. With format={{ style: \"percent\" }} the value is a fraction, 0.15 for 15%, so it\n// goes straight into the math: step={0.01} moves one percent at a time and Shift with an arrow key moves\n// ten (largeStep={0.1}). min and max keep it between 1% and 90%, and the prices below follow it.\nimport * as React from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { NumberInput, NumberInputDecrement, NumberInputField, NumberInputGroup, NumberInputIncrement } from \"@/components/ui/number-input\"\n\nconst usd = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\" })\nconst PRODUCTS = [\n  { name: \"Merino Crew Sweater\", price: 128 },\n  { name: \"Enameled Cast Iron Skillet\", price: 95 },\n  { name: \"Gooseneck Kettle, 1 L\", price: 79 },\n]\n\nexport default function NumberInputPercentExample() {\n  const [discount, setDiscount] = React.useState<number | null>(0.15)\n  const off = discount ?? 0\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>New discount</CardTitle>\n        <CardDescription>Applies to everything in the Winter edit.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-4\">\n        <div className=\"grid grid-cols-[1fr_8rem] gap-3\">\n          <div className=\"grid gap-2\">\n            <Label htmlFor=\"percent-code\">Code</Label>\n            <Input id=\"percent-code\" defaultValue=\"WINTER\" className=\"uppercase\" />\n          </div>\n          <NumberInput\n            id=\"percent-off\"\n            value={discount}\n            onValueChange={setDiscount}\n            min={0.01}\n            max={0.9}\n            step={0.01}\n            largeStep={0.1}\n            format={{ style: \"percent\", maximumFractionDigits: 0 }}\n            locale=\"en-US\"\n          >\n            <Label htmlFor=\"percent-off\">Discount</Label>\n            <NumberInputGroup>\n              <NumberInputDecrement />\n              <NumberInputField className=\"text-center\" />\n              <NumberInputIncrement />\n            </NumberInputGroup>\n          </NumberInput>\n        </div>\n        <ul className=\"divide-y rounded-lg border text-sm\">\n          {PRODUCTS.map((product) => (\n            <li key={product.name} className=\"flex items-center justify-between gap-3 px-3 py-2\">\n              <span className=\"min-w-0 truncate\">{product.name}</span>\n              <span className=\"flex shrink-0 items-center gap-2 tabular-nums\">\n                <span className=\"text-muted-foreground line-through\">{usd.format(product.price)}</span>\n                <span className=\"font-medium\">{usd.format(product.price * (1 - off))}</span>\n              </span>\n            </li>\n          ))}\n        </ul>\n        <div className=\"flex items-center gap-2 text-sm text-muted-foreground\">\n          <Badge variant=\"secondary\">WINTER</Badge>\n          saves {Math.round(off * 100)}% at checkout.\n        </div>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/number-input-percent.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

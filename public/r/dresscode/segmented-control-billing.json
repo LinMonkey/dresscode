@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control-billing",
+  "type": "registry:block",
+  "title": "Segmented control: Monthly or yearly pricing",
+  "description": "A large control with a 2 months free badge on Yearly; the plan prices and billing notes follow it.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "https://dresscodeui.com/r/dresscode/segmented-control.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/segmented-control/examples/billing.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/segmented-control-billing.tsx",
+      "content": "\"use client\"\n\n// Monthly or yearly on a pricing table: the segment carries a small badge, and the prices and the\n// billing note follow the choice.\nimport * as React from \"react\"\nimport { CheckIcon } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\nimport { cn } from \"@/lib/utils\"\n\nconst PLANS = [\n  { name: \"Free\", monthly: 0, yearly: 0, body: \"For your first few clients.\", features: [\"Up to 3 clients\", \"Unlimited invoices\"] },\n  { name: \"Studio\", monthly: 12, yearly: 10, body: \"For freelancers and small studios.\", features: [\"Unlimited clients\", \"Recurring invoices\"], featured: true },\n  { name: \"Agency\", monthly: 39, yearly: 32, body: \"For teams billing many clients.\", features: [\"5 seats and roles\", \"30 currencies\"] },\n]\n\nexport default function SegmentedControlBilling() {\n  const [billing, setBilling] = React.useState<\"monthly\" | \"yearly\">(\"yearly\")\n  const yearly = billing === \"yearly\"\n\n  return (\n    <div className=\"grid w-full max-w-3xl justify-items-center gap-6\">\n      <SegmentedControl value={billing} onValueChange={(value) => setBilling(value as \"monthly\" | \"yearly\")} aria-label=\"Billing period\" size=\"lg\">\n        <SegmentedControlItem value=\"monthly\">Monthly</SegmentedControlItem>\n        <SegmentedControlItem value=\"yearly\">\n          Yearly\n          <Badge variant=\"secondary\" className=\"bg-primary/10 text-primary\">\n            2 months free\n          </Badge>\n        </SegmentedControlItem>\n      </SegmentedControl>\n      <div className=\"grid w-full gap-3 sm:grid-cols-3\">\n        {PLANS.map((plan) => {\n          const price = yearly ? plan.yearly : plan.monthly\n          return (\n            <div key={plan.name} className={cn(\"grid content-start gap-3 rounded-xl border bg-card p-4\", plan.featured && \"border-primary ring-1 ring-primary\")}>\n              <div>\n                <p className=\"font-medium\">{plan.name}</p>\n                <p className=\"text-sm text-muted-foreground\">{plan.body}</p>\n              </div>\n              <p className=\"flex items-baseline gap-1.5\">\n                <span className=\"text-3xl font-semibold tracking-tight tabular-nums\">${price}</span>\n                <span className=\"text-xs text-muted-foreground\">{price ? (yearly ? \"/ month, billed yearly\" : \"/ month\") : \"forever\"}</span>\n              </p>\n              <ul className=\"grid gap-1.5 text-sm\">\n                {plan.features.map((feature) => (\n                  <li key={feature} className=\"flex items-center gap-2\">\n                    <CheckIcon className=\"size-4 text-primary\" aria-hidden=\"true\" />\n                    {feature}\n                  </li>\n                ))}\n              </ul>\n              <Button variant={plan.featured ? \"default\" : \"outline\"} className=\"w-full\">\n                {plan.monthly ? \"Start a 14-day trial\" : \"Start free\"}\n              </Button>\n            </div>\n          )\n        })}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/segmented-control-billing.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input-labels",
+  "type": "registry:block",
+  "title": "Tag input: Colored labels",
+  "description": "Issue labels that take one of the theme's chart colors from their name, drawn with renderTag.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "label",
+    "https://dresscodeui.com/r/dresscode/tag-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/tag-input/examples/labels.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/tag-input-labels.tsx",
+      "content": "\"use client\"\n\n// Colored labels, like an issue tracker's. Each label gets one of the theme's five chart colors from its\n// name, so the same label always has the same color and every theme recolors them. renderTag draws a\n// TagInputTag with a dot and a tint of that color.\nimport * as React from \"react\"\n\nimport { Card, CardContent, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Label } from \"@/components/ui/label\"\nimport { TagInput, TagInputTag } from \"@/components/ui/tag-input\"\n\n/**\n * The same name always lands on the same chart color, mixed with a little of the text color so a dark\n * chart color still shows on a dark theme.\n */\nfunction colorOf(label: string) {\n  let hash = 0\n  for (const char of label) hash = (hash * 31 + char.charCodeAt(0)) >>> 0\n  return `color-mix(in oklch, var(--chart-${(hash % 5) + 1}) 70%, var(--foreground))`\n}\n\nexport default function TagInputLabelsExample() {\n  const [labels, setLabels] = React.useState([\"bug\", \"checkout\", \"needs design\", \"p1\"])\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <p className=\"font-mono text-xs text-muted-foreground\">#214</p>\n        <CardTitle className=\"leading-snug\">Gift card balance doesn&apos;t update after a partial refund</CardTitle>\n      </CardHeader>\n      <CardContent className=\"grid gap-2\">\n        <Label htmlFor=\"issue-labels\">Labels</Label>\n        <TagInput\n          id=\"issue-labels\"\n          value={labels}\n          onValueChange={setLabels}\n          transform={(text) => text.trim().toLowerCase()}\n          tagsLabel=\"Labels\"\n          placeholder=\"Add a label\"\n          renderTag={(label) => {\n            const color = colorOf(label)\n            return (\n              <TagInputTag\n                variant=\"outline\"\n                className=\"border-transparent text-foreground\"\n                style={{ backgroundColor: `color-mix(in oklch, ${color} 16%, transparent)`, borderColor: `color-mix(in oklch, ${color} 40%, transparent)` }}\n              >\n                <span aria-hidden=\"true\" className=\"size-2 shrink-0 rounded-full\" style={{ backgroundColor: color }} />\n                <span className=\"truncate\">{label}</span>\n              </TagInputTag>\n            )\n          }}\n        />\n        <p className=\"text-sm text-muted-foreground\">Each label keeps its color in every theme.</p>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/tag-input-labels.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

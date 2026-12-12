@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input-table",
+  "type": "registry:block",
+  "title": "Number input: Compact in a table",
+  "description": "Small inputs in table cells for stock and reorder points; a row turns Low as you type.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge",
+    "table",
+    "https://dresscodeui.com/r/dresscode/number-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/number-input/examples/table.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/number-input-table.tsx",
+      "content": "\"use client\"\n\n// Small number inputs in table cells: size=\"sm\" keeps each row as short as the text rows around it. Stock\n// has minus and plus buttons; Reorder at has the small chevrons. A row turns \"Low\" when its stock drops to\n// its reorder point, so the table answers the question as you type.\nimport * as React from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from \"@/components/ui/table\"\nimport {\n  NumberInput,\n  NumberInputDecrement,\n  NumberInputField,\n  NumberInputGroup,\n  NumberInputIncrement,\n  NumberInputStepper,\n} from \"@/components/ui/number-input\"\n\ntype Row = { sku: string; name: string; stock: number; reorder: number }\n\nconst START: Row[] = [\n  { sku: \"MCS-MOS-S\", name: \"Merino Crew Sweater, Moss, S\", stock: 3, reorder: 4 },\n  { sku: \"ECS-CLA-10\", name: \"Cast Iron Skillet, Clay, 10 in\", stock: 27, reorder: 10 },\n  { sku: \"GKT-STL\", name: \"Gooseneck Kettle, Brushed Steel\", stock: 8, reorder: 6 },\n  { sku: \"SDP-CHA\", name: \"Dinner Plates, Charcoal\", stock: 12, reorder: 8 },\n]\n\nexport default function NumberInputTableExample() {\n  const [rows, setRows] = React.useState(START)\n  const set = (sku: string, key: \"stock\" | \"reorder\", value: number | null) => setRows((list) => list.map((row) => (row.sku === sku ? { ...row, [key]: value ?? 0 } : row)))\n\n  return (\n    <div className=\"w-full max-w-2xl overflow-hidden rounded-xl border\">\n      <Table>\n        <TableHeader>\n          <TableRow>\n            <TableHead className=\"pl-3\">Variant</TableHead>\n            <TableHead className=\"w-28\">Stock</TableHead>\n            <TableHead className=\"hidden w-24 sm:table-cell\">Reorder at</TableHead>\n            <TableHead className=\"w-16 pr-3 text-right\">Status</TableHead>\n          </TableRow>\n        </TableHeader>\n        <TableBody>\n          {rows.map((row) => {\n            const low = row.stock <= row.reorder\n            return (\n              <TableRow key={row.sku}>\n                <TableCell className=\"max-w-0 pl-3\">\n                  <p className=\"truncate font-medium\">{row.name}</p>\n                  <p className=\"font-mono text-xs text-muted-foreground\">{row.sku}</p>\n                </TableCell>\n                <TableCell>\n                  <NumberInput value={row.stock} onValueChange={(value) => set(row.sku, \"stock\", value)} min={0} max={999}>\n                    <NumberInputGroup size=\"sm\">\n                      <NumberInputDecrement aria-label={`One fewer in stock, ${row.name}`} />\n                      <NumberInputField aria-label={`Stock, ${row.name}`} className=\"px-0 text-center\" />\n                      <NumberInputIncrement aria-label={`One more in stock, ${row.name}`} />\n                    </NumberInputGroup>\n                  </NumberInput>\n                </TableCell>\n                <TableCell className=\"hidden sm:table-cell\">\n                  <NumberInput value={row.reorder} onValueChange={(value) => set(row.sku, \"reorder\", value)} min={0} max={999}>\n                    <NumberInputGroup size=\"sm\">\n                      <NumberInputField aria-label={`Reorder at, ${row.name}`} />\n                      <NumberInputStepper />\n                    </NumberInputGroup>\n                  </NumberInput>\n                </TableCell>\n                <TableCell className=\"pr-3 text-right\">\n                  <Badge variant={low ? \"destructive\" : \"secondary\"}>{low ? \"Low\" : \"OK\"}</Badge>\n                </TableCell>\n              </TableRow>\n            )\n          })}\n        </TableBody>\n      </Table>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/number-input-table.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

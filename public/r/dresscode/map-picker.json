@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "map-picker",
+  "type": "registry:block",
+  "title": "Map: Location picker",
+  "description": "Move the map under a fixed pin, by drag or arrow keys; the form posts the spot as lat and lng.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "input",
+    "label",
+    "https://dresscodeui.com/r/dresscode/map.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/map/examples/picker.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/map-picker.tsx",
+      "content": "\"use client\"\n\n// Pick a spot by moving the map under a fixed pin, the way ride apps do. Dragging works, and so does the keyboard:\n// focus the map and the arrow keys pan it, plus and minus zoom. The form posts the spot as lat and lng. There is no\n// address lookup here; that needs a geocoding service of your choice.\nimport * as React from \"react\"\nimport { CrosshairIcon, MapPinIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { Map, MapControls, useMap } from \"@/components/ui/map\"\n\ntype LngLat = [number, number]\nconst START: LngLat = [13.3777, 52.5163]\n\nfunction Recenter({ at }: { at: LngLat }) {\n  const { map } = useMap()\n  return (\n    <Button variant=\"outline\" size=\"sm\" className=\"absolute top-2 left-2 z-10 bg-background/95 shadow-xs\" disabled={!map} onClick={() => map?.easeTo({ center: at, zoom: 15 })}>\n      <CrosshairIcon data-icon=\"inline-start\" />\n      Back to start\n    </Button>\n  )\n}\n\nexport default function MapPickerExample() {\n  const [spot, setSpot] = React.useState<LngLat>(START)\n  const [sent, setSent] = React.useState<string | null>(null)\n\n  function submit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault()\n    setSent(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))))\n  }\n\n  return (\n    <Card className=\"w-full max-w-xl\">\n      <CardHeader>\n        <CardTitle>Where should we meet?</CardTitle>\n        <CardDescription>Move the map until the pin sits on the spot.</CardDescription>\n      </CardHeader>\n      <form onSubmit={submit}>\n        <CardContent className=\"grid gap-4\">\n          <Map\n            label=\"Map for picking the meeting point. The pin stays in the middle; move the map under it.\"\n            center={START}\n            zoom={15}\n            scrollZoom={false}\n            onMoveEnd={({ center }) => {\n              setSpot(center)\n              setSent(null)\n            }}\n            className=\"h-72\"\n          >\n            <MapControls showCompass={false} />\n            <Recenter at={START} />\n            <span className=\"pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-full text-primary drop-shadow\" aria-hidden>\n              <MapPinIcon className=\"size-9 fill-primary stroke-background\" strokeWidth={1.5} />\n            </span>\n          </Map>\n          <div className=\"grid grid-cols-2 gap-3\">\n            <div className=\"grid gap-1.5\">\n              <Label htmlFor=\"picker-lat\">Latitude</Label>\n              <Input id=\"picker-lat\" name=\"lat\" readOnly value={spot[1].toFixed(5)} className=\"tabular-nums\" />\n            </div>\n            <div className=\"grid gap-1.5\">\n              <Label htmlFor=\"picker-lng\">Longitude</Label>\n              <Input id=\"picker-lng\" name=\"lng\" readOnly value={spot[0].toFixed(5)} className=\"tabular-nums\" />\n            </div>\n          </div>\n        </CardContent>\n        <CardFooter className=\"mt-4 flex flex-wrap items-center justify-between gap-3\">\n          <p className=\"min-w-0 text-xs break-all text-muted-foreground\" role=\"status\">\n            {sent ? `Posted ${sent}` : null}\n          </p>\n          <Button type=\"submit\">Save the spot</Button>\n        </CardFooter>\n      </form>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/map-picker.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-input-signup",
+  "type": "registry:block",
+  "title": "Phone input: Sign-up form",
+  "description": "The number posts as E.164 under name=\"phone\". Paste \"+44 20 7946 0958\" and the country switches to the United Kingdom.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "card",
+    "checkbox",
+    "field",
+    "input",
+    "https://dresscodeui.com/r/dresscode/phone-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/phone-input/examples/signup.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/phone-input-signup.tsx",
+      "content": "\"use client\"\n\n// A sign-up form. The phone field posts E.164 under name=\"phone\" through its hidden input, so the submit\n// handler reads it like any other field: \"+14155550132\", whatever the person typed or pasted. Try pasting\n// \"+44 20 7946 0958\": the country switches to the United Kingdom and the rest is shown the British way.\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Checkbox } from \"@/components/ui/checkbox\"\nimport { Field, FieldDescription, FieldGroup, FieldLabel } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\nimport { PhoneInput } from \"@/components/ui/phone-input\"\n\nexport default function PhoneInputSignupExample() {\n  const [sent, setSent] = React.useState<string | null>(null)\n\n  function submit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault()\n    const data = new FormData(event.currentTarget)\n    setSent(JSON.stringify(Object.fromEntries(data), null, 2))\n  }\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Create your Orbit account</CardTitle>\n        <CardDescription>Free for your first three clients.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <form onSubmit={submit} onChange={() => setSent(null)}>\n          <FieldGroup className=\"gap-4\">\n            <Field>\n              <FieldLabel htmlFor=\"signup-name\">Full name</FieldLabel>\n              <Input id=\"signup-name\" name=\"name\" autoComplete=\"name\" defaultValue=\"Ines Okafor\" />\n            </Field>\n            <Field>\n              <FieldLabel htmlFor=\"signup-phone\">Mobile number</FieldLabel>\n              <PhoneInput id=\"signup-phone\" name=\"phone\" defaultValue=\"+14155550132\" aria-describedby=\"signup-phone-hint\" />\n              <FieldDescription id=\"signup-phone-hint\">For sign-in codes. We never call it.</FieldDescription>\n            </Field>\n            <Field orientation=\"horizontal\">\n              <Checkbox id=\"signup-texts\" name=\"texts\" defaultChecked />\n              <FieldLabel htmlFor=\"signup-texts\" className=\"font-normal\">\n                Text me when an invoice is paid\n              </FieldLabel>\n            </Field>\n            <Button type=\"submit\">Create account</Button>\n          </FieldGroup>\n        </form>\n        {sent && (\n          <pre role=\"status\" className=\"mt-4 overflow-x-auto rounded-lg bg-muted p-3 font-mono text-xs\">\n            {sent}\n          </pre>\n        )}\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/phone-input-signup.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

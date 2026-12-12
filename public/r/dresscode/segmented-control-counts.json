@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control-counts",
+  "type": "registry:block",
+  "title": "Segmented control: Filters with counts",
+  "description": "All, Unread and Flagged with a count on each, filtering a list of messages below.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "https://dresscodeui.com/r/dresscode/segmented-control.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/segmented-control/examples/counts.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/segmented-control-counts.tsx",
+      "content": "\"use client\"\n\n// Filters with counts, like an inbox: each segment says how many it holds, and the list below follows.\n// The counts are part of each segment's name, so a screen reader hears \"Unread, 2\".\nimport * as React from \"react\"\n\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\nconst MESSAGES = [\n  { from: \"Ines Okafor\", subject: \"Order #1047: can I change the color?\", time: \"9:42 AM\", unread: true, flagged: true },\n  { from: \"Theo Brandt\", subject: \"The kettle arrived, thank you\", time: \"8:15 AM\", unread: true, flagged: false },\n  { from: \"Mara Lindqvist\", subject: \"Gift wrap for the plates?\", time: \"Yesterday\", unread: false, flagged: true },\n  { from: \"Sam Achebe\", subject: \"Return label for the sweater\", time: \"Yesterday\", unread: false, flagged: false },\n  { from: \"Lena Ford\", subject: \"Restock date for the skillet\", time: \"Mon\", unread: false, flagged: false },\n]\n\nconst FILTERS = {\n  all: { label: \"All\", match: () => true },\n  unread: { label: \"Unread\", match: (m: (typeof MESSAGES)[number]) => m.unread },\n  flagged: { label: \"Flagged\", match: (m: (typeof MESSAGES)[number]) => m.flagged },\n}\ntype Filter = keyof typeof FILTERS\n\nexport default function SegmentedControlCounts() {\n  const [filter, setFilter] = React.useState<Filter>(\"all\")\n  const shown = MESSAGES.filter(FILTERS[filter].match)\n\n  return (\n    <div className=\"grid w-full max-w-md gap-3\">\n      <SegmentedControl value={filter} onValueChange={(value) => setFilter(value as Filter)} aria-label=\"Show messages\" className=\"w-full\">\n        {(Object.keys(FILTERS) as Filter[]).map((key) => {\n          const count = MESSAGES.filter(FILTERS[key].match).length\n          return (\n            <SegmentedControlItem key={key} value={key}>\n              {FILTERS[key].label}\n              <Badge variant=\"secondary\" className=\"h-4.5 min-w-4.5 px-1 tabular-nums in-data-checked:bg-primary in-data-checked:text-primary-foreground\">\n                <span className=\"sr-only\">, </span>\n                {count}\n              </Badge>\n            </SegmentedControlItem>\n          )\n        })}\n      </SegmentedControl>\n      <ul className=\"divide-y rounded-xl border\">\n        {shown.map((message) => (\n          <li key={message.subject} className=\"flex items-center gap-3 p-3\">\n            <Avatar className=\"size-8\">\n              <AvatarFallback className=\"text-xs\">\n                {message.from\n                  .split(\" \")\n                  .map((part) => part[0])\n                  .join(\"\")}\n              </AvatarFallback>\n            </Avatar>\n            <div className=\"grid min-w-0 flex-1 text-sm\">\n              <span className={message.unread ? \"font-semibold\" : \"font-medium\"}>{message.from}</span>\n              <span className=\"truncate text-muted-foreground\">{message.subject}</span>\n            </div>\n            <span className=\"flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground\">\n              {message.unread && <span className=\"size-2 rounded-full bg-primary\" aria-label=\"Unread\" />}\n              {message.time}\n            </span>\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/segmented-control-counts.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

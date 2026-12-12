@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input-article",
+  "type": "registry:block",
+  "title": "Tag input: Post tags",
+  "description": "Tags on a journal post, made lowercase and without a leading #; adding one that's already there flashes it instead.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "input",
+    "label",
+    "https://dresscodeui.com/r/dresscode/tag-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/tag-input/examples/article.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/tag-input-article.tsx",
+      "content": "\"use client\"\n\n// Tags on a journal post. Enter or a comma adds one; transform makes each tag lowercase and drops a leading\n// \"#\", so \"#Linen\" and \"linen\" end up the same tag, and typing one that's already there flashes it instead\n// of adding it twice.\nimport * as React from \"react\"\n\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { TagInput } from \"@/components/ui/tag-input\"\n\nexport default function TagInputArticleExample() {\n  const [tags, setTags] = React.useState([\"linen\", \"care\", \"laundry\"])\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Post settings</CardTitle>\n        <CardDescription>Shown under the title and used for related posts.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-4\">\n        <div className=\"grid gap-2\">\n          <Label htmlFor=\"article-title\">Title</Label>\n          <Input id=\"article-title\" defaultValue=\"How to wash linen so it lasts\" />\n        </div>\n        <div className=\"grid gap-2\">\n          <Label htmlFor=\"article-tags\">Tags</Label>\n          <TagInput\n            id=\"article-tags\"\n            value={tags}\n            onValueChange={setTags}\n            transform={(text) => text.trim().replace(/^#+/, \"\").toLowerCase()}\n            placeholder=\"Add a tag\"\n            aria-describedby=\"article-tags-hint\"\n          />\n          <p id=\"article-tags-hint\" className=\"text-sm text-muted-foreground\">\n            Press Enter or a comma to add one.\n          </p>\n        </div>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/tag-input-article.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

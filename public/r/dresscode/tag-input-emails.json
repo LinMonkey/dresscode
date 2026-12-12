@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input-emails",
+  "type": "registry:block",
+  "title": "Tag input: Email recipients",
+  "description": "Only addresses get in, with a reason under the field when one doesn't; \"Ben <ben@hollis.co>\" keeps just the address.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "label",
+    "select",
+    "https://dresscodeui.com/r/dresscode/tag-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/tag-input/examples/emails.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/tag-input-emails.tsx",
+      "content": "\"use client\"\n\n// Email recipients. validate refuses anything that doesn't look like an address and says why under the\n// field; pasting \"ana@hollis.co, Ben <ben@hollis.co>\" adds both, keeping only the address. Each tag shows the\n// address's first letter, drawn with renderTag and TagInputTag.\nimport * as React from \"react\"\nimport { Send } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Label } from \"@/components/ui/label\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\nimport { TagInput, TagInputTag } from \"@/components/ui/tag-input\"\n\nconst EMAIL = /^[^\\s@<>]+@[^\\s@<>]+\\.[^\\s@<>]+$/\nconst ROLES = [\n  { value: \"editor\", label: \"Can edit\" },\n  { value: \"viewer\", label: \"Can view\" },\n]\n\nexport default function TagInputEmailsExample() {\n  const [emails, setEmails] = React.useState([\"mara@halden.co\"])\n  const [sent, setSent] = React.useState<string | null>(null)\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Invite people</CardTitle>\n        <CardDescription>They get an email with a link to the Spring menu.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-4\">\n        <div className=\"grid gap-2\">\n          <Label htmlFor=\"invite-emails\">Email addresses</Label>\n          <TagInput\n            id=\"invite-emails\"\n            inputMode=\"email\"\n            value={emails}\n            onValueChange={(next) => {\n              setEmails(next)\n              setSent(null)\n            }}\n            // \"Ben <ben@hollis.co>\" keeps the address only.\n            transform={(text) => (/<([^>]+)>/.exec(text)?.[1] ?? text).trim().toLowerCase()}\n            validate={(email) => (EMAIL.test(email) ? null : `${email} isn't an email address.`)}\n            tagsLabel=\"Recipients\"\n            placeholder=\"name@company.com\"\n            renderTag={(email) => (\n              <TagInputTag removeLabel={`Remove ${email}`} className=\"pl-0.5\">\n                <span aria-hidden=\"true\" className=\"flex size-5 items-center justify-center rounded-sm bg-primary text-[10px] font-semibold text-primary-foreground uppercase\">\n                  {email[0]}\n                </span>\n                <span className=\"truncate\">{email}</span>\n              </TagInputTag>\n            )}\n          />\n        </div>\n        <div className=\"grid gap-2\">\n          <Label htmlFor=\"invite-role\">Access</Label>\n          <Select items={ROLES} defaultValue=\"editor\">\n            <SelectTrigger id=\"invite-role\" className=\"w-full\">\n              <SelectValue />\n            </SelectTrigger>\n            <SelectContent>\n              {ROLES.map((role) => (\n                <SelectItem key={role.value} value={role.value}>\n                  {role.label}\n                </SelectItem>\n              ))}\n            </SelectContent>\n          </Select>\n        </div>\n      </CardContent>\n      <CardFooter className=\"flex items-center justify-between gap-3\">\n        <p className=\"text-sm text-muted-foreground\" role=\"status\">\n          {sent ?? `${emails.length} ${emails.length === 1 ? \"person\" : \"people\"}`}\n        </p>\n        <Button disabled={!emails.length} onClick={() => setSent(`Sent to ${emails.length}.`)}>\n          <Send data-icon=\"inline-start\" />\n          Send invites\n        </Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/tag-input-emails.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input-max",
+  "type": "registry:block",
+  "title": "Tag input: Limit of five",
+  "description": "max stops the sixth with a message, and the counter beside the label shows how many fit.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "label",
+    "https://dresscodeui.com/r/dresscode/tag-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/tag-input/examples/max.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/tag-input-max.tsx",
+      "content": "\"use client\"\n\n// At most five: max stops the sixth with a message instead of adding it, and the counter beside the label\n// shows how many are left. Removing one makes room again.\nimport * as React from \"react\"\n\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Label } from \"@/components/ui/label\"\nimport { cn } from \"@/lib/utils\"\nimport { TagInput } from \"@/components/ui/tag-input\"\n\nconst MAX = 5\n\nexport default function TagInputMaxExample() {\n  const [topics, setTopics] = React.useState([\"Weeknight dinners\", \"Baking\", \"Coffee\"])\n  const left = MAX - topics.length\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Your newsletter</CardTitle>\n        <CardDescription>We pick the recipes in each issue from these topics.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-2\">\n        <div className=\"flex items-baseline justify-between gap-2\">\n          <Label htmlFor=\"max-topics\">Topics</Label>\n          <span className={cn(\"text-xs tabular-nums\", left ? \"text-muted-foreground\" : \"font-medium text-foreground\")} aria-hidden=\"true\">\n            {topics.length}/{MAX}\n          </span>\n        </div>\n        <TagInput id=\"max-topics\" value={topics} onValueChange={setTopics} max={MAX} tagsLabel=\"Topics\" placeholder=\"Add a topic\" aria-describedby=\"max-topics-hint\" />\n        <p id=\"max-topics-hint\" className=\"text-sm text-muted-foreground\">\n          {left ? `Up to ${MAX}. ${left} more ${left === 1 ? \"fits\" : \"fit\"}.` : \"That's five. Remove one to add another.\"}\n        </p>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/tag-input-max.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

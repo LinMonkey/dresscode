@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner-announcement",
+  "type": "registry:block",
+  "title": "Banner: Announcement bar",
+  "description": "A store's top bar above its header, with a link and a close button; the header slides up when it closes.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "https://dresscodeui.com/r/dresscode/banner.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/banner/examples/announcement.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/banner-announcement.tsx",
+      "content": "\"use client\"\n\n// A store's top bar above its header: one line of news, a link and a close button. When it closes, the\n// header slides up into its place, and focus moves on to the header's first link.\nimport { SearchIcon, ShoppingBagIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Banner, BannerClose, BannerContent } from \"@/components/ui/banner\"\n\nconst NAV = [\"Kitchen\", \"Bedding\", \"Bath\", \"Apparel\", \"Sale\"]\nconst PHOTOS = [\n  { file: \"dept-kitchen\", label: \"Kitchen\" },\n  { file: \"dept-bedding\", label: \"Bedding\" },\n  { file: \"dept-bath\", label: \"Bath\" },\n]\n\nexport default function AnnouncementBanner() {\n  return (\n    <div className=\"w-full max-w-3xl overflow-hidden rounded-xl border bg-background\">\n      <Banner variant=\"inverse\" role=\"region\" aria-label=\"Announcement\" className=\"pr-2 sm:pr-2\">\n        <BannerContent className=\"justify-center text-center sm:pl-8\">\n          <p>Free shipping on orders over $75 · Free 30-day returns</p>\n          <a href=\"#shipping\" className=\"font-medium underline underline-offset-4\">\n            Shipping details\n          </a>\n        </BannerContent>\n        <BannerClose aria-label=\"Dismiss announcement\" className=\"-my-1\" />\n      </Banner>\n      <header className=\"flex items-center gap-4 border-b px-4 py-3 sm:px-6\">\n        <a href=\"#home\" className=\"font-heading text-lg font-semibold tracking-tight\">\n          Hollis\n        </a>\n        <nav aria-label=\"Departments\" className=\"hidden flex-1 gap-5 text-sm text-muted-foreground sm:flex\">\n          {NAV.map((item) => (\n            <a key={item} href={`#${item.toLowerCase()}`} className=\"hover:text-foreground\">\n              {item}\n            </a>\n          ))}\n        </nav>\n        <div className=\"ml-auto flex gap-1 sm:ml-0\">\n          <Button variant=\"ghost\" size=\"icon\" aria-label=\"Search\">\n            <SearchIcon />\n          </Button>\n          <Button variant=\"ghost\" size=\"icon\" aria-label=\"Bag, 2 items\">\n            <ShoppingBagIcon />\n          </Button>\n        </div>\n      </header>\n      <div className=\"grid grid-cols-3 gap-2 p-4 sm:gap-3 sm:p-6\">\n        {PHOTOS.map((photo) => (\n          <a key={photo.file} href={`#${photo.label.toLowerCase()}`} className=\"group grid gap-2 text-sm font-medium\">\n            {/* eslint-disable-next-line @next/next/no-img-element */}\n            <img src={`https://dresscodeui.com/ecommerce/${photo.file}.webp`} alt=\"\" className=\"aspect-[4/3] w-full rounded-lg bg-muted object-cover\" />\n            {photo.label}\n          </a>\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/banner-announcement.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

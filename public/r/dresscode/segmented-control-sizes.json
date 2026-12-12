@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control-sizes",
+  "type": "registry:block",
+  "title": "Segmented control: Sizes, full width and disabled",
+  "description": "Small, default and large, then a full-width control with one segment that can't be chosen.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://dresscodeui.com/r/dresscode/segmented-control.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/segmented-control/examples/sizes.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/segmented-control-sizes.tsx",
+      "content": "\"use client\"\n\n// The three sizes, a full-width control, and a segment that can't be chosen yet.\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\nconst SIZES = [\"sm\", \"default\", \"lg\"] as const\n\nexport default function SegmentedControlSizes() {\n  return (\n    <div className=\"grid w-full max-w-md gap-5\">\n      {SIZES.map((size) => (\n        <div key={size} className=\"flex flex-wrap items-center justify-between gap-3\">\n          <span className=\"font-mono text-xs text-muted-foreground\">size=&quot;{size}&quot;</span>\n          <SegmentedControl defaultValue=\"week\" size={size} aria-label={`Calendar view, ${size} size`}>\n            <SegmentedControlItem value=\"day\">Day</SegmentedControlItem>\n            <SegmentedControlItem value=\"week\">Week</SegmentedControlItem>\n            <SegmentedControlItem value=\"month\">Month</SegmentedControlItem>\n          </SegmentedControl>\n        </div>\n      ))}\n      <div className=\"grid gap-2\">\n        <span className=\"font-mono text-xs text-muted-foreground\">className=&quot;w-full&quot;, one disabled</span>\n        <SegmentedControl defaultValue=\"xs\" aria-label=\"Size\" className=\"w-full\">\n          {[\"XS\", \"S\", \"M\", \"L\"].map((label) => (\n            <SegmentedControlItem key={label} value={label.toLowerCase()}>\n              {label}\n            </SegmentedControlItem>\n          ))}\n          <SegmentedControlItem value=\"xl\" disabled>\n            XL\n          </SegmentedControlItem>\n        </SegmentedControl>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/segmented-control-sizes.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

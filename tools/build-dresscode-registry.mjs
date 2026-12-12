@@ -1009,7 +1009,8 @@ const pinned = (name) => {
 function importsOf(src) {
   const npm = new Set()
   const ui = new Set()
-  for (const [, spec] of src.matchAll(/from "([^"]+)"/g)) {
+  // Static imports and import("…") calls: a package loaded on demand is still a dependency.
+  for (const [, spec] of src.matchAll(/(?:from |import\()"([^"]+)"/g)) {
     let m
     if ((m = /^@\/components\/ui\/([\w-]+)$/.exec(spec))) ui.add(m[1])
     else if (!spec.startsWith(".") && !spec.startsWith("@/")) {
@@ -1115,7 +1116,8 @@ function componentImports(src, where) {
   const npm = new Set()
   const ui = new Set()
   const bases = new Set()
-  for (const [, spec] of src.matchAll(/from "([^"]+)"/g)) {
+  // Static imports and import("…") calls: a package loaded on demand is still a dependency.
+  for (const [, spec] of src.matchAll(/(?:from |import\()"([^"]+)"/g)) {
     let m
     if ((m = /^@\/components\/ui\/([\w-]+)$/.exec(spec))) ui.add(m[1])
     else if ((m = BASE_IMPORT.exec(spec))) bases.add(m[1])

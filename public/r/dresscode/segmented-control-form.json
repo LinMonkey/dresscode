@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control-form",
+  "type": "registry:block",
+  "title": "Segmented control: In a form",
+  "description": "Delivery options posted with the form under a name, with the note and the total following the choice.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "field",
+    "https://dresscodeui.com/r/dresscode/segmented-control.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/segmented-control/examples/form.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/segmented-control-form.tsx",
+      "content": "\"use client\"\n\n// In a form: with `name`, the choice posts like a radio input, and a label above it names the group.\n// The delivery note and the total follow the choice; submitting shows what the form sends.\nimport * as React from \"react\"\nimport { StoreIcon, TruckIcon, ZapIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Field, FieldDescription, FieldLabel } from \"@/components/ui/field\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\nconst OPTIONS = {\n  standard: { label: \"Standard\", icon: TruckIcon, price: 0, note: \"Free on orders over $75. Arrives in 3 to 5 business days.\" },\n  express: { label: \"Express\", icon: ZapIcon, price: 15, note: \"$15. Arrives in 1 to 2 business days; orders placed before 1 PM Pacific ship the same day.\" },\n  pickup: { label: \"Pickup\", icon: StoreIcon, price: 0, note: \"Free. Pick it up at 2240 NW Raleigh Street, Portland; we email you when it's ready.\" },\n}\ntype Option = keyof typeof OPTIONS\n\nconst SUBTOTAL = 223\n\nexport default function SegmentedControlForm() {\n  const [delivery, setDelivery] = React.useState<Option>(\"standard\")\n  const [sent, setSent] = React.useState<string | null>(null)\n\n  return (\n    <form\n      className=\"grid w-full max-w-md gap-5\"\n      onSubmit={(event) => {\n        event.preventDefault()\n        setSent(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))))\n      }}\n    >\n      <Field>\n        <FieldLabel id=\"delivery-label\">Delivery</FieldLabel>\n        <SegmentedControl\n          name=\"delivery\"\n          value={delivery}\n          onValueChange={(value) => setDelivery(value as Option)}\n          aria-labelledby=\"delivery-label\"\n          aria-describedby=\"delivery-note\"\n          className=\"w-full\"\n          size=\"lg\"\n        >\n          {(Object.keys(OPTIONS) as Option[]).map((key) => {\n            const option = OPTIONS[key]\n            return (\n              <SegmentedControlItem key={key} value={key}>\n                <option.icon />\n                {option.label}\n              </SegmentedControlItem>\n            )\n          })}\n        </SegmentedControl>\n        <FieldDescription id=\"delivery-note\">{OPTIONS[delivery].note}</FieldDescription>\n      </Field>\n      <div className=\"flex items-center justify-between border-t pt-4 text-sm\">\n        <span className=\"text-muted-foreground\">Total</span>\n        <span className=\"text-lg font-semibold tabular-nums\">${(SUBTOTAL + OPTIONS[delivery].price).toFixed(2)}</span>\n      </div>\n      <Button type=\"submit\">Continue to payment</Button>\n      {sent && (\n        <pre role=\"status\" className=\"rounded-lg bg-muted px-3 py-2 font-mono text-xs\">\n          {sent}\n        </pre>\n      )}\n    </form>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/segmented-control-form.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

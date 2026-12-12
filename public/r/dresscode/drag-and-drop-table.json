@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drag-and-drop-table",
+  "type": "registry:block",
+  "title": "Drag and drop: Table rows",
+  "description": "A shadcn/ui Table whose body and rows are the sortable list and items, so it stays a table; the lifted row keeps its column widths.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge",
+    "table",
+    "https://dresscodeui.com/r/dresscode/drag-and-drop.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/drag-and-drop/examples/table.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/drag-and-drop-table.tsx",
+      "content": "\"use client\"\n\n// Rows of a shadcn/ui Table in a new order: SortableList renders as the TableBody and each SortableItem as\n// a TableRow (render={<TableRow />}), so the table stays a table for screen readers. The copy under the\n// pointer is a one-row table with the same column widths. Position counts from 1 and follows the drag.\nimport * as React from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from \"@/components/ui/table\"\nimport { Sortable, SortableItem, SortableItemHandle, SortableList } from \"@/components/ui/sortable\"\n\ntype Section = { id: string; name: string; kind: string; visible: boolean }\n\nconst START: Section[] = [\n  { id: \"hero\", name: \"Spring collection\", kind: \"Hero\", visible: true },\n  { id: \"new\", name: \"New arrivals\", kind: \"Product grid\", visible: true },\n  { id: \"story\", name: \"Made in Porto\", kind: \"Story\", visible: true },\n  { id: \"reviews\", name: \"What customers say\", kind: \"Reviews\", visible: false },\n  { id: \"news\", name: \"Join the list\", kind: \"Newsletter\", visible: true },\n]\n\nexport default function DragAndDropTableExample() {\n  const [sections, setSections] = React.useState(START)\n\n  return (\n    <div className=\"w-full max-w-2xl rounded-lg border\">\n      <Sortable value={sections} onValueChange={setSections} getItemLabel={(section) => section.name}>\n        <Table>\n          <TableHeader>\n            <TableRow>\n              <TableHead className=\"w-10\">\n                <span className=\"sr-only\">Move</span>\n              </TableHead>\n              <TableHead className=\"w-10\">#</TableHead>\n              <TableHead>Home page section</TableHead>\n              <TableHead className=\"hidden sm:table-cell\">Type</TableHead>\n              <TableHead className=\"w-24 text-right\">Status</TableHead>\n            </TableRow>\n          </TableHeader>\n          <SortableList render={<TableBody />}>\n            {sections.map((section, index) => (\n              <SortableItem key={section.id} value={section.id} render={<TableRow />} className=\"bg-background\">\n                <TableCell className=\"py-1.5\">\n                  <SortableItemHandle />\n                </TableCell>\n                <TableCell className=\"text-muted-foreground tabular-nums\">{index + 1}</TableCell>\n                <TableCell className=\"font-medium\">{section.name}</TableCell>\n                <TableCell className=\"hidden text-muted-foreground sm:table-cell\">{section.kind}</TableCell>\n                <TableCell className=\"text-right\">\n                  <Badge variant={section.visible ? \"secondary\" : \"outline\"}>{section.visible ? \"Shown\" : \"Hidden\"}</Badge>\n                </TableCell>\n              </SortableItem>\n            ))}\n          </SortableList>\n        </Table>\n      </Sortable>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/drag-and-drop-table.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-input-compact",
+  "type": "registry:block",
+  "title": "Phone input: Flag only",
+  "description": "compact drops the calling code from the button, so the number and a button share a narrow row.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "https://dresscodeui.com/r/dresscode/phone-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/phone-input/examples/compact.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/phone-input-compact.tsx",
+      "content": "\"use client\"\n\n// Flag only. With compact the picker button drops the calling code, which leaves room for the number on a narrow\n// row: here a phone field and a button share one line under an order page's \"track it by text\" note. Screen readers\n// still hear the country and its code from the button's label.\nimport * as React from \"react\"\nimport { SmartphoneIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { PhoneInput, type PhoneInputDetails } from \"@/components/ui/phone-input\"\n\nexport default function PhoneInputCompactExample() {\n  const [details, setDetails] = React.useState<PhoneInputDetails | null>(null)\n  const [sentTo, setSentTo] = React.useState<string | null>(null)\n\n  function submit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault()\n    if (details?.status === \"complete\") setSentTo(details.national)\n  }\n\n  return (\n    <div className=\"flex w-full max-w-md items-start gap-4 rounded-xl border bg-card p-4 text-card-foreground\">\n      <span className=\"grid size-10 shrink-0 place-items-center rounded-lg bg-muted\">\n        <SmartphoneIcon className=\"size-5 text-muted-foreground\" aria-hidden />\n      </span>\n      <div className=\"grid min-w-0 flex-1 gap-3\">\n        <div>\n          <p id=\"compact-title\" className=\"font-medium\">\n            Track your order by text\n          </p>\n          <p className=\"text-sm text-muted-foreground\">We&apos;ll text you when it ships, with the tracking link.</p>\n        </div>\n        <form onSubmit={submit} className=\"flex flex-wrap gap-2\">\n          <PhoneInput\n            compact\n            aria-labelledby=\"compact-title\"\n            className=\"min-w-44 flex-1\"\n            onValueChange={(_, next) => {\n              setDetails(next)\n              setSentTo(null)\n            }}\n          />\n          <Button type=\"submit\" disabled={details?.status !== \"complete\"}>\n            Text me\n          </Button>\n        </form>\n        <p role=\"status\" className=\"text-sm text-muted-foreground empty:hidden\">\n          {sentTo ? `Sent to ${sentTo}.` : \"\"}\n        </p>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/phone-input-compact.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

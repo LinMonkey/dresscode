@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner-countdown",
+  "type": "registry:block",
+  "title": "Banner: Sale with a countdown",
+  "description": "A sale bar counting down to the end of Sunday in the visitor's own time zone, read out in words to screen readers.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "https://dresscodeui.com/r/dresscode/banner.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/banner/examples/countdown.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/banner-countdown.tsx",
+      "content": "\"use client\"\n\n// A sale bar that counts down to the end of Sunday, in the visitor's own time zone. Screen readers hear the time left in\n// words when they reach it, not a number changing every second.\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Banner, BannerActions, BannerClose, BannerContent, BannerCountdown, BannerTitle } from \"@/components/ui/banner\"\n\n/** The end of the coming Sunday (Monday 00:00), local time; the same number all week, so a stable snapshot. */\nfunction endOfSunday() {\n  const end = new Date()\n  end.setHours(0, 0, 0, 0)\n  end.setDate(end.getDate() + ((8 - end.getDay()) % 7 || 7))\n  return end.getTime()\n}\nconst noSubscription = () => () => {}\n\nconst ON_SALE = [\n  { name: \"Ceramic Nonstick Pan, 11 in\", photo: \"nonstick-cream\", price: 88, was: 110 },\n  { name: \"Wool Throw\", photo: \"throw-rust\", price: 108, was: 135 },\n]\n\nexport default function CountdownBanner() {\n  // Only in the browser: the server doesn't know the visitor's time zone.\n  const end = React.useSyncExternalStore(noSubscription, endOfSunday, () => null)\n\n  return (\n    <div className=\"w-full max-w-3xl overflow-hidden rounded-xl border bg-background\">\n      <Banner role=\"region\" aria-label=\"Winter sale\" className=\"pr-2 sm:pr-2\">\n        <BannerContent className=\"gap-x-3\">\n          <BannerTitle className=\"whitespace-nowrap\">\n            <a href=\"#sale\" className=\"underline-offset-4 hover:underline\">\n              Winter sale: 20% off\n            </a>\n          </BannerTitle>\n          <span className=\"flex items-center gap-1.5 whitespace-nowrap\">\n            Ends in\n            {end === null ? (\n              <span className=\"font-mono\">–</span>\n            ) : (\n              <BannerCountdown to={end} ended=\"00:00:00\" className=\"rounded-md bg-primary-foreground/15 px-1.5 py-0.5 text-xs\" />\n            )}\n          </span>\n        </BannerContent>\n        {/* On a phone the title is the link; the button joins it from sm up. */}\n        <BannerActions className=\"max-sm:hidden\">\n          <Button size=\"xs\" variant=\"secondary\">\n            Shop the sale\n          </Button>\n        </BannerActions>\n        <BannerClose aria-label=\"Dismiss sale\" />\n      </Banner>\n      <ul className=\"grid gap-4 p-4 sm:grid-cols-2 sm:p-6\">\n        {ON_SALE.map((item) => (\n          <li key={item.name} className=\"flex items-center gap-3\">\n            {/* eslint-disable-next-line @next/next/no-img-element */}\n            <img src={`https://dresscodeui.com/ecommerce/${item.photo}.webp`} alt=\"\" className=\"size-16 shrink-0 rounded-lg bg-muted object-cover\" />\n            <div className=\"grid gap-0.5 text-sm\">\n              <span className=\"font-medium\">{item.name}</span>\n              <span>\n                <span className=\"font-medium text-primary\">${item.price.toFixed(2)}</span> <s className=\"text-muted-foreground\">${item.was.toFixed(2)}</s>\n              </span>\n            </div>\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/banner-countdown.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

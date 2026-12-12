@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input-form",
+  "type": "registry:block",
+  "title": "Tag input: In a form",
+  "description": "Each tag is posted as its own hidden input, read back with FormData.getAll, and the form asks for at least three.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "field",
+    "input",
+    "https://dresscodeui.com/r/dresscode/tag-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/tag-input/examples/form.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/tag-input-form.tsx",
+      "content": "\"use client\"\n\n// Keywords in a form. With name=\"keywords\" every tag goes into the form as its own hidden input, so the\n// submit handler reads them with FormData.getAll(\"keywords\"). The form's own check asks for at least three\n// and sets invalid on the field until there are.\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\nimport { TagInput } from \"@/components/ui/tag-input\"\n\nconst MIN = 3\n\nexport default function TagInputFormExample() {\n  const [keywords, setKeywords] = React.useState([\"linen apron\"])\n  const [tried, setTried] = React.useState(false)\n  const [sent, setSent] = React.useState<string | null>(null)\n  const short = keywords.length < MIN\n\n  function submit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault()\n    setTried(true)\n    if (short) return\n    const data = new FormData(event.currentTarget)\n    setSent(JSON.stringify({ product: data.get(\"product\"), keywords: data.getAll(\"keywords\") }))\n  }\n\n  return (\n    <form onSubmit={submit} noValidate className=\"w-full max-w-md\">\n      <FieldGroup className=\"gap-5\">\n        <Field>\n          <FieldLabel htmlFor=\"form-product\">Product</FieldLabel>\n          <Input id=\"form-product\" name=\"product\" defaultValue=\"Linen Apron\" />\n        </Field>\n        <Field data-invalid={(tried && short) || undefined}>\n          <FieldLabel htmlFor=\"form-keywords\">Search keywords</FieldLabel>\n          <TagInput\n            id=\"form-keywords\"\n            name=\"keywords\"\n            value={keywords}\n            onValueChange={(next) => {\n              setKeywords(next)\n              setSent(null)\n            }}\n            invalid={tried && short}\n            transform={(text) => text.trim().toLowerCase()}\n            tagsLabel=\"Search keywords\"\n            placeholder=\"Add a keyword\"\n            aria-describedby=\"form-keywords-hint\"\n          />\n          <FieldDescription id=\"form-keywords-hint\">Words shoppers might search for. At least {MIN}.</FieldDescription>\n          {tried && short && <FieldError>Add {MIN - keywords.length} more.</FieldError>}\n        </Field>\n        <Button type=\"submit\" className=\"w-fit\">\n          Save listing\n        </Button>\n        {sent && (\n          <pre role=\"status\" className=\"overflow-x-auto rounded-lg bg-muted p-3 font-mono text-xs whitespace-pre-wrap\">\n            {sent}\n          </pre>\n        )}\n      </FieldGroup>\n    </form>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/tag-input-form.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

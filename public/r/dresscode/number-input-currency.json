@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input-currency",
+  "type": "registry:block",
+  "title": "Number input: Price in a currency",
+  "description": "One price field that writes dollars, euros, pounds or yen as the store's currency changes, saved as a plain number.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "label",
+    "select",
+    "https://dresscodeui.com/r/dresscode/number-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/number-input/examples/currency.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/number-input-currency.tsx",
+      "content": "\"use client\"\n\n// A price in the store's currency. `format` is Intl.NumberFormat's options and `locale` its locale, so the\n// same field writes $1,280.00, 1.280,00 €, £1,280.00 or ￥1,280 (yen has no cents). People type the\n// number however they like; the value stays a plain number, the one your API gets.\nimport * as React from \"react\"\n\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Label } from \"@/components/ui/label\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\nimport { NumberInput, NumberInputField, NumberInputGroup, NumberInputStepper } from \"@/components/ui/number-input\"\n\nconst CURRENCIES = [\n  { value: \"USD\", label: \"US dollar\", locale: \"en-US\" },\n  { value: \"EUR\", label: \"Euro\", locale: \"de-DE\" },\n  { value: \"GBP\", label: \"British pound\", locale: \"en-GB\" },\n  { value: \"JPY\", label: \"Japanese yen\", locale: \"ja-JP\" },\n]\nconst ITEMS = CURRENCIES.map((currency) => ({ value: currency.value, label: `${currency.value} · ${currency.label}` }))\n\nexport default function NumberInputCurrencyExample() {\n  const [code, setCode] = React.useState(\"USD\")\n  const [price, setPrice] = React.useState<number | null>(128)\n  const [compare, setCompare] = React.useState<number | null>(160)\n  const currency = CURRENCIES.find((item) => item.value === code) ?? CURRENCIES[0]\n  const format = { style: \"currency\", currency: currency.value } as const\n  const off = price !== null && compare !== null && compare > price ? Math.round((1 - price / compare) * 100) : null\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Pricing</CardTitle>\n        <CardDescription>Merino Crew Sweater</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-4\">\n        <div className=\"grid gap-2\">\n          <Label htmlFor=\"currency-code\">Store currency</Label>\n          <Select items={ITEMS} value={code} onValueChange={(value) => value && setCode(value)}>\n            <SelectTrigger id=\"currency-code\" className=\"w-full\">\n              <SelectValue />\n            </SelectTrigger>\n            <SelectContent>\n              {ITEMS.map((item) => (\n                <SelectItem key={item.value} value={item.value}>\n                  {item.label}\n                </SelectItem>\n              ))}\n            </SelectContent>\n          </Select>\n        </div>\n        <div className=\"grid grid-cols-2 gap-3\">\n          <NumberInput id=\"currency-price\" value={price} onValueChange={setPrice} min={0} step={1} smallStep={0.01} format={format} locale={currency.locale}>\n            <Label htmlFor=\"currency-price\">Price</Label>\n            <NumberInputGroup>\n              <NumberInputField />\n              <NumberInputStepper />\n            </NumberInputGroup>\n          </NumberInput>\n          <NumberInput id=\"currency-compare\" value={compare} onValueChange={setCompare} min={0} step={1} smallStep={0.01} format={format} locale={currency.locale}>\n            <Label htmlFor=\"currency-compare\">Compare-at price</Label>\n            <NumberInputGroup>\n              <NumberInputField placeholder=\"None\" />\n              <NumberInputStepper />\n            </NumberInputGroup>\n          </NumberInput>\n        </div>\n        <p className=\"text-sm text-muted-foreground\">\n          {off !== null ? `Shown as ${off}% off. ` : \"No sale price. \"}\n          Saved as <code className=\"rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground\">{JSON.stringify({ price, compare, currency: code })}</code>\n        </p>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/number-input-currency.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

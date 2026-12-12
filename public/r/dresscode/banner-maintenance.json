@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner-maintenance",
+  "type": "registry:block",
+  "title": "Banner: Maintenance notice",
+  "description": "A planned checkout pause shown above the orders it affects, as a status a screen reader mentions without cutting in.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "table",
+    "https://dresscodeui.com/r/dresscode/banner.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/banner/examples/maintenance.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/banner-maintenance.tsx",
+      "content": "\"use client\"\n\n// A notice inside an admin, above the page it affects. A planned maintenance window is news, not an\n// emergency: role=\"status\" lets a screen reader mention it without cutting in, and it can't be closed\n// until the window is over.\nimport { WrenchIcon } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from \"@/components/ui/table\"\nimport { Banner, BannerContent, BannerDescription, BannerIcon, BannerTitle } from \"@/components/ui/banner\"\n\nconst ORDERS = [\n  { id: \"#1047\", customer: \"Ines Okafor\", total: \"$216.00\", status: \"Paid\" },\n  { id: \"#1046\", customer: \"Theo Brandt\", total: \"$95.00\", status: \"Shipped\" },\n  { id: \"#1045\", customer: \"Mara Lindqvist\", total: \"$128.00\", status: \"Shipped\" },\n]\n\nexport default function MaintenanceBanner() {\n  return (\n    <div className=\"grid w-full max-w-2xl gap-4\">\n      <Banner layout=\"inline\" variant=\"outline\" role=\"status\" className=\"items-start\">\n        <BannerIcon className=\"mt-0.5 text-muted-foreground\">\n          <WrenchIcon />\n        </BannerIcon>\n        <BannerContent className=\"flex-col items-start\">\n          <BannerTitle>Checkout pauses Sunday, December 14, 2:00 to 3:00 AM UTC</BannerTitle>\n          <BannerDescription className=\"text-muted-foreground opacity-100\">\n            We are moving payments to a new server. Shoppers can still browse and fill their bags; orders already placed are not affected.\n          </BannerDescription>\n        </BannerContent>\n      </Banner>\n      <div className=\"overflow-hidden rounded-xl border\">\n        <Table>\n          <TableHeader>\n            <TableRow>\n              <TableHead className=\"pl-4\">Order</TableHead>\n              <TableHead>Customer</TableHead>\n              <TableHead className=\"text-right\">Total</TableHead>\n              <TableHead className=\"hidden pr-4 text-right sm:table-cell\">Status</TableHead>\n            </TableRow>\n          </TableHeader>\n          <TableBody>\n            {ORDERS.map((order) => (\n              <TableRow key={order.id}>\n                <TableCell className=\"pl-4 font-medium\">{order.id}</TableCell>\n                <TableCell>{order.customer}</TableCell>\n                <TableCell className=\"text-right tabular-nums\">{order.total}</TableCell>\n                <TableCell className=\"hidden pr-4 text-right sm:table-cell\">\n                  <Badge variant={order.status === \"Paid\" ? \"default\" : \"secondary\"}>{order.status}</Badge>\n                </TableCell>\n              </TableRow>\n            ))}\n          </TableBody>\n        </Table>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/banner-maintenance.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

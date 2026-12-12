@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drag-and-drop-menu-order",
+  "type": "registry:block",
+  "title": "Drag and drop: Menu order in a row",
+  "description": "A site's menu links as pills with no buttons inside, so each pill is its own handle; the header preview follows the order.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://dresscodeui.com/r/dresscode/drag-and-drop.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/drag-and-drop/examples/menu-order.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/drag-and-drop-menu-order.tsx",
+      "content": "\"use client\"\n\n// A site's menu in a row, ordered by dragging the links themselves: each pill has no buttons inside, so the\n// whole pill is the handle (Tab to it, Space to pick it up, left and right to move it). orientation=\n// \"horizontal\" makes left and right the keys; the row wraps on a phone. The preview under it is the header\n// the order makes.\nimport * as React from \"react\"\n\nimport { Sortable, SortableItem, SortableList } from \"@/components/ui/sortable\"\n\ntype MenuLink = { id: string; label: string }\n\nconst START: MenuLink[] = [\n  { id: \"shop\", label: \"Shop\" },\n  { id: \"journal\", label: \"Journal\" },\n  { id: \"stores\", label: \"Stores\" },\n  { id: \"about\", label: \"About\" },\n  { id: \"contact\", label: \"Contact\" },\n]\n\nexport default function DragAndDropMenuOrderExample() {\n  const [links, setLinks] = React.useState(START)\n\n  return (\n    <div className=\"grid w-full max-w-xl gap-5\">\n      <div className=\"grid gap-2\">\n        <h3 className=\"text-sm font-medium\">Menu order</h3>\n        <Sortable value={links} onValueChange={setLinks} getItemLabel={(link) => link.label} orientation=\"horizontal\">\n          <SortableList aria-label=\"Menu links\" className=\"flex-wrap\">\n            {links.map((link) => (\n              <SortableItem\n                key={link.id}\n                value={link.id}\n                className=\"rounded-full border bg-card px-3.5 py-1.5 text-sm font-medium shadow-xs transition-colors hover:bg-muted data-dragging:rounded-full\"\n              >\n                {link.label}\n              </SortableItem>\n            ))}\n          </SortableList>\n        </Sortable>\n      </div>\n      <div className=\"grid gap-2\">\n        <p className=\"text-xs text-muted-foreground\">Preview</p>\n        <div className=\"flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border bg-background px-4 py-3\">\n          <span className=\"mr-auto text-sm font-semibold\">Fieldhouse</span>\n          <nav aria-label=\"Preview of the menu\" className=\"flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground\">\n            {links.map((link) => (\n              <span key={link.id}>{link.label}</span>\n            ))}\n          </nav>\n        </div>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/drag-and-drop-menu-order.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-input-validation",
+  "type": "registry:block",
+  "title": "Phone input: Check the length",
+  "description": "Too short, too long or the wrong length for the chosen country, said under the field after the first blur.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "field",
+    "https://dresscodeui.com/r/dresscode/phone-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/phone-input/examples/validation.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/phone-input-validation.tsx",
+      "content": "\"use client\"\n\n// Checking the number before it is saved. The field reports a status with every change: \"complete\" when the\n// number has a possible length for its country, or \"too-short\", \"too-long\" and \"wrong-length\". The message waits\n// for the first blur, so nobody is told off halfway through typing, then follows each keystroke. A length check is\n// sharpest where every number has the same length, as in the United States; where a country has numbers of several\n// lengths, like the United Kingdom, one missing a digit or two can still pass.\nimport * as React from \"react\"\nimport { CheckIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from \"@/components/ui/field\"\nimport { PhoneInput, type PhoneInputDetails } from \"@/components/ui/phone-input\"\n\nconst names = new Intl.DisplayNames([\"en\"], { type: \"region\" })\n\nfunction problem(details: PhoneInputDetails | null) {\n  if (!details || details.status === \"empty\") return \"Enter a phone number for the courier.\"\n  const where = names.of(details.country)\n  if (details.status === \"too-short\") return `${where} numbers are longer than that.`\n  if (details.status === \"too-long\") return `${where} numbers are shorter than that.`\n  if (details.status === \"wrong-length\") return `${where} numbers don't have that many digits.`\n  return null\n}\n\nexport default function PhoneInputValidationExample() {\n  const [details, setDetails] = React.useState<PhoneInputDetails | null>(null)\n  const [touched, setTouched] = React.useState(false)\n  const [saved, setSaved] = React.useState<string | null>(null)\n  const error = problem(details)\n  const showError = touched && error\n\n  function submit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault()\n    setTouched(true)\n    if (error || !details) return\n    setSaved(details.e164)\n  }\n\n  return (\n    <form onSubmit={submit} noValidate className=\"w-full max-w-sm\">\n      <FieldGroup className=\"gap-4\">\n        <Field data-invalid={showError ? true : undefined}>\n          <FieldLabel htmlFor=\"validation-phone\">Phone for the courier</FieldLabel>\n          <PhoneInput\n            id=\"validation-phone\"\n            defaultCountry=\"US\"\n            onValueChange={(_, next) => {\n              setDetails(next)\n              setSaved(null)\n            }}\n            onBlur={() => setTouched(true)}\n            aria-invalid={showError ? true : undefined}\n            aria-describedby={showError ? \"validation-phone-error\" : \"validation-phone-hint\"}\n          />\n          {showError ? (\n            <FieldError id=\"validation-phone-error\">{error}</FieldError>\n          ) : (\n            <FieldDescription id=\"validation-phone-hint\">They text when they&apos;re ten minutes away.</FieldDescription>\n          )}\n        </Field>\n        <Button type=\"submit\" className=\"w-fit\">\n          Save\n        </Button>\n        {saved && (\n          <p role=\"status\" className=\"flex items-center gap-2 text-sm\">\n            <CheckIcon className=\"size-4 text-primary\" aria-hidden />\n            Saved as <code className=\"rounded bg-muted px-1.5 py-0.5 font-mono text-xs\">{saved}</code>\n          </p>\n        )}\n      </FieldGroup>\n    </form>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/phone-input-validation.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

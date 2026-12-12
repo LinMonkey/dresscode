@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drag-and-drop-photos",
+  "type": "registry:block",
+  "title": "Drag and drop: Product photos in a grid",
+  "description": "Six photos where the first is the cover: arrow keys move a photo along its row or up and down a row, and each tile can be removed.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "https://dresscodeui.com/r/dresscode/drag-and-drop.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/drag-and-drop/examples/photos.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/drag-and-drop-photos.tsx",
+      "content": "\"use client\"\n\n// A product's photos in a grid, as a store admin sorts them: the first one is the cover. orientation=\"grid\"\n// lets the arrow keys move a photo along its row and up or down a row; Home makes it the cover. Each tile\n// has a grip and a remove button, so only the grip starts a drag. The photos are samples from\n// dresscodeui.com.\nimport * as React from \"react\"\nimport { X } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Sortable, SortableItem, SortableItemHandle, SortableList } from \"@/components/ui/sortable\"\n\n// Sample photographs from dresscodeui.com; point src at your own.\nconst PHOTO = \"https://dresscodeui.com/ecommerce\"\n\ntype Photo = { id: string; alt: string; src: string }\n\nconst START: Photo[] = [\n  { id: \"oat\", alt: \"Oat sweater, folded\", src: `${PHOTO}/sweater-oat.webp` },\n  { id: \"front\", alt: \"On model, front\", src: `${PHOTO}/model-front.webp` },\n  { id: \"knit\", alt: \"Knit detail\", src: `${PHOTO}/knit-detail.webp` },\n  { id: \"back\", alt: \"On model, back\", src: `${PHOTO}/model-back.webp` },\n  { id: \"moss\", alt: \"Moss sweater, folded\", src: `${PHOTO}/sweater-moss.webp` },\n  { id: \"charcoal\", alt: \"Charcoal sweater, folded\", src: `${PHOTO}/sweater-charcoal.webp` },\n]\n\nexport default function DragAndDropPhotosExample() {\n  const [photos, setPhotos] = React.useState(START)\n\n  return (\n    <div className=\"grid w-full max-w-xl gap-3\">\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <h3 className=\"text-sm font-medium\">Photos</h3>\n        <p className=\"text-xs text-muted-foreground\">The first photo is the cover.</p>\n      </div>\n      <Sortable value={photos} onValueChange={setPhotos} getItemLabel={(photo) => photo.alt} orientation=\"grid\">\n        <SortableList aria-label=\"Product photos\" className=\"grid-cols-2 gap-2 sm:grid-cols-3\">\n          {photos.map((photo, index) => (\n            <SortableItem key={photo.id} value={photo.id} className=\"overflow-hidden rounded-lg border bg-muted\">\n              {/* eslint-disable-next-line @next/next/no-img-element */}\n              <img src={photo.src} alt={photo.alt} draggable={false} className=\"aspect-square w-full object-cover\" />\n              {index === 0 ? <Badge className=\"absolute bottom-2 left-2\">Cover</Badge> : null}\n              <SortableItemHandle className=\"absolute top-1.5 left-1.5 bg-background/85 text-foreground shadow-xs backdrop-blur-sm hover:bg-background\" />\n              <Button\n                variant=\"secondary\"\n                size=\"icon-xs\"\n                aria-label={`Remove ${photo.alt}`}\n                className=\"absolute top-1.5 right-1.5 bg-background/85 shadow-xs backdrop-blur-sm hover:bg-background\"\n                onClick={() => setPhotos((list) => list.filter((p) => p.id !== photo.id))}\n              >\n                <X />\n              </Button>\n            </SortableItem>\n          ))}\n        </SortableList>\n      </Sortable>\n      {photos.length < START.length ? (\n        <Button variant=\"link\" size=\"sm\" className=\"justify-self-start px-0\" onClick={() => setPhotos(START)}>\n          Bring the photos back\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/drag-and-drop-photos.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

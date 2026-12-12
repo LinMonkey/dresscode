@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-input-locale",
+  "type": "registry:block",
+  "title": "Phone input: Country from the browser",
+  "description": "The browser's language picks the starting country: en-GB is the United Kingdom, a bare de is Germany.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "libphonenumber-js@^1.13.18"
+  ],
+  "registryDependencies": [
+    "field",
+    "label",
+    "select",
+    "https://dresscodeui.com/r/dresscode/phone-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/phone-input/examples/locale.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/phone-input-locale.tsx",
+      "content": "\"use client\"\n\n// The country from the browser's language. \"en-GB\" names a region outright; a bare \"de\" or \"ja\" doesn't, so\n// Intl.Locale's maximize() fills in the likeliest one (Germany, Japan). The server can't know the language, so the\n// first paint shows the default country and the browser's pick follows. Choosing a country by hand wins after\n// that. The list under the field tries the same rule on other languages.\nimport * as React from \"react\"\nimport { getCountries, type CountryCode } from \"libphonenumber-js/min\"\n\nimport { Field, FieldDescription, FieldLabel } from \"@/components/ui/field\"\nimport { Label } from \"@/components/ui/label\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\nimport { PhoneInput } from \"@/components/ui/phone-input\"\n\nconst SUPPORTED = new Set<string>(getCountries())\nconst names = new Intl.DisplayNames([\"en\"], { type: \"region\" })\nconst SAMPLES = [\"en-GB\", \"de\", \"fr-CA\", \"ja\", \"pt-BR\", \"es-MX\", \"hi-IN\"]\n\nfunction regionOf(language: string): CountryCode | null {\n  try {\n    const region = new Intl.Locale(language).maximize().region\n    return region && SUPPORTED.has(region) ? (region as CountryCode) : null\n  } catch {\n    return null\n  }\n}\n\nconst noSubscribe = () => () => {}\n\nexport default function PhoneInputLocaleExample() {\n  const browser = React.useSyncExternalStore(\n    noSubscribe,\n    () => navigator.languages?.[0] ?? navigator.language ?? null,\n    () => null,\n  )\n  const [language, setLanguage] = React.useState<string | null>(null)\n  const [picked, setPicked] = React.useState<CountryCode | null>(null)\n  const tried = language ?? browser\n  const fromLanguage = tried ? regionOf(tried) : null\n  const country = picked ?? fromLanguage ?? \"US\"\n  const languages = [...new Set([browser, ...SAMPLES].filter((l): l is string => Boolean(l)))]\n\n  return (\n    <div className=\"grid w-full max-w-sm gap-6\">\n      <Field>\n        <FieldLabel htmlFor=\"locale-phone\">Phone</FieldLabel>\n        <PhoneInput id=\"locale-phone\" country={country} onCountryChange={setPicked} aria-describedby=\"locale-phone-hint\" />\n        <FieldDescription id=\"locale-phone-hint\" aria-live=\"polite\">\n          {picked\n            ? `You chose ${names.of(picked)}.`\n            : fromLanguage\n              ? `${names.of(fromLanguage)}, from the language ${tried}.`\n              : \"United States until the browser's language is known.\"}\n        </FieldDescription>\n      </Field>\n      <div className=\"flex flex-wrap items-center gap-3 border-t pt-4\">\n        <Label htmlFor=\"locale-language\" className=\"font-normal text-muted-foreground\">\n          Try a browser language\n        </Label>\n        <Select\n          value={tried ?? \"\"}\n          onValueChange={(value) => {\n            setLanguage(value as string)\n            setPicked(null)\n          }}\n        >\n          <SelectTrigger id=\"locale-language\" size=\"sm\" className=\"w-36 font-mono\">\n            <SelectValue />\n          </SelectTrigger>\n          <SelectContent>\n            {languages.map((l) => (\n              <SelectItem key={l} value={l} className=\"font-mono\">\n                {l === browser ? `${l} (yours)` : l}\n              </SelectItem>\n            ))}\n          </SelectContent>\n        </Select>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/phone-input-locale.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

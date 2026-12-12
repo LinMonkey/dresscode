@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner-remembered",
+  "type": "registry:block",
+  "title": "Banner: Dismissed for 30 days",
+  "description": "A news strip that stays closed after a reload and in other tabs, kept in localStorage by useBannerDismiss.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "https://dresscodeui.com/r/dresscode/banner.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/banner/examples/remembered.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/banner-remembered.tsx",
+      "content": "\"use client\"\n\n// Dismissed once, gone for 30 days. useBannerDismiss keeps the date in localStorage, so the banner stays\n// closed after a reload and in other tabs; on the server it renders closed, so a returning visitor never\n// sees it flash before it hides.\nimport { GiftIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Banner, BannerActions, BannerClose, BannerContent, BannerDescription, BannerIcon, BannerTitle, useBannerDismiss } from \"@/components/ui/banner\"\n\nexport default function RememberedBanner() {\n  const giftCards = useBannerDismiss(\"hollis-gift-cards\", { days: 30 })\n\n  return (\n    <div className=\"grid w-full max-w-xl gap-4\">\n      <Banner\n        layout=\"inline\"\n        variant=\"secondary\"\n        role=\"region\"\n        aria-label=\"Gift cards\"\n        className=\"flex-wrap pr-10 sm:pr-3\"\n        open={giftCards.open}\n        onOpenChange={giftCards.onOpenChange}\n      >\n        <BannerIcon>\n          <GiftIcon />\n        </BannerIcon>\n        <BannerContent className=\"min-w-48\">\n          <BannerTitle>Hollis gift cards are here.</BannerTitle>\n          <BannerDescription>Pick an amount and we email it in a minute.</BannerDescription>\n        </BannerContent>\n        <BannerActions>\n          <Button size=\"sm\">Send a gift card</Button>\n        </BannerActions>\n        <BannerClose aria-label=\"Dismiss gift cards news\" className=\"absolute top-1.5 right-1.5 sm:static\" />\n      </Banner>\n      <Card>\n        <CardHeader>\n          <CardTitle>Your orders</CardTitle>\n          <CardDescription>Order #1047 arrives Thursday.</CardDescription>\n        </CardHeader>\n        <CardContent className=\"flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground\">\n          {giftCards.open ? \"Close the banner, then reload: it stays closed for 30 days.\" : \"Closed for 30 days in this browser.\"}\n          {!giftCards.open && (\n            <Button variant=\"outline\" size=\"sm\" onClick={giftCards.reset}>\n              Show it again\n            </Button>\n          )}\n        </CardContent>\n      </Card>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/banner-remembered.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

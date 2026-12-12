@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drag-and-drop-form-builder",
+  "type": "registry:block",
+  "title": "Drag and drop: Form builder",
+  "description": "Questions with their own text field and Required switch; typing and switching never start a drag, and the numbers follow the order.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "input",
+    "label",
+    "switch",
+    "https://dresscodeui.com/r/dresscode/drag-and-drop.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/drag-and-drop/examples/form-builder.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/drag-and-drop-form-builder.tsx",
+      "content": "\"use client\"\n\n// The questions of a form being built: each one is a card with its own text field, type and Required\n// switch, and a grip on the left that drags it. Because the grip is the handle, typing, Space in the field\n// and clicks on the switch never start a drag. The questions are numbered in the order they will appear.\nimport * as React from \"react\"\nimport { AtSign, CalendarDays, ListChecks, Plus, Type } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { Switch } from \"@/components/ui/switch\"\nimport { Sortable, SortableItem, SortableItemHandle, SortableList } from \"@/components/ui/sortable\"\n\ntype Kind = \"text\" | \"email\" | \"date\" | \"choice\"\ntype Question = { id: string; label: string; kind: Kind; required: boolean }\n\nconst KINDS: Record<Kind, { name: string; icon: React.ComponentType<{ className?: string }> }> = {\n  text: { name: \"Short answer\", icon: Type },\n  email: { name: \"Email\", icon: AtSign },\n  date: { name: \"Date\", icon: CalendarDays },\n  choice: { name: \"Multiple choice\", icon: ListChecks },\n}\n\nconst START: Question[] = [\n  { id: \"q1\", label: \"Your name\", kind: \"text\", required: true },\n  { id: \"q2\", label: \"Email address\", kind: \"email\", required: true },\n  { id: \"q3\", label: \"Which day suits you?\", kind: \"date\", required: false },\n  { id: \"q4\", label: \"How did you hear about us?\", kind: \"choice\", required: false },\n]\n\nexport default function DragAndDropFormBuilderExample() {\n  const [questions, setQuestions] = React.useState(START)\n  const next = React.useRef(START.length + 1)\n\n  const update = (id: string, patch: Partial<Question>) => setQuestions((list) => list.map((q) => (q.id === id ? { ...q, ...patch } : q)))\n\n  return (\n    <div className=\"grid w-full max-w-lg gap-3\">\n      <Sortable value={questions} onValueChange={setQuestions} getItemLabel={(q) => q.label || \"Untitled question\"}>\n        <SortableList aria-label=\"Form questions\">\n          {questions.map((question, index) => {\n            const kind = KINDS[question.kind]\n            return (\n              <SortableItem key={question.id} value={question.id} className=\"flex gap-2 rounded-xl border bg-card p-3 pl-1.5 shadow-xs\">\n                <SortableItemHandle className=\"mt-1\" />\n                <div className=\"grid min-w-0 flex-1 gap-2.5\">\n                  <div className=\"grid gap-1.5\">\n                    <Label htmlFor={`question-${question.id}`} className=\"text-xs text-muted-foreground\">\n                      Question {index + 1}\n                    </Label>\n                    <Input\n                      id={`question-${question.id}`}\n                      value={question.label}\n                      placeholder=\"Untitled question\"\n                      onChange={(event) => update(question.id, { label: event.target.value })}\n                    />\n                  </div>\n                  <div className=\"flex flex-wrap items-center justify-between gap-2\">\n                    <span className=\"inline-flex items-center gap-1.5 text-xs text-muted-foreground\">\n                      <kind.icon className=\"size-3.5\" />\n                      {kind.name}\n                    </span>\n                    <div className=\"flex items-center gap-2\">\n                      <Switch id={`required-${question.id}`} size=\"sm\" checked={question.required} onCheckedChange={(checked) => update(question.id, { required: checked })} />\n                      <Label htmlFor={`required-${question.id}`} className=\"text-xs font-normal\">\n                        Required\n                      </Label>\n                    </div>\n                  </div>\n                </div>\n              </SortableItem>\n            )\n          })}\n        </SortableList>\n      </Sortable>\n      <Button\n        variant=\"outline\"\n        className=\"justify-self-start\"\n        onClick={() => {\n          const id = `q${next.current++}`\n          setQuestions((list) => [...list, { id, label: \"\", kind: \"text\", required: false }])\n          requestAnimationFrame(() => document.getElementById(`question-${id}`)?.focus())\n        }}\n      >\n        <Plus />\n        Add a question\n      </Button>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/drag-and-drop-form-builder.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

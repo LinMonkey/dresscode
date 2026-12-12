@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drag-and-drop-todo",
+  "type": "registry:block",
+  "title": "Drag and drop: To-do list",
+  "description": "Tasks with a checkbox and a due date, dragged by their grip; the checkbox still ticks because only the grip starts a drag.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge",
+    "card",
+    "checkbox",
+    "https://dresscodeui.com/r/dresscode/drag-and-drop.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/drag-and-drop/examples/todo.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/drag-and-drop-todo.tsx",
+      "content": "\"use client\"\n\n// A to-do list that people put in their own order: drag a row by its grip, or Tab to the grip and use the\n// arrow keys. Each row keeps a checkbox and a due date, so the grip (SortableItemHandle) is the only place a\n// drag starts and the checkbox still ticks. The count above follows the list as it changes.\nimport * as React from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Checkbox } from \"@/components/ui/checkbox\"\nimport { cn } from \"@/lib/utils\"\nimport { Sortable, SortableItem, SortableItemHandle, SortableList } from \"@/components/ui/sortable\"\n\ntype Task = { id: string; title: string; due: string; done: boolean }\n\nconst START: Task[] = [\n  { id: \"t1\", title: \"Send the April invoices\", due: \"Today\", done: false },\n  { id: \"t2\", title: \"Book the venue walkthrough\", due: \"Tue\", done: false },\n  { id: \"t3\", title: \"Reply to the press request\", due: \"Today\", done: true },\n  { id: \"t4\", title: \"Order sample fabrics\", due: \"Thu\", done: false },\n  { id: \"t5\", title: \"Update the size guide\", due: \"Fri\", done: false },\n]\n\nexport default function DragAndDropTodoExample() {\n  const [tasks, setTasks] = React.useState(START)\n  const done = tasks.filter((task) => task.done).length\n\n  const toggle = (id: string, checked: boolean) => setTasks((list) => list.map((task) => (task.id === id ? { ...task, done: checked } : task)))\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>This week</CardTitle>\n        <CardDescription>\n          {done} of {tasks.length} done. Drag the grip to put them in your order.\n        </CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Sortable value={tasks} onValueChange={setTasks} getItemLabel={(task) => task.title}>\n          <SortableList aria-label=\"Tasks this week\" className=\"gap-1.5\">\n            {tasks.map((task) => (\n              <SortableItem key={task.id} value={task.id} className=\"flex items-center gap-2 rounded-lg border bg-card py-1.5 pr-3 pl-1.5\">\n                <SortableItemHandle />\n                <Checkbox id={`todo-${task.id}`} checked={task.done} onCheckedChange={(checked) => toggle(task.id, checked)} />\n                <label htmlFor={`todo-${task.id}`} className={cn(\"min-w-0 flex-1 truncate text-sm\", task.done && \"text-muted-foreground line-through\")}>\n                  {task.title}\n                </label>\n                <Badge variant={task.due === \"Today\" && !task.done ? \"default\" : \"secondary\"}>{task.due}</Badge>\n              </SortableItem>\n            ))}\n          </SortableList>\n        </Sortable>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/drag-and-drop-todo.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

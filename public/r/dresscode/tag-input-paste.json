@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input-paste",
+  "type": "registry:block",
+  "title": "Tag input: Paste a list",
+  "description": "A pasted column of ZIP codes becomes one tag each; the ones that aren't five digits are skipped and counted.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "label",
+    "https://dresscodeui.com/r/dresscode/tag-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/tag-input/examples/paste.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/tag-input-paste.tsx",
+      "content": "\"use client\"\n\n// Pasting a list: text with commas, semicolons, tabs or new lines becomes one tag per piece, so a column\n// copied from a spreadsheet arrives whole. Pieces that fail validate are skipped and counted, and the\n// message under the field names the first one.\nimport * as React from \"react\"\nimport { Check, Copy } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Label } from \"@/components/ui/label\"\nimport { TagInput } from \"@/components/ui/tag-input\"\n\nconst SAMPLE = \"11201\\n11205, 11211; 11215\\n1122\\n11217\"\n\nexport default function TagInputPasteExample() {\n  const [zips, setZips] = React.useState<string[]>([])\n  const [copied, setCopied] = React.useState(false)\n\n  async function copy() {\n    await navigator.clipboard.writeText(SAMPLE)\n    setCopied(true)\n    window.setTimeout(() => setCopied(false), 1500)\n  }\n\n  return (\n    <Card className=\"w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Delivery area</CardTitle>\n        <CardDescription>Same-day delivery goes to these ZIP codes.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-4\">\n        <div className=\"grid gap-2 rounded-lg border border-dashed p-3\">\n          <div className=\"flex items-center justify-between gap-2\">\n            <p className=\"text-sm font-medium\">Try it with a list</p>\n            <Button variant=\"outline\" size=\"sm\" onClick={copy}>\n              {copied ? <Check data-icon=\"inline-start\" /> : <Copy data-icon=\"inline-start\" />}\n              {copied ? \"Copied\" : \"Copy\"}\n            </Button>\n          </div>\n          <pre className=\"font-mono text-xs whitespace-pre-wrap text-muted-foreground\">{SAMPLE}</pre>\n        </div>\n        <div className=\"grid gap-2\">\n          <Label htmlFor=\"paste-zips\">ZIP codes</Label>\n          <TagInput\n            id=\"paste-zips\"\n            inputMode=\"numeric\"\n            value={zips}\n            onValueChange={setZips}\n            validate={(zip) => (/^\\d{5}$/.test(zip) ? null : `${zip} isn't a ZIP code: it needs 5 digits.`)}\n            tagsLabel=\"ZIP codes\"\n            placeholder=\"Paste or type ZIP codes\"\n          />\n          <p className=\"text-sm text-muted-foreground\">{zips.length ? `${zips.length} ZIP codes` : \"None yet\"}</p>\n        </div>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/tag-input-paste.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

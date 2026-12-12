@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input-suggestions",
+  "type": "registry:block",
+  "title": "Tag input: Skills with suggestions",
+  "description": "A list of matching skills opens as you type; pick one with the keyboard or the mouse, or type your own.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "label",
+    "https://dresscodeui.com/r/dresscode/tag-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/tag-input/examples/suggestions.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/tag-input-suggestions.tsx",
+      "content": "\"use client\"\n\n// Skills with suggestions: as people type, a list offers matching skills (the ones already added are left\n// out). ArrowDown and Enter, or a click, add one; anything not in the list can still be typed and added.\nimport * as React from \"react\"\n\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Label } from \"@/components/ui/label\"\nimport { TagInput } from \"@/components/ui/tag-input\"\n\nconst SKILLS = [\n  \"Art direction\",\n  \"Brand identity\",\n  \"Copywriting\",\n  \"Design systems\",\n  \"Figma\",\n  \"Illustration\",\n  \"Motion design\",\n  \"Packaging\",\n  \"Photography\",\n  \"Product design\",\n  \"Prototyping\",\n  \"React\",\n  \"Tailwind CSS\",\n  \"Type design\",\n  \"TypeScript\",\n  \"User research\",\n  \"UX writing\",\n  \"Web design\",\n]\n\nexport default function TagInputSuggestionsExample() {\n  const [skills, setSkills] = React.useState([\"Brand identity\", \"Packaging\"])\n\n  return (\n    <Card className=\"mx-auto w-full max-w-md\">\n      <CardHeader>\n        <CardTitle>Your profile</CardTitle>\n        <CardDescription>Clients search studios by skill.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-2\">\n        <Label htmlFor=\"profile-skills\">Skills</Label>\n        <TagInput id=\"profile-skills\" value={skills} onValueChange={setSkills} suggestions={SKILLS} tagsLabel=\"Skills\" placeholder=\"Type a skill, like Figma\" />\n        <p className=\"text-sm text-muted-foreground\">Pick from the list or type your own.</p>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/tag-input-suggestions.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

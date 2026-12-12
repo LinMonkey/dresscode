@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner-upgrade",
+  "type": "registry:block",
+  "title": "Banner: Plan limit",
+  "description": "4 of 5 free products used, with a progress bar and an upgrade button above the product list.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "progress",
+    "https://dresscodeui.com/r/dresscode/banner.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/banner/examples/upgrade.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/banner-upgrade.tsx",
+      "content": "\"use client\"\n\n// A plan limit, said where it matters: on the products page, once 4 of the 5 free products are used. It\n// closes for this visit only and comes back next time, so nobody is surprised at the fifth.\nimport { PackageIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Progress } from \"@/components/ui/progress\"\nimport { Banner, BannerActions, BannerClose, BannerContent, BannerDescription, BannerTitle } from \"@/components/ui/banner\"\n\nconst PRODUCTS = [\"Merino Crew Sweater\", \"Enameled Cast Iron Skillet\", \"Gooseneck Kettle, 1 L\", \"Stoneware Dinner Plates, Set of 4\"]\nconst LIMIT = 5\n\nexport default function UpgradeBanner() {\n  return (\n    <div className=\"grid w-full max-w-xl gap-4\">\n      <Banner layout=\"inline\" variant=\"secondary\" role=\"region\" aria-label=\"Plan limit\" className=\"flex-wrap pr-10 sm:pr-3\">\n        <BannerContent className=\"min-w-56 flex-col items-stretch gap-2\">\n          <div className=\"flex flex-wrap items-baseline justify-between gap-x-3\">\n            <BannerTitle>\n              {PRODUCTS.length} of {LIMIT} products on the Free plan\n            </BannerTitle>\n            <BannerDescription className=\"text-muted-foreground opacity-100\">Starter has no limit.</BannerDescription>\n          </div>\n          <Progress value={(PRODUCTS.length / LIMIT) * 100} aria-label={`${PRODUCTS.length} of ${LIMIT} products used`} />\n        </BannerContent>\n        <BannerActions>\n          <Button size=\"sm\">Upgrade to Starter</Button>\n        </BannerActions>\n        <BannerClose aria-label=\"Dismiss plan limit\" className=\"absolute top-1.5 right-1.5 sm:static\" />\n      </Banner>\n      <ul className=\"divide-y rounded-xl border text-sm\">\n        {PRODUCTS.map((name) => (\n          <li key={name} className=\"flex items-center gap-3 px-4 py-3\">\n            <PackageIcon className=\"size-4 text-muted-foreground\" aria-hidden=\"true\" />\n            {name}\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/banner-upgrade.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

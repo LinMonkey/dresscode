@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-input-countries",
+  "type": "registry:block",
+  "title": "Phone input: Three countries, in German",
+  "description": "countries limits the picker to where a shop delivers, and labels gives the names in German from Intl.DisplayNames.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "libphonenumber-js@^1.13.18"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "field",
+    "https://dresscodeui.com/r/dresscode/phone-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/phone-input/examples/countries.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/phone-input-countries.tsx",
+      "content": "\"use client\"\n\n// A shop that only delivers to Germany, Austria and Switzerland, in German. countries= cuts the picker down to\n// those three, labels= gives their German names (from Intl.DisplayNames, so nothing is typed out by hand) and\n// searchPlaceholder= translates the search box. The calling codes and the formatting stay the same in any language.\nimport * as React from \"react\"\nimport { type CountryCode } from \"libphonenumber-js/min\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Field, FieldDescription, FieldLabel } from \"@/components/ui/field\"\nimport { PhoneInput } from \"@/components/ui/phone-input\"\n\nconst DELIVERY: CountryCode[] = [\"DE\", \"AT\", \"CH\"]\nconst german = new Intl.DisplayNames([\"de\"], { type: \"region\" })\nconst LABELS = Object.fromEntries(DELIVERY.map((c) => [c, german.of(c) ?? c])) as Partial<Record<CountryCode, string>>\n\nexport default function PhoneInputCountriesExample() {\n  const [country, setCountry] = React.useState<CountryCode>(\"DE\")\n\n  return (\n    <Card lang=\"de\" className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Lieferung</CardTitle>\n        <CardDescription>Wir liefern nach Deutschland, Österreich und in die Schweiz.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Field>\n          <FieldLabel htmlFor=\"countries-phone\">Telefon für den Paketdienst</FieldLabel>\n          <PhoneInput\n            id=\"countries-phone\"\n            country={country}\n            onCountryChange={setCountry}\n            countries={DELIVERY}\n            labels={LABELS}\n            searchPlaceholder=\"Land oder Vorwahl\"\n            aria-describedby=\"countries-phone-hint\"\n          />\n          <FieldDescription id=\"countries-phone-hint\">Lieferland: {LABELS[country]}. Nur für Rückfragen zur Zustellung.</FieldDescription>\n        </Field>\n      </CardContent>\n      <CardFooter>\n        <Button className=\"w-full\">Weiter zur Zahlung</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/phone-input-countries.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

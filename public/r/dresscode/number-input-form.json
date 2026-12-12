@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input-form",
+  "type": "registry:block",
+  "title": "Number input: Validation in a form",
+  "description": "Guests from 1 to 8 with a reason when someone types 10, and a high chair count checked against the guests.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "https://dresscodeui.com/r/dresscode/form.json",
+    "https://dresscodeui.com/r/dresscode/number-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/number-input/examples/form.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/number-input-form.tsx",
+      "content": "\"use client\"\n\n// Validation in a form: inside our Form's FormField, the number input takes the label, the hint and the\n// error, and its hidden input checks required, min and max like <input type=\"number\">. allowOutOfRange\n// lets someone type 10 so the form can say why that doesn't work here, instead of quietly changing it\n// to 8. High chairs also has its own rule, checked against the guests.\nimport * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Form, FormActions, FormDescription, FormField, FormLabel, FormMessage } from \"@/components/ui/form\"\nimport { NumberInput, NumberInputDecrement, NumberInputField, NumberInputGroup, NumberInputIncrement } from \"@/components/ui/number-input\"\n\nexport default function NumberInputFormExample() {\n  const [booked, setBooked] = React.useState<string | null>(null)\n\n  if (booked) {\n    return (\n      <div className=\"grid w-full max-w-sm gap-3 rounded-xl border p-6\" role=\"status\">\n        <p className=\"font-heading text-lg font-medium\">Table held</p>\n        <p className=\"text-sm text-muted-foreground\">{booked}</p>\n        <Button variant=\"outline\" className=\"w-fit\" onClick={() => setBooked(null)}>\n          Change it\n        </Button>\n      </div>\n    )\n  }\n\n  return (\n    <Form\n      className=\"w-full max-w-sm gap-5\"\n      onFormSubmit={(values) => {\n        const guests = Number(values.guests)\n        const chairs = Number(values.chairs ?? 0)\n        setBooked(`A table for ${guests} at Halden${chairs ? `, with ${chairs} high ${chairs === 1 ? \"chair\" : \"chairs\"}` : \"\"}.`)\n      }}\n    >\n      <div className=\"grid gap-1\">\n        <h2 className=\"font-heading text-lg font-medium\">Book a table</h2>\n        <p className=\"text-sm text-muted-foreground\">Halden, wood-fire dinner, Tuesday through Sunday.</p>\n      </div>\n\n      <FormField name=\"guests\">\n        <FormLabel>Guests</FormLabel>\n        <NumberInput required min={1} max={8} allowOutOfRange className=\"max-w-36\">\n          <NumberInputGroup>\n            <NumberInputDecrement />\n            <NumberInputField className=\"text-center\" />\n            <NumberInputIncrement />\n          </NumberInputGroup>\n        </NumberInput>\n        <FormDescription>Up to 8 online.</FormDescription>\n        <FormMessage match=\"valueMissing\">How many are coming?</FormMessage>\n        <FormMessage match=\"rangeUnderflow\">At least one guest.</FormMessage>\n        <FormMessage match=\"rangeOverflow\">Parties of nine to twelve dine in the Cedar Room. Send an inquiry instead.</FormMessage>\n      </FormField>\n\n      <FormField\n        name=\"chairs\"\n        validate={(value, values) => {\n          const guests = Number(values.guests)\n          return typeof value === \"number\" && guests > 0 && value > guests ? \"No more high chairs than guests.\" : null\n        }}\n      >\n        <FormLabel>High chairs</FormLabel>\n        <NumberInput defaultValue={0} min={0} max={4} className=\"max-w-36\">\n          <NumberInputGroup>\n            <NumberInputDecrement />\n            <NumberInputField className=\"text-center\" />\n            <NumberInputIncrement />\n          </NumberInputGroup>\n        </NumberInput>\n        <FormMessage />\n      </FormField>\n\n      <FormActions>\n        <Button type=\"submit\" className=\"w-full\">\n          Find a time\n        </Button>\n      </FormActions>\n    </Form>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/number-input-form.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}
