@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pen-marks-pens",
+  "type": "registry:block",
+  "title": "Pen Marks: Four pens",
+  "description": "The same sentence in a felt tip, a fountain pen, a chisel marker and a ballpoint, set with the pen prop.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://dresscodeui.com/r/dresscode/pen-marks.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/pen-marks/examples/pens.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/pen-marks-pens.tsx",
+      "content": "\"use client\"\n\n// The theme picks the pen, and `pen` changes it: the same sentence in a felt tip, a fountain pen, a chisel marker\n// and a ballpoint.\nimport { Mark, PenMarks, type PenOptions } from \"@/components/ui/pen-marks\"\n\nconst PENS: { name: string; code: string; pen: PenOptions }[] = [\n  { name: \"Felt tip\", code: `{ nib: \"round\", width: 3 }`, pen: { nib: \"round\", width: 3 } },\n  { name: \"Fountain pen\", code: `{ nib: \"fountain\", width: 1.8 }`, pen: { nib: \"fountain\", width: 1.8 } },\n  { name: \"Chisel marker\", code: `{ nib: \"chisel\", width: 4 }`, pen: { nib: \"chisel\", width: 4 } },\n  { name: \"Ballpoint\", code: `{ nib: \"round\", width: 1.2, color: \"var(--foreground)\" }`, pen: { nib: \"round\", width: 1.2, color: \"var(--foreground)\" } },\n]\n\nexport default function PenMarksPens() {\n  return (\n    <div className=\"mx-auto grid w-full max-w-4xl gap-4 sm:grid-cols-2\">\n      {PENS.map((p) => (\n        <div key={p.name} className=\"rounded-xl border bg-card p-5 text-card-foreground\">\n          <div className=\"flex items-baseline justify-between gap-3\">\n            <span className=\"text-sm font-medium\">{p.name}</span>\n            <code className=\"truncate font-mono text-xs text-muted-foreground\">{p.code}</code>\n          </div>\n          <PenMarks pen={p.pen} className=\"mt-6 pb-2 pl-7 text-lg leading-relaxed\">\n            <Mark kind=\"check\">Ship it</Mark> on{\" \"}\n            <Mark kind=\"circle\" className=\"mx-2\">\n              <span className=\"font-medium\">Friday</span>\n            </Mark>\n            , once <Mark kind=\"highlight\">the copy is final</Mark> and <Mark kind=\"underline\">everyone has signed off</Mark>.\n          </PenMarks>\n        </div>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/pen-marks-pens.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}
