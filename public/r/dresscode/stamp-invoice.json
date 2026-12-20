@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stamp-invoice",
+  "type": "registry:block",
+  "title": "Stamp: Paid invoice",
+  "description": "Mark the invoice as paid and the stamp comes down; undo lifts it off.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card",
+    "separator",
+    "https://dresscodeui.com/r/dresscode/stamp.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/stamp/examples/invoice.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/stamp-invoice.tsx",
+      "content": "\"use client\"\n\n// An invoice that gets its \"Paid\" stamp the moment it is marked as paid, and loses it on undo. The stamp is the\n// picture; the badge and the button say the same thing in text.\nimport { useState } from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card } from \"@/components/ui/card\"\nimport { Separator } from \"@/components/ui/separator\"\nimport { Stamp } from \"@/components/ui/stamp\"\n\nconst display = { fontFamily: \"var(--dc-font-heading, inherit)\", fontWeight: \"var(--dc-heading-weight, 700)\", letterSpacing: \"var(--dc-heading-tracking, -0.02em)\" }\n\nconst LINES = [\n  { what: \"Brand workshop, two days\", amount: 3200 },\n  { what: \"Logo and type system\", amount: 2400 },\n  { what: \"Launch page design\", amount: 1850 },\n]\nconst money = (n: number) => n.toLocaleString(\"en-US\", { style: \"currency\", currency: \"USD\" })\n\nexport default function StampInvoice() {\n  const [paid, setPaid] = useState(false)\n  const total = LINES.reduce((s, l) => s + l.amount, 0)\n  return (\n    <Card className=\"relative mx-auto w-full max-w-lg gap-0 overflow-visible p-6 pb-10 sm:p-8 sm:pb-12\">\n      <div className=\"flex items-start justify-between gap-4\">\n        <div>\n          <div className=\"text-[13px] text-muted-foreground\">Invoice 0042</div>\n          <div className=\"mt-1 text-2xl leading-tight\" style={display}>\n            Northwind Studio\n          </div>\n          <div className=\"mt-1 text-sm text-muted-foreground\">Due December 30, 2026</div>\n        </div>\n        <Badge variant={paid ? \"default\" : \"outline\"} className=\"shrink-0\">\n          {paid ? \"Paid\" : \"Open\"}\n        </Badge>\n      </div>\n      <Separator className=\"my-5\" />\n      <ul className=\"grid gap-3 text-sm\">\n        {LINES.map((l) => (\n          <li key={l.what} className=\"flex justify-between gap-4\">\n            <span className=\"text-muted-foreground\">{l.what}</span>\n            <span className=\"tabular-nums\">{money(l.amount)}</span>\n          </li>\n        ))}\n      </ul>\n      <Separator className=\"my-5\" />\n      <div className=\"flex items-baseline justify-between gap-4\">\n        <span className=\"text-sm text-muted-foreground\">Total</span>\n        <span className=\"text-2xl tabular-nums\" style={display}>\n          {money(total)}\n        </span>\n      </div>\n      <div className=\"mt-6 flex flex-wrap gap-2\">\n        {paid ? (\n          <Button variant=\"outline\" onClick={() => setPaid(false)}>\n            Undo\n          </Button>\n        ) : (\n          <Button onClick={() => setPaid(true)}>Mark as paid</Button>\n        )}\n      </div>\n      <Stamp\n        stamped={paid}\n        caption=\"Received with thanks\"\n        ring={[\"Northwind\", \"Received\"]}\n        size={230}\n        tilt={-11}\n        className=\"top-[87%] left-[58%] max-sm:left-[64%] max-sm:scale-[0.86]\"\n      >\n        Paid\n      </Stamp>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/stamp-invoice.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

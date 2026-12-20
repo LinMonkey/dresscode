@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stamp-shapes",
+  "type": "registry:block",
+  "title": "Stamp: Three shapes",
+  "description": "A ruled box, a rounded box and a seal with its ring text, set with the shape prop. Left alone, a stamp takes its shape from the theme's corners.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "https://dresscodeui.com/r/dresscode/stamp.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/stamp/examples/shapes.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/stamp-shapes.tsx",
+      "content": "\"use client\"\n\n// The three shapes side by side, set with the shape prop: a ruled box, a rounded box and a seal with its ring text.\n// Left to itself a stamp takes the shape from the theme's card corners. These land one after another once they are\n// in view; \"Stamp again\" lands them afresh.\nimport { RotateCcw } from \"lucide-react\"\nimport { useState } from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card } from \"@/components/ui/card\"\nimport { Stamp, type StampShape } from \"@/components/ui/stamp\"\n\nconst SHAPES: { shape: StampShape; word: string; caption: string; ring: [string, string]; note: string }[] = [\n  { shape: \"box\", word: \"Checked\", caption: \"Quality desk\", ring: [\"Quality desk\", \"Batch 12\"], note: \"Sharp corners, under 12px\" },\n  { shape: \"rounded\", word: \"Received\", caption: \"Front office\", ring: [\"Front office\", \"Main street\"], note: \"Soft corners, 12 to 16px\" },\n  { shape: \"seal\", word: \"Certified\", caption: \"Fieldwork\", ring: [\"Fieldwork\", \"Since 2019\"], note: \"Round corners, 16px and up\" },\n]\n\nexport default function StampShapes() {\n  const [round, setRound] = useState(0)\n  return (\n    <div className=\"mx-auto w-full max-w-4xl\">\n      <div className=\"mb-4 flex justify-end\">\n        <Button variant=\"ghost\" size=\"sm\" onClick={() => setRound((n) => n + 1)}>\n          <RotateCcw /> Stamp again\n        </Button>\n      </div>\n      <div className=\"grid gap-4 sm:grid-cols-3\">\n        {SHAPES.map((s, i) => (\n          <Card key={s.shape} className=\"gap-0 overflow-visible p-0\">\n            <div className=\"relative h-36 sm:h-40\">\n              <Stamp key={round} shape={s.shape} caption={s.caption} ring={s.ring} size={190} delay={i * 0.25} className=\"max-lg:scale-[0.86]\">\n                {s.word}\n              </Stamp>\n            </div>\n            <div className=\"border-t px-5 py-3 text-sm\">\n              <code className=\"font-mono text-[13px]\">shape=&quot;{s.shape}&quot;</code>\n              <div className=\"text-muted-foreground\">{s.note}</div>\n            </div>\n          </Card>\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/stamp-shapes.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

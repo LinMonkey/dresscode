@@ -10832,6 +10832,115 @@
       "docs": "The example is in components/dresscode/skeleton-load-more.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
     },
     {
+      "name": "stamp",
+      "type": "registry:ui",
+      "title": "Stamp",
+      "description": "A rubber stamp for shadcn/ui that thumps down on the page: Approved on a review, Paid on an invoice, Shipped on a release. The ink is real (pressed harder on one side, broken where the rubber missed), and the ink, the face and the shape come from your theme.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/dresscode/components/stamp/ui/stamp.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Stamp is in components/ui. Examples: https://dresscodeui.com/components/stamp"
+    },
+    {
+      "name": "stamp-checklist",
+      "type": "registry:block",
+      "title": "Stamp: Signed off as you scroll",
+      "description": "A pinned launch checklist: each review gets its stamp as the page scrolls, then a big one lands on the release with a jolt. Scroll back to lift them. Scroll inside the preview.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "LinMonkey/dresscode/stamp"
+      ],
+      "files": [
+        {
+          "path": "registry/github/stamp-checklist/components/stamp/examples/checklist.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/stamp-checklist.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/stamp-checklist.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "stamp-invoice",
+      "type": "registry:block",
+      "title": "Stamp: Paid invoice",
+      "description": "Mark the invoice as paid and the stamp comes down; undo lifts it off.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "separator",
+        "LinMonkey/dresscode/stamp"
+      ],
+      "files": [
+        {
+          "path": "registry/github/stamp-invoice/components/stamp/examples/invoice.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/stamp-invoice.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/stamp-invoice.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "stamp-review",
+      "type": "registry:block",
+      "title": "Stamp: Approve or reject",
+      "description": "Two stamps on one request, one in the theme's ink and one in the destructive color, set with the color prop.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "card",
+        "LinMonkey/dresscode/stamp"
+      ],
+      "files": [
+        {
+          "path": "registry/github/stamp-review/components/stamp/examples/review.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/stamp-review.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/stamp-review.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "stamp-shapes",
+      "type": "registry:block",
+      "title": "Stamp: Three shapes",
+      "description": "A ruled box, a rounded box and a seal with its ring text, set with the shape prop. Left alone, a stamp takes its shape from the theme's corners.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "LinMonkey/dresscode/stamp"
+      ],
+      "files": [
+        {
+          "path": "registry/github/stamp-shapes/components/stamp/examples/shapes.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/stamp-shapes.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/stamp-shapes.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
       "name": "stepper",
       "type": "registry:ui",
       "title": "Stepper",
