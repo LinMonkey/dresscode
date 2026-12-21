@@ -8673,6 +8673,118 @@
       "docs": "The example is in components/dresscode/form-password.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
     },
     {
+      "name": "halo",
+      "type": "registry:ui",
+      "title": "Halo",
+      "description": "An animated glowing border for shadcn/ui: your theme's colors turn round the edge of a card, a button or a field, with a soft bloom outside it, or a single beam of light runs round it. The colors, the corners, the weight and the pace come from your theme.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/dresscode/components/halo/ui/halo.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Halo is in components/ui. Examples: https://dresscodeui.com/components/halo"
+    },
+    {
+      "name": "halo-pricing",
+      "type": "registry:block",
+      "title": "Halo: The plan you recommend",
+      "description": "A pricing table where only the recommended plan wears the halo, so the eye lands on it. The colors turning round it are the theme's own.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "tabs",
+        "LinMonkey/dresscode/halo"
+      ],
+      "files": [
+        {
+          "path": "registry/github/halo-pricing/components/halo/examples/pricing.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/halo-pricing.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/halo-pricing.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "halo-assistant",
+      "type": "registry:block",
+      "title": "Halo: While the AI is writing",
+      "description": "An answer card that glows while the answer is being written and lets the light fade when it is done, set with the active prop. Ask again to watch it come back.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input",
+        "LinMonkey/dresscode/halo"
+      ],
+      "files": [
+        {
+          "path": "registry/github/halo-assistant/components/halo/examples/assistant.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/halo-assistant.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/halo-assistant.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "halo-search",
+      "type": "registry:block",
+      "title": "Halo: A field with focus",
+      "description": "The beam runs round a search field while it has focus and stops when you leave it. Click the field or press / in the preview.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "input-group",
+        "kbd",
+        "LinMonkey/dresscode/halo"
+      ],
+      "files": [
+        {
+          "path": "registry/github/halo-search/components/halo/examples/search.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/halo-search.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/halo-search.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "halo-beam",
+      "type": "registry:block",
+      "title": "Halo: Beam on a card, a pill and a button",
+      "description": "variant=\"beam\": one light with a tail running round each element at the same pace, keeping its length round the corners.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "LinMonkey/dresscode/halo"
+      ],
+      "files": [
+        {
+          "path": "registry/github/halo-beam/components/halo/examples/beam.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/halo-beam.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/halo-beam.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
       "name": "input-field-validation",
       "type": "registry:block",
       "title": "Input: Label, hint and error",

@@ -1240,6 +1240,36 @@
       "description": "Cross-field rules: Confirm must match New password, which must differ from the current one, and re-checks when it changes."
     },
     {
+      "name": "halo",
+      "type": "registry:ui",
+      "title": "Halo",
+      "description": "An animated glowing border for shadcn/ui: your theme's colors turn round the edge of a card, a button or a field, with a soft bloom outside it, or a single beam of light runs round it. The colors, the corners, the weight and the pace come from your theme."
+    },
+    {
+      "name": "halo-pricing",
+      "type": "registry:block",
+      "title": "Halo: The plan you recommend",
+      "description": "A pricing table where only the recommended plan wears the halo, so the eye lands on it. The colors turning round it are the theme's own."
+    },
+    {
+      "name": "halo-assistant",
+      "type": "registry:block",
+      "title": "Halo: While the AI is writing",
+      "description": "An answer card that glows while the answer is being written and lets the light fade when it is done, set with the active prop. Ask again to watch it come back."
+    },
+    {
+      "name": "halo-search",
+      "type": "registry:block",
+      "title": "Halo: A field with focus",
+      "description": "The beam runs round a search field while it has focus and stops when you leave it. Click the field or press / in the preview."
+    },
+    {
+      "name": "halo-beam",
+      "type": "registry:block",
+      "title": "Halo: Beam on a card, a pill and a button",
+      "description": "variant=\"beam\": one light with a tail running round each element at the same pace, keeping its length round the corners."
+    },
+    {
       "name": "input-field-validation",
       "type": "registry:block",
       "title": "Input: Label, hint and error",

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "halo-assistant",
+  "type": "registry:block",
+  "title": "Halo: While the AI is writing",
+  "description": "An answer card that glows while the answer is being written and lets the light fade when it is done, set with the active prop. Ask again to watch it come back.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "input",
+    "https://dresscodeui.com/r/dresscode/halo.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/halo/examples/assistant.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/halo-assistant.tsx",
+      "content": "\"use client\"\n\n// An AI answer that wears the halo while it is being written, and lets it fade when the answer is done: the light\n// says \"working\" without a spinner. The first answer starts once the card is in view; ask again to watch it come back.\nimport { Sparkles } from \"lucide-react\"\nimport { useEffect, useRef, useState } from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card } from \"@/components/ui/card\"\nimport { Input } from \"@/components/ui/input\"\nimport { Halo } from \"@/components/ui/halo\"\n\nconst ANSWER =\n  \"For eight people, Team is the better fit: shared projects, roles for who can publish, and one invoice for everyone. Pro is billed per person, so it suits you when one or two people do the shipping.\"\nconst WORDS = ANSWER.split(\" \")\n\nexport default function HaloAssistant() {\n  const card = useRef<HTMLDivElement>(null)\n  const [question, setQuestion] = useState(\"Which plan fits a team of eight?\")\n  const [run, setRun] = useState(0)\n  const [seen, setSeen] = useState(false)\n  const [shown, setShown] = useState(0)\n  const writing = shown < WORDS.length\n\n  // The first answer waits until most of the card is on screen.\n  useEffect(() => {\n    const el = card.current\n    if (!el) return\n    const io = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold: 0.6 })\n    io.observe(el)\n    return () => io.disconnect()\n  }, [])\n\n  useEffect(() => {\n    if (!seen || shown >= WORDS.length) return\n    const t = setTimeout(() => setShown((n) => n + 1), shown === 0 ? 1100 : 90)\n    return () => clearTimeout(t)\n  }, [seen, shown, run])\n\n  const ask = () => {\n    setShown(0)\n    setRun((r) => r + 1)\n  }\n\n  return (\n    <div className=\"mx-auto grid w-full max-w-xl gap-4\">\n      <form\n        className=\"flex gap-2\"\n        onSubmit={(e) => {\n          e.preventDefault()\n          ask()\n        }}\n      >\n        <Input value={question} onChange={(e) => setQuestion(e.target.value)} aria-label=\"Your question\" />\n        <Button type=\"submit\" disabled={writing}>\n          Ask\n        </Button>\n      </form>\n      <Card ref={card} className=\"relative min-h-44 gap-3 overflow-visible p-5\" aria-busy={writing}>\n        <Halo active={writing} />\n        <div className=\"flex items-center gap-2 text-sm font-medium\">\n          <Sparkles className=\"size-4 text-primary\" aria-hidden />\n          {writing ? \"Writing the answer\" : \"Answer\"}\n        </div>\n        <p className=\"text-[15px] leading-relaxed\" aria-live=\"polite\">\n          {WORDS.slice(0, shown).join(\" \")}\n          {writing && shown > 0 ? <span className=\"ml-0.5 inline-block h-4 w-1.5 translate-y-0.5 animate-pulse rounded-sm bg-primary align-baseline\" aria-hidden /> : null}\n        </p>\n        {shown === 0 ? <p className=\"text-sm text-muted-foreground\">Reading the plans…</p> : null}\n      </Card>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/halo-assistant.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

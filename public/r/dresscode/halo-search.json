@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "halo-search",
+  "type": "registry:block",
+  "title": "Halo: A field with focus",
+  "description": "The beam runs round a search field while it has focus and stops when you leave it. Click the field or press / in the preview.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "input-group",
+    "kbd",
+    "https://dresscodeui.com/r/dresscode/halo.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/halo/examples/search.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/halo-search.tsx",
+      "content": "\"use client\"\n\n// A search field that a beam runs round while it has focus, and stops when you leave it. Press / anywhere in the\n// frame to jump into it.\nimport { Search } from \"lucide-react\"\nimport { useEffect, useRef, useState } from \"react\"\n\nimport { InputGroup, InputGroupAddon, InputGroupInput } from \"@/components/ui/input-group\"\nimport { Kbd } from \"@/components/ui/kbd\"\nimport { Halo } from \"@/components/ui/halo\"\n\nconst RECENT = [\"Install a theme\", \"Dark mode\", \"Pricing table\", \"Command menu\"]\n\nexport default function HaloSearch() {\n  const input = useRef<HTMLInputElement>(null)\n  const [focus, setFocus] = useState(false)\n  const [query, setQuery] = useState(\"\")\n\n  useEffect(() => {\n    const onKey = (e: KeyboardEvent) => {\n      if (e.key !== \"/\" || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return\n      e.preventDefault()\n      input.current?.focus()\n    }\n    window.addEventListener(\"keydown\", onKey)\n    return () => window.removeEventListener(\"keydown\", onKey)\n  }, [])\n\n  const hits = RECENT.filter((r) => r.toLowerCase().includes(query.trim().toLowerCase()))\n  return (\n    <div className=\"mx-auto w-full max-w-md\">\n      <InputGroup className=\"h-11 bg-card\">\n        <InputGroupAddon>\n          <Search aria-hidden />\n        </InputGroupAddon>\n        <InputGroupInput\n          ref={input}\n          value={query}\n          onChange={(e) => setQuery(e.target.value)}\n          onFocus={() => setFocus(true)}\n          onBlur={() => setFocus(false)}\n          placeholder=\"Search the docs\"\n          aria-label=\"Search the docs\"\n        />\n        <InputGroupAddon align=\"inline-end\">\n          <Kbd>/</Kbd>\n        </InputGroupAddon>\n        <Halo variant=\"beam\" active={focus} />\n      </InputGroup>\n      <ul className=\"mt-3 grid gap-0.5 text-sm\">\n        {hits.map((h) => (\n          <li key={h} className=\"rounded-md px-3 py-2 text-muted-foreground hover:bg-muted hover:text-foreground\">\n            {h}\n          </li>\n        ))}\n        {hits.length === 0 ? <li className=\"px-3 py-2 text-muted-foreground\">Nothing for “{query}”</li> : null}\n      </ul>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/halo-search.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}
