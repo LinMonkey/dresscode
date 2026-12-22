@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flip-sequins-offer",
+  "type": "registry:block",
+  "title": "Flip Sequins: A code to find",
+  "description": "A discount code waits under plain sequins. Once half of it shows, the rest opens by itself and the code can be copied; a button does the same without stroking.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "https://dresscodeui.com/r/dresscode/flip-sequins.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/flip-sequins/examples/offer.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/flip-sequins-offer.tsx",
+      "content": "\"use client\"\n\n// A code to find: it waits under plain sequins until someone strokes them. Once about half of it shows, the rest of\n// the cloth opens by itself and the code can be copied. A button does the same for anyone who can't, or won't, stroke.\nimport { Check, Copy } from \"lucide-react\"\nimport { useState } from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card } from \"@/components/ui/card\"\nimport { FlipSequins } from \"@/components/ui/flip-sequins\"\n\nconst CODE = \"GLOW15\"\nconst display = { fontFamily: \"var(--dc-font-heading, inherit)\", fontWeight: \"var(--dc-heading-weight, 600)\", letterSpacing: \"var(--dc-heading-tracking, -0.02em)\" }\n\nexport default function FlipSequinsOffer() {\n  const [open, setOpen] = useState(false)\n  const [copied, setCopied] = useState(false)\n  const copy = async () => {\n    try {\n      await navigator.clipboard.writeText(CODE)\n      setCopied(true)\n    } catch {\n      // No clipboard here (an insecure page or a refused permission): the code is on screen to type.\n    }\n  }\n  return (\n    <Card className=\"w-full max-w-md gap-0 overflow-hidden py-0\">\n      <FlipSequins text={CODE} covered={!open} onUncover={(part) => part > 0.5 && setOpen(true)} coverLabel=\"Show the code\" className=\"h-56\" />\n      <div className=\"p-6\">\n        <h2 className=\"text-2xl\" style={display}>\n          15% off your first order\n        </h2>\n        <p className=\"mt-1.5 text-sm text-muted-foreground\">{open ? \"Use it at checkout until Sunday.\" : \"The code is under the sequins. Stroke them to find it.\"}</p>\n        <div className=\"mt-5 flex flex-wrap gap-2\">\n          {open ? (\n            <Button onClick={copy}>\n              {copied ? <Check aria-hidden /> : <Copy aria-hidden />}\n              <span aria-live=\"polite\">{copied ? \"Copied\" : `Copy ${CODE}`}</span>\n            </Button>\n          ) : (\n            <Button onClick={() => setOpen(true)}>Show the code</Button>\n          )}\n          <Button\n            variant=\"ghost\"\n            disabled={!open}\n            onClick={() => {\n              setOpen(false)\n              setCopied(false)\n            }}\n          >\n            Cover it again\n          </Button>\n        </div>\n      </div>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/flip-sequins-offer.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

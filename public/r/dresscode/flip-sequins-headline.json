@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flip-sequins-headline",
+  "type": "registry:block",
+  "title": "Flip Sequins: A headline to stroke",
+  "description": "A shop's opening screen with its h1 written in sequins. Stroke the cloth, or pick another edit and the whole cloth turns over to spell the new words.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "tabs",
+    "https://dresscodeui.com/r/dresscode/flip-sequins.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/flip-sequins/examples/headline.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/flip-sequins-headline.tsx",
+      "content": "\"use client\"\n\n// A shop's opening screen: the headline is written in sequins, real text in the page (an h1), and the cloth is there\n// to be stroked. The three edits below it change the words, and the whole cloth turns over to spell the new ones.\nimport { useState } from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Tabs, TabsList, TabsTrigger } from \"@/components/ui/tabs\"\nimport { FlipSequins } from \"@/components/ui/flip-sequins\"\n\nconst EDITS = [\n  { id: \"party\", label: \"Party\", words: \"Dress up\", line: \"Forty pieces that catch the light, from the first drink to the last bus.\" },\n  { id: \"home\", label: \"At home\", words: \"Stay in\", line: \"Soft trousers, big sweaters and nothing with a zip.\" },\n  { id: \"gifts\", label: \"Gifts\", words: \"Give it\", line: \"Small things, wrapped the day you order them.\" },\n]\n\nexport default function FlipSequinsHeadline() {\n  const [id, setId] = useState(\"party\")\n  const edit = EDITS.find((e) => e.id === id) ?? EDITS[0]\n  return (\n    <section className=\"mx-auto w-full max-w-6xl\">\n      <FlipSequins as=\"h1\" text={edit.words} className=\"h-[clamp(300px,56svh,560px)] rounded-[var(--dc-radius-card,var(--radius-xl))]\" />\n      <div className=\"mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-5\">\n        <p className=\"max-w-md text-lg text-muted-foreground\" aria-live=\"polite\">\n          {edit.line}\n        </p>\n        <div className=\"flex flex-wrap items-center gap-3\">\n          <Tabs value={id} onValueChange={(v) => setId(String(v))}>\n            <TabsList aria-label=\"Edit\">\n              {EDITS.map((e) => (\n                <TabsTrigger key={e.id} value={e.id}>\n                  {e.label}\n                </TabsTrigger>\n              ))}\n            </TabsList>\n          </Tabs>\n          <Button size=\"lg\">Shop the edit</Button>\n        </div>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/flip-sequins-headline.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

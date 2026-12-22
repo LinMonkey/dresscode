@@ -1192,6 +1192,36 @@
       "description": "A required résumé and optional work samples in a job application, validated on submit and sent as FormData."
     },
     {
+      "name": "flip-sequins",
+      "type": "registry:ui",
+      "title": "Flip Sequins",
+      "description": "A cloth of two-sided sequins for shadcn/ui: it spells your headline, hides a code or a photograph, and turns over under the pointer or a finger. The colors, the finish of the sequins and the letters come from your theme."
+    },
+    {
+      "name": "flip-sequins-headline",
+      "type": "registry:block",
+      "title": "Flip Sequins: A headline to stroke",
+      "description": "A shop's opening screen with its h1 written in sequins. Stroke the cloth, or pick another edit and the whole cloth turns over to spell the new words."
+    },
+    {
+      "name": "flip-sequins-offer",
+      "type": "registry:block",
+      "title": "Flip Sequins: A code to find",
+      "description": "A discount code waits under plain sequins. Once half of it shows, the rest opens by itself and the code can be copied; a button does the same without stroking."
+    },
+    {
+      "name": "flip-sequins-picture",
+      "type": "registry:block",
+      "title": "Flip Sequins: A photograph under the cloth",
+      "description": "A teaser for something that isn't out yet: people wipe the sequins to see the photograph on the other side, or flip the switch to turn the whole cloth over."
+    },
+    {
+      "name": "flip-sequins-cushion",
+      "type": "registry:block",
+      "title": "Flip Sequins: Your name on it",
+      "description": "A made-to-order product: type a name and the sequins spell it, pick a cloth and the cushion turns over into it."
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "title": "Form",

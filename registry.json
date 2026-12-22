@@ -8493,6 +8493,113 @@
       "docs": "The example is in components/dresscode/file-upload-form-field.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
     },
     {
+      "name": "flip-sequins",
+      "type": "registry:ui",
+      "title": "Flip Sequins",
+      "description": "A cloth of two-sided sequins for shadcn/ui: it spells your headline, hides a code or a photograph, and turns over under the pointer or a finger. The colors, the finish of the sequins and the letters come from your theme.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/dresscode/components/flip-sequins/ui/flip-sequins.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Flip Sequins is in components/ui. Examples: https://dresscodeui.com/components/flip-sequins"
+    },
+    {
+      "name": "flip-sequins-headline",
+      "type": "registry:block",
+      "title": "Flip Sequins: A headline to stroke",
+      "description": "A shop's opening screen with its h1 written in sequins. Stroke the cloth, or pick another edit and the whole cloth turns over to spell the new words.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "tabs",
+        "LinMonkey/dresscode/flip-sequins"
+      ],
+      "files": [
+        {
+          "path": "registry/github/flip-sequins-headline/components/flip-sequins/examples/headline.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/flip-sequins-headline.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/flip-sequins-headline.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "flip-sequins-offer",
+      "type": "registry:block",
+      "title": "Flip Sequins: A code to find",
+      "description": "A discount code waits under plain sequins. Once half of it shows, the rest opens by itself and the code can be copied; a button does the same without stroking.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [
+        "lucide-react@^1.73.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "LinMonkey/dresscode/flip-sequins"
+      ],
+      "files": [
+        {
+          "path": "registry/github/flip-sequins-offer/components/flip-sequins/examples/offer.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/flip-sequins-offer.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/flip-sequins-offer.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "flip-sequins-picture",
+      "type": "registry:block",
+      "title": "Flip Sequins: A photograph under the cloth",
+      "description": "A teaser for something that isn't out yet: people wipe the sequins to see the photograph on the other side, or flip the switch to turn the whole cloth over.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "badge",
+        "card",
+        "label",
+        "switch",
+        "LinMonkey/dresscode/flip-sequins"
+      ],
+      "files": [
+        {
+          "path": "registry/github/flip-sequins-picture/components/flip-sequins/examples/picture.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/flip-sequins-picture.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/flip-sequins-picture.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
+      "name": "flip-sequins-cushion",
+      "type": "registry:block",
+      "title": "Flip Sequins: Your name on it",
+      "description": "A made-to-order product: type a name and the sequins spell it, pick a cloth and the cushion turns over into it.",
+      "author": "DressCode UI <https://dresscodeui.com>",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "card",
+        "field",
+        "input",
+        "toggle-group",
+        "LinMonkey/dresscode/flip-sequins"
+      ],
+      "files": [
+        {
+          "path": "registry/github/flip-sequins-cushion/components/flip-sequins/examples/cushion.tsx",
+          "type": "registry:component",
+          "target": "components/dresscode/flip-sequins-cushion.tsx"
+        }
+      ],
+      "docs": "The example is in components/dresscode/flip-sequins-cushion.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "title": "Form",

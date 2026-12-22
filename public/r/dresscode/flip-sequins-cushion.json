@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flip-sequins-cushion",
+  "type": "registry:block",
+  "title": "Flip Sequins: Your name on it",
+  "description": "A made-to-order product: type a name and the sequins spell it, pick a cloth and the cushion turns over into it.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "card",
+    "field",
+    "input",
+    "toggle-group",
+    "https://dresscodeui.com/r/dresscode/flip-sequins.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/flip-sequins/examples/cushion.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/flip-sequins-cushion.tsx",
+      "content": "\"use client\"\n\n// Made to order: type a name and the sequins spell it, pick a cloth and the whole cushion turns over into it. What you\n// see is the product, so the preview can be stroked like the real one.\nimport { useState } from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Card } from \"@/components/ui/card\"\nimport { Field, FieldDescription, FieldLabel } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\nimport { FlipSequins } from \"@/components/ui/flip-sequins\"\n\nconst display = { fontFamily: \"var(--dc-font-heading, inherit)\", fontWeight: \"var(--dc-heading-weight, 600)\", letterSpacing: \"var(--dc-heading-tracking, -0.02em)\" }\n\n// The first is the shop's own: no colors, so it follows the theme.\nconst CLOTHS: { id: string; name: string; colors?: [string, string] }[] = [\n  { id: \"house\", name: \"House colors\" },\n  { id: \"silver\", name: \"Silver and black\", colors: [\"#d4d6da\", \"#141416\"] },\n  { id: \"ruby\", name: \"Ruby and rose gold\", colors: [\"#a30f2d\", \"#f7c1a6\"] },\n  { id: \"sea\", name: \"Sea green and pearl\", colors: [\"#0b6e63\", \"#f3ede0\"] },\n]\n\nexport default function FlipSequinsCushion() {\n  const [name, setName] = useState(\"Mila\")\n  const [cloth, setCloth] = useState(\"house\")\n  const picked = CLOTHS.find((c) => c.id === cloth) ?? CLOTHS[0]\n  return (\n    <Card className=\"grid w-full max-w-4xl gap-0 overflow-hidden py-0 md:grid-cols-[1.15fr_1fr]\">\n      <FlipSequins text={name} colors={picked.colors} className=\"h-[300px] md:h-full md:min-h-[440px]\" />\n      <div className=\"flex flex-col gap-6 p-6 sm:p-8\">\n        <div>\n          <h2 className=\"text-3xl\" style={display}>\n            The name cushion\n          </h2>\n          <p className=\"mt-2 text-sm text-muted-foreground\">Two-sided sequins, 40 by 40 cm, sewn to order in about a week.</p>\n        </div>\n        <Field>\n          <FieldLabel htmlFor=\"flip-sequins-name\">Name on the front</FieldLabel>\n          <Input id=\"flip-sequins-name\" value={name} maxLength={10} onChange={(e) => setName(e.target.value)} autoComplete=\"off\" />\n          <FieldDescription>Up to ten letters.</FieldDescription>\n        </Field>\n        <Field>\n          <FieldLabel id=\"flip-sequins-cloth\">Cloth</FieldLabel>\n          <ToggleGroup aria-labelledby=\"flip-sequins-cloth\" variant=\"outline\" value={[cloth]} onValueChange={(v) => v[0] && setCloth(String(v[0]))}>\n            {CLOTHS.map((c) => (\n              <ToggleGroupItem key={c.id} value={c.id} aria-label={c.name} title={c.name} className=\"size-10 rounded-full p-1\">\n                <span\n                  className=\"size-full rounded-full\"\n                  style={{\n                    background: c.colors\n                      ? `linear-gradient(135deg, ${c.colors[0]} 50%, ${c.colors[1]} 50%)`\n                      : \"linear-gradient(135deg, var(--dc-band, var(--primary)) 38%, var(--dc-highlight, var(--muted)) 38% 62%, var(--primary) 62%)\",\n                  }}\n                />\n              </ToggleGroupItem>\n            ))}\n          </ToggleGroup>\n          <FieldDescription>{picked.name}</FieldDescription>\n        </Field>\n        <div className=\"mt-auto flex items-center justify-between gap-4\">\n          <span className=\"text-2xl tabular-nums\" style={display}>\n            $48\n          </span>\n          <Button size=\"lg\" disabled={!name.trim()}>\n            Add to cart\n          </Button>\n        </div>\n      </div>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/flip-sequins-cushion.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

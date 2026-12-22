@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flip-sequins-picture",
+  "type": "registry:block",
+  "title": "Flip Sequins: A photograph under the cloth",
+  "description": "A teaser for something that isn't out yet: people wipe the sequins to see the photograph on the other side, or flip the switch to turn the whole cloth over.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [],
+  "registryDependencies": [
+    "badge",
+    "card",
+    "label",
+    "switch",
+    "https://dresscodeui.com/r/dresscode/flip-sequins.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/flip-sequins/examples/picture.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/flip-sequins-picture.tsx",
+      "content": "\"use client\"\n\n// Something new, before it is out: the photograph is on the other side of the cloth, and people wipe the sequins to\n// see it. The switch turns the whole cloth over for them, and back.\nimport { useState } from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Card } from \"@/components/ui/card\"\nimport { Label } from \"@/components/ui/label\"\nimport { Switch } from \"@/components/ui/switch\"\nimport { FlipSequins } from \"@/components/ui/flip-sequins\"\n\nconst display = { fontFamily: \"var(--dc-font-heading, inherit)\", fontWeight: \"var(--dc-heading-weight, 600)\", letterSpacing: \"var(--dc-heading-tracking, -0.02em)\" }\n\nexport default function FlipSequinsPicture() {\n  const [shown, setShown] = useState(false)\n  return (\n    <Card className=\"w-full max-w-3xl gap-0 overflow-hidden py-0\">\n      <FlipSequins\n        image=\"https://dresscodeui.com/portfolio/shutter/tidewater.webp\"\n        alt=\"A white ferry at its mooring, with a red and white post in front of it and the sea behind.\"\n        focus={[0.6, 0.5]}\n        covered={!shown}\n        coverLabel=\"Show the photograph\"\n        className=\"h-[300px] sm:h-[420px]\"\n      />\n      <div className=\"flex flex-wrap items-center justify-between gap-x-6 gap-y-4 p-6\">\n        <div>\n          <div className=\"flex items-center gap-2.5\">\n            <h2 className=\"text-2xl\" style={display}>\n              Tidewater\n            </h2>\n            <Badge variant=\"secondary\">Out on Friday</Badge>\n          </div>\n          <p className=\"mt-1.5 text-sm text-muted-foreground\">Twelve photographs from the island ferry. Wipe the cloth for the first one.</p>\n        </div>\n        <div className=\"flex items-center gap-2.5\">\n          <Switch id=\"flip-sequins-picture\" checked={shown} onCheckedChange={setShown} />\n          <Label htmlFor=\"flip-sequins-picture\">Show it all</Label>\n        </div>\n      </div>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/flip-sequins-picture.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}
