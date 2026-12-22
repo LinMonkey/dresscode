@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "retune-programme",
+  "type": "registry:block",
+  "title": "Retune: One screen to the next",
+  "description": "A cinema's evening, one film per screen. Later films come in from the right, earlier ones from the left.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "https://dresscodeui.com/r/dresscode/retune.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/retune/examples/programme.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/retune-programme.tsx",
+      "content": "\"use client\"\n\n// Not only for colors: any state can change behind the static. Here it is a cinema's evening, one film per screen;\n// Next comes in from the right and Back from the left.\nimport { ChevronLeftIcon, ChevronRightIcon } from \"lucide-react\"\nimport { useState } from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { retune } from \"@/components/ui/retune\"\n\nconst display = { fontFamily: \"var(--dc-font-heading, inherit)\", fontWeight: \"var(--dc-heading-weight, 600)\", letterSpacing: \"var(--dc-heading-tracking, -0.02em)\" }\n\nconst FILMS = [\n  {\n    time: \"18:15\",\n    title: \"The Glass Orchard\",\n    line: \"Two sisters inherit a greenhouse and one very old grudge.\",\n    room: \"Room 1\",\n    left: \"31 seats left\",\n    page: \"var(--dc-band, var(--foreground))\",\n    ink: \"var(--dc-band-fg, var(--background))\",\n  },\n  {\n    time: \"19:40\",\n    title: \"Kilometre Zero\",\n    line: \"A postman, a flat tyre and the longest shortcut in Portugal.\",\n    room: \"Room 2\",\n    left: \"12 seats left\",\n    page: \"var(--dc-highlight, var(--secondary))\",\n    ink: \"var(--dc-highlight-fg, var(--secondary-foreground))\",\n  },\n  {\n    time: \"21:05\",\n    title: \"Low Tide, High Heels\",\n    line: \"A drag night on a sandbank, with four hours until the sea is back.\",\n    room: \"Room 1\",\n    left: \"Nearly full\",\n    page: \"var(--dc-primary, var(--primary))\",\n    ink: \"var(--dc-primary-fg, var(--primary-foreground))\",\n  },\n  {\n    time: \"23:30\",\n    title: \"Nobody Feeds the Moon\",\n    line: \"Midnight show. Bring a jumper, the heating goes off at ten.\",\n    room: \"Room 3\",\n    left: \"40 seats left\",\n    page: \"var(--dc-page, var(--background))\",\n    ink: \"var(--dc-ink, var(--foreground))\",\n  },\n]\n\nexport default function RetuneProgramme() {\n  const [i, setI] = useState(0)\n  const film = FILMS[i]\n  const go = (d: 1 | -1) => void retune(() => setI((x) => (x + d + FILMS.length) % FILMS.length), { from: d > 0 ? \"right\" : \"left\" })\n  return (\n    <div className=\"flex min-h-svh flex-col justify-between gap-8 p-6 sm:p-10\" style={{ background: film.page, color: film.ink }}>\n      <div className=\"flex items-start justify-between gap-4\">\n        <span className=\"text-xl\" style={display}>\n          Rialto\n        </span>\n        <span className=\"text-right text-sm\">\n          Friday\n          <br />\n          {i + 1} of {FILMS.length}\n        </span>\n      </div>\n      <div aria-live=\"polite\">\n        <p className=\"text-[clamp(4.5rem,21vw,13rem)] leading-[0.8] tabular-nums\" style={display}>\n          {film.time}\n        </p>\n        <h2 className=\"mt-6 text-[clamp(1.8rem,4.6vw,3rem)] leading-none text-balance\" style={display}>\n          {film.title}\n        </h2>\n        <p className=\"mt-3 max-w-md leading-relaxed\">{film.line}</p>\n      </div>\n      <div className=\"flex flex-wrap items-center gap-2\">\n        <Badge variant=\"outline\" className=\"h-8 border-current px-3 text-sm text-current\">\n          {film.room}\n        </Badge>\n        <Badge variant=\"outline\" className=\"h-8 border-current px-3 text-sm text-current\">\n          {film.left}\n        </Badge>\n        <span className=\"ml-auto flex gap-2\">\n          <Button\n            variant=\"outline\"\n            size=\"icon-lg\"\n            className=\"size-11 border-current bg-transparent text-current hover:bg-current/15 hover:text-current dark:bg-transparent\"\n            aria-label=\"Earlier film\"\n            onClick={() => go(-1)}\n          >\n            <ChevronLeftIcon className=\"size-5\" />\n          </Button>\n          <Button\n            variant=\"outline\"\n            size=\"icon-lg\"\n            className=\"size-11 border-current bg-transparent text-current hover:bg-current/15 hover:text-current dark:bg-transparent\"\n            aria-label=\"Later film\"\n            onClick={() => go(1)}\n          >\n            <ChevronRightIcon className=\"size-5\" />\n          </Button>\n        </span>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/retune-programme.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "retune-mode",
+  "type": "registry:block",
+  "title": "Retune: Light and dark",
+  "description": "RetuneToggle in a reading app's header. Press it: the static brings the dark page in from the right, and the light one back from the left.",
+  "author": "DressCode UI <https://dresscodeui.com>",
+  "dependencies": [
+    "lucide-react@^1.73.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card",
+    "progress",
+    "https://dresscodeui.com/r/dresscode/retune.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dresscode/components/retune/examples/mode.tsx",
+      "type": "registry:component",
+      "target": "components/dresscode/retune-mode.tsx",
+      "content": "\"use client\"\n\n// Light and dark, with the static between them. The button needs nothing else: it reads and sets the `dark` class on\n// <html>. With next-themes, give it `dark` and `onDarkChange`.\nimport { ClockIcon } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Progress } from \"@/components/ui/progress\"\nimport { RetuneToggle } from \"@/components/ui/retune\"\n\nconst display = { fontFamily: \"var(--dc-font-heading, inherit)\", fontWeight: \"var(--dc-heading-weight, 600)\", letterSpacing: \"var(--dc-heading-tracking, -0.02em)\" }\n\nconst QUEUE = [\n  { title: \"How a lighthouse keeps time\", by: \"Mara Oyelaran\", minutes: 9 },\n  { title: \"The last typewriter repair shop\", by: \"Jonas Lindqvist\", minutes: 12 },\n  { title: \"Bread, water, patience\", by: \"Priya Raman\", minutes: 6 },\n]\n\nexport default function RetuneMode() {\n  return (\n    <div className=\"mx-auto flex min-h-svh w-full max-w-4xl flex-col px-6 py-5 sm:px-10\">\n      <header className=\"flex items-center gap-2\">\n        <span className=\"mr-auto text-xl\" style={display}>\n          Longhand\n        </span>\n        <Button variant=\"ghost\" className=\"max-sm:hidden\">\n          Library\n        </Button>\n        <Button variant=\"ghost\" className=\"max-sm:hidden\">\n          Saved\n        </Button>\n        <RetuneToggle size=\"icon-lg\" />\n      </header>\n      <div className=\"grid flex-1 items-center gap-8 py-8 md:grid-cols-[1.15fr_1fr]\">\n        <div>\n          <Badge>Tonight&apos;s long read</Badge>\n          <h2 className=\"mt-4 text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.02] text-balance\" style={display}>\n            The street that sleeps in shifts\n          </h2>\n          <p className=\"mt-4 max-w-md leading-relaxed text-muted-foreground\">Bakers at three, buses at five, one cat at all hours. A night on a road that never quite closes.</p>\n          <div className=\"mt-6 flex items-center gap-3\">\n            <Button size=\"lg\">Keep reading</Button>\n            <span className=\"flex items-center gap-1.5 text-sm text-muted-foreground\">\n              <ClockIcon className=\"size-4\" /> 14 min left\n            </span>\n          </div>\n        </div>\n        <Card>\n          <CardHeader>\n            <CardTitle className=\"text-lg\" style={display}>\n              Up next\n            </CardTitle>\n            <CardDescription>Three pieces, 27 minutes</CardDescription>\n          </CardHeader>\n          <CardContent className=\"grid gap-4\">\n            {QUEUE.map((q, i) => (\n              <div key={q.title} className=\"grid gap-1.5\">\n                <span className=\"flex justify-between gap-4 font-medium\">\n                  {q.title} <span className=\"shrink-0 text-sm font-normal text-muted-foreground\">{q.minutes} min</span>\n                </span>\n                <span className=\"text-sm text-muted-foreground\">{q.by}</span>\n                {i === 0 && <Progress value={35} aria-label=\"35 percent read\" className=\"mt-1\" />}\n              </div>\n            ))}\n          </CardContent>\n        </Card>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "docs": "The example is in components/dresscode/retune-mode.tsx. Install a DressCode theme for its colors, fonts and corners: https://dresscodeui.com/themes"
+}
