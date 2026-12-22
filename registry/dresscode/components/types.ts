@@ -23,8 +23,11 @@ export type ComponentVariant = {
    * or stack and grow taller there. Without it the preview is `height` at every width.
    */
   narrowHeight?: number
-  /** How the demo page places the example: centered in the frame (default), or from the top full width. */
-  layout?: "center" | "top"
+  /**
+   * How the demo page places the example: centered in the frame (default), from the top full width, or as the whole
+   * page with no padding at all (an example that is a page of its own, with a navbar that sticks to the top).
+   */
+  layout?: "center" | "top" | "page"
 }
 
 export type ComponentMeta = {
